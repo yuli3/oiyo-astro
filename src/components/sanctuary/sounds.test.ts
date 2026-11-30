@@ -15,7 +15,8 @@ describe('sanctuary sound slots', () => {
   it('skips empty slots and maps scenes to their loops', () => {
     expect(ambientFor('temple')).toEqual(['stream', 'chant']);
     expect(ambientFor('fire')).toEqual(['firewood']);
-    expect(ambientFor('water')).toEqual(['stream']);
+    // 2026-11-30: the sea is synthesised (rest/audio.ts), so the shore has no recorded loop.
+    expect(ambientFor('water')).toEqual([]);
     expect(ambientFor('fireflies')).toEqual(['stream']);
     expect(ambientFor('rain')).toEqual([]);
     expect(ambientFor('fireworks')).toEqual([]);
