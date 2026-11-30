@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { Locale } from '../../i18n';
 import { sanctuaryCopy } from './copy';
 import '../../styles/sanctuary.css';
@@ -7,6 +7,19 @@ import { LANTERN_COLORS, MAX_LANTERNS } from './TempleRituals';
 import { SPOTS, type Spot } from './walk';
 import { SanctuarySound, type SanctuaryScene } from './sounds';
 import { prefersReducedMotion } from '@/hooks/useMotion';
+// 2026-11-30: 불멍·물멍 (Ember & Tide from game.oiyo.net) joined the sanctuary, and every scene
+// but the temple became a photo-real shader scene (CHOSEUN: "불멍 물멍을 온라인 산사 시리즈랑 병합",
+// "기존 것들도 다 실사 느낌으로 수정"). The pomodoro and the sound mix are shared by all scenes.
+import { REST_COPY } from './rest/copy';
+import { AUDIO_SCENE, REST_SCENES, RestEngine, readBest, type RestScene, type SeaSky } from './rest/engine';
+import type { RestAudio } from './rest/audio';
+import { RestActions, RestTools } from './rest/RestUi';
+import { REST_PREFS_KEY, createPomodoro, formatClock, mallowStars, parsePrefs, resetPomodoro, setPomodoroLengths, tickPomodoro, toastLevel, type PowderId, type RestPrefs, type SoundLayer, type ToastLevel } from './rest/rules';
+
+function readPrefs(): RestPrefs {
+  try { return parsePrefs(localStorage.getItem(REST_PREFS_KEY)); } catch { return parsePrefs(null); }
+}
+const isRest = (s: SanctuaryScene): s is RestScene => s !== 'temple';
 
 const LANTERN_KEY = 'oiyo-sanctuary-lanterns';
 function loadLanterns(): number[] {
@@ -32,7 +45,13 @@ const PROTOCOL = 'oiyo-sanctuary-v1';
 
 export default function Sanctuary({locale}:{locale:Locale}) {
   const t = sanctuaryCopy[locale];
+  const rc = REST_COPY[locale] ?? REST_COPY.en;
   const [scene,setScene] = useState<Scene>('temple');
+  // A link can open a scene directly: /labs/sanctuary?scene=fire (game.oiyo.net/ember-tide redirects here).
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search).get('scene');
+    if(q && (SCENES as string[]).includes(q))setScene(q as Scene);
+  },[]);
   const [together,setTogether] = useState(false);
   const [room,setRoom] = useState(0);
   const [hidden,setHidden] = useState(false);
@@ -44,6 +63,20 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   const [retry,setRetry] = useState(0);
   const roomScene = ROOM_SCENE[scene] ?? scene;
   const [sound,setSound] = useState(false);
+  const rest = useRef<RestEngine|null>(null);
+  const restAudio = useRef<RestAudio|null>(null);
+  const restCanvas = useRef<HTMLCanvasElement|null>(null);
+  const [restFailed,setRestFailed] = useState(false);
+  const [prefs,setPrefs] = useState<RestPrefs>(()=>parsePrefs(null));
+  const [pomo,setPomo] = useState(()=>createPomodoro());
+  const [panel,setPanel] = useState<'none'|'timer'|'mixer'>('none');
+  const [restMsg,setRestMsg] = useState<string|null>(null);
+  const [logs,setLogs] = useState(0);
+  const [holding,setHolding] = useState(false);
+  const [mallowLevel,setMallowLevel] = useState<ToastLevel|null>(null);
+  const [powder,setPowder] = useState<PowderId|null>(null);
+  const [best,setBest] = useState(0);
+  const [hint,setHint] = useState(true);
   // 3D whenever WebGL works; reduced-motion and data-saver visitors get the still illustration.
   // 2026-11-13: the manual "view illustration" switch was removed (CHOSEUN: "그림으로 보기는 빼도 될 것 같아요"); the choice is automatic.
   const [view3d,setView3d] = useState(false);
@@ -145,8 +178,82 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   }
   async function toggleSound() {
     if(sound){setSound(false);await audio.current?.suspend();return;}
-    try {audio.current??=new AudioContext();sounds.current??=new SanctuarySound(audio.current);await audio.current.resume();setSound(true);} catch {setSound(false);}
+    try {
+      audio.current??=new AudioContext();
+      if(!restAudio.current){
+        const {RestAudio}=await import('./rest/audio');
+        const a=new RestAudio(audio.current);
+        for(const k of Object.keys(prefs.volumes) as SoundLayer[])a.setVolume(k,prefs.volumes[k]);
+        a.setScene(isRest(scene)?AUDIO_SCENE[scene]:'quiet');
+        a.setFuel(rest.current?.fuel??0.7);
+        a.start(performance.now()/1000);
+        restAudio.current=a;
+      }
+      // Recorded loops ride the mixer's scene-sound bus.
+      sounds.current??=new SanctuarySound(audio.current,restAudio.current.mainInput??audio.current.destination);
+      await audio.current.resume();setSound(true);
+    } catch {setSound(false);}
   }
+  const restSound=useCallback(async()=>sound?restAudio.current:null,[sound]);
+  const restSoundRef=useRef(restSound);
+  useEffect(()=>{restSoundRef.current=restSound;},[restSound]);
+  useEffect(()=>()=>restAudio.current?.dispose(),[]);
+  // Saved timer lengths and mix.
+  useEffect(()=>{const p=readPrefs();setPrefs(p);setPomo(createPomodoro(p.focusMin,p.breakMin));setBest(readBest());},[]);
+  useEffect(()=>{
+    try{localStorage.setItem(REST_PREFS_KEY,JSON.stringify(prefs));}catch{/* storage may be unavailable */}
+    for(const k of Object.keys(prefs.volumes) as SoundLayer[])restAudio.current?.setVolume(k,prefs.volumes[k]);
+    rest.current?.setSky(prefs.sky);
+  },[prefs]);
+  useEffect(()=>{ restAudio.current?.setScene(isRest(scene)?AUDIO_SCENE[scene]:'quiet'); rest.current?.setScene(isRest(scene)?scene:'fire'); setHint(true); setRestMsg(null); },[scene]);
+  // The photo-real renderer lives while a rest scene is showing.
+  const restOn=view3d&&isRest(scene);
+  useEffect(()=>{
+    const canvas=restCanvas.current;
+    if(!restOn||!canvas)return;
+    const engine=new RestEngine(canvas,()=>restSoundRef.current(),{
+      logs:n=>setLogs(n),
+      landed:(skips,b)=>{setBest(b);setRestMsg(skips>0?rc.skips(skips):rc.plop);},
+    });
+    rest.current=engine;
+    engine.setSky(readPrefs().sky);
+    void engine.start(isRest(scene)?scene:'fire').then(ok=>{
+      if(!ok){setRestFailed(true);return;}
+      engine.preload(REST_SCENES);
+    });
+    return ()=>{engine.dispose();if(rest.current===engine)rest.current=null;};
+    // The engine follows scene changes itself (effect above); recreate it only when it turns on or off.
+  },[restOn,restFailed]);
+  useEffect(()=>{ if(!restMsg)return; const id=setTimeout(()=>setRestMsg(null),2600); return ()=>clearTimeout(id); },[restMsg]);
+  useEffect(()=>{ if(!holding)return; const id=setInterval(()=>setMallowLevel(toastLevel(rest.current?.mallowState.toast??0)),250); return ()=>clearInterval(id); },[holding]);
+  // Pomodoro on the wall clock, so a throttled background tab stays right.
+  useEffect(()=>{
+    if(!pomo.running)return;
+    let last=Date.now();
+    const id=setInterval(()=>{
+      const n=Date.now();const dt=(n-last)/1000;last=n;
+      setPomo(p=>{const tick=tickPomodoro(p,dt);if(tick.switched){restAudio.current?.bell(tick.switched==='break'?2:1);setRestMsg(tick.switched==='break'?rc.focusDone:rc.breakDone);}return tick.state;});
+    },250);
+    return ()=>clearInterval(id);
+  },[pomo.running,rc]);
+  useEffect(()=>{
+    const base=document.title.replace(/^⏱ \d\d:\d\d [^·]+· /,'');
+    document.title=pomo.running?`⏱ ${formatClock(pomo.left)} ${pomo.mode==='focus'?rc.focus:rc.rest} · ${base}`:base;
+  },[pomo.running,pomo.left,pomo.mode,rc]);
+  function holdMallow(on:boolean){
+    const e=rest.current;if(!e)return;
+    if(on){e.holdMallow(true);setHolding(true);setMallowLevel('raw');return;}
+    if(!holding)return;
+    e.holdMallow(false);setHolding(false);setMallowLevel(null);
+    const m=e.mallowState;
+    if(e.mallowReady&&m.toast>0.3){setRestMsg(m.burning?rc.burning:rc.toast[toastLevel(m.toast)]);if(mallowStars(m.toast)===3)e.poke();}
+  }
+  const restPointer={
+    onPointerDown:(e:React.PointerEvent)=>{ if(!(e.target as HTMLElement).closest('button,select,a,input,label'))rest.current?.pointerDown(e); },
+    onPointerMove:(e:React.PointerEvent)=>rest.current?.pointerMove(e),
+    onPointerUp:(e:React.PointerEvent)=>{ const f=rest.current?.pointerUp(e); if(f)setHint(false); },
+    onPointerCancel:()=>rest.current?.pointerCancel(),
+  };
   // 2026-11-12: ambient loops follow the scene while sound is on. Slots without a file are skipped (see sounds.ts).
   useEffect(()=>{ if(sound)void sounds.current?.setScene(scene); },[sound,scene]);
   async function tap() {
@@ -193,20 +300,28 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   const visible=hidden?members.filter(m=>m.id===self):members;
   const desc={fire:t.firedesc,water:t.waterdesc,rain:t.raindesc,snow:t.snowdesc,fireflies:t.firefliesdesc,dawn:t.dawndesc,fireworks:t.fireworksdesc,cosmos:t.cosmosdesc,temple:''}[scene];
   return <div data-sanctuary="" data-scene={scene} data-3d={view3d}>
-    <div data-part="landscape" aria-hidden="true">{view3d&&<Suspense fallback={null}><Scene3D scene={scene} lanterns={lanterns} ring={ring} spot={spot} inside={inside} bows={bows} onArrive={arrive} /></Suspense>}<div data-part="fade" data-on={fading} /></div>
+    <div data-part="landscape" aria-hidden="true">{view3d&&scene==='temple'&&<Suspense fallback={null}><Scene3D scene={scene} lanterns={lanterns} ring={ring} spot={spot} inside={inside} bows={bows} onArrive={arrive} /></Suspense>}{view3d&&isRest(scene)&&!restFailed&&<canvas ref={restCanvas} data-part="rest-canvas" />}<div data-part="fade" data-on={fading} /></div>
     <div data-part="veil" aria-hidden="true" />
     <main data-part="shell">
       <header data-part="heading">
         <a href={`/${locale}/`} data-part="home">← {t.back}</a>
         <p data-part="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.lead}</p>
+        <RestTools c={rc} pomo={pomo} prefs={prefs} panel={panel} setPanel={setPanel} soundOn={sound}
+          mainLabel={rc.mains[isRest(scene)?AUDIO_SCENE[scene]:'temple']}
+          onToggleTimer={()=>setPomo(p=>({...p,running:!p.running}))} onReset={()=>setPomo(p=>resetPomodoro(p))}
+          onLengths={(f,b)=>{setPrefs(p=>({...p,focusMin:f,breakMin:b}));setPomo(p=>setPomodoroLengths(p,f,b));}}
+          onVolume={(layer,v)=>setPrefs(p=>({...p,volumes:{...p.volumes,[layer]:v}}))} />
       </header>
       <nav data-part="switch" aria-label={t.eyebrow}>
         {SCENES.map((value,i)=><button key={value} type="button" aria-pressed={scene===value} onClick={()=>setScene(value)}>{t.scenes[i]}</button>)}
       </nav>
-      <section data-part="space" aria-label={t.scenes[SCENES.indexOf(scene)]}>
+      <section data-part="space" data-rest={restOn&&!restFailed} aria-label={t.scenes[SCENES.indexOf(scene)]} {...(restOn?restPointer:{})}>
         {!view3d&&scene==='fire'&&<div data-part="fire" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>}
         {!view3d&&scene==='water'&&<div data-part="ripples" aria-hidden="true">◯<span>◯</span></div>}
         <p data-part="scene-note">{desc}</p>
+        {restOn&&!restFailed&&isRest(scene)&&<RestActions c={rc} scene={scene} sky={prefs.sky} setSky={(s:SeaSky)=>setPrefs(p=>({...p,sky:s}))} logs={logs} holding={holding}
+          onLog={()=>rest.current?.addLog()} onHold={holdMallow} onPowder={()=>{const p=rest.current?.nextPowder();if(p){setPowder(p);setRestMsg(rc.powders[p]);}}} powder={powder}
+          onStone={()=>{if(rest.current?.quickThrow())setHint(false);}} best={best} onLaunch={()=>rest.current?.launch()} hint={hint} message={restMsg} mallowLevel={mallowLevel} />}
         {view3d&&scene==='temple'&&inside&&<div data-part="rituals" aria-label={t.hallTitle}>
           <p data-part="ritual-title">{t.hallTitle}</p>
           <div data-part="walk"><button type="button" onClick={bowOnce}>🙏 {t.bowOnce}</button><button type="button" onClick={leaveHall}>{t.leave}</button></div>
@@ -249,7 +364,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
         <p>{t.help}</p><p role="status">{message}</p>
         <div data-part="sound"><button type="button" aria-pressed={sound} onClick={()=>void toggleSound()}>{sound?t.soundOff:t.soundOn}</button><button type="button" disabled={!sound} onClick={()=>void tap()}>{t.tap}</button><small>{t.soundNote}</small></div>
       </section>
-      <footer data-part="footnote"><p>{t.notice}</p>{view3d&&scene==='temple'&&<><p>{t.bellNote}</p><p>{t.heritage}</p>{inside&&<p>{t.hallNote}</p>}</>}<p>{t.privacy}</p><p>{view3d?t.art3d:t.art}</p></footer>
+      <footer data-part="footnote"><p>{t.notice}</p>{view3d&&scene==='temple'&&<><p>{t.bellNote}</p><p>{t.heritage}</p>{inside&&<p>{t.hallNote}</p>}</>}{view3d&&isRest(scene)&&<p>{t.photoNote}</p>}<p>{t.privacy}</p><p>{view3d?t.art3d:t.art}</p></footer>
     </main>
   </div>;
 }

@@ -23,7 +23,7 @@ const dir = '/sounds/sanctuary/';
 
 export const SOUND_SLOTS = {
   // Filled 2026-11-12 from recordings CHOSEUN downloaded (Pixabay Content License).
-  stream: { kind: 'ambient', file: `${dir}stream.mp3`, scenes: ['temple', 'water', 'fireflies'], gain: 0.5 },
+  stream: { kind: 'ambient', file: `${dir}stream.mp3`, scenes: ['temple', 'fireflies'], gain: 0.5 },
   firewood: { kind: 'ambient', file: `${dir}firewood.mp3`, scenes: ['fire'], gain: 0.8 },
   // Buddhist-style singing standing in for a real 반야심경 chanting recording.
   chant: { kind: 'ambient', file: `${dir}chant-placeholder.mp3`, scenes: ['temple'], gain: 0.16, far: true, placeholder: true },
@@ -33,7 +33,9 @@ export const SOUND_SLOTS = {
   bell: { kind: 'hit', file: null, gain: 0.8 }, // 범종; falls back to the synthesized bell
   windChime: { kind: 'ambient', file: null, scenes: ['temple', 'cosmos', 'snow'], gain: 0.25 }, // 풍경
   birds: { kind: 'ambient', file: null, scenes: ['temple', 'cosmos', 'dawn'], gain: 0.3 },
-  rain: { kind: 'ambient', file: null, scenes: ['rain'], gain: 0.4 }, // 비멍 is silent until this is filled
+  // 2026-11-30: rain, waves and night insects are synthesised live (rest/audio.ts); these slots stay
+  // for recordings if they are ever supplied.
+  rain: { kind: 'ambient', file: null, scenes: ['rain'], gain: 0.4 },
   waves: { kind: 'ambient', file: null, scenes: ['dawn'], gain: 0.4 }, // 파도
   night: { kind: 'ambient', file: null, scenes: ['fireworks', 'cosmos', 'fireflies'], gain: 0.3 }, // 풀벌레
 } as const satisfies Record<string, AmbientSlot | HitSlot>;
@@ -53,7 +55,8 @@ export class SanctuarySound {
   private playing = new Map<SoundSlotId, { source: AudioBufferSourceNode; gain: GainNode }>();
   private wanted: SoundSlotId[] = [];
 
-  constructor(private ctx: AudioContext) {}
+  /** Ambient loops go to `dest` (the rest mixer's scene-sound bus) so one slider sets their level. */
+  constructor(private ctx: AudioContext, private dest: AudioNode = ctx.destination) {}
 
   private load(id: SoundSlotId): Promise<AudioBuffer | null> {
     let p = this.buffers.get(id);
@@ -100,7 +103,7 @@ export class SanctuarySound {
         low.connect(delay); delay.connect(feedback); feedback.connect(delay); delay.connect(gain);
         tail = low;
       }
-      tail.connect(gain); gain.connect(this.ctx.destination);
+      tail.connect(gain); gain.connect(this.dest);
       source.start();
       this.playing.set(id, { source, gain });
     }));
