@@ -8,6 +8,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "dev": "astro dev",
     "build": "npm run redirects:check && npm run build:ontology-platform:public && NODE_OPTIONS=--max-old-space-size=6144 astro build",
     "preview": "astro preview",
