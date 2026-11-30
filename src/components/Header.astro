@@ -140,6 +140,14 @@ const season = seasonLinks(locale);
     </button>
   </div>
 </header>
+<!-- 2026-11-30 모바일 스마트 헤더: 아래로 스크롤하면 숨고, 위로 올리면 다시 보인다. 375px 화면에서 65px(8%)를 돌려준다. -->
+<script is:inline>
+(function(){var H=document.documentElement,mq=matchMedia('(max-width: 767px)'),y=scrollY,raf=0;function show(){H.removeAttribute('data-hdr-hidden')}
+function locked(){var b=document.body;return getComputedStyle(b).overflow==='hidden'||H.style.overflow==='hidden'}
+addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var n=scrollY,d=n-y;if(!mq.matches||n<96){show();y=n;return}if(Math.abs(d)<8)return;if(d>0&&!locked()&&!document.querySelector('[data-site-header]:focus-within'))H.setAttribute('data-hdr-hidden','');else if(d<0)show();y=n})},{passive:true});
+document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-site-header]'))show()});mq.addEventListener&&mq.addEventListener('change',show)})();
+</script>
+
 
 <!-- 2026-11-22: 모바일에서는 다섯 주요 구역이 서랍 안에만 있어 한 번 더 눌러야 했다.
      헤더 바로 아래 가로 스크롤 줄로 꺼내 둔다. sticky 가 아니라 스크롤하면 사라지므로
