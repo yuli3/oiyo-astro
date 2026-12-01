@@ -12,7 +12,8 @@ const NOINDEX_PATTERNS = [
   /^\/about\/?$/,                          // 로케일 없는 about
   /^\/[a-z]{2}\/contact\/?$/,
   // 2026-11-30: 온라인 산사는 불멍·물멍(game ember-tide 리다이렉트 도착지)을 품으면서 색인 대상이 됐다.
-  /^\/[a-z]{2}\/labs\/(?!sanctuary\/?$)/,
+  // 2026-12-01: 실제 지형 스키(labs/ski)도 공유용 체험이라 색인 대상.
+  /^\/[a-z]{2}\/labs\/(?!(?:sanctuary|ski)\/?$)/,
   /^\/[a-z]{2}\/profile\/relationship-comparison\/?$/,
   /^\/[a-z]{2}\/circle\/pair\/?$/,        // 두 사람 보기 — 이 브라우저의 원을 읽는 개인 화면
   /^\/[a-z]{2}\/profile\/year-2026\/?$/,  // 2026 결산 — 이 브라우저의 검사 기록을 읽는 개인 화면
