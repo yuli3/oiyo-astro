@@ -1919,6 +1919,18 @@
 /fr/commute-mental/test/ /fr/tests/ 301
 /es/commute-mental/test /es/tests/ 301
 /es/commute-mental/test/ /es/tests/ 301
+/ko/labs/ski https://game.oiyo.net/ko/peak-ski/ 301
+/ko/labs/ski/ https://game.oiyo.net/ko/peak-ski/ 301
+/en/labs/ski https://game.oiyo.net/en/peak-ski/ 301
+/en/labs/ski/ https://game.oiyo.net/en/peak-ski/ 301
+/ja/labs/ski https://game.oiyo.net/ja/peak-ski/ 301
+/ja/labs/ski/ https://game.oiyo.net/ja/peak-ski/ 301
+/zh/labs/ski https://game.oiyo.net/zh/peak-ski/ 301
+/zh/labs/ski/ https://game.oiyo.net/zh/peak-ski/ 301
+/fr/labs/ski https://game.oiyo.net/fr/peak-ski/ 301
+/fr/labs/ski/ https://game.oiyo.net/fr/peak-ski/ 301
+/es/labs/ski https://game.oiyo.net/es/peak-ski/ 301
+/es/labs/ski/ https://game.oiyo.net/es/peak-ski/ 301
 /:lang/meaning-of-implementation-intention* /:lang/habit-builder/about/ 301
 /:lang/meaning-of-dream-teeth-falling-out* /:lang/dream/teeth/ 301
 /:lang/meaning-of-emotion-regulation* /:lang/emotion-regulation/about/ 301
@@ -1962,5 +1974,3 @@
 /:lang/growth-mindset-fixed-mindset-guide* /:lang/magazine-growth-mindset-psychology/ 301
 /:lang/mbti-cognitive-functions-complete* /:lang/8-cognitive-functions-deep-dive/ 301
 /:lang/magazine-resilience-psychology* /:lang/resilience-science/ 301
-# 2026-12-01: 실제 지형 스키 실험실은 game.oiyo.net의 '진짜 산 스키'로 옮겼어요.
-/:lang/labs/ski* https://game.oiyo.net/:lang/peak-ski/ 301
