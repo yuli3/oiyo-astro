@@ -6,15 +6,15 @@ import { gaEvent } from "@/lib/analytics/ga-event";
 import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
 import { majorityType, type QuizLang, type QuizQuestion, type QuizResult, type QuizUi } from "@/data/season-quizzes/types";
 import ShareResultButton from "../shared/ShareResultButton";
-import { ExpandCard, FlipCard, HoldButton, LikeBurst, ScrambleText } from "../motion/ResultMotion";
+import { ExpandCard, FlipCard, HoldButton, ScrambleText } from "../motion/ResultMotion";
 
-const COMMON: Record<QuizLang, { prev: string; mix: string; restart: string; hold: string; flip: string; like: string; liked: string }> = {
-  ko: { prev: "이전 질문", mix: "내 답의 구성", restart: "다시 하기", hold: "길게 누르면 처음부터 다시 해요", flip: "눌러서 뒤집기", like: "결과가 마음에 들어요", liked: "마음에 들어요" },
-  en: { prev: "Previous question", mix: "Your answers", restart: "Take it again", hold: "Press and hold to start over", flip: "Tap to flip", like: "I like this result", liked: "Liked" },
-  ja: { prev: "前の質問", mix: "回答の内訳", restart: "もう一度", hold: "長押しで最初からやり直します", flip: "タップで裏返す", like: "この結果が気に入った", liked: "気に入りました" },
-  zh: { prev: "上一题", mix: "你的答案构成", restart: "再测一次", hold: "长按即可重新开始", flip: "点击翻面", like: "喜欢这个结果", liked: "已喜欢" },
-  fr: { prev: "Question précédente", mix: "Vos réponses", restart: "Recommencer", hold: "Appuyez longuement pour recommencer", flip: "Touchez pour retourner", like: "J’aime ce résultat", liked: "Aimé" },
-  es: { prev: "Pregunta anterior", mix: "Tus respuestas", restart: "Repetir", hold: "Mantén pulsado para empezar de nuevo", flip: "Toca para girar", like: "Me gusta este resultado", liked: "Me gusta" },
+const COMMON: Record<QuizLang, { prev: string; mix: string; restart: string; hold: string; flip: string }> = {
+  ko: { prev: "이전 질문", mix: "내 답의 구성", restart: "다시 하기", hold: "길게 누르면 처음부터 다시 해요", flip: "눌러서 뒤집기" },
+  en: { prev: "Previous question", mix: "Your answers", restart: "Take it again", hold: "Press and hold to start over", flip: "Tap to flip" },
+  ja: { prev: "前の質問", mix: "回答の内訳", restart: "もう一度", hold: "長押しで最初からやり直します", flip: "タップで裏返す" },
+  zh: { prev: "上一题", mix: "你的答案构成", restart: "再测一次", hold: "长按即可重新开始", flip: "点击翻面" },
+  fr: { prev: "Question précédente", mix: "Vos réponses", restart: "Recommencer", hold: "Appuyez longuement pour recommencer", flip: "Touchez pour retourner" },
+  es: { prev: "Pregunta anterior", mix: "Tus respuestas", restart: "Repetir", hold: "Mantén pulsado para empezar de nuevo", flip: "Toca para girar" },
 };
 
 export interface SeasonTypeQuizProps {
@@ -79,7 +79,6 @@ export default function SeasonTypeQuiz({ testId, locale, lang, types, ui, questi
         </h1>
         <p className="font-bold text-primary">{r.tagline}</p>
         <p className="text-sm leading-relaxed text-muted-foreground">{r.description}</p>
-        <LikeBurst testId={testId} result={result} label={c.like} doneLabel={c.liked} />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-4">
