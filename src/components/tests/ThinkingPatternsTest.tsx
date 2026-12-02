@@ -4,6 +4,7 @@ import { Questionnaire } from '@/components/ui/questionnaire'
 
 import { useState } from "react";
 import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLocale = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -230,7 +231,7 @@ export default function ThinkingPatternsTest({ locale: localeProp }: Props) {
         <div className="rounded-2xl p-6 text-center" style={{ background: `linear-gradient(135deg, ${r.color}18, ${r.color}08)`, border: `1px solid ${r.color}30` }}>
           <p className="text-sm font-medium text-muted-foreground mb-1">{tx.resultTitle}</p>
           <div className="text-5xl mb-2">{r.emoji}</div>
-          <h2 className="text-2xl font-bold text-foreground">{rd.title}</h2>
+          <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
           <p className="mt-1 text-sm font-medium" style={{ color: r.color }}>{rd.subtitle}</p>
           <p className="mt-3 text-sm text-gray-600">{rd.description}</p>
         </div>

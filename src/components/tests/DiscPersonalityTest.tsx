@@ -6,6 +6,7 @@ import {
 } from 'recharts'
 import ShareResultButton from '../shared/ShareResultButton'
 import ResultSymbol, { resultSymbolSrc } from '../shared/ResultSymbol'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 export type DiscType = 'D' | 'I' | 'S' | 'C'
@@ -1279,7 +1280,7 @@ export default function DiscPersonalityTest({ locale: lp = 'ko' }: Props) {
           style={{ backgroundColor: color }}>
           {result.type}
         </div>
-        <h2 className="text-lg font-semibold">{r.title}</h2>
+        <h2 className="text-lg font-semibold"><ScrambleText text={r.title} /></h2>
         <p className="text-muted-foreground font-medium text-sm">{r.subtitle}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{r.description}</p>
       </div>
