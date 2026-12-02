@@ -75,16 +75,21 @@ export default function ShareResultButton({ locale, heading, resultTitle, emoji,
 
   return (
     <>
+    {/* 2026-12-02: 공유 티켓 모양(절취선·반달 홈). 스타일은 global.css "Result motion". */}
     <button
       type="button"
       onClick={onShare}
       disabled={state === 'working'}
-      className="mt-3 w-full rounded-xl border-2 border-lime-700 bg-lime-50 px-5 py-3 text-sm font-bold text-lime-800 transition hover:bg-lime-100 disabled:opacity-60"
+      data-state={state}
+      className="motion-ticket mt-3 w-full rounded-xl border-2 border-lime-700 bg-lime-50 text-sm font-bold text-lime-800 transition hover:bg-lime-100 disabled:opacity-60"
     >
-      {state === 'idle' && <>📸 {t.share}</>}
-      {state === 'working' && t.working}
-      {state === 'done' && <>✅ {t.downloaded}</>}
-      {state === 'error' && t.failed}
+      <span className="flex-1 px-5 py-3" role={state === 'idle' ? undefined : 'status'}>
+        {state === 'idle' && t.share}
+        {state === 'working' && t.working}
+        {state === 'done' && t.downloaded}
+        {state === 'error' && t.failed}
+      </span>
+      <span className="motion-ticket-stub" aria-hidden="true">{state === 'done' ? '✅' : '📸'}</span>
     </button>
     {/* 2026-11-23: one related tools.oiyo.net calculator under the result (test pages only). */}
     <ResultToolLink locale={locale} />
