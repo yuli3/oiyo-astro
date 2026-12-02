@@ -3,6 +3,7 @@ import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
 import ShareResultButton from '../shared/ShareResultButton'
 import { Questionnaire } from '@/components/ui/questionnaire'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLocale = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -536,7 +537,7 @@ export default function CopingStyleTest({ locale: localeProp }: Props) {
         <div className="rounded-2xl p-6 text-center" style={{ background: `${r.color}12`, border: `1px solid ${r.color}40` }}>
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
-          <h2 className="text-2xl font-bold text-foreground">{rd.title}</h2>
+          <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
           <p className="mt-3 text-gray-600">{rd.description}</p>
         </div>
 

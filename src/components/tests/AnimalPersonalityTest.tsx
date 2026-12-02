@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
 import { Questionnaire } from '@/components/ui/questionnaire'
 import ShareResultButton from '../shared/ShareResultButton'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLang = 'ko' | 'en' | 'ja' | 'zh' | 'fr' | 'es'
 type AnimalType = 'eagle' | 'wolf' | 'fox' | 'bear' | 'dolphin' | 'owl' | 'tiger' | 'rabbit'
@@ -346,7 +347,7 @@ export default function AnimalPersonalityTest({ locale: lp = 'ko' }: Props) {
       <div className="text-center space-y-2">
         <p className="text-sm text-muted-foreground">{lb.yourAnimal}</p>
         <div className="text-6xl">{r.emoji}</div>
-        <h2 className="text-2xl font-bold">{r.name}</h2>
+        <h2 className="text-2xl font-bold"><ScrambleText text={r.name} /></h2>
         <p className="font-medium text-muted-foreground">{r.tagline}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{r.description}</p>
       </div>

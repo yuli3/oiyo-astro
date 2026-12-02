@@ -6,6 +6,7 @@ import ResultNextSteps from '../shared/ResultNextSteps';
 import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer, Tooltip
 } from 'recharts'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Dim = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'
@@ -2115,7 +2116,7 @@ export default function MbtiCareerTest({ locale: localeProp = 'ko' }: Props) {
         <div className="inline-block rounded-full bg-primary/10 px-5 py-2 text-3xl font-bold text-primary">
           {result.type}
         </div>
-        <h2 className="text-xl font-semibold">{r.name}</h2>
+        <h2 className="text-xl font-semibold"><ScrambleText text={r.name} /></h2>
         <p className="text-muted-foreground text-sm leading-relaxed">{r.careerDescription}</p>
       </div>
 

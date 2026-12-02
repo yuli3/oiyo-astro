@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRecordFinishedTest } from '@/lib/user/use-record-finished-test'
 import ShareResultButton from '../shared/ShareResultButton'
 import { Questionnaire } from '@/components/ui/questionnaire'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 /**
  * 다섯 결 검사 엔진 — 열두 장면에서 다섯 선택지를 고르고, 한 유형으로 자르지
@@ -111,7 +112,7 @@ export default function FiveStyleTest({ locale, spec, copy, englishNames }: Prop
       <div className="rounded-2xl border border-border bg-card p-6 text-center">
         <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{copy.primary}</p>
         <p className="mt-2 text-5xl">{r.emoji}</p>
-        <h2 className="mt-2 text-2xl font-black text-foreground">{r.title}</h2>
+        <h2 className="mt-2 text-2xl font-black text-foreground"><ScrambleText text={r.title} /></h2>
         <p className="mt-1 text-sm text-muted-foreground">{r.tagline}</p>
         <p className="mt-4 text-sm leading-7 text-foreground [word-break:keep-all]">{r.description}</p>
         {/* 버금은 점수가 실제로 있을 때만 적는다 — 0 점을 버금이라 부르면 없는 근거를 만든다. */}

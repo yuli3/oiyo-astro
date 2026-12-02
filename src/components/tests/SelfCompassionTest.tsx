@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLocale = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -436,7 +437,7 @@ export default function SelfCompassionTest({ locale: localeProp }: Props) {
         <div className="rounded-2xl p-6 text-center" style={{ background: `${lv.color}12`, border: `1px solid ${lv.color}40` }}>
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{lv.emoji}</div>
-          <h2 className="text-2xl font-bold text-foreground">{ld.title}</h2>
+          <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={ld.title} /></h2>
           <p className="mt-2 text-sm text-muted-foreground">{tx.yourScore}: {result.score} / {maxScore}</p>
           <div className="mx-auto mt-4 max-w-xs">
             <div className="h-3 w-full overflow-hidden rounded-full bg-surface-subtle">
