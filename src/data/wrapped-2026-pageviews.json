@@ -1,0 +1,759 @@
+{
+ "collected_at": "2026-12-03T04:21:16+00:00",
+ "source": "GA4 oiyo.net screenPageViews, Singapore·China 제외",
+ "start": "2026-01-01",
+ "end": "2026-12-02",
+ "note": "company-brain scripts/wrapped-2026-top-tests.py 로 Mac에서 조회. 로케일을 뗀 앞 두 단계 경로. users_upper는 경로 합산 상한값이라 순위에 쓰지 않는다.",
+ "paths": [
+  {
+   "path": "/reincarnation-country/",
+   "views": 20866,
+   "users_upper": 1651
+  },
+  {
+   "path": "/tests/",
+   "views": 3085,
+   "users_upper": 1133
+  },
+  {
+   "path": "/ontology/",
+   "views": 1142,
+   "users_upper": 412
+  },
+  {
+   "path": "/saju/calculator/",
+   "views": 699,
+   "users_upper": 261
+  },
+  {
+   "path": "/country/match/",
+   "views": 400,
+   "users_upper": 155
+  },
+  {
+   "path": "/mbti/test/",
+   "views": 372,
+   "users_upper": 120
+  },
+  {
+   "path": "/circle/",
+   "views": 286,
+   "users_upper": 108
+  },
+  {
+   "path": "/leadership-style-test/",
+   "views": 283,
+   "users_upper": 41
+  },
+  {
+   "path": "/riasec-career-test/",
+   "views": 283,
+   "users_upper": 120
+  },
+  {
+   "path": "/achievements/",
+   "views": 280,
+   "users_upper": 123
+  },
+  {
+   "path": "/tarot/reading/",
+   "views": 279,
+   "users_upper": 75
+  },
+  {
+   "path": "/natal/chart/",
+   "views": 232,
+   "users_upper": 105
+  },
+  {
+   "path": "/tci-personality-test/",
+   "views": 222,
+   "users_upper": 72
+  },
+  {
+   "path": "/social-media-personality-test/",
+   "views": 193,
+   "users_upper": 50
+  },
+  {
+   "path": "/fortune/today/",
+   "views": 174,
+   "users_upper": 73
+  },
+  {
+   "path": "/animal-personality-test/",
+   "views": 144,
+   "users_upper": 20
+  },
+  {
+   "path": "/big5/test/",
+   "views": 125,
+   "users_upper": 45
+  },
+  {
+   "path": "/enneagram/test/",
+   "views": 113,
+   "users_upper": 34
+  },
+  {
+   "path": "/authoritarian/test/",
+   "views": 102,
+   "users_upper": 35
+  },
+  {
+   "path": "/articles/",
+   "views": 100,
+   "users_upper": 38
+  },
+  {
+   "path": "/tarot-beginners-complete-guide/",
+   "views": 94,
+   "users_upper": 27
+  },
+  {
+   "path": "/enneagram-complete-types-guide/",
+   "views": 86,
+   "users_upper": 34
+  },
+  {
+   "path": "/riasec-career-complete-guide/",
+   "views": 81,
+   "users_upper": 36
+  },
+  {
+   "path": "/lucky-numbers-by-birth-guide/",
+   "views": 78,
+   "users_upper": 16
+  },
+  {
+   "path": "/zodiac/personality/",
+   "views": 78,
+   "users_upper": 29
+  },
+  {
+   "path": "/about/",
+   "views": 76,
+   "users_upper": 29
+  },
+  {
+   "path": "/empathy/test/",
+   "views": 70,
+   "users_upper": 16
+  },
+  {
+   "path": "/akashic-records/about/",
+   "views": 64,
+   "users_upper": 31
+  },
+  {
+   "path": "/blood-type/",
+   "views": 60,
+   "users_upper": 21
+  },
+  {
+   "path": "/palm-reading-complete-guide/",
+   "views": 57,
+   "users_upper": 28
+  },
+  {
+   "path": "/learning-style-test/",
+   "views": 54,
+   "users_upper": 18
+  },
+  {
+   "path": "/palmistry/explore/",
+   "views": 54,
+   "users_upper": 22
+  },
+  {
+   "path": "/fortune/weekly/",
+   "views": 52,
+   "users_upper": 8
+  },
+  {
+   "path": "/personal-color-summer-cool-mute-guide/",
+   "views": 52,
+   "users_upper": 25
+  },
+  {
+   "path": "/chakra-complete-guide/",
+   "views": 50,
+   "users_upper": 25
+  },
+  {
+   "path": "/political/test/",
+   "views": 48,
+   "users_upper": 25
+  },
+  {
+   "path": "/economics-school-test/",
+   "views": 46,
+   "users_upper": 15
+  },
+  {
+   "path": "/fortune/monthly/",
+   "views": 46,
+   "users_upper": 18
+  },
+  {
+   "path": "/face-reading-physiognomy-guide/",
+   "views": 46,
+   "users_upper": 23
+  },
+  {
+   "path": "/body-language-psychology-guide/",
+   "views": 45,
+   "users_upper": 22
+  },
+  {
+   "path": "/depression/test/",
+   "views": 44,
+   "users_upper": 21
+  },
+  {
+   "path": "/academy-saju-basics-ch4/",
+   "views": 40,
+   "users_upper": 19
+  },
+  {
+   "path": "/academy-astrology-basics-ch2/",
+   "views": 40,
+   "users_upper": 19
+  },
+  {
+   "path": "/magazine-coping-style-psychology/",
+   "views": 40,
+   "users_upper": 12
+  },
+  {
+   "path": "/love-language/test/",
+   "views": 38,
+   "users_upper": 17
+  },
+  {
+   "path": "/today/",
+   "views": 38,
+   "users_upper": 15
+  },
+  {
+   "path": "/mbti/hobbies/",
+   "views": 37,
+   "users_upper": 19
+  },
+  {
+   "path": "/numerology/calculator/",
+   "views": 36,
+   "users_upper": 16
+  },
+  {
+   "path": "/psychology-career-values-test/",
+   "views": 36,
+   "users_upper": 18
+  },
+  {
+   "path": "/attachment-style/test/",
+   "views": 36,
+   "users_upper": 18
+  },
+  {
+   "path": "/zodiac-2026-october-forecast/",
+   "views": 34,
+   "users_upper": 15
+  },
+  {
+   "path": "/zodiac-compatibility-complete-guide/",
+   "views": 34,
+   "users_upper": 16
+  },
+  {
+   "path": "/mbti-complete-deep-guide/",
+   "views": 33,
+   "users_upper": 21
+  },
+  {
+   "path": "/menu/roulette/",
+   "views": 32,
+   "users_upper": 14
+  },
+  {
+   "path": "/big5/",
+   "views": 31,
+   "users_upper": 7
+  },
+  {
+   "path": "/love-language-complete-guide/",
+   "views": 30,
+   "users_upper": 13
+  },
+  {
+   "path": "/meaning-of-myth-dokkaebi/",
+   "views": 30,
+   "users_upper": 14
+  },
+  {
+   "path": "/onomancy/",
+   "views": 30,
+   "users_upper": 14
+  },
+  {
+   "path": "/tool-daily-horoscope/",
+   "views": 30,
+   "users_upper": 15
+  },
+  {
+   "path": "/zodiac-2026-september-forecast/",
+   "views": 28,
+   "users_upper": 16
+  },
+  {
+   "path": "/circle/pair/",
+   "views": 28,
+   "users_upper": 9
+  },
+  {
+   "path": "/enneagram-tritype-guide/",
+   "views": 28,
+   "users_upper": 15
+  },
+  {
+   "path": "/joseon-names/",
+   "views": 26,
+   "users_upper": 3
+  },
+  {
+   "path": "/fear-type-test/",
+   "views": 26,
+   "users_upper": 9
+  },
+  {
+   "path": "/personal-color/test/",
+   "views": 26,
+   "users_upper": 12
+  },
+  {
+   "path": "/astrology-attachment-cross-guide/",
+   "views": 26,
+   "users_upper": 11
+  },
+  {
+   "path": "/education-art-psychotherapy-ch1/",
+   "views": 26,
+   "users_upper": 8
+  },
+  {
+   "path": "/social-anxiety/test/",
+   "views": 25,
+   "users_upper": 9
+  },
+  {
+   "path": "/digital-balance-test/",
+   "views": 24,
+   "users_upper": 12
+  },
+  {
+   "path": "/zodiac/monthly/",
+   "views": 24,
+   "users_upper": 9
+  },
+  {
+   "path": "/methodology/",
+   "views": 23,
+   "users_upper": 9
+  },
+  {
+   "path": "/magazine-work-style-psychology/",
+   "views": 22,
+   "users_upper": 11
+  },
+  {
+   "path": "/mbti-cognitive-functions-complete/",
+   "views": 22,
+   "users_upper": 12
+  },
+  {
+   "path": "/zodiac/fortune/",
+   "views": 22,
+   "users_upper": 12
+  },
+  {
+   "path": "/egogram-test/",
+   "views": 22,
+   "users_upper": 6
+  },
+  {
+   "path": "/astrology-concepts-and-limits/",
+   "views": 22,
+   "users_upper": 8
+  },
+  {
+   "path": "/egogram-personality-guide/",
+   "views": 22,
+   "users_upper": 10
+  },
+  {
+   "path": "/dream/water/",
+   "views": 21,
+   "users_upper": 10
+  },
+  {
+   "path": "/legal/privacy/",
+   "views": 20,
+   "users_upper": 10
+  },
+  {
+   "path": "/knowledge/",
+   "views": 20,
+   "users_upper": 8
+  },
+  {
+   "path": "/disc-personality-workplace-guide/",
+   "views": 20,
+   "users_upper": 6
+  },
+  {
+   "path": "/chinese-zodiac-compatibility-complete-guide/",
+   "views": 20,
+   "users_upper": 10
+  },
+  {
+   "path": "/zodiac-pisces-complete-guide/",
+   "views": 20,
+   "users_upper": 11
+  },
+  {
+   "path": "/fortune/yearly/",
+   "views": 20,
+   "users_upper": 9
+  },
+  {
+   "path": "/wellness/",
+   "views": 19,
+   "users_upper": 1
+  },
+  {
+   "path": "/support/",
+   "views": 19,
+   "users_upper": 11
+  },
+  {
+   "path": "/zodiac-mbti-compatibility-matrix/",
+   "views": 19,
+   "users_upper": 13
+  },
+  {
+   "path": "/saju-twelve-deities-guide/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/tarot-history-structure-and-reading/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/legal/terms/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/enneagram-type2-helper-guide/",
+   "views": 18,
+   "users_upper": 10
+  },
+  {
+   "path": "/fomo-test/",
+   "views": 18,
+   "users_upper": 5
+  },
+  {
+   "path": "/faq/",
+   "views": 18,
+   "users_upper": 8
+  },
+  {
+   "path": "/joseon-1426/",
+   "views": 18,
+   "users_upper": 5
+  },
+  {
+   "path": "/personal-color-summer-cool-light-guide/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/tarot-jung-cross-guide/",
+   "views": 18,
+   "users_upper": 10
+  },
+  {
+   "path": "/communication-style-test/",
+   "views": 18,
+   "users_upper": 6
+  },
+  {
+   "path": "/zodiac-mbti-cross-guide/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/assertiveness-test/",
+   "views": 18,
+   "users_upper": 8
+  },
+  {
+   "path": "/personal-color-winter-cool-deep-guide/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/topic/mbti/",
+   "views": 18,
+   "users_upper": 6
+  },
+  {
+   "path": "/academy-saju-basics-ch5/",
+   "views": 18,
+   "users_upper": 11
+  },
+  {
+   "path": "/zodiac-cancer-complete-guide/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/burnout/test/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/dream/falling/",
+   "views": 18,
+   "users_upper": 9
+  },
+  {
+   "path": "/academy-astrology-basics-ch1/",
+   "views": 16,
+   "users_upper": 4
+  },
+  {
+   "path": "/chinese-zodiac-2026-complete/",
+   "views": 16,
+   "users_upper": 2
+  },
+  {
+   "path": "/korean-shamanism-muism/",
+   "views": 16,
+   "users_upper": 3
+  },
+  {
+   "path": "/disc-personality-test/",
+   "views": 16,
+   "users_upper": 8
+  },
+  {
+   "path": "/finance/",
+   "views": 16,
+   "users_upper": 2
+  },
+  {
+   "path": "/anxiety/test/",
+   "views": 16,
+   "users_upper": 9
+  },
+  {
+   "path": "/fortune-2026-saju-annual/",
+   "views": 16,
+   "users_upper": 8
+  },
+  {
+   "path": "/academy-astrology-basics-ch3/",
+   "views": 16,
+   "users_upper": 6
+  },
+  {
+   "path": "/biorhythm/calculator/",
+   "views": 16,
+   "users_upper": 6
+  },
+  {
+   "path": "/enneagram-type5-investigator-guide/",
+   "views": 16,
+   "users_upper": 9
+  },
+  {
+   "path": "/enneagram-type3-achiever-guide/",
+   "views": 16,
+   "users_upper": 10
+  },
+  {
+   "path": "/typing-test/",
+   "views": 15,
+   "users_upper": 8
+  },
+  {
+   "path": "/astrology-birth-chart-guide/",
+   "views": 15,
+   "users_upper": 9
+  },
+  {
+   "path": "/magazine-self-discovery-guide/",
+   "views": 15,
+   "users_upper": 8
+  },
+  {
+   "path": "/mbti-infj/",
+   "views": 14,
+   "users_upper": 6
+  },
+  {
+   "path": "/stress-type-management-guide/",
+   "views": 14,
+   "users_upper": 1
+  },
+  {
+   "path": "/magazine-creativity-type-psychology/",
+   "views": 14,
+   "users_upper": 2
+  },
+  {
+   "path": "/magazine-mbti-love-psychology/",
+   "views": 14,
+   "users_upper": 8
+  },
+  {
+   "path": "/mbti/habits/",
+   "views": 14,
+   "users_upper": 9
+  },
+  {
+   "path": "/education-art-psychotherapy-ch3/",
+   "views": 14,
+   "users_upper": 6
+  },
+  {
+   "path": "/eq/test/",
+   "views": 14,
+   "users_upper": 5
+  },
+  {
+   "path": "/mbti-infp/",
+   "views": 14,
+   "users_upper": 7
+  },
+  {
+   "path": "/academy-saju-basics-ch3/",
+   "views": 14,
+   "users_upper": 8
+  },
+  {
+   "path": "/self-esteem/test/",
+   "views": 14,
+   "users_upper": 6
+  },
+  {
+   "path": "/ptg-system/",
+   "views": 14,
+   "users_upper": 7
+  },
+  {
+   "path": "/compatibility-test/",
+   "views": 14,
+   "users_upper": 7
+  },
+  {
+   "path": "/music-taste-test/",
+   "views": 14,
+   "users_upper": 7
+  },
+  {
+   "path": "/emotional-expressiveness-test/",
+   "views": 13,
+   "users_upper": 6
+  },
+  {
+   "path": "/mythology-eros-psyche-love-soul/",
+   "views": 13,
+   "users_upper": 7
+  },
+  {
+   "path": "/chinese-zodiac/goat/",
+   "views": 13,
+   "users_upper": 7
+  },
+  {
+   "path": "/mbti/infj/",
+   "views": 13,
+   "users_upper": 7
+  },
+  {
+   "path": "/creativity-type-test/",
+   "views": 12,
+   "users_upper": 3
+  },
+  {
+   "path": "/silla-golpum/",
+   "views": 12,
+   "users_upper": 3
+  },
+  {
+   "path": "/zodiac-capricorn-complete-guide/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/magazine-disc-personality-psychology/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/enneagram-type1-perfectionist-guide/",
+   "views": 12,
+   "users_upper": 7
+  },
+  {
+   "path": "/kabbalah/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/meaning-of-myth-hades/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/dark-traits-and-manipulation/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/english-level-test/",
+   "views": 12,
+   "users_upper": 4
+  },
+  {
+   "path": "/jyotish/reading/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/meaning-of-myth-dictionary/",
+   "views": 12,
+   "users_upper": 7
+  },
+  {
+   "path": "/meaning-of-myth-nemesis/",
+   "views": 12,
+   "users_upper": 6
+  },
+  {
+   "path": "/education-art-psychotherapy-ch6/",
+   "views": 12,
+   "users_upper": 5
+  },
+  {
+   "path": "/magazine-stress-understanding-guide/",
+   "views": 12,
+   "users_upper": 3
+  }
+ ]
+}
