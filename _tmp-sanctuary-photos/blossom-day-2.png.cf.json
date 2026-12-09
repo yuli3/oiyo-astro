@@ -1,0 +1,7 @@
+{
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "id": null,
+ "prompt": "Photorealistic spring landscape photograph, a quiet Korean mountain temple valley, old cherry blossom trees in full bloom arching over a stone path beside a calm clear stream, pale pink petals scattered on the path and floating on the water, distant traditional hanok tile roof half hidden by blossoms, soft hazy afternoon sunlight, blue sky visible through the branches at the top, wide angle, natural colors, shot on a full-frame camera, 35mm, high detail, no people No text, no letters, no numbers, no logos, no watermark, no signature.",
+ "runtime": "cf-flux",
+ "at": "2026-12-10T08:21:08+09:00"
+}

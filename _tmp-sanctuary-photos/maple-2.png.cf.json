@@ -1,0 +1,7 @@
+{
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "id": null,
+ "prompt": "Photorealistic autumn landscape photograph, a Korean mountain temple in peak fall foliage, fiery red and orange maple trees over old mossy stone steps, fallen red leaves covering the steps and a small stream, a traditional hanok temple gate roof in the distance, golden late afternoon light with soft mist in the valley, clear sky at the top, wide angle, natural colors, full-frame camera, 35mm, high detail, no people No text, no letters, no numbers, no logos, no watermark, no signature.",
+ "runtime": "cf-flux",
+ "at": "2026-12-10T08:21:27+09:00"
+}

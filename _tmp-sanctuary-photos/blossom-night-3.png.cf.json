@@ -1,0 +1,7 @@
+{
+ "model": "@cf/black-forest-labs/flux-1-schnell",
+ "id": null,
+ "prompt": "Photorealistic night photograph of a Korean mountain temple path under cherry blossom trees in full bloom, soft warm paper lanterns glowing along the path lighting the pink blossoms from below, deep blue night sky with a few stars above the branches, petals on the stone path, quiet, long exposure, natural colors, full-frame camera, 35mm, high detail, no people No text, no letters, no numbers, no logos, no watermark, no signature.",
+ "runtime": "cf-flux",
+ "at": "2026-12-10T08:21:20+09:00"
+}
