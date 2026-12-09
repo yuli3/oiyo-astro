@@ -14,6 +14,7 @@ import { REST_COPY } from './rest/copy';
 import { AUDIO_SCENE, REST_SCENES, RestEngine, readBest, type RestScene, type SeaSky } from './rest/engine';
 import type { RestAudio } from './rest/audio';
 import { RestActions, RestTools } from './rest/RestUi';
+import { BamtiChestnut } from './rest/BamtiChestnut';
 import { REST_PREFS_KEY, createPomodoro, formatClock, mallowStars, parsePrefs, resetPomodoro, setPomodoroLengths, tickPomodoro, toastLevel, type PowderId, type RestPrefs, type SoundLayer, type ToastLevel } from './rest/rules';
 
 function readPrefs(): RestPrefs {
@@ -36,10 +37,13 @@ type Scene = SanctuaryScene;
 type Status = 'solo' | 'connecting' | 'connected' | 'offline' | 'unavailable';
 type Member = {id:string;seat:number};
 type Gesture = 'greet' | 'bow' | 'petal';
-const SCENES: Scene[] = ['temple','fire','water','rain','snow','fireflies','dawn','fireworks','cosmos'];
+const SCENES: Scene[] = ['temple','fire','water','rain','snow','fireflies','dawn','fireworks','cosmos','blossom','maple'];
 // 2026-11-13: the deployed room server only knows the first five scenes (workers/sanctuary/protocol.mjs SCENES).
 // Newer themes share a room with an older one, so resting together works without redeploying the worker.
-const ROOM_SCENE: Partial<Record<Scene,Scene>> = {rain:'water',fireflies:'water',snow:'temple',dawn:'cosmos'};
+const ROOM_SCENE: Partial<Record<Scene,Scene>> = {rain:'water',fireflies:'water',snow:'temple',dawn:'cosmos',blossom:'cosmos',maple:'temple'};
+// 2026-12-10 (CHOSEUN: "UIUX가 배경 감상에 방해되지 않도록"): in the photo-real scenes the page's text and
+// buttons fade out after a few quiet seconds and come back on any touch, key or scroll.
+const IDLE_MS = 4000;
 const SYMBOLS = {greet:'👋',bow:'🙏',petal:'🌸'};
 const PROTOCOL = 'oiyo-sanctuary-v1';
 
@@ -77,6 +81,9 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   const [powder,setPowder] = useState<PowderId|null>(null);
   const [best,setBest] = useState(0);
   const [hint,setHint] = useState(true);
+  const [blossomNight,setBlossomNight] = useState(false);
+  const [idle,setIdle] = useState(false);
+  const [scrolled,setScrolled] = useState(false);
   // 3D whenever WebGL works; reduced-motion and data-saver visitors get the still illustration.
   // 2026-11-13: the manual "view illustration" switch was removed (CHOSEUN: "그림으로 보기는 빼도 될 것 같아요"); the choice is automatic.
   const [view3d,setView3d] = useState(false);
@@ -175,6 +182,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
       if(socket.current?.readyState!==WebSocket.OPEN || status!=='connected')return;
       socket.current.send(JSON.stringify(type==='gesture'?{id,type,gesture:value}:{id,type,seat:value}));
     } else if(type==='gesture')setReaction({id,member:'solo',gesture:value as Gesture});
+    if(value==='petal')rest.current?.gust();
   }
   async function toggleSound() {
     if(sound){setSound(false);await audio.current?.suspend();return;}
@@ -208,6 +216,21 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   useEffect(()=>{ restAudio.current?.setScene(isRest(scene)?AUDIO_SCENE[scene]:'quiet'); rest.current?.setScene(isRest(scene)?scene:'fire'); setHint(true); setRestMsg(null); },[scene]);
   // The photo-real renderer lives while a rest scene is showing.
   const restOn=view3d&&isRest(scene);
+  useEffect(()=>{rest.current?.setNight(blossomNight);},[blossomNight]);
+  useEffect(()=>{
+    if(!restOn){setIdle(false);return;}
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>{
+      // Stay visible while the visitor reads further down, a panel is open, or a field has focus.
+      const busy=window.scrollY>80||!!document.querySelector('[data-part="rest-panel"]')||(document.activeElement instanceof HTMLElement&&document.activeElement.matches('input,select'));
+      if(busy)arm();else setIdle(true);
+    },IDLE_MS);};
+    const wake=()=>{setIdle(false);setScrolled(window.scrollY>120);arm();};
+    const events=['pointermove','pointerdown','keydown','wheel','touchstart','scroll'] as const;
+    for(const e of events)window.addEventListener(e,wake,{passive:true});
+    wake();
+    return ()=>{clearTimeout(timer);for(const e of events)window.removeEventListener(e,wake);};
+  },[restOn]);
   useEffect(()=>{
     const canvas=restCanvas.current;
     if(!restOn||!canvas)return;
@@ -217,6 +240,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
     });
     rest.current=engine;
     engine.setSky(readPrefs().sky);
+    engine.setNight(blossomNight);
     void engine.start(isRest(scene)?scene:'fire').then(ok=>{
       if(!ok){setRestFailed(true);return;}
       engine.preload(REST_SCENES);
@@ -298,10 +322,12 @@ export default function Sanctuary({locale}:{locale:Locale}) {
   function leaveHall(){ fadeThen(()=>{setInside(false);setSpot('yard');}); }
   function bowOnce(){ setBows(n=>n+1); tap(); }
   const visible=hidden?members.filter(m=>m.id===self):members;
-  const desc={fire:t.firedesc,water:t.waterdesc,rain:t.raindesc,snow:t.snowdesc,fireflies:t.firefliesdesc,dawn:t.dawndesc,fireworks:t.fireworksdesc,cosmos:t.cosmosdesc,temple:''}[scene];
-  return <div data-sanctuary="" data-scene={scene} data-3d={view3d}>
+  const desc={fire:t.firedesc,water:t.waterdesc,rain:t.raindesc,snow:t.snowdesc,fireflies:t.firefliesdesc,dawn:t.dawndesc,fireworks:t.fireworksdesc,cosmos:t.cosmosdesc,blossom:t.blossomdesc,maple:t.mapledesc,temple:''}[scene];
+  const bamti=restOn&&!restFailed&&(scene==='blossom'||scene==='maple');
+  return <div data-sanctuary="" data-scene={scene} data-3d={view3d} data-idle={idle} data-pomo={pomo.running}>
     <div data-part="landscape" aria-hidden="true">{view3d&&scene==='temple'&&<Suspense fallback={null}><Scene3D scene={scene} lanterns={lanterns} ring={ring} spot={spot} inside={inside} bows={bows} onArrive={arrive} /></Suspense>}{view3d&&isRest(scene)&&!restFailed&&<canvas ref={restCanvas} data-part="rest-canvas" />}<div data-part="fade" data-on={fading} /></div>
     <div data-part="veil" aria-hidden="true" />
+    {bamti&&<div data-part="bamti-spot" data-away={scrolled}><BamtiChestnut pose={scene==='maple'?'maple':blossomNight?'night':'blossom'} name={rc.bamti.name} lines={scene==='maple'?rc.bamti.maple:blossomNight?rc.bamti.night:rc.bamti.blossom} reduced={prefersReducedMotion()} /></div>}
     <main data-part="shell">
       <header data-part="heading">
         <a href={`/${locale}/`} data-part="home">← {t.back}</a>
@@ -319,7 +345,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
         {!view3d&&scene==='fire'&&<div data-part="fire" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>}
         {!view3d&&scene==='water'&&<div data-part="ripples" aria-hidden="true">◯<span>◯</span></div>}
         <p data-part="scene-note">{desc}</p>
-        {restOn&&!restFailed&&isRest(scene)&&<RestActions c={rc} scene={scene} sky={prefs.sky} setSky={(s:SeaSky)=>setPrefs(p=>({...p,sky:s}))} logs={logs} holding={holding}
+        {restOn&&!restFailed&&isRest(scene)&&<RestActions c={rc} scene={scene} sky={prefs.sky} setSky={(s:SeaSky)=>setPrefs(p=>({...p,sky:s}))} night={blossomNight} setNight={setBlossomNight} onGust={()=>rest.current?.gust()} logs={logs} holding={holding}
           onLog={()=>rest.current?.addLog()} onHold={holdMallow} onPowder={()=>{const p=rest.current?.nextPowder();if(p){setPowder(p);setRestMsg(rc.powders[p]);}}} powder={powder}
           onStone={()=>{if(rest.current?.quickThrow())setHint(false);}} best={best} onLaunch={()=>rest.current?.launch()} hint={hint} message={restMsg} mallowLevel={mallowLevel} />}
         {view3d&&scene==='temple'&&inside&&<div data-part="rituals" aria-label={t.hallTitle}>
@@ -336,7 +362,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
             {lanterns.length>0&&<button type="button" data-part="clear" onClick={()=>{setLanterns([]);saveLanterns([]);}}>{t.lanternClear}</button>}</div>
           <small>{t.lanternHint}</small>
         </div>}
-        <div data-part="seats" aria-label={t.seat}>
+        {!(restOn&&!together)&&<div data-part="seats" aria-label={t.seat}>
           {Array.from({length:12},(_,seat)=>{
             const member=visible.find(m=>m.seat===seat);
             const isSelf=together?member?.id===self:seat===5;
@@ -347,7 +373,7 @@ export default function Sanctuary({locale}:{locale:Locale}) {
               {currentReaction&&<span data-part="reaction" role="img" aria-label={t[reaction.gesture]}>{SYMBOLS[reaction.gesture]}</span>}
             </button>;
           })}
-        </div>
+        </div>}
       </section>
       <section data-part="panel" aria-label={t.together}>
         <div data-part="mode">

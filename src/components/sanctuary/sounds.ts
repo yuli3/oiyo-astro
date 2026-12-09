@@ -4,7 +4,7 @@
 // slot is skipped (ambient) or falls back to the built-in synthesized sound (hit).
 // To fill a slot later: drop the file in public/sounds/sanctuary/, record its source
 // and licence in manifest.json there, and set `file` below. Nothing else changes.
-export type SanctuaryScene = 'temple' | 'fire' | 'water' | 'rain' | 'snow' | 'fireflies' | 'dawn' | 'fireworks' | 'cosmos';
+export type SanctuaryScene = 'temple' | 'fire' | 'water' | 'rain' | 'snow' | 'fireflies' | 'dawn' | 'fireworks' | 'cosmos' | 'blossom' | 'maple';
 
 export type AmbientSlot = {
   kind: 'ambient';
@@ -23,7 +23,7 @@ const dir = '/sounds/sanctuary/';
 
 export const SOUND_SLOTS = {
   // Filled 2026-11-12 from recordings CHOSEUN downloaded (Pixabay Content License).
-  stream: { kind: 'ambient', file: `${dir}stream.mp3`, scenes: ['temple', 'fireflies'], gain: 0.5 },
+  stream: { kind: 'ambient', file: `${dir}stream.mp3`, scenes: ['temple', 'fireflies', 'blossom', 'maple'], gain: 0.5 },
   firewood: { kind: 'ambient', file: `${dir}firewood.mp3`, scenes: ['fire'], gain: 0.8 },
   // Buddhist-style singing standing in for a real 반야심경 chanting recording.
   chant: { kind: 'ambient', file: `${dir}chant-placeholder.mp3`, scenes: ['temple'], gain: 0.16, far: true, placeholder: true },
@@ -32,7 +32,7 @@ export const SOUND_SLOTS = {
   // Empty slots: skipped until a file is supplied.
   bell: { kind: 'hit', file: null, gain: 0.8 }, // 범종; falls back to the synthesized bell
   windChime: { kind: 'ambient', file: null, scenes: ['temple', 'cosmos', 'snow'], gain: 0.25 }, // 풍경
-  birds: { kind: 'ambient', file: null, scenes: ['temple', 'cosmos', 'dawn'], gain: 0.3 },
+  birds: { kind: 'ambient', file: null, scenes: ['temple', 'cosmos', 'dawn', 'blossom'], gain: 0.3 },
   // 2026-11-30: rain, waves and night insects are synthesised live (rest/audio.ts); these slots stay
   // for recordings if they are ever supplied.
   rain: { kind: 'ambient', file: null, scenes: ['rain'], gain: 0.4 },

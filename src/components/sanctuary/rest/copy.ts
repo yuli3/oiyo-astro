@@ -45,7 +45,12 @@ export interface RestCopy {
   mute: string;
   unmute: string;
   launch: string;
-  hints: Partial<Record<"fireworks" | "rain" | "fireflies" | "snow" | "cosmos" | "dawn", string>>;
+  hints: Partial<Record<"fireworks" | "rain" | "fireflies" | "snow" | "cosmos" | "dawn" | "blossom" | "maple", string>>;
+  /** 벚꽃놀이: day and 밤벚꽃 buttons. */
+  day: string;
+  blossomNight: string;
+  /** The doodle chestnut in the blossom and maple scenes: its name and what it mumbles when poked. */
+  bamti: { name: string; blossom: string[]; night: string[]; maple: string[] };
   mains: Record<AudioScene | "temple", string>;
 }
 
@@ -92,8 +97,11 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "소리 끄기",
     unmute: "소리 켜기",
     launch: "불꽃 쏘기",
-    hints: {"fireworks": "하늘을 톡 누르면 그 자리에서 불꽃이 터져요", "rain": "연못을 톡 건드리면 물결이 퍼져요", "dawn": "화면을 위로 휙 밀어 물수제비를 떠 보세요"},
-    mains: {"fire": "타닥타닥 모닥불", "sea": "철썩이는 파도", "rain": "빗소리", "crickets": "풀벌레 소리", "wind": "겨울 바람", "quiet": "조용함", "temple": "시냇물과 먼 노래"},
+    hints: {"fireworks": "하늘을 톡 누르면 그 자리에서 불꽃이 터져요", "rain": "연못을 톡 건드리면 물결이 퍼져요", "dawn": "화면을 위로 휙 밀어 물수제비를 떠 보세요", "blossom": "화면을 톡 누르면 바람이 불어요", "maple": "화면을 톡 누르면 바람이 불어요"},
+    mains: {"fire": "타닥타닥 모닥불", "sea": "철썩이는 파도", "rain": "빗소리", "crickets": "풀벌레 소리", "wind": "바람", "quiet": "조용함", "temple": "시냇물과 먼 노래"},
+    day: "낮",
+    blossomNight: "밤벚꽃",
+    bamti: { name: "돗자리 밤톨", blossom: ["봄이다…", "꽃잎 입에 들어감", "돗자리 명당 사수 중", "김밥 하나 줄까?", "에취!"], night: ["밤벚꽃 최고", "등불 따뜻해", "졸려…", "꽃잎 이불 덮음"], maple: ["바스락 바스락", "가을 타는 중", "잎 하나 주웠다", "단풍 구경 왔다"] },
   },
   en: {
     title: "Ember & Tide",
@@ -137,8 +145,11 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "Mute",
     unmute: "Unmute",
     launch: "Launch a firework",
-    hints: {"fireworks": "Tap the sky to burst a firework right there", "rain": "Touch the pond to send out ripples", "dawn": "Flick up on the screen to skip a stone"},
-    mains: {"fire": "Crackling fire", "sea": "Rolling waves", "rain": "Rain", "crickets": "Crickets", "wind": "Winter wind", "quiet": "Quiet", "temple": "Stream and distant song"},
+    hints: {"fireworks": "Tap the sky to burst a firework right there", "rain": "Touch the pond to send out ripples", "dawn": "Flick up on the screen to skip a stone", "blossom": "Tap the screen to send a breeze", "maple": "Tap the screen to send a breeze"},
+    mains: {"fire": "Crackling fire", "sea": "Rolling waves", "rain": "Rain", "crickets": "Crickets", "wind": "Wind", "quiet": "Quiet", "temple": "Stream and distant song"},
+    day: "Day",
+    blossomNight: "Night blossoms",
+    bamti: { name: "Picnic chestnut", blossom: ["It's spring…", "Ate a petal", "Guarding the best spot", "Want some gimbap?", "Achoo!"], night: ["Night blossoms rule", "Lanterns are warm", "Sleepy…", "Petal blanket"], maple: ["Crunch crunch", "Feeling autumn", "Found a leaf", "Here for the leaves"] },
   },
   ja: {
     title: "焚き火と夜の海",
@@ -182,8 +193,11 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "消音",
     unmute: "音声オン",
     launch: "花火を打ち上げる",
-    hints: {"fireworks": "空をタップすると、そこで花火が開きます", "rain": "池にふれると波紋が広がります", "dawn": "画面を上にさっとはじいて水切りしよう"},
-    mains: {"fire": "パチパチ焚き火", "sea": "寄せては返す波", "rain": "雨音", "crickets": "虫の声", "wind": "冬の風", "quiet": "静けさ", "temple": "せせらぎと遠い歌"},
+    hints: {"fireworks": "空をタップすると、そこで花火が開きます", "rain": "池にふれると波紋が広がります", "dawn": "画面を上にさっとはじいて水切りしよう", "blossom": "画面をタップすると風が吹きます", "maple": "画面をタップすると風が吹きます"},
+    mains: {"fire": "パチパチ焚き火", "sea": "寄せては返す波", "rain": "雨音", "crickets": "虫の声", "wind": "風", "quiet": "静けさ", "temple": "せせらぎと遠い歌"},
+    day: "昼",
+    blossomNight: "夜桜",
+    bamti: { name: "ござの栗くん", blossom: ["春だ…", "花びら食べちゃった", "いい場所キープ中", "のり巻きいる?", "へっくしょん!"], night: ["夜桜さいこう", "灯りがあったかい", "ねむい…", "花びらのお布団"], maple: ["カサカサ", "秋を感じてる", "葉っぱ拾った", "紅葉を見に来た"] },
   },
   zh: {
     title: "篝火与夜海",
@@ -227,8 +241,11 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "静音",
     unmute: "开启声音",
     launch: "放烟花",
-    hints: {"fireworks": "点一下天空，烟花就在那里绽放", "rain": "轻触池面，涟漪会散开", "dawn": "在屏幕上快速向上一划来打水漂"},
-    mains: {"fire": "噼啪篝火", "sea": "拍岸海浪", "rain": "雨声", "crickets": "虫鸣", "wind": "冬日的风", "quiet": "安静", "temple": "溪水与远处的歌声"},
+    hints: {"fireworks": "点一下天空，烟花就在那里绽放", "rain": "轻触池面，涟漪会散开", "dawn": "在屏幕上快速向上一划来打水漂", "blossom": "点一下屏幕，就会起风", "maple": "点一下屏幕，就会起风"},
+    mains: {"fire": "噼啪篝火", "sea": "拍岸海浪", "rain": "雨声", "crickets": "虫鸣", "wind": "风", "quiet": "安静", "temple": "溪水与远处的歌声"},
+    day: "白天",
+    blossomNight: "夜樱",
+    bamti: { name: "野餐小栗子", blossom: ["春天来了…", "吃到花瓣了", "正在守住好位置", "要吃紫菜包饭吗?", "阿嚏!"], night: ["夜樱最棒", "灯笼暖暖的", "好困…", "盖上花瓣被子"], maple: ["沙沙沙", "正在悲秋", "捡到一片叶子", "来看红叶啦"] },
   },
   fr: {
     title: "Braise & Marée",
@@ -272,8 +289,11 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "Couper le son",
     unmute: "Activer le son",
     launch: "Lancer une fusée",
-    hints: {"fireworks": "Touchez le ciel pour y faire éclater une fusée", "rain": "Touchez l’étang pour faire des ronds dans l’eau", "dawn": "Balayez vers le haut pour faire des ricochets"},
-    mains: {"fire": "Feu qui crépite", "sea": "Vagues", "rain": "Pluie", "crickets": "Grillons", "wind": "Vent d’hiver", "quiet": "Silence", "temple": "Ruisseau et chant lointain"},
+    hints: {"fireworks": "Touchez le ciel pour y faire éclater une fusée", "rain": "Touchez l’étang pour faire des ronds dans l’eau", "dawn": "Balayez vers le haut pour faire des ricochets", "blossom": "Touchez l’écran pour faire souffler le vent", "maple": "Touchez l’écran pour faire souffler le vent"},
+    mains: {"fire": "Feu qui crépite", "sea": "Vagues", "rain": "Pluie", "crickets": "Grillons", "wind": "Vent", "quiet": "Silence", "temple": "Ruisseau et chant lointain"},
+    day: "Jour",
+    blossomNight: "Cerisiers de nuit",
+    bamti: { name: "Châtaigne pique-nique", blossom: ["C’est le printemps…", "J’ai mangé un pétale", "Je garde la meilleure place", "Un gimbap ?", "Atchoum !"], night: ["Les cerisiers de nuit, le top", "Les lanternes réchauffent", "Sommeil…", "Couverture de pétales"], maple: ["Crouch crouch", "Humeur d’automne", "J’ai trouvé une feuille", "Venue voir les érables"] },
   },
   es: {
     title: "Brasa y Marea",
@@ -317,7 +337,10 @@ export const REST_COPY: Record<Locale, RestCopy> = {
     mute: "Silenciar",
     unmute: "Activar sonido",
     launch: "Lanzar un cohete",
-    hints: {"fireworks": "Toca el cielo para que estalle un cohete ahí", "rain": "Toca el estanque para crear ondas", "dawn": "Desliza hacia arriba para hacer patitos en el agua"},
-    mains: {"fire": "Fuego crepitante", "sea": "Olas", "rain": "Lluvia", "crickets": "Grillos", "wind": "Viento de invierno", "quiet": "Silencio", "temple": "Arroyo y canto lejano"},
+    hints: {"fireworks": "Toca el cielo para que estalle un cohete ahí", "rain": "Toca el estanque para crear ondas", "dawn": "Desliza hacia arriba para hacer patitos en el agua", "blossom": "Toca la pantalla para que sople el viento", "maple": "Toca la pantalla para que sople el viento"},
+    mains: {"fire": "Fuego crepitante", "sea": "Olas", "rain": "Lluvia", "crickets": "Grillos", "wind": "Viento", "quiet": "Silencio", "temple": "Arroyo y canto lejano"},
+    day: "Día",
+    blossomNight: "Cerezos de noche",
+    bamti: { name: "Castaña de pícnic", blossom: ["Ya es primavera…", "Me comí un pétalo", "Guardando el mejor sitio", "¿Quieres gimbap?", "¡Achís!"], night: ["Cerezos de noche, lo mejor", "Los faroles calientan", "Qué sueño…", "Manta de pétalos"], maple: ["Cruc cruc", "Modo otoño", "Encontré una hoja", "Vine a ver los arces"] },
   },
 };

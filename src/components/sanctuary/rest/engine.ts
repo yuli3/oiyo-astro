@@ -1,6 +1,7 @@
 /**
  * The sanctuary's photo-real rest scenes (2026-11-30): 불멍·물멍 from Ember & Tide plus
- * 해돋이·불꽃놀이·비멍·눈멍·반딧불·코스모스, all drawn by one full-screen shader renderer.
+ * 해돋이·불꽃놀이·비멍·눈멍·반딧불·코스모스, and (2026-12-10) 벚꽃놀이·단풍, all drawn by one full-screen
+ * shader renderer.
  *
  * This class owns the canvas, the frame loop and the live state the shaders read. React only
  * calls its actions (add a log, skip a stone…) and listens for a few events to show labels.
@@ -13,7 +14,12 @@ import {
   POWDER_ORDER,
   REST_BEST_KEY,
   addLog,
+  blowWind,
   burnFire,
+  createWind,
+  gustOf,
+  touchWind,
+  type WindState,
   createFire,
   createMallow,
   flameIntensity,
@@ -34,7 +40,7 @@ import {
 export type RestScene = Exclude<SanctuaryScene, 'temple'>;
 export type SeaSky = 'sunset' | 'night';
 
-export const REST_SCENES: readonly RestScene[] = ['fire', 'water', 'rain', 'snow', 'fireflies', 'dawn', 'fireworks', 'cosmos'];
+export const REST_SCENES: readonly RestScene[] = ['fire', 'water', 'rain', 'snow', 'fireflies', 'dawn', 'fireworks', 'cosmos', 'blossom', 'maple'];
 
 const DIR = '/images/sanctuary/rest/';
 
@@ -74,12 +80,22 @@ export const SKIES: Record<SeaSky | 'dawn', SkyPhoto> = {
   },
 };
 
-export const FX_PHOTOS: Record<'rain' | 'snow' | 'fireflies' | 'cosmos', FxPhoto> = {
+type FxScene = 'rain' | 'snow' | 'fireflies' | 'cosmos' | 'blossom' | 'maple';
+
+export const FX_PHOTOS: Record<FxScene | 'blossomNight', FxPhoto> = {
   rain: { src: `${DIR}rain.webp`, kind: 'rain', water: 0.465, skyline: 0.9, focus: [0.5, 0.45] },
   snow: { src: `${DIR}snow.webp`, kind: 'snow', water: -1, skyline: 0.8, focus: [0.5, 0.4] },
   fireflies: { src: `${DIR}fireflies.webp`, kind: 'fireflies', water: -1, skyline: 0.7, focus: [0.55, 0.45] },
   cosmos: { src: `${DIR}cosmos.webp`, kind: 'cosmos', water: -1, skyline: 0.62, focus: [0.5, 0.45] },
+  // 2026-12-10 (CHOSEUN: "온라인 산사에 벚꽃놀이 등 추가"): a stream under cherry trees by day, a lantern
+  // path by night, and a maple stair up to a temple gate. Petals and leaves are drawn by the shader.
+  blossom: { src: `${DIR}blossom-day.webp`, kind: 'blossom', water: -1, skyline: 0.9, canopy: 0.6, focus: [0.42, 0.5] },
+  blossomNight: { src: `${DIR}blossom-night.webp`, kind: 'blossom', water: -1, skyline: 0.9, canopy: 0.55, focus: [0.5, 0.45] },
+  maple: { src: `${DIR}maple.webp`, kind: 'maple', water: -1, skyline: 0.9, canopy: 0.55, focus: [0.5, 0.48] },
 };
+
+/** Scenes where wind carries petals or leaves, and a touch sends a gust. */
+export const WINDY: readonly RestScene[] = ['blossom', 'maple'];
 
 /** The synth the "scene sound" slider plays for each scene. */
 export const AUDIO_SCENE: Record<RestScene, AudioScene> = {
@@ -91,6 +107,8 @@ export const AUDIO_SCENE: Record<RestScene, AudioScene> = {
   snow: 'wind',
   fireflies: 'crickets',
   cosmos: 'crickets',
+  blossom: 'wind',
+  maple: 'wind',
 };
 
 export function modeOf(scene: RestScene): RestMode {
@@ -143,6 +161,8 @@ export class RestEngine {
   private taps: { u: number; v: number; t: number; strength: number }[] = [];
   private lastWall = Date.now();
   private swipe: { id: number; pts: { x: number; y: number; t: number }[] } | null = null;
+  private wind: WindState = createWind();
+  private night = false;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -196,13 +216,30 @@ export class RestEngine {
       // The fireworks have the night to themselves.
       r.setMoon(this.scene !== 'fireworks');
     } else if (mode === 'fx') {
-      r.setFx(FX_PHOTOS[this.scene as keyof typeof FX_PHOTOS]);
+      r.setFx(this.fxPhoto(this.scene));
     }
     this.ripples = [];
     this.taps = [];
     this.bursts = [];
     this.flight = null;
     this.nextAuto = this.now() + 1.2;
+  }
+
+  private fxPhoto(scene: RestScene): FxPhoto {
+    if (scene === 'blossom' && this.night) return FX_PHOTOS.blossomNight;
+    return FX_PHOTOS[scene as FxScene];
+  }
+
+  /** 밤벚꽃: the blossom scene by night. */
+  setNight(night: boolean): void {
+    if (night === this.night) return;
+    this.night = night;
+    if (this.scene === 'blossom') this.apply();
+  }
+
+  /** A gust of wind (a touch, or 꽃잎 띄우기): petals and leaves swirl for a few seconds. */
+  gust(): void {
+    this.wind = touchWind(this.wind);
   }
 
   setScene(scene: RestScene): void {
@@ -222,7 +259,7 @@ export class RestEngine {
     if (!r) return;
     for (const s of scenes) {
       const m = modeOf(s);
-      if (m === 'fx') r.preload(FX_PHOTOS[s as keyof typeof FX_PHOTOS].src);
+      if (m === 'fx') r.preload(this.fxPhoto(s).src);
       else if (m === 'sea') r.preload((s === 'dawn' ? SKIES.dawn : s === 'fireworks' ? SKIES.night : SKIES[this.sky]).src);
     }
   }
@@ -288,6 +325,8 @@ export class RestEngine {
     this.bursts = this.bursts.filter((b) => t - b.t < 3.8);
     this.taps = this.taps.filter((p) => t - p.t < 4.2);
 
+    if (WINDY.includes(this.scene)) this.wind = blowWind(this.wind, t, dt);
+
     const sw = swash(t);
     r.render(
       t,
@@ -301,7 +340,7 @@ export class RestEngine {
         log: [logK, this.logAt > 0 ? logVis : 0],
       },
       { reach: sw.reach, phase: sw.phase, ripples: this.ripples, stone, bursts: this.bursts },
-      { taps: this.taps },
+      { taps: this.taps, wind: this.wind.pos, gust: gustOf(this.wind, t) },
     );
   }
 
@@ -388,6 +427,10 @@ export class RestEngine {
       return;
     }
     if (modeOf(this.scene) !== 'fx') return;
+    if (WINDY.includes(this.scene)) {
+      this.gust();
+      return;
+    }
     const [u, v] = r.fxUv(fx, fy);
     this.taps.push({ u, v, t: this.now(), strength: 1 });
     if (this.taps.length > 6) this.taps.shift();
