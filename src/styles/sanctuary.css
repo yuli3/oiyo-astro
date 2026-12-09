@@ -45,3 +45,19 @@
 [data-sanctuary][data-3d=true]:not([data-scene=temple]) [data-part="veil"]{background:linear-gradient(180deg,rgba(6,8,10,.5),transparent 26%,transparent 72%,rgba(6,8,10,.6) 96%)}
 @media(max-width:520px){[data-part="rest-tools"]{top:-6px}[data-part="heading"] h1{padding-right:0}[data-part="eyebrow"]{padding-right:120px}}
 [data-sanctuary] [data-part="rest-row"] button[aria-pressed=true]{background:var(--sanctuary-ink);color:#23392e;border-color:var(--sanctuary-ink)}
+/* 2026-12-10: 벚꽃놀이·단풍. After a few quiet seconds the page's text and buttons fade out so the scene can be watched
+   (CHOSEUN: "UIUX가 배경 감상에 방해되지 않도록"); any touch, key or scroll brings them back. The pomodoro chip stays if it runs. */
+[data-sanctuary] [data-part="heading"]>*,[data-sanctuary] [data-part="switch"],[data-sanctuary] [data-part="space"]>*,[data-sanctuary] [data-part="panel"],[data-sanctuary] [data-part="footnote"],[data-sanctuary] [data-part="veil"]{transition:opacity .35s ease}
+[data-sanctuary][data-idle=true] [data-part="heading"]>:not([data-part="rest-tools"]),[data-sanctuary][data-idle=true] [data-part="switch"],[data-sanctuary][data-idle=true] [data-part="space"]>*,[data-sanctuary][data-idle=true] [data-part="panel"],[data-sanctuary][data-idle=true] [data-part="footnote"],[data-sanctuary][data-idle=true][data-pomo=false] [data-part="rest-tools"]{opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+[data-sanctuary][data-idle=true][data-pomo=true] [data-part="rest-tools"]{opacity:.55}
+[data-sanctuary][data-idle=true] [data-part="veil"]{opacity:.25;transition:opacity 1.4s ease}
+[data-sanctuary][data-idle=true]{cursor:none}
+/* The doodle 밤톨 sits in the bottom-left of the photo, a sticker on a real view. */
+[data-part="bamti-spot"]{position:fixed;left:max(8px,3vw);bottom:max(8px,2.5vh);z-index:2;width:clamp(96px,24vw,150px);transition:opacity .4s ease}
+[data-part="bamti-spot"][data-away=true]{opacity:0;pointer-events:none}
+[data-sanctuary] [data-part="bamti"]{display:block;position:relative;width:100%;padding:0;border:0;background:none;min-height:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-sanctuary] [data-part="bamti"]:hover:not(:disabled){background:none}
+[data-sanctuary] [data-part="bamti"] svg{display:block;width:100%;height:auto;vertical-align:0;overflow:visible}
+[data-part="bamti-say"]{position:absolute;left:58%;bottom:92%;white-space:nowrap;background:#fffdf4;color:#1b1b1b;border:2.5px solid #1b1b1b;border-radius:18px 24px 16px 22px/22px 14px 24px 16px;padding:5px 11px;font:600 .9rem/1.3 ui-rounded,"Comic Sans MS",system-ui,sans-serif;transform:rotate(-4deg);box-shadow:3px 3px 0 #1b1b1b;animation:sanctuary-pop .25s ease-out both}
+@keyframes sanctuary-pop{from{transform:rotate(-4deg) scale(.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){[data-part="bamti-say"]{animation:none}}

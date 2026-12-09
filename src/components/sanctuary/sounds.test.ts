@@ -18,6 +18,7 @@ describe('sanctuary sound slots', () => {
     // 2026-11-30: the sea is synthesised (rest/audio.ts), so the shore has no recorded loop.
     expect(ambientFor('water')).toEqual([]);
     expect(ambientFor('fireflies')).toEqual(['stream']);
+    expect(ambientFor('blossom')).toEqual(['stream']);
     expect(ambientFor('rain')).toEqual([]);
     expect(ambientFor('fireworks')).toEqual([]);
   });

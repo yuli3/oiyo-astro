@@ -393,3 +393,46 @@ export function parsePrefs(raw: string | null): RestPrefs {
     return DEFAULT_PREFS;
   }
 }
+
+// ── Wind for falling petals and leaves (2026-12-10: 벚꽃놀이·단풍) ──────────────────
+
+export const WIND = {
+  /** Steady drift in screen heights per second. */
+  base: 0.03,
+  /** Extra drift at full gust. */
+  gust: 0.2,
+  /** Gust a touch (or a 꽃잎 띄우기) adds, fading by `fade` per second. */
+  touch: 0.9,
+  fade: 0.45,
+} as const;
+
+/** Natural gusts: a smooth swell now and then (roughly every 10–25 s), 0..1. Never negative. */
+export function naturalGust(t: number): number {
+  const a = Math.sin(t * 0.31) * Math.sin(t * 0.173 + 1.1);
+  return Math.max(0, Math.min(1, a * 1.7 - 0.7));
+}
+
+export interface WindState {
+  /** How far the wind has carried things (screen heights). Only ever grows. */
+  pos: number;
+  /** Gust from touches, fading out. */
+  touch: number;
+}
+
+export function createWind(): WindState {
+  return { pos: 0, touch: 0 };
+}
+
+export function gustOf(state: WindState, t: number): number {
+  return Math.min(1, naturalGust(t) + state.touch);
+}
+
+export function blowWind(state: WindState, t: number, dt: number): WindState {
+  if (dt <= 0) return state;
+  const g = gustOf(state, t);
+  return { pos: state.pos + (WIND.base + WIND.gust * g) * dt, touch: Math.max(0, state.touch - WIND.fade * dt) };
+}
+
+export function touchWind(state: WindState): WindState {
+  return { ...state, touch: Math.min(1, state.touch + WIND.touch) };
+}

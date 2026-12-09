@@ -9,9 +9,10 @@
  *   sky through wave normals (so the sun or moon draws its own glitter path), rolls breakers
  *   in toward the rocks, and carries the rings of a skipping stone. Fireworks burst in that sky
  *   and are reflected by the same water.
- * - Fx: a photo (rain pond, snowy courtyard, firefly stream, cosmos field) with weather and life
- *   drawn over it: rain streaks and ring ripples that bend the water, falling snow, fireflies
- *   with their reflections, swaying flowers and twinkling stars.
+ * - Fx: a photo (rain pond, snowy courtyard, firefly stream, cosmos field, cherry blossoms, autumn
+ *   maples) with weather and life drawn over it: rain streaks and ring ripples that bend the water,
+ *   falling snow, fireflies with their reflections, swaying flowers and twinkling stars, and
+ *   (2026-12-10) tumbling cherry petals and maple leaves carried by wind gusts.
  */
 import {
   LinearFilter,
@@ -52,15 +53,20 @@ export interface SkyPhoto {
   night: boolean;
 }
 
+export type FxKind = "rain" | "snow" | "fireflies" | "cosmos" | "blossom" | "maple";
+export const FX_KIND: Record<FxKind, number> = { rain: 0, snow: 1, fireflies: 2, cosmos: 3, blossom: 4, maple: 5 };
+
 export interface FxPhoto {
   src: string;
-  kind: "rain" | "snow" | "fireflies" | "cosmos";
+  kind: FxKind;
   /** Image v (up) of the far edge of the water; below it the picture is water. -1 for none. */
   water: number;
   /** Image v (up) above which the sky starts (stars for the cosmos field). */
   skyline: number;
   /** Image uv kept in view when the screen crops the photo. */
   focus: [number, number];
+  /** Image v (up) below which branches sway in the wind (blossom, maple). Defaults to skyline. */
+  canopy?: number;
 }
 
 export const MAX_RIPPLES = 12;
@@ -526,9 +532,12 @@ const FX_FRAG = /* glsl */ `
 ${COMMON}
 uniform sampler2D uBg;
 uniform vec2 uFocus;
-uniform float uKind;     // 0 rain, 1 snow, 2 fireflies, 3 cosmos
+uniform float uKind;     // 0 rain, 1 snow, 2 fireflies, 3 cosmos, 4 blossom, 5 maple
 uniform float uWater;
 uniform float uSkyline;
+uniform float uCanopy;
+uniform float uWind;     // how far the wind has carried things so far (screen heights)
+uniform float uGust;     // gust strength now, 0..1
 uniform vec4 uTaps[${MAX_TAPS}]; // image u, v, start time, strength
 
 vec2 coverUv(vec2 frag) {
@@ -542,6 +551,68 @@ vec2 coverUv(vec2 frag) {
 vec2 plane(vec2 uv) {
   float d = max(uWater - uv.y, 0.002);
   return vec2((uv.x - 0.5) / d, 1.0 / d) * 0.12;
+}
+
+// One layer of falling petals (kind 4) or maple leaves (kind 5). Each cell of a grid that drifts
+// with the wind holds at most one; it swings, spins and tumbles (the flip squeezes it edge-on).
+// Returns colour (rgb) and coverage (a). Layer 0 is the nearest: big and out of focus.
+vec4 fallLayer(vec2 frag, float sa, float fi, float t, float leaf, vec3 bg) {
+  float scale = mix(3.4 + fi * 3.4, 2.4 + fi * 2.2, leaf);
+  float depth = 1.0 - fi * 0.16;
+  vec2 q = vec2(frag.x * sa, frag.y) * scale;
+  q.y += t * mix(0.16, 0.12, leaf) * depth * scale;
+  q.x -= uWind * depth * scale;
+  vec2 c = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float h = hash(c + fi * 13.0 + leaf * 31.0);
+  float dens = mix(0.55 - fi * 0.05, 0.32, leaf) * (fi < 0.5 ? 0.3 : 1.0);
+  if (h > dens) return vec4(0.0);
+  float h2 = hash(c + 4.2), h3 = hash(c + 8.9), h4 = hash(c + 1.9);
+  float swingA = (0.1 + 0.06 * uGust) * (0.6 + 0.4 * leaf);
+  vec2 pos = (vec2(h2, h3) - 0.5) * 0.36;
+  pos.x += sin(t * (0.6 + h4 * 0.8) + h * 20.0) * swingA;
+  pos.y += cos(t * (1.2 + h4 * 1.6) + h * 20.0) * swingA * 0.35;
+  vec2 p = f - pos;
+  float spin = t * (0.5 + 1.5 * h3) * (h2 > 0.5 ? 1.0 : -1.0) * (1.0 + uGust) + h * 6.283;
+  float cs = cos(spin), sn = sin(spin);
+  p = mat2(cs, -sn, sn, cs) * p;
+  float flip = cos(t * (0.9 + h4 * 1.8) + h * 9.0);
+  p.x /= max(0.16, abs(flip));
+  float r = mix(0.13, 0.16, leaf) * (0.75 + 0.5 * h4);
+  vec2 pp = p / r;
+  float blur = fi < 0.5 ? 0.55 : 0.1 + fi * 0.03;
+  float a;
+  vec3 colr;
+  if (leaf < 0.5) {
+    // Cherry petal: a rounded teardrop, widest near the tip, with a small notch there.
+    float w = 0.62 * (0.55 + 0.45 * clamp((pp.y + 1.0) * 0.5, 0.0, 1.0));
+    float e = length(vec2(pp.x / w, pp.y));
+    a = smoothstep(1.0, 1.0 - blur, e);
+    a *= smoothstep(0.24 - blur * 0.3, 0.3, length(pp - vec2(0.0, 1.02)));
+    float base = smoothstep(0.2, -0.9, pp.y);
+    colr = mix(vec3(1.0, 0.9, 0.93), vec3(0.96, 0.62, 0.74), base * 0.8);
+    colr *= flip > 0.0 ? 1.0 : 0.86;
+  } else {
+    // Maple leaf: five pointed lobes, a stalk, a darker edge; red through orange to yellow.
+    float ang = atan(pp.x, pp.y);
+    float rr = length(pp);
+    float lobes = 0.5 + 0.5 * pow(abs(cos(2.5 * ang)), 0.55);
+    a = smoothstep(lobes, lobes - blur - 0.05, rr) * step(-0.95, pp.y - 0.25 * abs(pp.x));
+    float stalk = smoothstep(0.06, 0.02, abs(pp.x)) * step(pp.y, -0.2) * step(-1.15, pp.y);
+    a = max(a, stalk);
+    vec3 red = vec3(0.78, 0.1, 0.05), orange = vec3(0.93, 0.38, 0.06), yellow = vec3(0.95, 0.7, 0.12);
+    colr = h2 < 0.5 ? mix(red, orange, h2 * 2.0) : mix(orange, yellow, h2 * 2.0 - 1.0);
+    colr *= 0.75 + 0.25 * smoothstep(lobes, 0.0, rr);
+    colr *= flip > 0.0 ? 1.0 : 0.78;
+  }
+  // Lit by the scene around it: bright in sun, dim under a night sky, a touch of backlight.
+  // In the dark they pick up the colour of the light around them (lanterns) and fade into the night.
+  float lum = dot(bg, vec3(0.3, 0.55, 0.15));
+  float lit = smoothstep(0.02, 0.6, lum);
+  colr = mix(colr * (0.35 + 0.65 * normalize(bg + 0.02) * 1.6), colr, lit);
+  colr *= 0.45 + 0.8 * lit + 0.12 * pow(max(flip, 0.0), 6.0);
+  float alpha = a * (fi < 0.5 ? 0.6 : 0.95 - fi * 0.08) * (0.3 + 0.7 * smoothstep(0.0, 0.35, lum));
+  return vec4(colr, alpha);
 }
 
 // A ring wave: returns its slope along the ring's radius.
@@ -603,6 +674,14 @@ void main() {
     float sway = (fbm3(vec2(uv.x * 3.5 - t * 0.45, uv.y * 5.0)) - 0.5) * gust;
     off.x += sway * 0.016 * m * (1.25 - uv.y);
     off.y += (fbm3(vec2(uv.x * 5.0 + 3.0, uv.y * 4.0 - t * 0.3)) - 0.5) * 0.004 * m;
+  }
+
+  if (uKind > 3.5) {
+    // Blossom and maple: branches move in the wind, more in a gust; the ground stays put.
+    float m = smoothstep(uCanopy - 0.12, uCanopy + 0.12, uv.y);
+    float sway = (fbm3(vec2(uv.x * 2.5 - uWind * 1.4, uv.y * 3.0 + t * 0.05)) - 0.5);
+    off.x += sway * (0.005 + 0.007 * uGust) * m;
+    off.y += (fbm3(vec2(uv.x * 3.0 + 7.0, uv.y * 2.5 - t * 0.2)) - 0.5) * 0.0025 * m;
   }
 
   vec3 col = texture2D(uBg, uv + off).rgb;
@@ -667,6 +746,16 @@ void main() {
       }
     }
     col += glow;
+  } else if (uKind > 3.5) {
+    // Petals or leaves in five depths, farthest first so near ones cover far ones.
+    float leaf = uKind > 4.5 ? 1.0 : 0.0;
+    vec3 bg = texture2D(uBg, uv).rgb;
+    for (int i = 4; i >= 0; i--) {
+      float fi = float(i);
+      if (leaf > 0.5 && i > 3) continue;
+      vec4 pt = fallLayer(frag, sa, fi, t, leaf, bg);
+      col = mix(col, pt.rgb, pt.a);
+    }
   } else {
     // Stars come out over the field.
     vec2 q = uv * vec2(180.0, 180.0);
@@ -687,6 +776,9 @@ void main() {
 
 export interface FxUniforms {
   taps: { u: number; v: number; t: number; strength: number }[];
+  /** Distance the wind has carried petals and leaves (screen heights), and the gust now (0..1). */
+  wind?: number;
+  gust?: number;
 }
 
 export interface FireUniforms {
@@ -791,6 +883,9 @@ export class RestRenderer {
         uKind: { value: 0 },
         uWater: { value: -1 },
         uSkyline: { value: 0.6 },
+        uCanopy: { value: 0.6 },
+        uWind: { value: 0 },
+        uGust: { value: 0 },
         uTaps: { value: Array.from({ length: MAX_TAPS }, () => new Vector4(0, 0, -100, 0)) },
       },
       depthTest: false,
@@ -843,9 +938,10 @@ export class RestRenderer {
     const u = this.fxMat.uniforms;
     u.uBg.value = this.texture(photo.src);
     (u.uFocus.value as Vector2).set(...photo.focus);
-    u.uKind.value = { rain: 0, snow: 1, fireflies: 2, cosmos: 3 }[photo.kind];
+    u.uKind.value = FX_KIND[photo.kind];
     u.uWater.value = photo.water;
     u.uSkyline.value = photo.skyline;
+    u.uCanopy.value = photo.canopy ?? photo.skyline;
   }
 
   /** Screen frag (0..1, y up) to the fx photo's image uv, for taps. */
@@ -941,6 +1037,8 @@ export class RestRenderer {
     } else {
       const u = this.fxMat.uniforms;
       u.uTime.value = time;
+      u.uWind.value = fx?.wind ?? 0;
+      u.uGust.value = fx?.gust ?? 0;
       const taps = u.uTaps.value as Vector4[];
       for (let i = 0; i < MAX_TAPS; i++) {
         const tp = fx?.taps[i];

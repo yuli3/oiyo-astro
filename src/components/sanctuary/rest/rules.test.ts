@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  blowWind,
+  createWind,
+  gustOf,
+  naturalGust,
+  touchWind,
   FIRE,
   MALLOW_IGNITES_AT,
   POWDER_SECONDS,
@@ -177,5 +182,33 @@ describe("prefs", () => {
     const p = parsePrefs(JSON.stringify({ scene: "sea", sky: "night", focusMin: 45, breakMin: 99, volumes: { main: 3, rain: 0.4 } }));
     expect(p).toMatchObject({ scene: "sea", sky: "night", focusMin: 45, breakMin: 5 });
     expect(p.volumes).toEqual({ main: 1, crickets: 0, rain: 0.4, wind: 0 });
+  });
+});
+
+describe("wind for petals and leaves", () => {
+  it("gusts stay in 0..1 and come and go", () => {
+    let calm = 0, gusty = 0;
+    for (let t = 0; t < 300; t += 0.5) {
+      const g = naturalGust(t);
+      expect(g).toBeGreaterThanOrEqual(0);
+      expect(g).toBeLessThanOrEqual(1);
+      if (g === 0) calm++;
+      if (g > 0.5) gusty++;
+    }
+    expect(calm).toBeGreaterThan(200);
+    expect(gusty).toBeGreaterThan(5);
+  });
+
+  it("the wind only moves forward and a touch adds a gust that fades", () => {
+    let w = createWind();
+    const before = w.pos;
+    w = touchWind(w);
+    expect(gustOf(w, 0)).toBeGreaterThan(0.8);
+    for (let i = 0; i < 60; i++) w = blowWind(w, i * 0.1, 0.1);
+    expect(w.pos).toBeGreaterThan(before);
+    expect(w.touch).toBeLessThan(0.7);
+    for (let i = 0; i < 100; i++) w = blowWind(w, 6 + i * 0.1, 0.1);
+    expect(w.touch).toBe(0);
+    expect(blowWind(w, 1, 0)).toBe(w);
   });
 });

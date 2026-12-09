@@ -1,6 +1,6 @@
 // 2026-11-30: the rest tools every sanctuary scene shares (pomodoro, sound mix), and the actions
 // of the photo-real scenes (fire, shore, fireworks…). Styled in styles/sanctuary.css by data-part.
-import { Axe, Candy, Moon, MoveUpRight, Pause, Play, RotateCcw, SlidersHorizontal, Sparkles, Sun, Timer, X } from 'lucide-react';
+import { Axe, Candy, Moon, MoveUpRight, Pause, Play, RotateCcw, SlidersHorizontal, Sparkles, Sun, Timer, Wind, X } from 'lucide-react';
 import type { RestCopy } from './copy';
 import type { AudioScene } from './audio';
 import type { SeaSky, RestScene } from './engine';
@@ -67,7 +67,7 @@ export function mainLabelFor(c: RestCopy, scene: AudioScene | 'temple'): string 
 }
 
 export function RestActions({
-  c, scene, sky, setSky, logs, holding, onLog, onHold, onPowder, powder, onStone, best, onLaunch, hint, message, mallowLevel,
+  c, scene, sky, setSky, logs, holding, onLog, onHold, onPowder, powder, onStone, best, onLaunch, hint, message, mallowLevel, night, setNight, onGust,
 }: {
   c: RestCopy;
   scene: RestScene;
@@ -85,6 +85,9 @@ export function RestActions({
   hint: boolean;
   message: string | null;
   mallowLevel: ToastLevel | null;
+  night: boolean;
+  setNight: (n: boolean) => void;
+  onGust: () => void;
 }) {
   const sceneHint = scene === 'fire' ? c.fireHint : scene === 'water' ? c.swipeHint : c.hints[scene as keyof RestCopy['hints']];
   return <div data-part="rest-actions">
@@ -111,6 +114,12 @@ export function RestActions({
         {s === 'sunset' ? <Sun aria-hidden /> : <Moon aria-hidden />} {s === 'sunset' ? c.sunset : c.night}
       </button>)}
       <button type="button" onClick={onStone}><MoveUpRight aria-hidden /> {c.stone}{best > 0 && <small>{c.best(best)}</small>}</button>
+    </div>}
+    {(scene === 'blossom' || scene === 'maple') && <div data-part="rest-row">
+      {scene === 'blossom' && ([false, true] as const).map(n => <button key={String(n)} type="button" aria-pressed={night === n} onClick={() => setNight(n)}>
+        {n ? <Moon aria-hidden /> : <Sun aria-hidden />} {n ? c.blossomNight : c.day}
+      </button>)}
+      <button type="button" onClick={onGust} aria-label={c.hints[scene]}><Wind aria-hidden /></button>
     </div>}
     {scene === 'fireworks' && <div data-part="rest-row">
       <button type="button" onClick={onLaunch}><Sparkles aria-hidden /> {c.launch}</button>

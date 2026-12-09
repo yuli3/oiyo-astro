@@ -13,3 +13,6 @@ All made for OIYO with Cloudflare Workers AI (FLUX.1 schnell) on the Mac image s
 | snow.webp | 2026-11-30 | Snowy hanok lane with lanterns |
 | fireflies.webp | 2026-11-30 | Moonlit stream bank with reeds |
 | cosmos.webp | 2026-11-30 | Cosmos field at dusk; sky above v≈0.62 |
+| blossom-day.webp | 2026-12-10 | Cherry trees over a stream path by a hanok village (1 of 3 tries) |
+| blossom-night.webp | 2026-12-10 | Lantern-lit cherry blossom path at night (1 of 3; one try had a fake signature, dropped) |
+| maple.webp | 2026-12-10 | Maple-lined stone stair up to a temple gate (1 of 3 tries) |
