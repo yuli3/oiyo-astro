@@ -45,3 +45,21 @@ describe('fun-type-cards', () => {
     expect(HANGUL.test(ja)).toBe(false);
   });
 });
+
+describe('fun-type-cards: MBTI·마야·켈트', () => {
+  it('covers 16 types, 20 seals and 13 trees with clean English', async () => {
+    const { MBTI_FUN, MAYAN_SEAL_FUN, CELTIC_TREE_FUN } = await import('./fun-type-cards');
+    const { CELTIC_TREES } = await import('./ontology/celtic/types');
+    expect(Object.keys(MBTI_FUN)).toHaveLength(16);
+    expect(Object.keys(MAYAN_SEAL_FUN).sort()).toEqual(Array.from({ length: 20 }, (_, i) => String(i + 1)).sort());
+    expect(Object.keys(CELTIC_TREE_FUN).sort()).toEqual(CELTIC_TREES.map((t) => t.id).filter((id) => id !== 'nameless').sort());
+    for (const set of [MBTI_FUN, MAYAN_SEAL_FUN, CELTIC_TREE_FUN]) {
+      for (const [key, pair] of Object.entries(set)) {
+        const en = [...pair.en.traits, pair.en.roast, pair.en.tip].join(' ');
+        expect(HANGUL.test(en), key).toBe(false);
+        expect(pair.ko.traits).toHaveLength(3);
+        expect(BANNED.test(en + pair.ko.traits.join(' ') + pair.ko.roast + pair.ko.tip), key).toBe(false);
+      }
+    }
+  });
+});
