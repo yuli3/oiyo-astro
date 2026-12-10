@@ -4,6 +4,8 @@ import { useProfilePrefill } from "../../lib/user/useProfilePrefill";
 import type { Locale } from "../../i18n";
 import ResultSymbol, { resultSymbolSrc } from "../shared/ResultSymbol";
 import ShareResultButton from "../shared/ShareResultButton";
+import FunTypeCards from "../shared/FunTypeCards";
+import { CHINESE_ZODIAC_FUN, funSystemName, pickFunCard } from "../../lib/fun-type-cards";
 
 interface Props {
   locale: Locale;
@@ -1214,6 +1216,20 @@ export default function ChineseZodiac({ locale }: Props) {
               ))}
             </div>
           </div>
+
+          <FunTypeCards
+            locale={locale}
+            card={pickFunCard(CHINESE_ZODIAC_FUN, data.animal, locale)}
+            systemName={funSystemName("chineseZodiac", locale)}
+            resultName={`${data.name[locale]} (${data.chineseChar})`}
+            facts={[
+              `${t.elementLabel}: ${t.elements[yearElement ?? data.element]}`,
+              data.yin ? "Yin" : "Yang",
+              ...data.traits[locale].slice(0, 3),
+            ]}
+            pageUrl={`https://oiyo.net/${locale}/chinese-zodiac/`}
+            analyticsId="chinese-zodiac"
+          />
 
           <ShareResultButton
             locale={locale}
