@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import ShareResultButton from '../shared/ShareResultButton'
+import FunTypeCards from '../shared/FunTypeCards'
+import { MBTI_FUN, funSystemName, pickFunCard } from '../../lib/fun-type-cards'
 import ResultNextSteps from '../shared/ResultNextSteps'
 import CopyResultLink from '../shared/CopyResultLink';
 import { readResultCode, writeResultCode, clearResultCode } from '../../lib/result-url';
@@ -434,6 +436,18 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
             <p className="mt-3 text-sm leading-6 text-slate-700">{sl(deep.lifeImplications, l)}</p>
           </details>
         </section>
+
+        <div className="mt-6">
+          <FunTypeCards
+            locale={l}
+            card={pickFunCard(MBTI_FUN, mbtiType, l)}
+            systemName={funSystemName('mbti', l)}
+            resultName={title}
+            facts={[profile.desc[l]]}
+            pageUrl={`https://oiyo.net/${l}/mbti/test/`}
+            analyticsId="mbti"
+          />
+        </div>
 
         <ShareResultButton
           locale={l}
