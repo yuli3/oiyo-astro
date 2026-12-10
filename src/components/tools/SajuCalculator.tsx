@@ -17,6 +17,7 @@ import {
   type BirthRecordV2,
 } from '../../lib/user/birth-record';
 import YongsinSection from './saju/YongsinSection';
+import SajuFunCards from './saju/SajuFunCards';
 import LifeCategoriesSection from './saju/LifeCategoriesSection';
 import FiveElementsOrbit from './saju/FiveElementsOrbit';
 import SajuElementCube3D from './saju/SajuElementCube3D';
@@ -1128,6 +1129,17 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               </div>
             </div>
           </div>
+
+          {/* 2026-12-10 비어 있는 오행 재미 카드 + AI 매운맛 프롬프트 복사 (lib/saju-element-fun.ts) */}
+          <SajuFunCards
+            locale={locale}
+            missingElements={result.missingElements}
+            scarceElements={result.scarceElements}
+            elementCounts={result.elementCount}
+            elementLabels={{ Wood: ELEMENTS.Wood[locale], Fire: ELEMENTS.Fire[locale], Earth: ELEMENTS.Earth[locale], Metal: ELEMENTS.Metal[locale], Water: ELEMENTS.Water[locale] }}
+            pillars={result.pillars.map((p) => ({ label: p.label, ganzhi: `${STEMS[p.stem]}${BRANCHES[p.branch]}` }))}
+            hourKnown={result.pillars.length >= 4}
+          />
 
           {/* Element relations */}
           {(() => {
