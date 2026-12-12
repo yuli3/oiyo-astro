@@ -90,6 +90,14 @@ const drawerCopy = {
   explore: { ko: '둘러보기', en: 'Explore', ja: '探す', zh: '探索', fr: 'Explorer', es: 'Explorar' }[locale] ?? 'Explore',
   season: seasonHeading[locale] ?? seasonHeading.en,
 };
+const textScaleCopy = {
+  ko: { label: '큰 글씨', on: '가-', off: '가+', toggleLabel: '큰 글씨 켜기 또는 끄기' },
+  en: { label: 'Large text', on: 'A-', off: 'A+', toggleLabel: 'Toggle large text' },
+  ja: { label: '文字を大きく', on: 'あ-', off: 'あ+', toggleLabel: '文字サイズを切り替え' },
+  zh: { label: '大字模式', on: '字-', off: '字+', toggleLabel: '切换大字模式' },
+  fr: { label: 'Grand texte', on: 'A-', off: 'A+', toggleLabel: 'Activer ou désactiver le grand texte' },
+  es: { label: 'Texto grande', on: 'A-', off: 'A+', toggleLabel: 'Activar o desactivar texto grande' },
+}[locale] ?? { label: 'Large text', on: 'A-', off: 'A+', toggleLabel: 'Toggle large text' };
 // 서랍의 보조 그룹: 환생은 둘러보기 목록에 들어가므로 중복을 빼고 소개·FAQ 만 남긴다.
 const infoNavLinks = secondaryNavLinks.filter((link) => !link.href.includes('/reincarnation-country'));
 const explore = exploreLinks(locale);
@@ -109,6 +117,20 @@ const season = seasonLinks(locale);
         <a href={href} aria-current={isActive(href) ? 'page' : undefined} class:list={['border-b-2 py-1 text-sm font-bold transition-colors hover:text-primary', isActive(href) ? 'border-primary text-primary' : 'border-transparent text-foreground']}>{label}</a>
       ))}
     </nav>
+
+    <!-- Global large-text toggle (2026-12-12: shared oiyo:text-scale contract across news/tools/oiyo) -->
+    <button
+      type="button"
+      data-text-scale-toggle
+      data-label-on={textScaleCopy.on}
+      data-label-off={textScaleCopy.off}
+      aria-pressed="false"
+      aria-label={textScaleCopy.toggleLabel}
+      title={textScaleCopy.label}
+      class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card px-2.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {textScaleCopy.off}
+    </button>
 
     <!-- Language switcher (flag + label chips, same convention as blog) -->
     <nav aria-label="Language" class="relative">
@@ -146,6 +168,7 @@ const season = seasonLinks(locale);
 function locked(){var b=document.body;return getComputedStyle(b).overflow==='hidden'||H.style.overflow==='hidden'}
 addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var n=scrollY,d=n-y;if(!mq.matches||n<96){show();y=n;return}if(Math.abs(d)<8)return;if(d>0&&!locked()&&!document.querySelector('[data-site-header]:focus-within'))H.setAttribute('data-hdr-hidden','');else if(d<0)show();y=n})},{passive:true});
 document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-site-header]'))show()});mq.addEventListener&&mq.addEventListener('change',show)})();
+(function(){var K='oiyo:text-scale',H=document.documentElement,B=document.querySelector('[data-text-scale-toggle]');if(!B)return;function sync(){var on=H.getAttribute('data-text-scale')==='large';B.setAttribute('aria-pressed',on?'true':'false');B.textContent=on?(B.getAttribute('data-label-on')||'A-'):(B.getAttribute('data-label-off')||'A+')}sync();B.addEventListener('click',function(){var next=H.getAttribute('data-text-scale')!=='large';if(next)H.setAttribute('data-text-scale','large');else H.removeAttribute('data-text-scale');try{if(next)localStorage.setItem(K,'large');else localStorage.removeItem(K)}catch(e){}sync()})})();
 </script>
 
 

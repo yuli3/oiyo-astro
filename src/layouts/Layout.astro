@@ -277,6 +277,14 @@ const homeLabel = ({ ko: '홈', ja: 'ホーム', zh: '首页', fr: 'Accueil', es
         </script>
       </>
     )}
+    {/* 2026-12-12 접근성: 첫 페인트 전 큰 글씨 설정 복원(깜박임 방지). news#169·tools#289와 동일 키. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('oiyo:text-scale') === 'large') {
+          document.documentElement.setAttribute('data-text-scale', 'large');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a
