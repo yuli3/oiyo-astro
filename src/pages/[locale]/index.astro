@@ -66,23 +66,47 @@ const metaDescription = locale === 'en'
 // 하는 쪽으로 방향을 바꿨다 — 생년월일 없이 12지신·별자리 전체를 기간별로
 // 보여주는 FortuneWall이 핵심 콘텐츠, 헤더는 짧은 훅 + 검사/온톨로지 CTA만.
 // 두 프로토타입(훅+도배 / 도배만) 비교 후 훅+도배 확정.
+// 2026-12-13 UX-04: 모바일 첫 화면 3초 직관성을 위해 추상적 "Life Coordinator" 대신
+// 6개 언어 모두에서 즉시 이해되는 쉬운 핵심 문구 + 3분 대표 검사 바로가기를 배치한다.
+// <title>/metaDescription 은 SEO 정본 그대로 유지.
 const pageRole = txt({
-  ko: '당신의 인생을 함께 설계하는 Life Coordinator',
-  en: 'The Life Coordinator that designs your life with you',
-  ja: 'あなたの人生を共に設計する Life Coordinator',
-  zh: '与您一起设计人生的 Life Coordinator',
-  fr: 'Le Life Coordinator qui conçoit votre vie avec vous',
-  es: 'El Life Coordinator que diseña tu vida contigo',
+  ko: '심리검사·사주·운세, 3분 만에 나를 읽어요',
+  en: 'Free Psychology Tests, Saju & Daily Fortunes',
+  ja: '心理テスト・四柱推命・運勢、3分で自分を知る',
+  zh: '心理测试·四柱推命·运势，3分钟读懂自己',
+  fr: 'Tests de personnalité, Saju et horoscopes gratuits',
+  es: 'Tests de personalidad, Saju y horóscopos gratis',
 })
 
 const heroSubDisplay = txt({
-  ko: '사주·별자리·심리검사로 오늘의 나를 읽고, 내일의 방향을 함께 그려요.',
-  en: 'Read who you are today through Saju, zodiac and psychology tests, and plan where you go next.',
-  ja: '四柱推命・星座・心理テストで今日の自分を読み解き、明日の方向を一緒に描きます。',
-  zh: '通过四柱推命、星座与心理测试读懂今天的你，一起描绘明天的方向。',
-  fr: 'Lisez qui vous êtes aujourd’hui grâce au Saju, au zodiaque et aux tests, et tracez la suite.',
-  es: 'Descubre quién eres hoy con el Saju, el zodiaco y los tests, y traza tu próximo paso.',
+  ko: '로그인 없이 브라우저에서 바로 — MBTI·성격검사부터 12지신·별자리 운세까지 무료로 확인해요.',
+  en: 'No sign-up, instant in your browser — explore MBTI, Big Five, Saju, and zodiac forecasts for free.',
+  ja: '登録不要・ブラウザーですぐに — MBTIや性格診断から十二支・星座の運勢まで無料で楽しめます。',
+  zh: '无需登录、浏览器即用 — 免费体验 MBTI、大五人格测试与十二生肖·星座运势。',
+  fr: 'Sans inscription, instantané dans votre navigateur — MBTI, Big Five, Saju et horoscopes gratuits.',
+  es: 'Sin registro, al instante en tu navegador — explora MBTI, Big Five, Saju y horóscopos gratis.',
 })
+
+const quickStartLabel = txt({
+  ko: '3분 바로 시작',
+  en: '3-min quick start',
+  ja: '3分でスタート',
+  zh: '3分钟快速开始',
+  fr: 'Démarrer en 3 min',
+  es: 'Inicio en 3 min',
+})
+
+const quickStartItems = [
+  { href: localePath(locale, '/mbti/test'), label: txt({ ko: 'MBTI 성격유형', en: 'MBTI Test', ja: 'MBTI診断', zh: 'MBTI 测试', fr: 'Test MBTI', es: 'Test MBTI' }) },
+  { href: localePath(locale, '/big5/test'), label: txt({ ko: '빅파이브 5요인', en: 'Big Five (OCEAN)', ja: 'ビッグファイブ', zh: '大五人格', fr: 'Big Five', es: 'Big Five' }) },
+  { href: '#fortune-wall', label: txt({ ko: '오늘의 운세 바로 보기', en: 'Today’s Fortune', ja: '今日の運勢を見る', zh: '查看今日运势', fr: 'Horoscope du jour', es: 'Horóscopo de hoy' }) },
+]
+
+const searchCopy = {
+  label: txt({ ko: '검사·운세 빠르게 찾기', en: 'Quick-filter tests and guides', ja: 'テスト・占いを素早く検索', zh: '快速筛选测试与运势', fr: 'Filtrer tests et guides', es: 'Filtrar tests y guías' }),
+  placeholder: txt({ ko: 'MBTI, 애착, 꿈해몽, 타로 등 키워드로 찾기', en: 'Filter by MBTI, attachment, dream, tarot...', ja: 'MBTI・愛着・夢占い・タロットで絞り込み', zh: '输入 MBTI、依恋、解梦、塔罗等关键词筛选', fr: 'Filtrer : MBTI, attachement, rêve, tarot...', es: 'Filtrar: MBTI, apego, sueños, tarot...' }),
+  empty: txt({ ko: '일치하는 항목이 없어요. 전체 검사 목록에서 찾아보세요.', en: 'No matching item on home. Try browsing all tests.', ja: '一致する項目がありません。すべてのテスト一覧からお探しください。', zh: '首页暂无匹配项，请前往全部测试列表查看。', fr: 'Aucun résultat ici. Parcourez tous les tests.', es: 'Sin coincidencias aquí. Explora todos los tests.' }),
+}
 
 const ctaStartTest = txt({ ko: '검사 시작하기', en: 'Start a Test', ja: '検査を始める', zh: '开始测试', fr: 'Commencer un test', es: 'Empezar un test' })
 const ctaSeeMap = txt({ ko: '나의 지도 보기', en: 'See My Map', ja: '私の地図を見る', zh: '查看我的地图', fr: 'Voir ma carte', es: 'Ver mi mapa' })
@@ -141,7 +165,7 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
   <!-- 1. 한 문장 역할 + CTA -->
   <section class="relative overflow-hidden bg-gradient-to-b from-green-50/80 to-white pt-12 pb-10 px-4">
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-green-200 rounded-full blur-3xl opacity-20" />
+      <div class="absolute -top-40 -left-40 w-96 h-96 bg-green-200 rounded-full blur-3xl opacity-20" />
     </div>
     <AmbientParticles />
 
@@ -165,6 +189,17 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
         >
           {ctaSeeMap}
         </a>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2" role="navigation" aria-label={quickStartLabel}>
+        <span class="text-xs font-bold text-muted-foreground">{quickStartLabel}:</span>
+        {quickStartItems.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-3.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
       <h2 class="mt-8 text-left text-xs font-bold uppercase tracking-widest text-green-600">{drawsTitle}</h2>
       <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -193,9 +228,21 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
         {discoverCopy.allTests}<ArrowRight size={14} aria-hidden="true" />
       </a>
     </div>
-    <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <div class="mt-3">
+      <label for="home-quick-search" class="sr-only">{searchCopy.label}</label>
+      <input
+        id="home-quick-search"
+        type="search"
+        inputmode="search"
+        autocomplete="off"
+        placeholder={searchCopy.placeholder}
+        class="min-h-11 w-full rounded-xl border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring"
+      />
+      <p id="home-quick-search-empty" hidden class="mt-2 text-xs text-muted-foreground" aria-live="polite">{searchCopy.empty}</p>
+    </div>
+    <ul id="home-popular-list" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
       {popularTests.map((test) => (
-        <li>
+        <li data-home-filter-item>
           <a href={test.href} class="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card p-3 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             {test.icon
               ? <img src={thumbSrc(test.icon)} alt="" width="36" height="36" loading="lazy" decoding="async" class="h-9 w-9 shrink-0 rounded-xl object-cover" />
@@ -210,7 +257,7 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
       {moreExplore.map((item) => {
         const Icon = exploreIcons[item.key] ?? Sun;
         return (
-          <a href={item.href} class="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-surface-subtle">
+          <a href={item.href} data-home-filter-item class="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-surface-subtle">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-subtle text-primary">
               <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
             </span>
@@ -241,10 +288,28 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
   </section>
 
   <!-- 2. 운세 도배: 생년월일 없이 12지신·별자리 × 오늘/이번주/이번달/올해 전체 -->
-  <section class="pt-10 pb-4">
+  <section id="fortune-wall" class="pt-10 pb-4">
     <h2 class="sr-only">{fortuneHeading}</h2>
     <FortuneWall locale={locale} />
   </section>
+
+  <script>
+    const qInput = document.querySelector<HTMLInputElement>('#home-quick-search');
+    const qEmpty = document.querySelector<HTMLElement>('#home-quick-search-empty');
+    const qItems = Array.from(document.querySelectorAll<HTMLElement>('[data-home-filter-item]'));
+    if (qInput && qItems.length) {
+      qInput.addEventListener('input', () => {
+        const q = qInput.value.trim().toLowerCase();
+        let shown = 0;
+        for (const el of qItems) {
+          const hit = !q || (el.textContent || '').toLowerCase().includes(q);
+          el.hidden = !hit;
+          if (hit) shown += 1;
+        }
+        if (qEmpty) qEmpty.hidden = shown > 0 || !q;
+      });
+    }
+  </script>
 
   <!-- Value props strip -->
   <section class="bg-gradient-to-b from-green-50/50 to-white py-8 px-4 border-t border-green-50">
