@@ -2224,11 +2224,6 @@
       "count": 10
     }
   },
-  "src/pages/[locale]/index.astro": {
-    "shadcn/no-arbitrary-values": {
-      "count": 2
-    }
-  },
   "src/pages/[locale]/information-hygiene.astro": {
     "shadcn/no-arbitrary-values": {
       "count": 1
