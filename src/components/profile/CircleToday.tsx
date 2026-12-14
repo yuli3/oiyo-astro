@@ -24,6 +24,8 @@ import PulseField from "./PulseField";
 
 type Lang = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
+const EACH_MORE: Record<Lang, string> = { ko: "한 사람씩 풀이 보기", en: "Read each person", ja: "一人ずつ読む", zh: "逐个查看", fr: "Lire chaque personne", es: "Leer a cada persona" };
+
 const EL_COLOR: Record<string, string> = {
   wood: "#3f7a53", fire: "#b4452f", earth: "#8a6c3d", metal: "#6f7780", water: "#2f4f6f",
 };
@@ -537,7 +539,10 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
           />
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t.pulseLead}</p>
         </div>
-        <ul className="mt-3 space-y-1.5">
+        {/* 2026-12-14: 한 사람씩 풀이는 접어 둔다. 그림이 같은 내용을 먼저 보여 준다. */}
+        <details className="mt-3 rounded-xl border border-border px-3 [&[open]]:pb-3">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-foreground [&::-webkit-details-marker]:hidden">{EACH_MORE[lang]}<span aria-hidden="true" className="text-lg text-muted-foreground">+</span></summary>
+        <ul className="space-y-1.5">
           {day.members.map((item) => {
             // 가장 드문 관점 하나. 해설은 쌍 해설(PAIR_COPY)을 그대로 쓴다.
             const copy = PAIR_COPY[lang][`${item.highlight.id}:${item.highlight.relation}`];
@@ -560,6 +565,7 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
             );
           })}
         </ul>
+        </details>
       </div>
     </div>
   );

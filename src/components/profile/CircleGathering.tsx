@@ -62,6 +62,7 @@ const COPY = {
     time: "시각 · 모르면 비움",
     city: "도시 · 모르면 비움",
     add: "원에 넣기",
+    addMore: "사람 더 넣기",
     useMine: "내 정보로 채우기",
     link: "또는 친구 공유 링크",
     need: "원이 그려지려면 2명이 필요합니다.",
@@ -98,6 +99,7 @@ const COPY = {
     time: "Time · leave blank if unknown",
     city: "City · leave blank if unknown",
     add: "Add to the circle",
+    addMore: "Add another person",
     useMine: "Fill in my saved info",
     link: "Or a friend share link",
     need: "The circle needs 2 people to draw.",
@@ -134,6 +136,7 @@ const COPY = {
     time: "時刻 · わからなければ空欄",
     city: "都市 · わからなければ空欄",
     add: "円に入れる",
+    addMore: "もう一人入れる",
     useMine: "保存した自分の情報で入力",
     link: "または友だちの共有リンク",
     need: "円を描くには2人が必要です。",
@@ -170,6 +173,7 @@ const COPY = {
     time: "时间 · 不清楚可留空",
     city: "城市 · 不清楚可留空",
     add: "加入圆中",
+    addMore: "再添加一人",
     useMine: "用我保存的信息填写",
     link: "或朋友的分享链接",
     need: "要画出圆需要两个人。",
@@ -206,6 +210,7 @@ const COPY = {
     time: "Heure · laissez vide si inconnue",
     city: "Ville · laissez vide si inconnue",
     add: "Ajouter au cercle",
+    addMore: "Ajouter une autre personne",
     useMine: "Remplir avec mes infos",
     link: "Ou le lien partagé d'un ami",
     need: "Il faut deux personnes pour tracer le cercle.",
@@ -242,6 +247,7 @@ const COPY = {
     time: "Hora · déjalo vacío si no la sabes",
     city: "Ciudad · déjalo vacío si no la sabes",
     add: "Añadir al círculo",
+    addMore: "Añadir otra persona",
     useMine: "Rellenar con mis datos",
     link: "O el enlace compartido de una amistad",
     need: "Hacen falta dos personas para dibujar el círculo.",
@@ -537,7 +543,7 @@ export default function CircleGathering({ locale }: { locale: string }) {
     <img
       src={people.length === 0 ? "/images/oiyo-imagegen/hero/invite-empty-orbit.webp" : "/images/oiyo-imagegen/hero/group-circle-orbit.webp"}
       alt="" width={1200} height={675} decoding="async"
-      className="mb-6 block h-auto max-h-56 w-full rounded-2xl border border-border object-cover"
+      className={`mb-6 block h-auto w-full rounded-2xl border border-border object-cover ${people.length === 0 ? "max-h-56" : "max-h-24 sm:max-h-40"}`}
     />
     <header className="text-center">
       <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">{copy.title}</h1>
@@ -551,6 +557,49 @@ export default function CircleGathering({ locale }: { locale: string }) {
         caption={people.length < 2 ? copy.oneMore : copy.gathered.replace("{n}", String(people.length))}
       />
     )}
+
+    <ul className="mt-5 flex flex-wrap gap-2">{people.map((item) => (
+      <li key={item.id} className="flex min-h-11 max-w-full items-center rounded-full border border-border bg-card pl-4">
+        {/* 중심 인물 개념은 2026-09-21 에 걷어냈다. 스냅숏 형식의 centerId 자리만 남는다. */}
+        <span className="min-w-0 truncate text-sm font-black text-foreground">{item.label}</span>
+        <button type="button" aria-label={`${item.label} ✕`} onClick={() => setPeople((current) => current.filter((row) => row.id !== item.id))} className="h-11 w-11 shrink-0 text-muted-foreground"><Trash2 className="mx-auto h-4 w-4" /></button>
+      </li>
+    ))}</ul>
+
+    {/* 2026-12-14: 사람 목록과 넣는 칸을 결과 위로 올렸다. 예전엔 결과(4명이면 만 픽셀)
+        아래에 있어 누가 들어 있는지, 어디서 더 넣는지 찾기 어려웠다. 2명이 차면 접어 둔다. */}
+    {people.length < 10 && <details open={people.length < 2 || undefined} className="group mt-4 rounded-3xl border border-border bg-card">
+      <summary className={`min-h-12 cursor-pointer list-none items-center justify-center gap-2 px-4 text-sm font-black text-primary [&::-webkit-details-marker]:hidden ${people.length < 2 ? "hidden" : "flex"}`}><Plus className="h-4 w-4" />{copy.addMore}</summary>
+      <div className={`space-y-3 px-4 pb-4 ${people.length < 2 ? "pt-4" : ""}`}>
+      {myBirth && !date && !people.some((row) => row.label === copy.me) && <button type="button" onClick={fillMine} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.useMine}</button>}
+      <label className="block text-sm font-bold text-foreground">{copy.alias}<input placeholder={copy.alias} value={alias} maxLength={24} onChange={(event) => setAlias(event.target.value)} className={`mt-1 ${field}`} /></label>
+      <label className="block text-sm font-bold text-foreground">{copy.date}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} className={`mt-1 ${field}`} /></label>
+      <label className="block text-sm font-bold text-foreground">{copy.time}<input type="time" value={time} onChange={(event) => setTime(event.target.value)} className={`mt-1 ${field}`} /></label>
+      <CityField
+        id="circle-city"
+        locale={lang}
+        value={cityId}
+        selected={selectedCity}
+        onChange={(id, city) => { setCityId(id); setSelectedCity(city); }}
+        copy={{ label: copy.city }}
+      />
+      <button type="button" onClick={addByDate} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Plus className="h-4 w-4" />{copy.add}</button>
+      <label className={`flex items-start gap-2 text-xs leading-5 ${myTastes.length ? "text-foreground" : "text-muted-foreground"}`}>
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-green-700" checked={sendTastes && myTastes.length > 0} disabled={!myTastes.length} onChange={(event) => setSendTastes(event.target.checked)} />
+        <span>{myTastes.length ? TASTE_SHARE_UI[lang].send(myTastes.length) : TASTE_SHARE_UI[lang].none}</span>
+      </label>
+      <button type="button" onClick={() => void shareFriendBirth()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">
+        {friendShareState === "copied" ? FRIEND_SHARE_UI[lang].copied : FRIEND_SHARE_UI[lang].share}
+      </button>
+      {friendShareState === "failed" && <p role="alert" className="text-xs text-red-700">{FRIEND_SHARE_UI[lang].failed}</p>}
+      <input aria-label={copy.link} placeholder={copy.link} value={link} onChange={(event) => setLink(event.target.value)} className={field} />
+      <button type="button" onClick={() => void addByLink()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.link}</button>
+      {error && <p role="alert" className="text-sm font-bold text-red-700">{error}</p>}
+      </div>
+    </details>}
+
+
+    {!snapshot && <p className="mt-4 rounded-2xl bg-surface-subtle px-4 py-3 text-center text-sm font-bold text-foreground">{copy.need}</p>}
 
     {pendingFriend && <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950" role="alert">
       <p className="font-black">{FRIEND_SHARE_UI[lang].inviteTitle}</p>
@@ -655,43 +704,6 @@ export default function CircleGathering({ locale }: { locale: string }) {
         copy={{ heading: copy.sigHeading, lead: copy.sigLead, save: copy.sigSave, saved: copy.sigSaved, brand: copy.sigBrand }}
       />
     )}
-
-    {!snapshot && <p className="mt-8 rounded-2xl bg-surface-subtle px-4 py-3 text-center text-sm font-bold text-foreground">{copy.need}</p>}
-
-    <ul className="mt-5 space-y-2">{people.map((item) => (
-      <li key={item.id} className="flex min-h-12 items-center gap-3 rounded-2xl bg-card px-4">
-        {/* 중심 인물 개념은 2026-09-21 에 걷어냈다. 스냅숏 형식의 centerId 자리만 남는다. */}
-        <span className="min-w-0 flex-1 truncate text-sm font-black text-foreground">{item.label}</span>
-        <button type="button" aria-label="remove" onClick={() => setPeople((current) => current.filter((row) => row.id !== item.id))} className="h-11 w-11 text-muted-foreground"><Trash2 className="mx-auto h-4 w-4" /></button>
-      </li>
-    ))}</ul>
-
-    {people.length < 10 && <div className="mt-5 space-y-3 rounded-3xl border border-border bg-card p-4">
-      {myBirth && !date && !people.some((row) => row.label === copy.me) && <button type="button" onClick={fillMine} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.useMine}</button>}
-      <input aria-label={copy.alias} placeholder={copy.alias} value={alias} maxLength={24} onChange={(event) => setAlias(event.target.value)} className={field} />
-      <input aria-label={copy.date} type="date" value={date} onChange={(event) => setDate(event.target.value)} className={field} />
-      <input aria-label={copy.time} type="time" value={time} onChange={(event) => setTime(event.target.value)} className={field} />
-      <CityField
-        id="circle-city"
-        locale={lang}
-        value={cityId}
-        selected={selectedCity}
-        onChange={(id, city) => { setCityId(id); setSelectedCity(city); }}
-        copy={{ label: copy.city }}
-      />
-      <button type="button" onClick={addByDate} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Plus className="h-4 w-4" />{copy.add}</button>
-      <label className={`flex items-start gap-2 text-xs leading-5 ${myTastes.length ? "text-foreground" : "text-muted-foreground"}`}>
-        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-green-700" checked={sendTastes && myTastes.length > 0} disabled={!myTastes.length} onChange={(event) => setSendTastes(event.target.checked)} />
-        <span>{myTastes.length ? TASTE_SHARE_UI[lang].send(myTastes.length) : TASTE_SHARE_UI[lang].none}</span>
-      </label>
-      <button type="button" onClick={() => void shareFriendBirth()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">
-        {friendShareState === "copied" ? FRIEND_SHARE_UI[lang].copied : FRIEND_SHARE_UI[lang].share}
-      </button>
-      {friendShareState === "failed" && <p role="alert" className="text-xs text-red-700">{FRIEND_SHARE_UI[lang].failed}</p>}
-      <input aria-label={copy.link} placeholder={copy.link} value={link} onChange={(event) => setLink(event.target.value)} className={field} />
-      <button type="button" onClick={() => void addByLink()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.link}</button>
-      {error && <p role="alert" className="text-sm font-bold text-red-700">{error}</p>}
-    </div>}
 
     <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-5 text-muted-foreground">{copy.disclaimer}</p>
   </main>;

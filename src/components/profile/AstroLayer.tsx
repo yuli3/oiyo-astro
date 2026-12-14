@@ -350,8 +350,9 @@ export default function AstroLayer({
   const triads = astro.triads.filter((tr) => tr.ascendant !== null);
 
   return (
-    <div className="mt-4 rounded-2xl border border-border p-3 sm:p-4">
-      <p className="text-[11px] font-bold text-muted-foreground">{t.title}</p>
+    // 2026-12-14: 접어 둔다. 모임 화면이 4명이면 만 픽셀을 넘겨 본론(이름·오행 고리)이 묻혔다.
+    <details className="mt-4 rounded-2xl border border-border px-3 sm:px-4 [&[open]]:pb-3">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-foreground [&::-webkit-details-marker]:hidden">{t.title}<span aria-hidden="true" className="text-lg text-muted-foreground">+</span></summary>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.lead}</p>
 
       {/* B1 원소×양태 격자 */}
@@ -490,6 +491,6 @@ export default function AstroLayer({
           )}
         </div>
       )}
-    </div>
+    </details>
   );
 }

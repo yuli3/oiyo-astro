@@ -54,6 +54,11 @@ const visibleLanes = [
 
 
 // 개념 해설이 oiyo 안에 있을 때 쓰는 라벨.
+// 2026-12-14: 안 한 항목은 다섯 개만 먼저 보이고 나머지는 이 버튼 뒤에 둔다.
+const MORE_LABEL: Record<Locale, string> = {
+  ko: '나머지 {n}개 더 보기', en: 'Show {n} more', ja: '残り{n}件を見る',
+  zh: '再看{n}项', fr: 'Voir {n} de plus', es: 'Ver {n} más',
+};
 const ABOUT_LABEL: Record<Locale, string> = {
   ko: '자세히 읽기', en: 'Read in depth', ja: '詳しく読む',
   zh: '深入阅读', fr: 'Lire en détail', es: 'Leer en detalle',
@@ -61,7 +66,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
 ---
 
 <Layout title={t('hero.ontology.title') || u.title} description={u.sub} locale={locale}>
-  <div class="mx-auto max-w-md px-4 pb-16 pt-6 md:max-w-2xl">
+  <div class="mx-auto max-w-md px-4 pb-16 pt-6 md:max-w-2xl lg:max-w-4xl">
     <!-- Track D addendum: decodes a shared `#r=` permalink (from
          OntologyExportPopover's "공유 링크" button) if present. Read-only,
          never merges into the viewer's own profile — renders nothing when
@@ -70,9 +75,10 @@ const ABOUT_LABEL: Record<Locale, string> = {
 
     <!-- Hero -->
     <header class="text-center">
-      <p class="text-[11px] font-black uppercase tracking-[0.2em] text-green-600">{u.eyebrow}</p>
-      <h1 class="mt-2 text-2xl font-black leading-tight text-foreground md:text-3xl">{u.title}</h1>
-      <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-primary">{u.sub}</p>
+      {/* 2026-12-14: 제목은 메뉴 이름 그대로 짧게. 긴 문장은 한 줄 아래로 내렸다. */}
+      <h1 class="text-3xl font-black leading-tight text-foreground md:text-4xl">{u.eyebrow}</h1>
+      <p class="mt-2 text-base font-bold leading-snug text-foreground">{u.title}</p>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">{u.sub}</p>
     </header>
 
     <!-- Primary CTA + completion (sticky spirit) -->
@@ -111,8 +117,9 @@ const ABOUT_LABEL: Record<Locale, string> = {
     </p>
 
     <!-- Lane 1: 타고난 것 / Lane 2: 테스트 -->
+    <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
     {visibleLanes.map((group) => (
-      <section class="mt-8">
+      <section class="mt-8" data-lane>
         <div class="mb-3">
           <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
             <OntologyLayerMark mark={lm[group.lane].mark} class="shrink-0 text-primary" />
@@ -130,13 +137,13 @@ const ABOUT_LABEL: Record<Locale, string> = {
             <li data-sys={s.id} data-req={s.requires} data-testid={s.testId ?? ''}
                 data-planned={s.href ? '' : '1'}
                 data-open={u.open} data-recorded={u.recorded} data-locked={u.locked} data-planned-label={u.planned}
-                class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-green-50/50">
+                class="flex min-h-14 items-center gap-3 px-3 py-2.5 transition-colors hover:bg-green-50/50">
               {s.href ? (
-                <a href={s.href(locale)} class="group flex min-w-0 flex-1 items-center gap-3">
+                <a href={s.href(locale)} class="group flex min-h-11 min-w-0 flex-1 items-center gap-3">
                   <span class="text-xl" aria-hidden="true">{s.emoji}</span>
                   <span class="min-w-0">
                     <span data-title class="block truncate text-sm font-black text-foreground group-hover:text-primary">{s.name[locale]}</span>
-                    <span data-status class="text-[10px] font-black text-green-700">{u.open}</span>
+                    <span data-status class="block truncate text-xs font-bold text-green-700">{u.open}</span>
                   </span>
                 </a>
               ) : (
@@ -144,7 +151,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
                   <span class="text-xl" aria-hidden="true">{s.emoji}</span>
                   <span class="min-w-0">
                     <span data-title class="block truncate text-sm font-black text-foreground">{s.name[locale]}</span>
-                    <span data-status class="text-[10px] font-black text-green-700">{u.planned}</span>
+                    <span data-status class="block truncate text-xs font-bold text-green-700">{u.planned}</span>
                   </span>
                 </span>
               )}
@@ -152,8 +159,11 @@ const ABOUT_LABEL: Record<Locale, string> = {
             </li>
           ))}
         </ul>
+        <button type="button" data-lane-more data-label={MORE_LABEL[locale] ?? MORE_LABEL.en} hidden
+                class="mt-2 min-h-11 w-full rounded-2xl border border-border bg-card text-sm font-bold text-foreground"></button>
       </section>
     ))}
+    </div>
 
     <!-- Canonical V2 assessment signals. Traits, preferences, and interests
          remain separate and retain evidence/confidence/time provenance. -->
@@ -217,7 +227,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
       <AkashicSymbolicProfile locale={locale} client:visible />
     </section>
 
-    <section class="mt-8">
+    <section class="mt-8" data-needs-record>
       <div class="mb-3">
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">🧭</span>{u.orbitTitle}
@@ -228,7 +238,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
     </section>
 
     <!-- Lane 5: 당신을 위한 추천 (matchScore + 신호 기반 reasoning + 다음 탐색 딥링크) -->
-    <section class="mt-8">
+    <section class="mt-8" data-needs-record>
       <div class="mb-3">
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">✨</span>{u.cardsTitle}
@@ -243,7 +253,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
          relation-orbit above (Lane 4) deliberately never shows a full-graph
          overview; this section's graph snapshot is where that "조감도"
          lives instead (2026-07-09 scope decision). -->
-    <section class="mt-8">
+    <section class="mt-8" data-needs-record>
       <div class="mb-3">
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">📤</span>{u.exportTitle}
@@ -305,12 +315,33 @@ const ABOUT_LABEL: Record<Locale, string> = {
             if (state === 'recorded') {
               const saved = req === 'testResult' ? latestTests.get(testId) : null;
               const label = saved && typeof saved.resultLabel === 'string' ? saved.resultLabel.trim() : '';
-              status.textContent = label && !['done', '-', 'legacy'].includes(label.toLowerCase()) ? label.slice(0, 80) : card.getAttribute('data-recorded');
+              // 2026-12-14: "기록됨"만 보이던 자리에 무엇이 기록됐는지 적는다.
+              const given = req === 'birthDate' ? String(p.birthDate).trim()
+                : req === 'birthTime' ? String(p.birthDate || '').trim() + ' ' + String(p.birthTime).trim()
+                : req === 'name' ? String(p.name).trim()
+                : req === 'bloodType' ? String(p.bloodType).trim() : '';
+              const rec = card.getAttribute('data-recorded');
+              status.textContent = label && !['done', '-', 'legacy'].includes(label.toLowerCase()) ? label.slice(0, 80) : (given ? given.slice(0, 40) + ' · ' + rec : rec);
               status.classList.add('text-green-600'); recorded++; card.classList.add('bg-green-50/60');
             }
             else if (state === 'locked') { status.textContent = card.getAttribute('data-locked'); status.classList.add('text-amber-700'); card.classList.add('opacity-60'); if (!firstOpen) firstOpen = card; }
             else { status.textContent = card.getAttribute('data-open'); if (!firstOpen) firstOpen = card; }
           }
+        });
+        // 안 한 항목은 lane 마다 다섯 개만 먼저 보인다. 한 것은 늘 보인다.
+        document.querySelectorAll('[data-lane]').forEach((lane) => {
+          const btn = lane.querySelector('[data-lane-more]');
+          const rows = Array.from(lane.querySelectorAll('[data-sys]'));
+          const todo = rows.filter((r) => !r.classList.contains('bg-green-50/60'));
+          const extra = todo.slice(5);
+          const expanded = lane.getAttribute('data-expanded') === '1';
+          rows.forEach((r) => { r.hidden = false; });
+          if (!btn) return;
+          if (expanded || extra.length < 3) { btn.hidden = true; return; }
+          extra.forEach((r) => { r.hidden = true; });
+          btn.hidden = false;
+          btn.textContent = (btn.getAttribute('data-label') || '').replace('{n}', String(extra.length));
+          btn.onclick = () => { lane.setAttribute('data-expanded', '1'); apply(); };
         });
         cards.forEach((c) => c.classList.remove('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-green-300'));
         if (firstOpen) firstOpen.classList.add('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-green-300');
@@ -320,6 +351,9 @@ const ABOUT_LABEL: Record<Locale, string> = {
         const chosenCount = profile && profile.chosen
           ? Object.values(profile.chosen).reduce((a, c) => a + (Array.isArray(c) ? c.length : 0), 0) : 0;
         const chosenRecorded = chosenCount > 0 ? 1 : 0;
+        // 기록이 하나도 없으면 관계 궤도·추천·내보내기는 빈 상자라 숨긴다.
+        const nothingYet = recorded + chosenRecorded === 0;
+        document.querySelectorAll('[data-needs-record]').forEach((el) => { el.hidden = nothingYet; });
         const total = (counted.length || 1) + 1; // +1 for the mindmap lane
         const pct = Math.round(((recorded + chosenRecorded) / total) * 100);
         const bar = document.getElementById('ont-bar'); if (bar) bar.style.width = pct + '%';
