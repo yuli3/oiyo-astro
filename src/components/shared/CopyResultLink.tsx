@@ -40,13 +40,13 @@ export default function CopyResultLink({ locale, getUrl, onCopyClick }: Props) {
       <button
         type="button"
         onClick={onCopy}
-        className="w-full rounded-xl border-2 border-slate-300 bg-card px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-surface-subtle"
+        className="min-h-11 w-full rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-subtle"
       >
         {state === 'idle' && <>🔗 {t.copy}</>}
         {state === 'done' && <>✅ {t.copied}</>}
         {state === 'error' && t.failed}
       </button>
-      <p className="mt-1.5 text-center text-xs text-slate-600">{t.hint}</p>
+      <p className="mt-1.5 text-center text-xs text-muted-foreground">{t.hint}</p>
     </div>
   );
 }

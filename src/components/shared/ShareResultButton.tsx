@@ -82,13 +82,14 @@ export default function ShareResultButton({ locale, heading, resultTitle, emoji,
     <div className="mt-3 text-center">
       <LikeBurst testId={analyticsId ?? pathId} result={resultTitle} label={t.like} doneLabel={t.liked} />
     </div>
-    {/* 2026-12-02: 공유 티켓 모양(절취선·반달 홈). 스타일은 global.css "Result motion". */}
+    {/* 2026-12-02: 공유 티켓 모양(절취선·반달 홈). 스타일은 global.css "Result motion".
+        2026-12-14: 결과 아래에서 채워진 버튼은 이것 하나다. 링크 복사·다시 하기 등은 테두리만 둔다. */}
     <button
       type="button"
       onClick={onShare}
       disabled={state === 'working'}
       data-state={state}
-      className="motion-ticket mt-3 w-full rounded-xl border-2 border-lime-700 bg-lime-50 text-sm font-bold text-lime-800 transition hover:bg-lime-100 disabled:opacity-60"
+      className="motion-ticket mt-3 min-h-12 w-full rounded-xl border-2 border-primary bg-primary text-base font-bold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
     >
       <span className="flex-1 px-5 py-3" role={state === 'idle' ? undefined : 'status'}>
         {state === 'idle' && t.share}

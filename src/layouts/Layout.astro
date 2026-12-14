@@ -315,9 +315,11 @@ const homeLabel = ({ ko: '홈', ja: 'ホーム', zh: '首页', fr: 'Accueil', es
           그때 intro 도 함께 사라져 visible prose 가 없어졌다. */}
       {/* AIEO: Answer-First 리드 단락. 페이지에서 intro를 넘기지 않았더라도 테스트 페이지의 경우 SSR 본문으로 120자 핵심 정의 렌더링 */}
       {(heading || intro || (looksLikeTest && description)) && (
-        <div class="mx-auto max-w-3xl px-4 pt-8">
+        <div class:list={['mx-auto max-w-3xl px-4', looksLikeTest && !heading ? 'pt-4' : 'pt-8']}>
           {heading && <h1 data-route-title class="text-2xl font-black tracking-tight text-foreground">{heading}</h1>}
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{intro ?? description}</p>
+          {/* 2026-12-14: 검사 페이지에서는 이 리드 문단이 제목·첫 질문을 아래로 밀었다(모바일 첫 답 버튼 약 500px).
+              본문에는 그대로 두되 좁은 화면에서 두 줄로 줄인다. */}
+          <p class:list={['mt-2 text-sm leading-relaxed text-muted-foreground', looksLikeTest && !heading && 'line-clamp-2 sm:line-clamp-none']}>{intro ?? description}</p>
         </div>
       )}
       <slot />

@@ -13,13 +13,15 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const text: Record<string, { saved: string; open: string }> = {
-  ko: { saved: '출생 정보를 나의 지도에 저장했어요', open: '지도 보기' },
-  en: { saved: 'Your birth details are saved to My Map', open: 'Open map' },
-  ja: { saved: '出生情報を私の地図に保存しました', open: '地図を見る' },
-  zh: { saved: '出生信息已保存到我的地图', open: '查看地图' },
-  fr: { saved: 'Vos données de naissance sont enregistrées dans Ma carte', open: 'Voir la carte' },
-  es: { saved: 'Tus datos de nacimiento se guardaron en Mi mapa', open: 'Ver mapa' },
+// 2026-12-14: 검사 결과도 같은 자리에 알린다. 결과가 나의 지도에 쌓이는데 결과 화면 어디에도
+// 그 사실이 보이지 않아 검사 → 지도 → 다음 검사로 이어지지 않았다.
+const text: Record<string, { saved: string; resultSaved: string; open: string }> = {
+  ko: { saved: '출생 정보를 나의 지도에 저장했어요', resultSaved: '이 결과를 나의 지도에 저장했어요', open: '지도 보기' },
+  en: { saved: 'Your birth details are saved to My Map', resultSaved: 'This result is saved to My Map', open: 'Open map' },
+  ja: { saved: '出生情報を私の地図に保存しました', resultSaved: 'この結果を私の地図に保存しました', open: '地図を見る' },
+  zh: { saved: '出生信息已保存到我的地图', resultSaved: '此结果已保存到我的地图', open: '查看地图' },
+  fr: { saved: 'Vos données de naissance sont enregistrées dans Ma carte', resultSaved: 'Ce résultat est enregistré dans Ma carte', open: 'Voir la carte' },
+  es: { saved: 'Tus datos de nacimiento se guardaron en Mi mapa', resultSaved: 'Este resultado se guardó en Mi mapa', open: 'Ver mapa' },
 };
 const t = text[locale] ?? text.en;
 const mapHref = localePath(locale, '/ontology');
@@ -29,21 +31,30 @@ const mapHref = localePath(locale, '/ontology');
   role="status"
   aria-live="polite"
   data-map-path={mapHref}
+  data-birth-text={t.saved}
+  data-result-text={t.resultSaved}
   hidden
   class="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-card-foreground shadow-lg"
 >
-  <span>{t.saved}</span>
+  <span data-toast-text>{t.saved}</span>
   <a href={mapHref} class="shrink-0 font-medium text-primary underline underline-offset-2">{t.open}</a>
 </div>
 <script>
   const toast = document.getElementById('birth-saved-toast');
   let timer: number | undefined;
-  window.addEventListener('oiyo:birth-saved', () => {
-    if (!toast) return;
+  const show = (message: string | undefined, ms: number) => {
+    if (!toast || !message) return;
     const mapPath = (toast.dataset.mapPath ?? '').replace(/\/$/, '');
     if (window.location.pathname.replace(/\/$/, '') === mapPath) return;
+    const label = toast.querySelector('[data-toast-text]');
+    if (label) label.textContent = message;
     toast.hidden = false;
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => { toast.hidden = true; }, 5000);
+    timer = window.setTimeout(() => { toast.hidden = true; }, ms);
+  };
+  window.addEventListener('oiyo:birth-saved', () => show(toast?.dataset.birthText, 5000));
+  // detail 이 있을 때만 새 결과다(삭제·초기화도 같은 이벤트를 detail 없이 보낸다).
+  window.addEventListener('oiyo:test-results-updated', (event) => {
+    if ((event as CustomEvent).detail) show(toast?.dataset.resultText, 8000);
   });
 </script>

@@ -177,6 +177,21 @@ const LABELS: Record<SupportedLang, Labels> = {
   },
 }
 
+const STRENGTH_WORDS: Record<SupportedLang, [string, string, string]> = {
+  ko: ['뚜렷한 편', '약간 기움', '거의 반반'],
+  en: ['Clear lean', 'Slight lean', 'Near the middle'],
+  ja: ['はっきり', 'やや傾く', 'ほぼ半々'],
+  zh: ['倾向明显', '略有倾向', '接近一半'],
+  fr: ['Nette', 'Légère', 'Presque à égalité'],
+  es: ['Clara', 'Ligera', 'Casi a la mitad'],
+}
+
+export function preferenceStrength(firstPoleShare: number, lang: SupportedLang): string {
+  const lean = Math.abs(firstPoleShare - 50)
+  const words = STRENGTH_WORDS[lang] ?? STRENGTH_WORDS.en
+  return lean >= 25 ? words[0] : lean >= 10 ? words[1] : words[2]
+}
+
 const PRIMARY_GUIDE_LABEL: Record<SupportedLang, (type: MbtiType) => string> = {
   ko: (type) => `${type} 유형 상세 해설 보기`,
   en: (type) => `Read the full ${type} guide`,
@@ -367,7 +382,7 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
     return (
       <section className="not-prose rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">{labels.resultLabel}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">{labels.resultLabel}</p>
           <ResultSymbol id="mbti" variant={mbtiType} fallback={profile.emoji} className="mx-auto mt-4 h-28 w-28" />
           <h2 className="mt-4 text-3xl font-black text-foreground">{title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700">{profile.desc[l]}</p>
@@ -381,16 +396,18 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
                 <>
                   <p className="mt-1 text-[11px] font-semibold text-muted-foreground">
                     {values[0]} {preferenceScores[dim as DimKey]}% · {values[1]} {100 - preferenceScores[dim as DimKey]}%
+                    {/* 2026-12-14: 문항이 적어 100%·0%가 쉽게 나온다. 숫자 옆에 강도를 말로 붙여 단정처럼 읽히지 않게 한다. */}
+                    <span className="block">{preferenceStrength(preferenceScores[dim as DimKey], l)}</span>
                   </p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-                    <div className="h-full bg-blue-600" style={{ width: `${preferenceScores[dim as DimKey]}%` }} />
+                    <div className="h-full bg-primary" style={{ width: `${preferenceScores[dim as DimKey]}%` }} />
                   </div>
                 </>
               )}
             </div>
           ))}
         </div>
-        <p className="mt-6 rounded-xl bg-blue-50 p-4 text-sm leading-6 text-blue-950">{labels.note}</p>
+        <p className="mt-6 rounded-xl bg-muted p-4 text-sm leading-6 text-foreground">{labels.note}</p>
 
         <section className="mt-8 border-t border-border pt-6">
           <h3 className="text-xl font-black text-foreground">{labels.deepTitle}</h3>
@@ -469,16 +486,11 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
             renderCompare={(theirs) => <MbtiPairCompare locale={l} mine={mbtiType} theirs={theirs} />}
           />
         )}
-        <a
-          href={`/${l}/mbti/${mbtiType.toLowerCase()}`}
-          className="mt-6 flex min-h-12 w-full items-center justify-between rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
-        >
-          <span>{PRIMARY_GUIDE_LABEL[l](mbtiType)}</span>
-          <span aria-hidden="true">→</span>
-        </a>
         <ResultNextSteps
           locale={l}
           links={[
+            // 2026-12-14: 상세 해설은 따로 뜬 파란 버튼이었다. 결과 아래 버튼이 9개로 쌓여 '더 보기' 묶음의 첫 줄로 옮겼다.
+            { href: `/${l}/mbti/${mbtiType.toLowerCase()}/`, label: PRIMARY_GUIDE_LABEL[l](mbtiType) },
             { href: `/${l}/circle/`, label: FRIEND_COMPARE_LABEL[l] },
             { href: `/${l}/mbti/hobbies/`, label: ({ ko: `✨ ${mbtiType} 추천 취미`, en: `✨ ${mbtiType} hobbies`, ja: `✨ ${mbtiType}のおすすめ趣味`, zh: `✨ ${mbtiType} 推荐兴趣`, fr: `✨ Loisirs pour ${mbtiType}`, es: `✨ Aficiones para ${mbtiType}` } as Record<string, string>)[l] ?? `✨ ${mbtiType} hobbies` },
           ]}
@@ -486,7 +498,7 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
         <button
           type="button"
           onClick={() => { setAnswers({}); setCurrent(0); setShowResult(false); setForcedType(null); clearResultCode('type') }}
-          className="mt-6 w-full rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800"
+          className="mt-6 min-h-12 w-full rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold text-foreground transition hover:bg-muted"
         >
           {labels.retake}
         </button>
@@ -502,7 +514,7 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
       title={labels.title}
       subtitle={labels.subtitle}
       question={question.text}
-      questionLabel={labels.progress(current + 1, questions.length)}
+      questionLabel={labels.progress(current, questions.length)}
       progress={Math.round((current / questions.length) * 100)}
       options={[question.a, question.b].map((option) => ({ label: option.text, value: option.value }))}
       selectedValue={answers[question.id]}

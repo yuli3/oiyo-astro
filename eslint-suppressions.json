@@ -442,11 +442,6 @@
       "count": 9
     }
   },
-  "src/components/shared/CopyResultLink.tsx": {
-    "shadcn/no-raw-colors": {
-      "count": 3
-    }
-  },
   "src/components/shared/ExplainerArticle.astro": {
     "shadcn/no-unknown-classes": {
       "count": 1
@@ -468,11 +463,6 @@
   "src/components/shared/MentalBoost.astro": {
     "shadcn/no-arbitrary-values": {
       "count": 3
-    }
-  },
-  "src/components/shared/PrintReportButton.astro": {
-    "shadcn/no-raw-colors": {
-      "count": 2
     }
   },
   "src/components/shared/ProfileInputDialog.tsx": {
@@ -511,11 +501,6 @@
     "shadcn/no-inline-styles": {
       "count": 1
     },
-    "shadcn/no-raw-colors": {
-      "count": 4
-    }
-  },
-  "src/components/shared/ShareResultButton.tsx": {
     "shadcn/no-raw-colors": {
       "count": 4
     }
@@ -612,9 +597,6 @@
     },
     "shadcn/no-inline-styles": {
       "count": 5
-    },
-    "shadcn/no-raw-colors": {
-      "count": 3
     }
   },
   "src/components/tests/BiologicalAgeTest.tsx": {
@@ -1106,7 +1088,7 @@
       "count": 1
     },
     "shadcn/no-raw-colors": {
-      "count": 18
+      "count": 9
     },
     "shadcn/no-unknown-classes": {
       "count": 1
