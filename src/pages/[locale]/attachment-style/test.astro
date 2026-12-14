@@ -7,9 +7,7 @@ import TestContentBridge from '../../../components/shared/TestContentBridge.astr
 import RelatedTools from '../../../components/shared/RelatedTools.astro';
 import { getTestBridge } from '../../../data/test-content-bridges';
 import { buildQuizJsonLd } from '../../../lib/seo/quiz-json-ld';
-import TestSourceNote from '../../../components/shared/TestSourceNote.astro';
 import PrintReportButton from '../../../components/shared/PrintReportButton.astro';
-import { TEST_SOURCE_NOTES } from '../../../data/test-source-notes';
 import { ADULT_ATTACHMENT_RELEASE_GATE } from '../../../../config/assessment-release-gates.js';
 
 export async function getStaticPaths() {
@@ -81,6 +79,5 @@ const quizJsonLd = buildQuizJsonLd({
     <TestContentBridge content={bridge.content} />
     <RelatedTools locale={locale} tools={['loveLanguage', 'mbti', 'enneagram']} current="attachment" />
   <PrintReportButton locale={locale} />
-  <TestSourceNote locale={locale} note={TEST_SOURCE_NOTES['attachment-style']} />
   </div>
 </Layout>

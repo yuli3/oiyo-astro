@@ -20,11 +20,13 @@ const T: Record<Locale, { label: string; generated: string }> = {
 const copy = T[locale] ?? T.en;
 ---
 
-<div class="print:hidden mx-auto mt-3 max-w-2xl px-4">
+<!-- 2026-12-14: 결과가 생기기 전에는 인쇄할 것이 없다. 결과가 기록되거나(이벤트) 공유 링크(?type= 등)로
+     결과를 보고 있을 때만 보인다. -->
+<div data-print-report hidden class="print:hidden mx-auto mt-3 max-w-2xl px-4">
   <button
     type="button"
     onclick="window.print()"
-    class="w-full rounded-xl border-2 border-slate-300 bg-card px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-card"
+    class="w-full rounded-xl min-h-11 border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted"
   >
     {copy.label}
   </button>
@@ -35,5 +37,10 @@ const copy = T[locale] ?? T.en;
 <script>
   document.querySelectorAll('[data-print-date]').forEach((el) => {
     el.textContent = new Date().toISOString().slice(0, 10);
+  });
+  const revealPrint = () => document.querySelectorAll<HTMLElement>('[data-print-report]').forEach((el) => { el.hidden = false; });
+  if (window.location.search.length > 1) revealPrint();
+  window.addEventListener('oiyo:test-results-updated', (event) => {
+    if ((event as CustomEvent).detail) revealPrint();
   });
 </script>

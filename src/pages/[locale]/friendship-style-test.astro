@@ -4,8 +4,6 @@ import { LOCALES } from '../../i18n';
 import type { Locale } from '../../i18n';
 import FiveStyleTest from '../../components/tests/FiveStyleTest';
 import { FRIENDSHIP_COPY, FRIENDSHIP_EN_NAMES, FRIENDSHIP_SPEC } from '../../data/five-style/friendship';
-import TestSourceNote from '../../components/shared/TestSourceNote.astro';
-import { TEST_SOURCE_NOTES } from '../../data/test-source-notes';
 import RelatedTools from '../../components/shared/RelatedTools.astro';
 
 export async function getStaticPaths() {
@@ -40,7 +38,6 @@ const c = intro[locale] ?? intro.en;
       <h2 class="text-xl font-bold text-foreground">{c.title}</h2>
       <p class="mt-3 leading-8 text-muted-foreground [word-break:keep-all]">{c.body}</p>
     </section>
-    <TestSourceNote locale={locale} note={TEST_SOURCE_NOTES['friendship-style-test']} />
     <RelatedTools locale={locale} tools={['mbti', 'zodiacCompat', 'numerology']} current="friendship-style-test" />
   </div>
 </Layout>
