@@ -11,7 +11,7 @@ import { AssessmentSignalSummary } from '../../../components/ontology/Assessment
 import { AkashicSymbolicProfile } from '../../../components/ontology/AkashicSymbolicProfile';
 import { ONTOLOGY_CONCEPTS, LAYER_LABELS, CONCEPT_SECTION } from '../../../data/ontology-concepts';
 import { DISCLAIMERS } from '../../../data/disclaimers';
-import { laneOf, LANE_META } from '../../../lib/ontology/registry/ontology-systems';
+import { laneOf, LANE_META, storedTestIdsOf } from '../../../lib/ontology/registry/ontology-systems';
 import type { Lane, OntologySystem } from '../../../lib/ontology/registry/ontology-systems';
 import { LOCALES, getTranslations } from '../../../i18n';
 import type { Locale } from '../../../i18n';
@@ -134,7 +134,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
              실제로 렌더되는 것은 셰브론뿐이다. 정의 링크는 아래 개념 절에 있다. -->
         <ul class="divide-y divide-green-50 overflow-hidden rounded-2xl border border-border bg-card">
           {group.items.map((s) => (
-            <li data-sys={s.id} data-req={s.requires} data-testid={s.testId ?? ''}
+            <li data-sys={s.id} data-req={s.requires} data-testid={storedTestIdsOf(s).join(' ')}
                 data-planned={s.href ? '' : '1'}
                 data-open={u.open} data-recorded={u.recorded} data-locked={u.locked} data-planned-label={u.planned}
                 class="flex min-h-14 items-center gap-3 px-3 py-2.5 transition-colors hover:bg-green-50/50">
@@ -303,7 +303,10 @@ const ABOUT_LABEL: Record<Locale, string> = {
             card.classList.add('opacity-60');
             return;
           }
-          const testId = card.getAttribute('data-testid');
+          // data-testid holds the card's id plus its aliases (space-separated);
+          // the first one with a stored result wins.
+          const testIds = (card.getAttribute('data-testid') || '').split(' ').filter(Boolean);
+          const testId = testIds.find((id) => doneTests.has(id)) || testIds[0] || '';
           const status = card.querySelector('[data-status]');
           let state = 'open';
           if (req === 'testResult') state = (testId && doneTests.has(testId)) ? 'recorded' : 'open';
