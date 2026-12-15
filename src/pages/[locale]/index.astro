@@ -13,6 +13,7 @@ import { exploreLinks, seasonHeading, seasonLinks } from '../../config/explore';
 import { buildTestsByPath } from '../../data/test-hub-directory';
 import { testIconSrc } from '../../data/test-icons';
 import { thumbSrc } from '../../lib/images/thumb';
+import { ANIMAL_NAMES, ANIMAL_IMAGE, SIGN_NAMES, SIGN_IMAGE } from '../../lib/fortune/zodiac-names';
 
 export async function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
@@ -153,6 +154,18 @@ const discoverCopy = {
   season: txt(seasonHeading),
 }
 
+// 2026-12-15 (세운 개선안): 히어로에서 내 띠·별자리를 바로 고른다. 누르면 운세 카드로 내려가 펼치고,
+// 고른 값은 기기(localStorage)에만 기억해 다음 방문 때 그 카드를 맨 앞에 둔다(FortuneWall 스크립트).
+// 운세 도배를 홈 핵심으로 둔 2026-08-26 결정은 그대로다 — 같은 내용을 덜 길게 보여 줄 뿐이다.
+const zLang = (['ko', 'en', 'ja', 'zh', 'fr', 'es'].includes(locale) ? locale : 'en') as keyof typeof ANIMAL_NAMES
+const pickCopy = {
+  lead: txt({ ko: '내 띠나 별자리를 누르면 오늘 운세가 바로 나와요', en: 'Tap your zodiac to jump to today’s reading', ja: '自分の干支や星座を押すと今日の運勢がすぐ出ます', zh: '点你的生肖或星座，马上看今日运势', fr: 'Touchez votre signe pour voir l’horoscope du jour', es: 'Toca tu signo para ver el horóscopo de hoy' }),
+  animals: txt({ ko: '띠', en: 'Chinese zodiac', ja: '干支', zh: '生肖', fr: 'Signe chinois', es: 'Signo chino' }),
+  signs: txt({ ko: '별자리', en: 'Star sign', ja: '星座', zh: '星座', fr: 'Signe astro', es: 'Signo' }),
+}
+const pickAnimals = ANIMAL_NAMES[zLang].map((name, i) => ({ key: `animal-${i}`, name, image: ANIMAL_IMAGE[i] }))
+const pickSigns = SIGN_NAMES[zLang].map((name, i) => ({ key: `sign-${i}`, name, image: SIGN_IMAGE[i] }))
+
 const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodiac & star sign fortunes', ja: '十二支・星座の運勢', zh: '十二生肖·星座运势', fr: 'Horoscopes chinois et occidental', es: 'Horóscopo chino y occidental' })
 
 ---
@@ -176,6 +189,25 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
       <p class="text-primary font-medium text-sm md:text-base max-w-lg mx-auto leading-relaxed">
         {heroSubDisplay}
       </p>
+      <div class="mt-5" data-zodiac-picker>
+        <p class="text-xs font-bold text-muted-foreground">{pickCopy.lead}</p>
+        <div class="mt-2 flex justify-center gap-2" role="tablist" aria-label={pickCopy.lead}>
+          <button type="button" role="tab" data-pick-kind="animals" aria-selected="true" class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground aria-selected:border-primary aria-selected:text-primary">{pickCopy.animals}</button>
+          <button type="button" role="tab" data-pick-kind="signs" aria-selected="false" class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground aria-selected:border-primary aria-selected:text-primary">{pickCopy.signs}</button>
+        </div>
+        {[{ kind: 'animals', items: pickAnimals }, { kind: 'signs', items: pickSigns }].map((row) => (
+          <ul data-pick-row={row.kind} hidden={row.kind === 'signs'} class="mt-2 grid grid-cols-6 gap-1.5">
+            {row.items.map((z) => (
+              <li>
+                <button type="button" data-zodiac-pick={z.key} aria-pressed="false" class="flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-border bg-card px-0.5 py-1 text-xs font-bold leading-tight text-foreground transition-colors hover:border-primary aria-pressed:border-primary-strong aria-pressed:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  <img src={thumbSrc(z.image)} alt="" width="28" height="28" decoding="async" class="h-7 w-7 rounded-full object-cover" />
+                  <span class="max-w-full truncate">{z.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a
           href={localePath(locale, '/tests')}
@@ -201,29 +233,12 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
           </a>
         ))}
       </div>
-      <h2 class="mt-8 text-left text-xs font-bold uppercase tracking-widest text-green-600">{drawsTitle}</h2>
-      <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {draws.map((d) => (
-          <a
-            href={d.href}
-            data-draw-entry={d.entry}
-            class="flex items-start gap-3 rounded-2xl border border-border bg-surface-subtle p-4 text-left text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <d.icon size={24} strokeWidth={1.75} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-            <span class="min-w-0">
-              <span class="block font-bold leading-snug">{d.title}</span>
-              <span class="mt-1 block text-xs leading-relaxed text-muted-foreground">{d.description}</span>
-            </span>
-            <ArrowRight size={16} className="ml-auto mt-1 shrink-0 text-primary" aria-hidden="true" />
-          </a>
-        ))}
-      </div>
     </div>
   </section>
   <!-- 1.5 둘러보기: 많이 하는 검사 + 꿈·타로 + 시즌 (2026-11-22) -->
   <section aria-labelledby="home-popular" class="mx-auto max-w-4xl px-4 pt-10">
     <div class="flex items-baseline justify-between gap-3">
-      <h2 id="home-popular" class="text-lg font-black text-foreground">{discoverCopy.popular}</h2>
+      <h2 id="home-popular" class="text-lg font-black text-foreground">{discoverCopy.popular} <span class="text-sm font-bold text-muted-foreground">· {drawsTitle}</span></h2>
       <a href={localePath(locale, '/tests')} class="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary hover:underline">
         {discoverCopy.allTests}<ArrowRight size={14} aria-hidden="true" />
       </a>
@@ -240,7 +255,8 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
       />
       <p id="home-quick-search-empty" hidden class="mt-2 text-xs text-muted-foreground" aria-live="polite">{searchCopy.empty}</p>
     </div>
-    <ul id="home-popular-list" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+    {/* 2026-12-15: 인기 검사 6 + 재미로 뽑기 2를 같은 무게의 8칸으로(데스크톱 4열 2줄). 뽑기는 히어로에서 내려왔다. */}
+    <ul id="home-popular-list" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
       {popularTests.map((test) => (
         <li data-home-filter-item>
           <a href={test.href} class="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card p-3 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
@@ -248,6 +264,14 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
               ? <img src={thumbSrc(test.icon)} alt="" width="36" height="36" loading="lazy" decoding="async" class="h-9 w-9 shrink-0 rounded-xl object-cover" />
               : <span class="h-9 w-9 shrink-0 rounded-xl bg-surface-subtle" aria-hidden="true"></span>}
             <span class="min-w-0 leading-snug">{test.title}</span>
+          </a>
+        </li>
+      ))}
+      {draws.map((d) => (
+        <li data-home-filter-item>
+          <a href={d.href} data-draw-entry={d.entry} title={d.description} class="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface-subtle p-3 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary"><d.icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span class="min-w-0 leading-snug">{d.title}<span class="sr-only"> — {d.description}</span></span>
           </a>
         </li>
       ))}
@@ -294,6 +318,16 @@ const fortuneHeading = txt({ ko: '12지신·별자리 운세', en: 'Chinese zodi
   </section>
 
   <script>
+    // 히어로 띠/별자리 줄 전환(고른 카드 열기는 FortuneWall 스크립트가 한다).
+    const kindTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pick-kind]'));
+    const pickRows = Array.from(document.querySelectorAll<HTMLElement>('[data-pick-row]'));
+    const showKind = (kind: string) => {
+      kindTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pickKind === kind)));
+      pickRows.forEach((r) => { r.hidden = r.dataset.pickRow !== kind; });
+    };
+    kindTabs.forEach((b) => b.addEventListener('click', () => showKind(b.dataset.pickKind ?? 'animals')));
+    try { if ((localStorage.getItem('oiyo:home-zodiac:v1') || '').startsWith('sign-')) showKind('signs'); } catch { /* 사생활 모드 */ }
+
     const qInput = document.querySelector<HTMLInputElement>('#home-quick-search');
     const qEmpty = document.querySelector<HTMLElement>('#home-quick-search-empty');
     const qItems = Array.from(document.querySelectorAll<HTMLElement>('[data-home-filter-item]'));
