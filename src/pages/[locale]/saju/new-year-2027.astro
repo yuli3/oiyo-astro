@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { LOCALES, localePath, type Locale } from '../../../i18n';
 import NewYearReportPreview from '../../../components/tools/NewYearReportPreview';
+import NewYearStickerLink from '../../../components/tools/NewYearStickerLink.astro';
 import { getNewYearReportCopy } from '../../../lib/fortune/new-year-report-copy';
 
 export function getStaticPaths() {
@@ -46,6 +47,7 @@ const faqJsonLd = {
 
     <div class="mt-8">
       <NewYearReportPreview client:load locale={locale} />
+      <NewYearStickerLink locale={locale} />
     </div>
 
     <div class="mt-10 space-y-4">
