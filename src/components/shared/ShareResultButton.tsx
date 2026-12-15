@@ -54,8 +54,8 @@ export default function ShareResultButton({ locale, heading, resultTitle, emoji,
 
   // 2026-12-15: name the just-recorded result ("done" → this title) on 나의 지도.
   useEffect(() => {
-    if (resultTitle) offerResultLabel(resultTitle);
-  }, [resultTitle]);
+    if (resultTitle) offerResultLabel(resultTitle, { heading, sourcePath: window.location.pathname });
+  }, [resultTitle, heading]);
 
   const onShare = async () => {
     if (state === 'working') return;

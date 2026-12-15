@@ -277,6 +277,37 @@ const TASTE_SHARE_UI: Record<Lang, { send: (n: number) => string; none: string; 
   es: { send: (n) => `Enviar también mis ${n} resultado${n === 1 ? "" : "s"} de gustos (música, amistad, valores)`, none: "Aún no hay resultados de gustos para enviar", received: "Resultados de gustos incluidos" },
 };
 
+// 2026-12-15 (고찰 R2): 빈 화면에 예시가 없어 무엇을 얻는지 입력 전에 안 보였고,
+// 한 사람이 친구 생일을 전부 넣는 흐름이라 단톡방으로 퍼지지 않았다.
+// 예시 모임(가상의 5명, 저장하지 않음) + 초대 링크(개인정보 없이 ?invite=1)를 둔다.
+// 친구는 자기 정보만 넣어 기존 암호화·7일 만료 링크로 돌려보낸다 — 서버에 모이는 방은 만들지 않는다.
+const INVITE_UI: Record<Lang, { example: string; exampleNote: string; exampleClear: string; invite: string; inviteText: string; inviteCopied: string; joinTitle: string; joinSteps: string[]; joinSend: string; joinSent: string; steps: string[] }> = {
+  ko: { example: "예시 모임 5명으로 먼저 보기", exampleNote: "가상의 독서모임 5명으로 그린 예시예요. 저장되지 않아요.", exampleClear: "지우고 우리 모임 그리기", invite: "단톡방에 초대 링크 보내기", inviteText: "우리 모임 원 그려 보자! 링크 열고 내 생일만 넣어서 '내 정보 링크 보내기' 눌러 줘.", inviteCopied: "초대 링크를 복사했어요", joinTitle: "친구가 우리의 지도에 초대했어요", joinSteps: ["아래에 내 별칭·생일·태어난 도시를 넣어요 (시각은 선택)", "'내 정보 링크 보내기'를 눌러 초대한 친구에게 보내요", "링크는 암호화되고 7일 뒤 사라져요"], joinSend: "내 정보 링크 보내기", joinSent: "내 정보 링크를 복사했어요. 초대한 친구에게 붙여 넣어 주세요", steps: ["1. 내 생일 넣기", "2. 초대 링크 보내기", "3. 친구 링크가 오면 원 완성"] },
+  en: { example: "See an example group of 5 first", exampleNote: "An example drawn from 5 imaginary book-club members. Nothing is saved.", exampleClear: "Clear and draw our group", invite: "Send an invite link to your group chat", inviteText: "Let's draw our group circle! Open the link, enter just your birthday, and tap 'Send my info link'.", inviteCopied: "Invite link copied", joinTitle: "A friend invited you to Our Map", joinSteps: ["Enter your nickname, birthday and birth city below (time optional)", "Tap 'Send my info link' and send it to the friend who invited you", "The link is encrypted and disappears after 7 days"], joinSend: "Send my info link", joinSent: "Your info link is copied. Paste it to the friend who invited you", steps: ["1. Add your birthday", "2. Send the invite link", "3. Friends' links complete the circle"] },
+  ja: { example: "まず5人の例を見る", exampleNote: "架空の読書会5人で描いた例です。保存されません。", exampleClear: "消して私たちの円を描く", invite: "グループチャットに招待リンクを送る", inviteText: "みんなの円を描こう！リンクを開いて誕生日だけ入れて「自分の情報リンクを送る」を押してね。", inviteCopied: "招待リンクをコピーしました", joinTitle: "友だちが「私たちの地図」に招待しました", joinSteps: ["下にニックネーム・誕生日・出生都市を入力（時刻は任意）", "「自分の情報リンクを送る」を押して招待した友だちに送る", "リンクは暗号化され7日後に消えます"], joinSend: "自分の情報リンクを送る", joinSent: "情報リンクをコピーしました。招待した友だちに貼り付けてください", steps: ["1. 自分の誕生日を入れる", "2. 招待リンクを送る", "3. 友だちのリンクが届けば完成"] },
+  zh: { example: "先看一个5人示例", exampleNote: "用5位虚构的读书会成员画的示例，不会保存。", exampleClear: "清除并画我们的圈", invite: "把邀请链接发到群聊", inviteText: "一起画我们的圈吧！打开链接，只填自己的生日，再点「发送我的信息链接」。", inviteCopied: "已复制邀请链接", joinTitle: "朋友邀请你加入「我们的地图」", joinSteps: ["在下面填昵称、生日和出生城市（时间可选）", "点「发送我的信息链接」发给邀请你的朋友", "链接经过加密，7天后失效"], joinSend: "发送我的信息链接", joinSent: "已复制信息链接，请粘贴给邀请你的朋友", steps: ["1. 填自己的生日", "2. 发送邀请链接", "3. 朋友的链接回来就画好圈"] },
+  fr: { example: "Voir d’abord un exemple à 5", exampleNote: "Exemple tracé avec 5 membres imaginaires d’un club de lecture. Rien n’est enregistré.", exampleClear: "Effacer et dessiner notre groupe", invite: "Envoyer un lien d’invitation au groupe", inviteText: "Dessinons le cercle du groupe ! Ouvre le lien, entre seulement ta date de naissance et touche « Envoyer mon lien ».", inviteCopied: "Lien d’invitation copié", joinTitle: "Un ami vous invite dans Notre carte", joinSteps: ["Entrez votre surnom, votre date et votre ville de naissance (heure facultative)", "Touchez « Envoyer mon lien » et envoyez-le à l’ami qui vous a invité", "Le lien est chiffré et disparaît après 7 jours"], joinSend: "Envoyer mon lien", joinSent: "Votre lien est copié. Collez-le à l’ami qui vous a invité", steps: ["1. Ajoutez votre date", "2. Envoyez le lien d’invitation", "3. Les liens des amis complètent le cercle"] },
+  es: { example: "Ver primero un ejemplo de 5", exampleNote: "Ejemplo con 5 miembros imaginarios de un club de lectura. No se guarda nada.", exampleClear: "Borrar y dibujar nuestro grupo", invite: "Enviar enlace de invitación al grupo", inviteText: "¡Dibujemos el círculo del grupo! Abre el enlace, pon solo tu cumpleaños y toca «Enviar mi enlace».", inviteCopied: "Enlace de invitación copiado", joinTitle: "Un amigo te invitó a Nuestro mapa", joinSteps: ["Pon abajo tu apodo, cumpleaños y ciudad de nacimiento (hora opcional)", "Toca «Enviar mi enlace» y envíalo a quien te invitó", "El enlace va cifrado y desaparece a los 7 días"], joinSend: "Enviar mi enlace", joinSent: "Tu enlace está copiado. Pégalo a quien te invitó", steps: ["1. Pon tu cumpleaños", "2. Envía el enlace de invitación", "3. Los enlaces de tus amigos completan el círculo"] },
+};
+
+// Imaginary members — fixed so the example always draws the same circle.
+const EXAMPLE_MEMBERS: Record<Lang, string[]> = {
+  ko: ["민지", "도윤", "서연", "하준", "지아"],
+  en: ["Mina", "Leo", "Sara", "Noah", "Ivy"],
+  ja: ["ミナ", "レオ", "サラ", "ハル", "アイ"],
+  zh: ["小敏", "小乐", "小雅", "小诺", "小艾"],
+  fr: ["Mina", "Léo", "Sara", "Noé", "Ivy"],
+  es: ["Mina", "Leo", "Sara", "Noé", "Ivy"],
+};
+const EXAMPLE_DATES = ["1994-03-12", "1991-08-27", "1996-11-03", "1993-01-19", "1997-06-08"];
+
+function examplePeople(lang: Lang): SymbolicGroupParticipant[] {
+  return EXAMPLE_DATES.map((date, index) => ({
+    ...person(EXAMPLE_MEMBERS[lang][index], comparisonFromCivil({ date }, { astro: true })),
+    id: `example-${index + 1}`,
+  }));
+}
+
 const FRIEND_SHARE_UI: Record<Lang, { accept: string; copied: string; failed: string; inviteBody: string; inviteTitle: string; share: string }> = {
   ko: { share: "이 친구 정보 암호화 링크", copied: "친구 링크를 복사했어요", failed: "암호화 링크를 만들지 못했어요", inviteTitle: "친구가 출생정보를 공유했어요", inviteBody: "별칭·생년월일·시각·출생도시가 암호화되어 전달됐어요. 확인하면 이 브라우저의 원에 추가됩니다.", accept: "확인하고 원에 추가" },
   en: { share: "Copy encrypted friend link", copied: "Friend link copied", failed: "Could not create the encrypted link", inviteTitle: "A friend shared birth details", inviteBody: "A nickname, birth date, time, and city arrived encrypted. Accepting adds them to this browser's circle.", accept: "Review and add to circle" },
@@ -344,6 +375,43 @@ export default function CircleGathering({ locale }: { locale: string }) {
   useEffect(() => setMyTastes(collectMyTastes(listStoredTestResults())), []);
   const [pendingFriend, setPendingFriend] = useState<FriendBirthShare | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const invite = INVITE_UI[lang];
+  // 예시 모임은 보여 주기만 하고 저장하지 않는다(아래 저장 effect).
+  const [example, setExample] = useState(false);
+  // ?invite=1 로 들어온 친구 — 자기 정보만 넣어 돌려보내는 화면을 먼저 보여 준다.
+  const [joining, setJoining] = useState(false);
+  const [inviteState, setInviteState] = useState<"copied" | "idle">("idle");
+  useEffect(() => {
+    if (new URL(window.location.href).searchParams.get("invite") === "1") setJoining(true);
+  }, []);
+  const showExample = () => {
+    setPeople(examplePeople(lang));
+    setExample(true);
+    gaEvent("circle_example_open", { locale: lang });
+  };
+  const clearExample = () => {
+    setPeople([]);
+    setExample(false);
+  };
+  const sendInvite = async () => {
+    const url = `${window.location.origin}/${lang}/circle/?invite=1`;
+    gaEvent("circle_invite_send", { locale: lang });
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: copy.title, text: invite.inviteText, url });
+        return;
+      } catch (shareError) {
+        if (shareError instanceof DOMException && shareError.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${invite.inviteText} ${url}`);
+      setInviteState("copied");
+      window.setTimeout(() => setInviteState("idle"), 2500);
+    } catch {
+      setError(copy.error);
+    }
+  };
   // 공유 링크가 실어 온 날 — "오늘의 우리"가 여는 날이 아니라 공유한 날을 먼저 보여 준다.
   const [sharedDay, setSharedDay] = useState<string | null>(null);
 
@@ -400,14 +468,14 @@ export default function CircleGathering({ locale }: { locale: string }) {
   }, [copy.me]);
 
   useEffect(() => {
-    if (!hydrated || pendingFriend) return;
+    if (!hydrated || pendingFriend || example) return;
     try {
       saveCircleDraft(window.localStorage, { centerId, participants: people });
     } catch {
       // Private browsing and storage quotas may reject writes. The circle still
       // works for this session, so persistence remains a progressive feature.
     }
-  }, [centerId, hydrated, pendingFriend, people]);
+  }, [centerId, example, hydrated, pendingFriend, people]);
 
   const activeCenterId = resolveGroupCenterId(people, centerId);
   const snapshot = useMemo(
@@ -435,9 +503,12 @@ export default function CircleGathering({ locale }: { locale: string }) {
       const two = (n: number) => String(n).padStart(2, "0");
       const myDate = myBirth ? `${myBirth.year}-${two(myBirth.month)}-${two(myBirth.day)}` : "";
       const next = myDate && date === myDate ? { ...base, self: true } : base;
+      const wasExample = example;
+      setExample(false);
       setPeople((current) => {
-        if (current.length >= 10) return current;
-        const list = [...current, next];
+        const base = wasExample ? [] : current;
+        if (base.length >= 10) return base;
+        const list = [...base, next];
         if (!centerId) setCenterId(next.id);
         return list;
       });
@@ -461,6 +532,15 @@ export default function CircleGathering({ locale }: { locale: string }) {
     }
     try {
       const { url } = await createEncryptedResultPermalink(FRIEND_BIRTH_SHARE_TOOL_ID, friend, { pageUrl: window.location.href });
+      if (joining) gaEvent("circle_invite_reply", { locale: lang });
+      if (joining && navigator.share) {
+        try {
+          await navigator.share({ title: copy.title, url });
+          return;
+        } catch (shareError) {
+          if (shareError instanceof DOMException && shareError.name === "AbortError") return;
+        }
+      }
       await navigator.clipboard.writeText(url);
       setFriendShareState("copied");
       window.setTimeout(() => setFriendShareState("idle"), 2500);
@@ -558,6 +638,24 @@ export default function CircleGathering({ locale }: { locale: string }) {
       />
     )}
 
+    {joining && !pendingFriend && <section className="mt-5 rounded-3xl border border-primary bg-card p-4">
+      <h2 className="text-base font-black text-foreground">🫂 {invite.joinTitle}</h2>
+      <ol className="mt-2 space-y-1 text-sm leading-6 text-foreground">
+        {invite.joinSteps.map((step, index) => <li key={step}><span className="font-black text-primary">{index + 1}.</span> {step}</li>)}
+      </ol>
+    </section>}
+
+    {/* 빈 화면: 무엇을 얻는지 먼저 보여 주는 예시와 세 걸음 */}
+    {people.length === 0 && !joining && !pendingFriend && <section className="mt-5 rounded-3xl border border-border bg-card p-4 text-center">
+      <p className="text-xs font-bold text-muted-foreground">{invite.steps.join(" · ")}</p>
+      <button type="button" onClick={showExample} className="mt-3 min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{invite.example}</button>
+    </section>}
+
+    {example && <div role="status" className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface-subtle px-4 py-3 text-sm">
+      <span className="font-bold text-foreground">{invite.exampleNote}</span>
+      <button type="button" onClick={clearExample} className="min-h-11 shrink-0 font-black text-primary underline underline-offset-2">{invite.exampleClear}</button>
+    </div>}
+
     <ul className="mt-5 flex flex-wrap gap-2">{people.map((item) => (
       <li key={item.id} className="flex min-h-11 max-w-full items-center rounded-full border border-border bg-card pl-4">
         {/* 중심 인물 개념은 2026-09-21 에 걷어냈다. 스냅숏 형식의 centerId 자리만 남는다. */}
@@ -568,9 +666,9 @@ export default function CircleGathering({ locale }: { locale: string }) {
 
     {/* 2026-12-14: 사람 목록과 넣는 칸을 결과 위로 올렸다. 예전엔 결과(4명이면 만 픽셀)
         아래에 있어 누가 들어 있는지, 어디서 더 넣는지 찾기 어려웠다. 2명이 차면 접어 둔다. */}
-    {people.length < 10 && <details open={people.length < 2 || undefined} className="group mt-4 rounded-3xl border border-border bg-card">
-      <summary className={`min-h-12 cursor-pointer list-none items-center justify-center gap-2 px-4 text-sm font-black text-primary [&::-webkit-details-marker]:hidden ${people.length < 2 ? "hidden" : "flex"}`}><Plus className="h-4 w-4" />{copy.addMore}</summary>
-      <div className={`space-y-3 px-4 pb-4 ${people.length < 2 ? "pt-4" : ""}`}>
+    {people.length < 10 && <details open={people.length < 2 || joining || undefined} className="group mt-4 rounded-3xl border border-border bg-card">
+      <summary className={`min-h-12 cursor-pointer list-none items-center justify-center gap-2 px-4 text-sm font-black text-primary [&::-webkit-details-marker]:hidden ${people.length < 2 || joining ? "hidden" : "flex"}`}><Plus className="h-4 w-4" />{copy.addMore}</summary>
+      <div className={`space-y-3 px-4 pb-4 ${people.length < 2 || joining ? "pt-4" : ""}`}>
       {myBirth && !date && !people.some((row) => row.label === copy.me) && <button type="button" onClick={fillMine} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.useMine}</button>}
       <label className="block text-sm font-bold text-foreground">{copy.alias}<input placeholder={copy.alias} value={alias} maxLength={24} onChange={(event) => setAlias(event.target.value)} className={`mt-1 ${field}`} /></label>
       <label className="block text-sm font-bold text-foreground">{copy.date}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} className={`mt-1 ${field}`} /></label>
@@ -583,14 +681,23 @@ export default function CircleGathering({ locale }: { locale: string }) {
         onChange={(id, city) => { setCityId(id); setSelectedCity(city); }}
         copy={{ label: copy.city }}
       />
-      <button type="button" onClick={addByDate} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Plus className="h-4 w-4" />{copy.add}</button>
+      {/* 초대받은 친구에게는 「원에 추가」보다 「내 정보 보내기」가 본론이다 */}
+      {joining ? (
+        <button type="button" onClick={() => void shareFriendBirth()} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Share2 className="h-4 w-4" />{friendShareState === "copied" ? invite.joinSent : invite.joinSend}</button>
+      ) : (
+        <button type="button" onClick={addByDate} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Plus className="h-4 w-4" />{copy.add}</button>
+      )}
       <label className={`flex items-start gap-2 text-xs leading-5 ${myTastes.length ? "text-foreground" : "text-muted-foreground"}`}>
         <input type="checkbox" className="mt-0.5 h-4 w-4 accent-green-700" checked={sendTastes && myTastes.length > 0} disabled={!myTastes.length} onChange={(event) => setSendTastes(event.target.checked)} />
         <span>{myTastes.length ? TASTE_SHARE_UI[lang].send(myTastes.length) : TASTE_SHARE_UI[lang].none}</span>
       </label>
-      <button type="button" onClick={() => void shareFriendBirth()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">
-        {friendShareState === "copied" ? FRIEND_SHARE_UI[lang].copied : FRIEND_SHARE_UI[lang].share}
-      </button>
+      {joining ? (
+        <button type="button" onClick={addByDate} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.add}</button>
+      ) : (
+        <button type="button" onClick={() => void shareFriendBirth()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">
+          {friendShareState === "copied" ? FRIEND_SHARE_UI[lang].copied : FRIEND_SHARE_UI[lang].share}
+        </button>
+      )}
       {friendShareState === "failed" && <p role="alert" className="text-xs text-red-700">{FRIEND_SHARE_UI[lang].failed}</p>}
       <input aria-label={copy.link} placeholder={copy.link} value={link} onChange={(event) => setLink(event.target.value)} className={field} />
       <button type="button" onClick={() => void addByLink()} className="min-h-11 w-full rounded-2xl border border-primary text-sm font-black text-primary">{copy.link}</button>
@@ -599,7 +706,11 @@ export default function CircleGathering({ locale }: { locale: string }) {
     </details>}
 
 
-    {!snapshot && <p className="mt-4 rounded-2xl bg-surface-subtle px-4 py-3 text-center text-sm font-bold text-foreground">{copy.need}</p>}
+    {!snapshot && !joining && <p className="mt-4 rounded-2xl bg-surface-subtle px-4 py-3 text-center text-sm font-bold text-foreground">{copy.need}</p>}
+
+    {!joining && !example && <button type="button" onClick={() => void sendInvite()} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-primary bg-card text-sm font-black text-primary">
+      <Share2 className="h-4 w-4" />{inviteState === "copied" ? invite.inviteCopied : invite.invite}
+    </button>}
 
     {pendingFriend && <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950" role="alert">
       <p className="font-black">{FRIEND_SHARE_UI[lang].inviteTitle}</p>

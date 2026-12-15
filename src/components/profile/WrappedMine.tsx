@@ -4,6 +4,8 @@ import { gaEvent } from '@/lib/analytics/ga-event';
 import { shareResultImage } from '@/lib/share-result-image';
 import { listStoredTestResults } from '@/lib/user/test-results';
 import { MINE_MIN, pickMine, resultsBucket, type WrappedMineItem } from '@/lib/wrapped-2026';
+import { laneOf, storedTestIdsOf } from '@/lib/ontology/registry/ontology-systems';
+import { countFilledTestSlots } from '@/components/shared/MapSavedStrip';
 
 // 2026 오이요 결산의 "내 기록 띠". 이 기기에 2026년 검사 결과가 3개 이상일 때만 보인다.
 // 서버로 보내는 것은 결과 개수 구간(0 / 1to2 / 3plus)뿐이고, 결과 내용은 기기 밖으로 나가지 않는다.
@@ -16,16 +18,51 @@ const SHARE_ID = 'wrapped-2026';
 export default function WrappedMine() {
   const [mine, setMine] = useState<WrappedMineItem[] | null>(null);
   const [state, setState] = useState<'idle' | 'working' | 'done' | 'error'>('idle');
+  const [slots, setSlots] = useState<{ filled: number; total: number; next: { href: string; name: string }[] }>({ filled: 0, total: 0, next: [] });
 
   useEffect(() => {
-    const items = pickMine(listStoredTestResults());
+    const stored = listStoredTestResults();
+    const items = pickMine(stored);
     setMine(items);
+    // 2026-12-15 (고찰 R5): 나의 지도 검사 칸으로 읽는다 — 몇 칸 채웠는지, 비어 있는 칸 셋.
+    const ids = new Set(stored.filter((r) => r.resultLabel).map((r) => r.testId));
+    const { filled, total } = countFilledTestSlots(ids);
+    const next = laneOf('test')
+      .filter((sys) => sys.href && !storedTestIdsOf(sys).some((id) => ids.has(id)))
+      .slice(0, 3)
+      .map((sys) => ({ href: sys.href!('ko'), name: sys.name.ko }));
+    setSlots({ filled, total, next });
     const bucket = resultsBucket(items.length);
     gaEvent('wrapped_view', { test_id: SHARE_ID, results_bucket: bucket });
     gaEvent(`wrapped_view_${bucket}`, { test_id: SHARE_ID });
   }, []);
 
-  if (!mine || mine.length < MINE_MIN) return null;
+  if (!mine) return null;
+  if (mine.length < MINE_MIN) {
+    // 결과가 모자라면 숨기지 않고, 카드를 만드는 길을 보여 준다.
+    const need = MINE_MIN - mine.length;
+    return (
+      <section aria-labelledby="wrapped-mine" className="mt-10 rounded-2xl border border-border bg-card p-5">
+        <p className="text-xs font-black tracking-widest text-primary">나의 2026 지도 카드</p>
+        <h2 id="wrapped-mine" className="mt-2 text-xl font-black text-foreground">검사 {need}개만 더 하면 올해 내 카드가 생겨요</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          끝낸 검사 결과가 나의 지도에 쌓여요. 지금 검사 칸 {slots.total}개 중 {slots.filled}개를 채웠어요.
+        </p>
+        {slots.next.length > 0 && (
+          <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+            {slots.next.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => gaEvent('wrapped_next_test_click', { test_id: SHARE_ID })} className="flex min-h-11 items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm font-bold text-foreground hover:border-primary">
+                  {item.name}<span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <a href="/ko/ontology/" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-primary underline underline-offset-4">나의 지도 보기 →</a>
+      </section>
+    );
+  }
 
   const shown = mine.slice(0, 6);
   const onShare = async () => {
@@ -35,7 +72,7 @@ export default function WrappedMine() {
     try {
       const outcome = await shareResultImage({
         heading: '나의 2026 오이요',
-        resultTitle: `올해 검사 ${mine.length}가지`,
+        resultTitle: `올해 검사 ${mine.length}가지 · 지도 ${slots.filled}/${slots.total}칸`,
         emoji: '🗓️',
         description: shown.map((i) => (i.title ? `${i.title}: ${i.resultLabel}` : i.resultLabel)).join(' · '),
         url: 'oiyo.net/ko/2026-wrapped',
@@ -56,6 +93,7 @@ export default function WrappedMine() {
       <h2 id="wrapped-mine" className="mt-2 text-xl font-black text-foreground">이 기기에 남은 나의 2026</h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         이 브라우저에서 올해 끝낸 검사 {mine.length}가지예요. 검사마다 가장 최근 결과 하나만 보여 줘요.
+        {' '}나의 지도 검사 칸은 {slots.total}개 중 {slots.filled}개를 채웠어요. <a href="/ko/ontology/" className="font-bold text-primary underline underline-offset-4">지도 보기</a>
       </p>
       <ul className="mt-4 space-y-2">
         {shown.map((item) => (

@@ -111,6 +111,13 @@ describe('test result history storage', () => {
       expect(listStoredTestResults()[0].resultLabel).toBe('done');
     });
 
+    it('replaces a component-name title with the result heading and keeps the page', () => {
+      const entry = done();
+      markResultAwaitingLabel(entry.id);
+      offerResultLabel('위험 회피 36%', { heading: 'TCI 기질·성격 검사', sourcePath: '/ko/tci-personality-test/' });
+      expect(listStoredTestResults()[0]).toMatchObject({ title: 'TCI 기질·성격 검사', sourcePath: '/ko/tci-personality-test/' });
+    });
+
     it('labels only once per recorded entry', () => {
       const entry = done();
       markResultAwaitingLabel(entry.id);

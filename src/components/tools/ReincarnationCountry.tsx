@@ -59,6 +59,10 @@ const COPY = {
   source: { ko: "출처", en: "Source", ja: "出典", zh: "来源", fr: "Source", es: "Fuente" },
   empty: { ko: "가중치를 고르고 환생하거나, 나라를 찾아 확률을 보세요.", en: "Pick a weight and reincarnate, or look up a country.", ja: "重みを選んで転生するか、国を検索して確率を見てください。", zh: "选择权重后投胎，或搜索国家看概率。", fr: "Choisissez un poids, ou cherchez un pays.", es: "Elige un peso o busca un país." },
   spin: { ko: "지구 돌리기", en: "Spin globe", ja: "地球を回す", zh: "转动地球", fr: "Tourner le globe", es: "Girar el globo" },
+  // 2026-12-15 (고찰 R3): 조회의 63.5%가 모이는 곳인데 두 지도로 가는 길이 없었다.
+  circleBridge: { ko: "우리 모임은 다음 생에 어디서 만날까?", en: "Where will your group meet in the next life?", ja: "私たちの仲間は来世どこで会う？", zh: "我们这群人下辈子在哪儿相见？", fr: "Où votre groupe se retrouvera-t-il dans une autre vie ?", es: "¿Dónde se encontrará tu grupo en la próxima vida?" },
+  circleBridgeSub: { ko: "친구들 생일로 우리 모임 원 그리기 · 한 줄 모임 이름", en: "Draw your group's circle from birthdays · one-line group name", ja: "友だちの誕生日で仲間の円を描く・ひとことの名前", zh: "用朋友们的生日画出我们的圈 · 一句话群名", fr: "Dessinez le cercle du groupe à partir des anniversaires · un nom en une ligne", es: "Dibuja el círculo del grupo con los cumpleaños · un nombre en una línea" },
+  mapBridge: { ko: "이번 생의 나는? 나의 지도 보기", en: "And in this life? Open My Map", ja: "今世の私は？私の地図を見る", zh: "这辈子的我呢？查看我的地图", fr: "Et dans cette vie ? Voir Ma carte", es: "¿Y en esta vida? Ver Mi mapa" },
   compare: { ko: "취향으로 나라 찾기", en: "Find a country by taste", ja: "好みで国を探す", zh: "按喜好找国家", fr: "Trouver un pays par goût", es: "Buscar un país por gusto" },
   lookup: { ko: "나라 찾기", en: "Look up a country", ja: "国を探す", zh: "查找国家", fr: "Chercher un pays", es: "Buscar un país" },
   home: { ko: "지금 사는 곳", en: "Where you live now", ja: "いま住んでいる国", zh: "你现在住的地方", fr: "Où vous vivez", es: "Donde vives ahora" },
@@ -609,6 +613,23 @@ export default function ReincarnationCountry({ locale }: Props) {
             </button>
           </div>
           <p role="status" aria-live="polite" className="mt-2 text-sm text-muted-foreground">{shareFailed ? COPY.shareFailed[locale] : shared ? (shared === "share" ? COPY.shareDone[locale] : COPY.copied[locale]) : ""}</p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <a
+              href={`/${locale}/circle/`}
+              onClick={() => gaEvent("reincarnation_bridge_click", { target: "circle", locale })}
+              className="flex min-h-11 flex-col justify-center rounded-xl border border-border bg-card px-4 py-3 hover:border-primary"
+            >
+              <span className="text-sm font-bold text-foreground">🫂 {COPY.circleBridge[locale]}</span>
+              <span className="text-xs text-muted-foreground">{COPY.circleBridgeSub[locale]}</span>
+            </a>
+            <a
+              href={`/${locale}/ontology/`}
+              onClick={() => gaEvent("reincarnation_bridge_click", { target: "ontology", locale })}
+              className="flex min-h-11 items-center rounded-xl border border-border bg-card px-4 py-3 text-sm font-bold text-foreground hover:border-primary"
+            >
+              🧭 {COPY.mapBridge[locale]} →
+            </a>
+          </div>
           {results.length > 0 && !reducedMotion && (
             <div className="mt-4">
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600">{COPY.jar[locale]}</p>

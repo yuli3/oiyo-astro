@@ -108,6 +108,7 @@ export function clearStoredTestResults() {
 // first; whichever comes second completes the pair.
 let pendingEntryId: string | null = null;
 let offeredTitle: string | null = null;
+let offeredContext: { heading?: string; sourcePath?: string } = {};
 
 function pairPendingLabel() {
   if (!pendingEntryId || !offeredTitle) return;
@@ -121,7 +122,11 @@ function pairPendingLabel() {
     const next = results.map((entry) => {
       if (entry.id !== entryId || entry.resultLabel !== 'done') return entry;
       changed = true;
-      return { ...entry, resultLabel: label };
+      // Many callers store the component name as title (TciPersonalityTest);
+      // the result screen knows the human title and the page it lives on.
+      const heading = offeredContext.heading?.trim().slice(0, 80);
+      const title = heading && /^[A-Z][A-Za-z0-9]+$/.test(entry.title) ? heading : entry.title;
+      return { ...entry, resultLabel: label, title, sourcePath: entry.sourcePath ?? offeredContext.sourcePath };
     });
     if (!changed) return;
     window.localStorage.setItem(OIYO_TEST_RESULTS_STORAGE_KEY, JSON.stringify(next));
@@ -140,9 +145,10 @@ export function markResultAwaitingLabel(entryId: string) {
 }
 
 /** Called by the result screen with the result's display name. */
-export function offerResultLabel(title: string) {
+export function offerResultLabel(title: string, context: { heading?: string; sourcePath?: string } = {}) {
   if (typeof window === 'undefined') return;
   offeredTitle = title;
+  offeredContext = context;
   pairPendingLabel();
 }
 
@@ -150,5 +156,6 @@ export function offerResultLabel(title: string) {
 export function resetResultLabelPairing() {
   pendingEntryId = null;
   offeredTitle = null;
+  offeredContext = {};
   lastRecordedThisPage = null;
 }
