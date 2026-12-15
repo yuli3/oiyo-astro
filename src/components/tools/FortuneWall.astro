@@ -34,83 +34,160 @@ const UI = {
   es: { swipe: 'Desliza para ver', byYear: 'Por año de nacimiento', rank: 'º', top: 'Top', deltaUp: 'sube', deltaDown: 'baja', lucky: 'Número', more: 'Verlo en detalle con tu fecha de nacimiento', scale: `Ningún consejo se repite en ${noRepeat} días: cada línea recorre todo el conjunto antes de volver.` },
 }[lang];
 
+
+// 2026-12-15 (세운 개선안 「검색으로 온 사람에게 내 띠부터」): 홈 길이의 47%를 차지하던 24장 펼침을
+// 기간 탭 + 띠/별자리 전환 + 작은 카드(이름·순위·점수·막대)로 접는다. 누르면 지금 내용이 그대로 펼쳐진다.
+// 모든 글은 HTML에 남는다(JS가 없으면 탭 없이 전부 보인다) — 2026-08-26 결정(운세 도배 = 홈 핵심)과 검색 노출 유지.
+const TABS = {
+  ko: { periods: '기간', groups: '띠·별자리', tap: '카드를 누르면 오늘의 한 줄·조언·주의가 펼쳐져요.' },
+  en: { periods: 'Period', groups: 'Zodiac type', tap: 'Tap a card to open its reading, advice and caution.' },
+  ja: { periods: '期間', groups: '十二支・星座', tap: 'カードを押すと、ひとこと・助言・注意が開きます。' },
+  zh: { periods: '时间', groups: '生肖·星座', tap: '点击卡片即可展开今日一句、建议与注意。' },
+  fr: { periods: 'Période', groups: 'Type de signe', tap: 'Touchez une carte pour lire le message, le conseil et la mise en garde.' },
+  es: { periods: 'Periodo', groups: 'Tipo de signo', tap: 'Toca una tarjeta para ver el mensaje, el consejo y la advertencia.' },
+}[lang];
 const detailHref = `/${locale}/fortune/today/`;
+const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 ---
 
-<div class="max-w-4xl mx-auto px-4">
-  {sections.map((s, i) => (
-    <details class="mb-4 rounded-2xl border border-border bg-card" open={i === 0}>
-      <summary class="cursor-pointer select-none px-5 py-4 text-lg font-black text-foreground">
-        {s.periodLabel} {t.fortuneSuffix} <span class="ml-2 text-xs font-semibold text-green-600">{t.animals} · {t.signs}</span>
-      </summary>
-      <div class="px-5 pb-5">
-        {[{ label: t.animals, cards: s.animals }, { label: t.signs, cards: s.signs }].map((group) => (
-          <>
-            <p class="mb-2 mt-4 flex items-baseline justify-between gap-2 text-xs font-bold uppercase tracking-widest text-green-600 first:mt-0">{group.label}<span class="font-semibold normal-case tracking-normal text-muted-foreground sm:hidden" aria-hidden="true">{UI.swipe} →</span></p>
-            {/* 2026-11-22: 모바일에서 카드 24장이 세로로 쌓여 홈이 7,000px 였다. 좁은
-                화면에서만 가로로 넘기는 줄로 바꾼다(순서·내용은 같다). sm 이상은 기존 격자. */}
-            <ul tabindex="0" aria-label={group.label} class="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3">
-              {group.cards.map((c) => (
-                <li
-                  class="w-4/5 shrink-0 snap-start rounded-xl border p-3 sm:w-auto"
-                  style={`border-color:${GRADE_COLORS[c.grade]}33; background:${GRADE_COLORS[c.grade]}0d`}
-                >
-                  <div class="flex items-baseline gap-2">
-                    <span class="flex min-w-0 flex-1 items-center gap-1.5 truncate text-sm font-black text-foreground"><img src={thumbSrc(c.image)} alt="" width="20" height="20" loading="lazy" decoding="async" class="h-5 w-5 shrink-0 rounded-full object-cover" />{c.name}</span>
-                    <span
-                      class="shrink-0 rounded-full px-2 py-0.5 text-xs font-black tabular-nums"
-                      style={`background:${GRADE_COLORS[c.grade]}12;color:${GRADE_COLORS[c.grade]}`}
-                    >{c.rank}{UI.rank}</span>
-                    <span class="shrink-0 text-sm font-black tabular-nums" style={`color:${GRADE_COLORS[c.grade]}`}>{c.score}</span>
-                  </div>
+<div class="max-w-4xl mx-auto px-4" data-fortune-wall>
+  <div data-wall-tabs hidden class="mb-3 space-y-2">
+    <div role="tablist" aria-label={TABS.periods} class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      {sections.map((s, i) => (
+        <button type="button" role="tab" data-period-tab={s.period} aria-selected={i === 0 ? 'true' : 'false'} class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary-strong aria-selected:bg-primary-strong aria-selected:text-white`}>{s.periodLabel}</button>
+      ))}
+    </div>
+    <div role="tablist" aria-label={TABS.groups} class="flex gap-2">
+      <button type="button" role="tab" data-group-tab="animals" aria-selected="true" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.animals}</button>
+      <button type="button" role="tab" data-group-tab="signs" aria-selected="false" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.signs}</button>
+    </div>
+    <p class="text-xs text-muted-foreground">{TABS.tap}</p>
+  </div>
 
-                  <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-green-100/70">
-                    <span class="block h-full rounded-full" style={`width:${c.score}%;background:${GRADE_COLORS[c.grade]}`}></span>
-                  </div>
-
-                  <p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold">
-                    <span style={`color:${GRADE_COLORS[c.grade]}`}>{g[c.grade]}</span>
-                    <span class="text-primary">#{c.keyword}</span>
-                    {c.delta !== 0 && (
-                      <span class={c.delta > 0 ? 'text-emerald-700' : 'text-rose-700'}>
-                        {c.delta > 0 ? '▲' : '▼'}{Math.abs(c.delta)}
-                      </span>
-                    )}
-                    <span class="inline-flex items-center gap-1 text-green-600">
-                      <span class="inline-block h-2.5 w-2.5 rounded-full border" style={`background:${c.luckyColorHex}`} aria-hidden="true"></span>
-                      {UI.lucky} {c.luckyNumber}
+  {sections.map((s) => (
+    <section data-period-panel={s.period} class="mb-6">
+      {[{ key: 'animals', prefix: 'animal', label: t.animals, cards: s.animals }, { key: 'signs', prefix: 'sign', label: t.signs, cards: s.signs }].map((group) => (
+        <div data-group-panel={group.key} class="mb-4">
+          <h3 class="mb-2 text-sm font-black text-foreground">{s.periodLabel} {t.fortuneSuffix} · <span class="text-green-700">{group.label}</span></h3>
+          <ul aria-label={`${s.periodLabel} ${group.label}`} class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+            {group.cards.map((c, idx) => (
+              <li
+                data-card={`${group.prefix}-${idx}`}
+                class="rounded-xl border has-[>details[open]]:col-span-full"
+                style={`border-color:${GRADE_COLORS[c.grade]}33; background:${GRADE_COLORS[c.grade]}0d`}
+              >
+                <details class="group/card">
+                  <summary class="block cursor-pointer select-none list-none p-3 [&::-webkit-details-marker]:hidden">
+                    <span class="flex items-center gap-1.5">
+                      <img src={thumbSrc(c.image)} alt="" width="20" height="20" loading="lazy" decoding="async" class="h-5 w-5 shrink-0 rounded-full object-cover" />
+                      <span class="min-w-0 flex-1 truncate text-sm font-black text-foreground">{c.name}</span>
+                      <span class="shrink-0 text-sm font-black tabular-nums" style={`color:${GRADE_COLORS[c.grade]}`}>{c.score}</span>
                     </span>
-                  </p>
-
-                  <p class="mt-1.5 text-xs leading-5 text-green-900">{c.opening}</p>
-                  <p class="mt-1 text-xs font-semibold text-green-600">{c.advice}</p>
-                  <p class="mt-1 text-xs leading-5 text-muted-foreground">{c.caution}</p>
-                  {c.years && c.years.length > 0 && (
-                    <details class="mt-2 border-t border-border pt-2">
-                    <summary class="cursor-pointer select-none text-xs font-bold text-primary">{UI.byYear}</summary>
-                    <ul class="mt-1 space-y-1" aria-label={UI.byYear}>
-                      {c.years.map((y) => (
-                        <li class="flex items-baseline gap-2 text-xs leading-5 text-foreground">
-                          <span class="shrink-0 font-black tabular-nums text-primary">{y.label}</span>
-                          <span class="min-w-0 flex-1">{y.line}</span>
-                          <span class="shrink-0 font-bold tabular-nums text-muted-foreground">{y.score}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    </details>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </>
-        ))}
-
-        <a
-          href={detailHref}
-          class="mt-4 block rounded-xl border border-border px-4 py-2.5 text-center text-sm font-bold text-primary hover:bg-green-50"
-        >{UI.more}</a>
-      </div>
-    </details>
+                    <span class="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-green-100/70" aria-hidden="true">
+                      <span class="block h-full rounded-full" style={`width:${c.score}%;background:${GRADE_COLORS[c.grade]}`}></span>
+                    </span>
+                    <span class="mt-1 flex items-center gap-2 text-xs font-bold">
+                      <span class="tabular-nums" style={`color:${GRADE_COLORS[c.grade]}`}>{c.rank}{UI.rank} · {g[c.grade]}</span>
+                      {c.delta !== 0 && (
+                        <span class={c.delta > 0 ? 'text-emerald-700' : 'text-rose-700'}>
+                          {c.delta > 0 ? '▲' : '▼'}{Math.abs(c.delta)}
+                        </span>
+                      )}
+                      <span class="ml-auto text-primary transition-transform group-open/card:rotate-180" aria-hidden="true">▾</span>
+                    </span>
+                  </summary>
+                  <div class="px-3 pb-3">
+                    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold">
+                      <span class="text-primary">#{c.keyword}</span>
+                      <span class="inline-flex items-center gap-1 text-green-600">
+                        <span class="inline-block h-2.5 w-2.5 rounded-full border" style={`background:${c.luckyColorHex}`} aria-hidden="true"></span>
+                        {UI.lucky} {c.luckyNumber}
+                      </span>
+                    </p>
+                    <p class="mt-1.5 text-sm leading-6 text-green-900">{c.opening}</p>
+                    <p class="mt-1 text-sm font-semibold text-green-700">{c.advice}</p>
+                    <p class="mt-1 text-xs leading-5 text-muted-foreground">{c.caution}</p>
+                    {c.years && c.years.length > 0 && (
+                      <details class="mt-2 border-t border-border pt-2">
+                      <summary class="inline-flex min-h-11 cursor-pointer select-none items-center text-xs font-bold text-primary">{UI.byYear}</summary>
+                      <ul class="mt-1 space-y-1" aria-label={UI.byYear}>
+                        {c.years.map((y) => (
+                          <li class="flex items-baseline gap-2 text-xs leading-5 text-foreground">
+                            <span class="shrink-0 font-black tabular-nums text-primary">{y.label}</span>
+                            <span class="min-w-0 flex-1">{y.line}</span>
+                            <span class="shrink-0 font-bold tabular-nums text-muted-foreground">{y.score}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      </details>
+                    )}
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   ))}
+  <a
+    href={detailHref}
+    class="block rounded-xl border border-border px-4 py-2.5 text-center text-sm font-bold text-primary hover:bg-green-50"
+  >{UI.more}</a>
   <p class="mt-2 text-center text-xs font-semibold text-green-600">{UI.scale}</p>
 </div>
+
+<script>
+  // 탭 전환과 「내 띠 고르기」(홈 히어로, data-zodiac-pick)를 잇는다. 고른 값은 기기에만 둔다.
+  const KEY = 'oiyo:home-zodiac:v1';
+  const wall = document.querySelector<HTMLElement>('[data-fortune-wall]');
+  if (wall) {
+    const tabs = wall.querySelector<HTMLElement>('[data-wall-tabs]');
+    const periodTabs = Array.from(wall.querySelectorAll<HTMLButtonElement>('[data-period-tab]'));
+    const groupTabs = Array.from(wall.querySelectorAll<HTMLButtonElement>('[data-group-tab]'));
+    const periodPanels = Array.from(wall.querySelectorAll<HTMLElement>('[data-period-panel]'));
+    let period = periodTabs[0]?.dataset.periodTab ?? 'today';
+    let group = 'animals';
+    const render = () => {
+      periodTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.periodTab === period)));
+      groupTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.groupTab === group)));
+      periodPanels.forEach((p) => {
+        p.hidden = p.dataset.periodPanel !== period;
+        p.querySelectorAll<HTMLElement>('[data-group-panel]').forEach((g) => { g.hidden = g.dataset.groupPanel !== group; });
+      });
+    };
+    if (tabs) tabs.hidden = false;
+    periodTabs.forEach((b) => b.addEventListener('click', () => { period = b.dataset.periodTab ?? period; render(); }));
+    groupTabs.forEach((b) => b.addEventListener('click', () => { group = b.dataset.groupTab ?? group; render(); }));
+
+    // 고른 띠·별자리 카드를 모든 기간에서 맨 앞에 두고 표시한다.
+    const mark = (card: string | null) => {
+      wall.querySelectorAll<HTMLElement>('[data-card]').forEach((li) => {
+        const mine = li.dataset.card === card;
+        li.classList.toggle('ring-2', mine);
+        li.classList.toggle('ring-primary', mine);
+        if (mine) li.parentElement?.prepend(li);
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-zodiac-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zodiacPick === card)));
+    };
+    const open = (card: string, scroll: boolean) => {
+      group = card.startsWith('sign-') ? 'signs' : 'animals';
+      render();
+      mark(card);
+      const li = wall.querySelector<HTMLElement>(`[data-period-panel="${period}"] [data-card="${card}"]`);
+      const d = li?.querySelector<HTMLDetailsElement>(':scope > details');
+      if (d) d.open = true;
+      if (scroll && li) li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(KEY); } catch { /* 사생활 모드 */ }
+    if (saved && /^(animal|sign)-\d{1,2}$/.test(saved)) open(saved, false); else render();
+    document.querySelectorAll<HTMLButtonElement>('[data-zodiac-pick]').forEach((b) => b.addEventListener('click', () => {
+      const card = b.dataset.zodiacPick;
+      if (!card) return;
+      try { localStorage.setItem(KEY, card); } catch { /* 저장 못 해도 이번 화면은 연다 */ }
+      period = periodTabs[0]?.dataset.periodTab ?? period;
+      open(card, true);
+    }));
+  }
+</script>
