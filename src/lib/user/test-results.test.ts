@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   OIYO_TEST_RESULTS_STORAGE_KEY,
   listStoredTestResults,
+  markResultAwaitingLabel,
+  offerResultLabel,
   recordTestResult,
+  resetResultLabelPairing,
   removeStoredTestInputs,
 } from './test-results';
 
@@ -82,5 +85,38 @@ describe('test result history storage', () => {
     expect(political).not.toHaveProperty('inputs');
     expect(political.result).toEqual({ code: 'ETGL' });
     expect(removeStoredTestInputs('political-compass')).toBe(0);
+  });
+
+  describe('naming a "done" entry from the result screen', () => {
+    beforeEach(() => resetResultLabelPairing());
+    const done = () => recordTestResult({ kind: 'psychometric', testId: 'tci-personality', title: 'TciPersonalityTest', resultLabel: 'done' })!;
+
+    it('labels when the share button offers the title after the record', () => {
+      const entry = done();
+      markResultAwaitingLabel(entry.id);
+      offerResultLabel('자율성 72%');
+      expect(listStoredTestResults()[0].resultLabel).toBe('자율성 72%');
+    });
+
+    it('labels when the title arrives first (child effects run before the parent)', () => {
+      offerResultLabel('경쟁형');
+      const entry = done();
+      markResultAwaitingLabel(entry.id);
+      expect(listStoredTestResults()[0].resultLabel).toBe('경쟁형');
+    });
+
+    it('never relabels an entry this page load did not mark', () => {
+      done();
+      offerResultLabel('INFP');
+      expect(listStoredTestResults()[0].resultLabel).toBe('done');
+    });
+
+    it('labels only once per recorded entry', () => {
+      const entry = done();
+      markResultAwaitingLabel(entry.id);
+      offerResultLabel('첫 결과');
+      offerResultLabel('다른 결과');
+      expect(listStoredTestResults()[0].resultLabel).toBe('첫 결과');
+    });
   });
 });

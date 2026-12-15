@@ -3,6 +3,8 @@ import { shareResultImage, type ShareCardPayload } from '../../lib/share-result-
 import { gaEvent, gaEventOnce } from '@/lib/analytics/ga-event';
 import ResultToolLink from './ResultToolLink';
 import { LikeBurst } from '../motion/ResultMotion';
+import { offerResultLabel } from '@/lib/user/test-results';
+import MapSavedStrip from './MapSavedStrip';
 
 type Locale = 'en' | 'ko' | 'ja' | 'zh' | 'fr' | 'es';
 
@@ -50,6 +52,11 @@ export default function ShareResultButton({ locale, heading, resultTitle, emoji,
     return () => window.clearTimeout(timer);
   }, []);
 
+  // 2026-12-15: name the just-recorded result ("done" → this title) on 나의 지도.
+  useEffect(() => {
+    if (resultTitle) offerResultLabel(resultTitle);
+  }, [resultTitle]);
+
   const onShare = async () => {
     if (state === 'working') return;
     onShareClick?.();
@@ -79,6 +86,7 @@ export default function ShareResultButton({ locale, heading, resultTitle, emoji,
 
   return (
     <>
+    <MapSavedStrip locale={locale} />
     <div className="mt-3 text-center">
       <LikeBurst testId={analyticsId ?? pathId} result={resultTitle} label={t.like} doneLabel={t.liked} />
     </div>
