@@ -7,6 +7,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { thumbSrc } from '../../lib/images/thumb';
 import NewYear2027Hub from '../../components/tools/new-year/NewYear2027Hub';
+import NewYearStickerLink from '../../components/tools/NewYearStickerLink.astro';
 import ZodiacRelationWheel from '../../components/tools/zodiac/ZodiacRelationWheel';
 import { LOCALES, type Locale } from '../../i18n';
 import { ANIMAL_IMAGE, ANIMAL_NAMES } from '../../lib/fortune/zodiac-names';
@@ -249,6 +250,7 @@ const animals = ANIMAL_SLUG.map((slug, i) => {
 
     <div class="mt-8">
       <NewYear2027Hub client:load locale={locale} />
+      <NewYearStickerLink locale={locale} />
     </div>
 
     <div class="mt-10">
