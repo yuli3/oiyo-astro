@@ -29,7 +29,7 @@ export default function YongsinSection({
         <span className={`text-xs font-semibold ${role === "fav" ? "text-emerald-700" : "text-rose-700"}`}>{label}</span>
         <span className="text-lg font-bold text-foreground">{el(e)}</span>
       </div>
-      {tone && <p className="mt-1 text-[11px] leading-relaxed text-gray-600">{tone}</p>}
+      {tone && <p className="mt-1 text-xs leading-relaxed text-gray-600">{tone}</p>}
     </div>
   );
 
@@ -62,7 +62,7 @@ export default function YongsinSection({
           <Chip e={yongsin.yongsin} role="fav" label={tt(C.yongsinLabel, locale)} tone={tt(C.elementFavorable[yongsin.yongsin], locale)} />
           <Chip e={yongsin.huisin} role="fav" label={tt(C.huisinLabel, locale)} />
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">→ {tt(C.reason[yongsin.reason], locale)}</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">→ {tt(C.reason[yongsin.reason], locale)}</p>
       </div>
 
       {/* Unfavorable */}
@@ -97,11 +97,11 @@ export default function YongsinSection({
       </div>
 
       {!hourKnown && (
-        <p className="text-[11px] leading-relaxed text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+        <p className="text-xs leading-relaxed text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
           {tt(C.hourCaveat, locale)}
         </p>
       )}
-      <p className="text-[11px] leading-relaxed text-gray-600">{tt(C.disclaimer, locale)}</p>
+      <p className="text-xs leading-relaxed text-gray-600">{tt(C.disclaimer, locale)}</p>
     </div>
   );
 }

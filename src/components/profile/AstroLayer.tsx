@@ -357,7 +357,7 @@ export default function AstroLayer({
 
       {/* B1 원소×양태 격자 */}
       <div className="mt-3">
-        <div className="grid grid-cols-[3.25rem_repeat(4,minmax(0,1fr))] gap-1 text-[11px]">
+        <div className="grid grid-cols-[3.25rem_repeat(4,minmax(0,1fr))] gap-1 text-xs">
           <span />
           {ASTRO_ELEMENTS.map((element) => (
             <span key={element} className="text-center font-bold text-muted-foreground">{t.el[element]}</span>
@@ -370,7 +370,7 @@ export default function AstroLayer({
                 return (
                   <div key={element} className={`flex min-h-10 flex-wrap content-start gap-0.5 rounded-lg p-1 ${ids.length ? "border border-border bg-card" : "border border-dashed border-border"}`}>
                     {ids.map((id) => (
-                      <span key={id} className="max-w-full truncate rounded-full bg-primary/15 px-1.5 text-[10px] font-bold text-primary-strong">{label(id)}</span>
+                      <span key={id} className="max-w-full truncate rounded-full bg-primary/15 px-1.5 text-xs font-bold text-primary-strong">{label(id)}</span>
                     ))}
                   </div>
                 );
@@ -387,10 +387,10 @@ export default function AstroLayer({
       {n >= 4 && astro.emptyElements.map((element) => (
         <p key={element} className="mt-1 text-sm leading-relaxed text-foreground">{t.empty[element]}</p>
       ))}
-      <p className="mt-2 border-t border-border pt-2 text-[11px] leading-relaxed text-muted-foreground">{chanceLine}</p>
+      <p className="mt-2 border-t border-border pt-2 text-xs leading-relaxed text-muted-foreground">{chanceLine}</p>
 
       {/* B3 황도 바퀴와 각 */}
-      <p className="mt-4 text-[11px] font-bold text-muted-foreground">{t.wheel}</p>
+      <p className="mt-4 text-xs font-bold text-muted-foreground">{t.wheel}</p>
       {placed.length >= 2 ? (
         <>
           <svg viewBox="-160 -160 320 320" className="mx-auto mt-2 block w-full max-w-xs" role="img" aria-label={t.wheelAria}>
@@ -434,7 +434,7 @@ export default function AstroLayer({
               );
             })}
           </svg>
-          <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+          <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             {(["trine", "sextile", "square", "opposition", "conjunction"] as SunAspectKind[]).map((kind) => (
               <span key={kind} className="inline-flex items-center gap-1">
                 <span className="inline-block h-0 w-4 border-t-2" style={{ borderColor: ASPECT_COLOR[kind], borderTopStyle: kind === "square" || kind === "opposition" ? "dashed" : "solid" }} />
@@ -452,10 +452,10 @@ export default function AstroLayer({
           {astro.aspectLean && (
             <p className="mt-1 text-sm leading-relaxed text-foreground">{astro.aspectLean === "harmonious" ? t.leanHarmonious : t.leanTense}</p>
           )}
-          {placed.length < n && <p className="mt-1 text-[11px] text-muted-foreground">{t.noLongitude}</p>}
+          {placed.length < n && <p className="mt-1 text-xs text-muted-foreground">{t.noLongitude}</p>}
         </>
       ) : (
-        <p className="mt-1 text-[11px] text-muted-foreground">{t.noLongitude}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{t.noLongitude}</p>
       )}
 
       {/* B2 해·달·상승 — 시각과 도시를 넣은 사람만 */}
@@ -483,7 +483,7 @@ export default function AstroLayer({
               ))}
             </ul>
           ) : null}
-          {triads.length < n && <p className="mt-2 text-[11px] text-muted-foreground">{t.triadNone}</p>}
+          {triads.length < n && <p className="mt-2 text-xs text-muted-foreground">{t.triadNone}</p>}
           {astro.innerOuter && (
             <p className="mt-2 text-sm leading-relaxed text-foreground">
               {t.innerOuter.replace("{outer}", t.el[astro.innerOuter.outer]).replace("{inner}", t.el[astro.innerOuter.inner])}

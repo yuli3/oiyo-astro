@@ -742,7 +742,7 @@ export default function CircleGathering({ locale }: { locale: string }) {
         className="mt-6 flex items-center justify-between gap-3 rounded-[2rem] bg-[#141c16] px-5 py-5 text-white transition-transform hover:-translate-y-0.5"
       >
         <span>
-          <span className="block text-[11px] font-bold uppercase tracking-wide text-white/60">{PAIR_COPY_FULL[lang].pageTitle}</span>
+          <span className="block text-xs font-bold uppercase tracking-wide text-white/60">{PAIR_COPY_FULL[lang].pageTitle}</span>
           <span className="mt-1 block text-lg font-black">{fill(PAIR_COPY_FULL[lang].ctaPair, { a: people[0].label, b: people[1].label })}</span>
         </span>
         <span aria-hidden="true" className="text-2xl">→</span>

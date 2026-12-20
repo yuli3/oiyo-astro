@@ -95,7 +95,7 @@ export default function CashflowExplorer({ locale }: { locale: Locale }) {
             <span className="text-2xl text-muted-foreground md:rotate-0" aria-hidden="true">→</span>
             <div className="mx-2 flex flex-col items-center rounded-xl border-2 border-primary bg-primary/10 px-4 py-3 md:my-2">
               <span className="text-2xl" aria-hidden="true">{model.icon}</span>
-              <span className="text-[11px] font-bold text-primary">{t(model.name, locale)}</span>
+              <span className="text-xs font-bold text-primary">{t(model.name, locale)}</span>
             </div>
             <span className="text-2xl text-muted-foreground" aria-hidden="true">→</span>
           </div>

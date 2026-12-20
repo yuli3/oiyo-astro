@@ -85,12 +85,12 @@ export function OntologySharedProfileBanner({ locale }: { locale: string }) {
 
   return (
     <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900 shadow-sm">
-      <p className="text-[11px] font-black uppercase tracking-wider text-amber-700">🔗 {t.badge}</p>
+      <p className="text-xs font-black uppercase tracking-wider text-amber-700">🔗 {t.badge}</p>
       <p className="mt-1 text-xs leading-5 text-amber-800">{t.body}</p>
       {badges.length > 0 && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {badges.map((b) => (
-            <span key={b.key} className="rounded-full bg-amber-600 px-2.5 py-1 text-[11px] font-black text-white">
+            <span key={b.key} className="rounded-full bg-amber-600 px-2.5 py-1 text-xs font-black text-white">
               {b.text}
             </span>
           ))}

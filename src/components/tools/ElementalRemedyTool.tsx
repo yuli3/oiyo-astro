@@ -349,37 +349,37 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
             <h2 className="font-bold text-green-600">{t.prescription}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl border p-3 text-center">
-                <p className="text-[11px] text-muted-foreground mb-1">{t.colorLabel}</p>
+                <p className="text-xs text-muted-foreground mb-1">{t.colorLabel}</p>
                 <div className="w-6 h-6 rounded-full mx-auto mb-1 border" style={{ backgroundColor: EL_COLOR[weak] }} />
                 <p className="text-xs font-bold">{r.colorName}</p>
               </div>
               <div className="rounded-xl border p-3 text-center">
-                <p className="text-[11px] text-muted-foreground mb-1">{t.directionLabel}</p>
+                <p className="text-xs text-muted-foreground mb-1">{t.directionLabel}</p>
                 <p className="text-lg">🧭</p>
                 <p className="text-xs font-bold">{r.direction}</p>
               </div>
               <div className="rounded-xl border p-3 text-center">
-                <p className="text-[11px] text-muted-foreground mb-1">{t.seasonLabel}</p>
+                <p className="text-xs text-muted-foreground mb-1">{t.seasonLabel}</p>
                 <p className="text-lg">🌿</p>
                 <p className="text-xs font-bold">{r.season}</p>
               </div>
               <div className="rounded-xl border p-3 text-center">
-                <p className="text-[11px] text-muted-foreground mb-1">{t.numberLabel}</p>
+                <p className="text-xs text-muted-foreground mb-1">{t.numberLabel}</p>
                 <p className="text-lg">🔢</p>
                 <p className="text-xs font-bold">{luckyNumber ?? '-'}</p>
               </div>
             </div>
 
             <div className="rounded-xl bg-muted/40 p-3">
-              <p className="text-[11px] text-muted-foreground mb-1">{t.energyLabel}</p>
+              <p className="text-xs text-muted-foreground mb-1">{t.energyLabel}</p>
               <p className="text-sm font-medium">{r.energy}</p>
             </div>
             <div className="rounded-xl bg-muted/40 p-3">
-              <p className="text-[11px] text-muted-foreground mb-1">{t.peopleLabel}</p>
+              <p className="text-xs text-muted-foreground mb-1">{t.peopleLabel}</p>
               <p className="text-sm">{r.people}</p>
             </div>
             <div>
-              <p className="text-[11px] text-muted-foreground mb-2">{t.itemsLabel}</p>
+              <p className="text-xs text-muted-foreground mb-2">{t.itemsLabel}</p>
               <ul className="space-y-1">
                 {r.items.map((it) => (
                   <li key={it} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-700">→</span>{it}</li>

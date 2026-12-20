@@ -166,7 +166,7 @@ export default function TypingSpeedTest({ locale }: Props) {
         ].map(({ label, val, unit }) => (
           <div key={label} className="rounded-xl border p-2.5">
             <p className="text-lg font-black">{val}<span className="text-xs font-normal">{unit}</span></p>
-            <p className="text-[10px] text-muted-foreground leading-tight">{label}</p>
+            <p className="text-xs text-muted-foreground leading-tight">{label}</p>
           </div>
         ))}
       </div>

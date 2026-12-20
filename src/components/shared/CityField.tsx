@@ -145,7 +145,7 @@ export function CityField({
 
   return (
     <div className="relative" ref={boxRef}>
-      <label className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600" htmlFor={id}>
+      <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor={id}>
         {c.label}
       </label>
 
@@ -223,7 +223,7 @@ export function CityField({
         </div>
       )}
 
-      <p className="mt-1 text-[11px] text-slate-600">{c.hint}</p>
+      <p className="mt-1 text-xs text-slate-600">{c.hint}</p>
 
       {open && (
         <div
@@ -232,11 +232,11 @@ export function CityField({
           className="absolute z-30 mt-1 max-h-64 w-full overflow-y-auto rounded-2xl border border-border bg-card shadow-lg"
         >
           {query.trim().length < 2 && (
-            <p className="px-3 pt-2 text-[11px] font-bold uppercase tracking-wider text-green-600">{c.popular}</p>
+            <p className="px-3 pt-2 text-xs font-bold uppercase tracking-wider text-green-600">{c.popular}</p>
           )}
-          {busy && <p className="px-3 py-2 text-[11px] text-green-700">…</p>}
+          {busy && <p className="px-3 py-2 text-xs text-green-700">…</p>}
           {!busy && options.length === 0 && (
-            <p className="px-3 py-3 text-[11px] leading-5 text-muted-foreground">{c.empty}</p>
+            <p className="px-3 py-3 text-xs leading-5 text-muted-foreground">{c.empty}</p>
           )}
           <ul className="divide-y divide-green-50">
             {options.map((o, i) => {
@@ -254,9 +254,9 @@ export function CityField({
                   >
                     <span className="min-w-0 flex-1 truncate text-sm font-bold text-foreground">{primary}</span>
                     {o.latin && o.latin !== primary && (
-                      <span className="shrink-0 text-[11px] text-slate-600">{o.latin}</span>
+                      <span className="shrink-0 text-xs text-slate-600">{o.latin}</span>
                     )}
-                    {o.countryCode && <span className="shrink-0 text-[11px] font-bold text-green-700">{o.countryCode}</span>}
+                    {o.countryCode && <span className="shrink-0 text-xs font-bold text-green-700">{o.countryCode}</span>}
                   </button>
                 </li>
               );

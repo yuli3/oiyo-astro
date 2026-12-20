@@ -202,12 +202,12 @@ export default function NameEnergyReading({ copy, locale }: { copy: OnomancyCopy
             <h2 className="text-sm font-black text-foreground">{ui.soundTitle}</h2>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">{ui.soundSub}</p>
 
-            <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-green-600">{ui.carries}</p>
+            <p className="mt-4 text-xs font-black uppercase tracking-wider text-green-600">{ui.carries}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {present.length > 0 ? present.map(chip) : <span className="text-sm text-slate-600">{ui.none}</span>}
             </div>
 
-            <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-slate-600">{ui.absent}</p>
+            <p className="mt-4 text-xs font-black uppercase tracking-wider text-slate-600">{ui.absent}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {absent.length > 0 ? absent.map(chip) : <span className="text-sm text-slate-600">{ui.none}</span>}
             </div>
@@ -232,11 +232,11 @@ export default function NameEnergyReading({ copy, locale }: { copy: OnomancyCopy
               <p className="mt-4 text-sm leading-6 text-slate-600 [word-break:keep-all]">{ui.fillNothing}</p>
             ) : (
               <>
-                <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-green-600">{copy.missingForce}</p>
+                <p className="mt-4 text-xs font-black uppercase tracking-wider text-green-600">{copy.missingForce}</p>
                 <div className="mt-2 flex flex-wrap gap-2">{missing.map(chip)}</div>
 
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-green-600">{ui.scoreLabel}</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-green-600">{ui.scoreLabel}</span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-subtle">
                     <div
                       className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"

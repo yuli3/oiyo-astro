@@ -300,7 +300,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
   return (
     <div className="mx-auto max-w-3xl pb-10">
       {back}
-      <p className="mt-6 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{t.pageTitle}</p>
+      <p className="mt-6 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.pageTitle}</p>
       {people.length > 2 && picker}
 
       {/* C1 이름 + C5 쌍성 */}
@@ -333,7 +333,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {([["talk", talkText], ["decide", decideText], ["recover", recoverText]] as const).map(([k, text]) => (
             <article key={k} className="rounded-2xl bg-muted/40 p-4">
-              <p className="text-[11px] font-bold text-muted-foreground">{t.sceneTitle[k]}</p>
+              <p className="text-xs font-bold text-muted-foreground">{t.sceneTitle[k]}</p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">{text}</p>
             </article>
           ))}
@@ -345,7 +345,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
         <h2 className="text-lg font-black text-foreground">{t.calendarTitle}</h2>
         <p className="mt-1 text-xs text-muted-foreground">{t.calendarLead}</p>
         <div className="mt-4 grid max-w-md grid-cols-7 gap-1">
-          {weekdayHeads(lang).map((h, i) => <span key={`h${i}`} className="text-center text-[10px] font-bold text-muted-foreground">{h}</span>)}
+          {weekdayHeads(lang).map((h, i) => <span key={`h${i}`} className="text-center text-xs font-bold text-muted-foreground">{h}</span>)}
           {Array.from({ length: leading }, (_, i) => <span key={`b${i}`} />)}
           {cal.days.map((d) => {
             const aOn = d.a === "support";
@@ -355,7 +355,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
               <span
                 key={d.date}
                 title={d.date}
-                className={`flex aspect-square items-center justify-center rounded-lg text-[11px] font-black tabular-nums ${aOn || bOn ? "text-white" : "border border-border text-muted-foreground"} ${d.date === today ? "ring-2 ring-foreground" : ""}`}
+                className={`flex aspect-square items-center justify-center rounded-lg text-xs font-black tabular-nums ${aOn || bOn ? "text-white" : "border border-border text-muted-foreground"} ${d.date === today ? "ring-2 ring-foreground" : ""}`}
                 style={{ background: bg, ["--a" as string]: EL_COLOR[reading.a.element], ["--b" as string]: EL_COLOR[reading.b.element] }}
               >
                 {Number(d.date.slice(8))}
@@ -363,7 +363,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
             );
           })}
         </div>
-        <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-muted-foreground">
+        <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
           {[reading.a, reading.b].map((p) => (
             <span key={p.id} className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded" style={{ backgroundColor: EL_COLOR[p.element] }} />{fill(t.calA, { name: p.label })}</span>
           ))}
@@ -382,7 +382,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
             if (!copy) return null;
             return (
               <article key={l.id} className="rounded-2xl border border-border p-4">
-                <p className="text-[11px] font-bold text-muted-foreground">{LENS_NAME[lang][l.id]}</p>
+                <p className="text-xs font-bold text-muted-foreground">{LENS_NAME[lang][l.id]}</p>
                 <h3 className="mt-1 font-black text-foreground">{copy.label}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground"><span className="font-bold">{t.help}.</span> {copy.help}</p>
                 <p className="mt-1 text-sm leading-relaxed text-foreground"><span className="font-bold">{t.care}.</span> {copy.care}</p>

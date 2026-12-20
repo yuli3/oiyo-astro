@@ -394,7 +394,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
                         <span className={`mt-0.5 leading-tight text-center ${isSelected ? ELEMENT_COLOR[el] : "text-muted-foreground"}`}>
                           {names[s]}
                         </span>
-                        <span className="text-[9px] text-gray-600">{SIGN_DATES[s]}</span>
+                        <span className="text-xs text-gray-600">{SIGN_DATES[s]}</span>
                       </button>
                     );
                   })}
@@ -424,7 +424,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
                   <div key={i}>
                     <div className={`text-5xl mb-1 ${ELEMENT_COLOR[el]}`}>{SIGN_EMOJI[s as ZodiacSign]}</div>
                     <p className={`text-sm font-bold ${ELEMENT_COLOR[el]}`}>{names[s as ZodiacSign]}</p>
-                    <p className="text-[10px] text-gray-600">{SIGN_DATES[s as ZodiacSign]}</p>
+                    <p className="text-xs text-gray-600">{SIGN_DATES[s as ZodiacSign]}</p>
                   </div>
                 );
               })}

@@ -183,7 +183,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                   </p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     <div>
-                      <p className="text-[11px] font-semibold text-green-600">
+                      <p className="text-xs font-semibold text-green-600">
                         ✓ {u("pros")}
                       </p>
                       <ul className="mt-1 space-y-0.5 text-xs text-green-800">
@@ -193,7 +193,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                       </ul>
                     </div>
                     <div>
-                      <p className="text-[11px] font-semibold text-rose-600">
+                      <p className="text-xs font-semibold text-rose-600">
                         △ {u("cons")}
                       </p>
                       <ul className="mt-1 space-y-0.5 text-xs text-green-800">
@@ -203,7 +203,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                       </ul>
                     </div>
                   </div>
-                  <p className="mt-2 text-[11px] text-green-700">
+                  <p className="mt-2 text-xs text-green-700">
                     {u("metricsLabel")}: {data.metrics.qualityOfLife} /{" "}
                     {data.metrics.safety} / {data.metrics.healthcare}
                   </p>
@@ -219,7 +219,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
           >
             {u("restart")}
           </button>
-          <p className="text-[11px] leading-5 text-green-700">
+          <p className="text-xs leading-5 text-green-700">
             {u("disclaimer")}
           </p>
         </div>

@@ -747,7 +747,7 @@ export default function ReincarnationCountry({ locale }: Props) {
                       {when} · {entry.mode === "births" ? birthsLabel(locale, entry.year ?? CURRENT_BIRTH_YEAR) : COPY.population[locale]} · {rows.length}
                     </span>
                   </button>
-                  <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-slate-600">{COPY.restore[locale]}</span>
+                  <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-slate-600">{COPY.restore[locale]}</span>
                 </li>
               );
             })}

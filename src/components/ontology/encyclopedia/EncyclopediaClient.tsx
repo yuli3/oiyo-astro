@@ -207,7 +207,7 @@ export function EncyclopediaClient() {
                     <div className="flex flex-wrap gap-2">
                       {data.strengths?.slice(0, 3).map((s: string) => (
                         <Badge
-                          className="text-[10px] border-border bg-surface-subtle text-primary"
+                          className="text-xs border-border bg-surface-subtle text-primary"
                           key={s}
                           variant="outline"
                         >
@@ -242,7 +242,7 @@ export function EncyclopediaClient() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-green-700">
+                      <span className="text-xs font-bold uppercase tracking-wider text-green-700">
                         {t.essence}
                       </span>
                       <span className="font-serif italic text-lg text-[#064e3b]">

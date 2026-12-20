@@ -150,7 +150,7 @@ export default function BalanceWheel({ locale = "ko" }: { locale?: Locale }) {
           )}
 
           <button type="button" onClick={restart} className="rounded-full border border-green-300 px-5 py-2 text-sm font-medium text-primary hover:bg-surface-subtle">{u("restart")}</button>
-          <p className="text-[11px] leading-5 text-green-700">{u("disclaimer")}</p>
+          <p className="text-xs leading-5 text-green-700">{u("disclaimer")}</p>
         </div>
       )}
     </div>

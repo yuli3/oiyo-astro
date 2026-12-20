@@ -535,7 +535,7 @@ function DreamChat({
     <section className="mt-8 rounded-xl border border-border bg-surface-subtle p-5">
       <h3 className="flex flex-wrap items-center gap-2 font-bold text-foreground">
         {t.chatTitle}
-        <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+        <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {t.chatPrivacy}
         </span>
       </h3>

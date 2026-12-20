@@ -163,19 +163,19 @@ export function OntologyBirthInput({
       {showForm ? (
         <div className="mt-4 space-y-3">
           <div>
-            <label className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600" htmlFor="ob-date">{c.date}</label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-date">{c.date}</label>
             <input id="ob-date" type="date" max={new Date().toISOString().slice(0, 10)}
               value={date || birthRecord?.civilDate || ""} onInput={(e) => setDate(e.currentTarget.value)} onChange={(e) => setDate(e.target.value)}
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600" htmlFor="ob-time">{c.time} <span className="font-medium text-slate-600 normal-case">· {c.timeHint}</span></label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-time">{c.time} <span className="font-medium text-slate-600 normal-case">· {c.timeHint}</span></label>
             <input id="ob-time" type="time" value={time}
               onInput={(e) => setTime(e.currentTarget.value)} onChange={(e) => setTime(e.target.value)}
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600" htmlFor="ob-name">{c.name} <span className="font-medium text-slate-600 normal-case">· {c.nameHint}</span></label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-name">{c.name} <span className="font-medium text-slate-600 normal-case">· {c.nameHint}</span></label>
             <input id="ob-name" type="text" maxLength={40} autoComplete="off"
               value={name} onChange={(e) => setName(e.target.value)}
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
@@ -189,22 +189,22 @@ export function OntologyBirthInput({
             copy={{ label: c.place }}
           />
           <div>
-            <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">{c.gender}</span>
+            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{c.gender}</span>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setGender(gender === "male" ? "" : "male")} className={pill(gender === "male")}>{c.male}</button>
               <button type="button" onClick={() => setGender(gender === "female" ? "" : "female")} className={pill(gender === "female")}>{c.female}</button>
             </div>
           </div>
           <div>
-            <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">{c.blood}</span>
+            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{c.blood}</span>
             <div className="grid grid-cols-4 gap-2">
               {BLOODS.map((b) => (
                 <button key={b} type="button" onClick={() => setBlood(blood === b ? "" : b)} className={pill(blood === b)}>{b}</button>
               ))}
             </div>
           </div>
-          <p className="text-[11px] leading-5 text-slate-600">{c.opens}</p>
-          <p className="text-[11px] leading-5 text-amber-700">{c.precision}</p>
+          <p className="text-xs leading-5 text-slate-600">{c.opens}</p>
+          <p className="text-xs leading-5 text-amber-700">{c.precision}</p>
           {locationError && <p role="alert" className="text-sm font-semibold text-red-700">{locationError}</p>}
           <div className="flex items-center gap-2">
             <button onClick={save} disabled={!(date || birthRecord?.civilDate)}

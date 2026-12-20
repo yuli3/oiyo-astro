@@ -229,7 +229,7 @@ export default function DailyUniverse({ locale }: Props) {
 
   const cardBase =
     "rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5 flex flex-col gap-3";
-  const labelBase = "font-mono text-[11px] tracking-widest uppercase text-amber-300/80";
+  const labelBase = "font-mono text-xs tracking-widest uppercase text-amber-300/80";
 
   return (
     <section
