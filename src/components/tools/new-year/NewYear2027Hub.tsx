@@ -149,7 +149,7 @@ export default function NewYear2027Hub({ locale }: { locale: string }) {
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5" aria-labelledby="ny2027-me">
+    <section className="border-t-2 border-primary bg-muted/40 px-4 py-5" aria-labelledby="ny2027-me">
       <h2 id="ny2027-me" className="text-xl font-black text-foreground">{t.heading}</h2>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">{t.lead}</p>
       <div className="mt-4 grid grid-cols-3 gap-2">

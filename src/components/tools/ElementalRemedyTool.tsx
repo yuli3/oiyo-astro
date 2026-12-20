@@ -239,7 +239,7 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
         <p className="text-muted-foreground text-sm leading-relaxed">{t.subtitle}</p>
       </div>
 
-      <div className="rounded-2xl border bg-card p-5 space-y-4">
+      <div className="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-4">
         <BirthDateField
           id="elemental-birth-date"
           locale={l}
@@ -310,7 +310,7 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
 
       {done && counts && (
         <>
-          <div className="rounded-2xl border bg-card p-5 space-y-3">
+          <div className="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-3">
             <h2 className="text-sm font-bold">{t.distribution}</h2>
             <div className="space-y-2">
               {ORDER.map((e) => (
@@ -345,7 +345,7 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
             {isBalanced && <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">{t.lackingNone}</p>}
           </div>
 
-          <div className="rounded-2xl border bg-card p-5 space-y-4">
+          <div className="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-4">
             <h2 className="font-bold text-green-600">{t.prescription}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl border p-3 text-center">

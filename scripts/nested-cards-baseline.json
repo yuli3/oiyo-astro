@@ -1,5 +1,5 @@
 {
-  "baseline": 124,
+  "baseline": 100,
   "updated": "2026-12-20",
-  "filesWithNested": 63
+  "note": "OIYO 결 mega-flatten: lowered from 124 after flattening NewYear2027Hub, TypingTest, AssessmentSignalSummary, ElementalRemedyTool, SajuCalculator"
 }
