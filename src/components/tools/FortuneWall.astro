@@ -61,16 +61,7 @@ const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border 
       <button type="button" role="tab" data-group-tab="animals" aria-selected="true" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.animals}</button>
       <button type="button" role="tab" data-group-tab="signs" aria-selected="false" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.signs}</button>
     </div>
-    <p class="text-sm text-muted-foreground">{TABS.tap}</p>
-    {/* WHY 2026-12-20 OIYO 결 2절: 운세 등급 색은 항상 글자 범례와 함께 둔다. */}
-    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground" aria-label={t.fortuneSuffix}>
-      {(['great', 'good', 'normal', 'careful'] as const).map((key) => (
-        <span class="inline-flex items-center gap-1.5">
-          <span class="inline-block h-2.5 w-2.5 rounded-full" style={`background:${GRADE_COLORS[key]}`} aria-hidden="true"></span>
-          <span>{g[key]}</span>
-        </span>
-      ))}
-    </p>
+    <p class="text-sm text-muted-foreground">{TABS.tap} <span class="ml-2 inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5"><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full oiyo-grade-great" aria-hidden="true"></span>{g.great}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full oiyo-grade-good" aria-hidden="true"></span>{g.good}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full oiyo-grade-normal" aria-hidden="true"></span>{g.normal}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full oiyo-grade-careful" aria-hidden="true"></span>{g.careful}</span></span></p>
   </div>
 
   {sections.map((s) => (
@@ -200,3 +191,9 @@ const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border 
     }));
   }
 </script>
+<style>
+  .oiyo-grade-great { background: #2F5520; }
+  .oiyo-grade-good { background: #7AA35C; }
+  .oiyo-grade-normal { background: #9AA096; }
+  .oiyo-grade-careful { background: #B45309; }
+</style>
