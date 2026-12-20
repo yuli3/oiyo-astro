@@ -8,6 +8,7 @@
 - visible prose, 적절한 FAQ, 실제 본문과 맞는 JSON-LD, 관련 도구/읽기 링크를 제공한다. RelatedTools와 교차 사이트 링크는 실제 살아 있는 정본에만 연결한다.
 - 활성 로케일 ko/en/ja/zh/fr/es를 유지한다. YMYL·상징 해석은 적절한 한계·비진단 안내를 포함하고 canonical/로케일 가정을 검증한다.
 - 테스트 질문 UI를 생성·이관·검토·출시하기 전 `/Users/seuncho/coding/company-brain/AI-Sessions/wiki/design/questionnaire-family-contract.md`를 읽는다. step/matrix/screening/dedicated tool을 분류하고 승인된 engine cohort 하나씩 출시한다.
+- 화면을 만들거나 고칠 때는 company-brain OIYO 결 규격을 따른다(세운 2026-12-20, 모든 새 작업 포함). 카드 안에 카드 금지, 광고는 A1~A4 자리만. (`npm run audit:nested-cards` 래칫 통과 필수)
 
 - Code comments: non-obvious branches / security / frozen formulas / intentional bypasses → comment WHY + date or decision link (see root `AGENTS.md`). Do not restate the next line.
 
