@@ -78,7 +78,7 @@ export default function BiologicalAgeTest({ locale }: Props) {
         questions={questions}
         answers={answers}
         beforeQuestions={(
-          <div className="space-y-2 rounded-xl border bg-background p-4 sm:p-5">
+          <div className="space-y-2 border-t border-border pt-4">
             <label htmlFor="biological-age-chrono" className="text-sm font-medium">
               {isKo ? '현재 나이' : 'Current Age'}
             </label>

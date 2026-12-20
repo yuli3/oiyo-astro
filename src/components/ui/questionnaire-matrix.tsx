@@ -93,7 +93,7 @@ export function QuestionnaireMatrix({
         {questions.map((question, questionIndex) => {
           const questionOptions = question.options ?? (options ?? []).map((label, index) => ({ label, value: index + 1 }));
           return (
-            <FieldSet key={question.id} className={cn("rounded-xl border bg-background p-4 sm:p-5", showValidation && answers[question.id] == null && "border-destructive")}>
+            <FieldSet key={question.id} className={cn("border-t border-border pt-4 first:border-t-0 first:pt-0", showValidation && answers[question.id] == null && "border-l-4 border-l-destructive pl-3")}>
               <FieldLegend ref={(node) => { legendsRef.current[questionIndex] = node; }} tabIndex={-1} className="text-left text-base">
                 {questionIndex + 1}. {question.text}
               </FieldLegend>

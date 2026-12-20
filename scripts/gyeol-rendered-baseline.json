@@ -1,6 +1,6 @@
 {
-  "nested": 1544,
+  "nested": 1304,
   "small": 0,
   "updated": "2026-12-20",
-  "note": "OIYO 결 8절: Claude 재빌드 실측(1544)으로 기준선 하향, BirthDateField(210)+WisdomNotes(120)+bg-green-50/60(54) 평탄화 추가 반영"
+  "note": "OIYO 결 9절: Claude 재빌드 실측(1304)으로 기준선 하향, questionnaire-matrix:96(846)+BiologicalAgeTest+HanyangFire1426(84)+information-hygiene(48)+TestExplainer(31) 평탄화 반영"
 }
