@@ -106,7 +106,8 @@ const L: Record<Locale, {
 };
 
 const ELEM_COLOR: Record<string, string> = { wood: '#16a34a', fire: '#dc2626', earth: '#ca8a04', metal: '#64748b', water: '#2563eb' };
-const GRADE_COLOR: Record<Grade, string> = { great: '#b45309', good: '#15803d', normal: '#155e75', careful: '#6d28d9' };
+// 2026-12-20 OIYO 결 2절 운세 등급 색(wall-data.ts GRADE_COLORS 와 같은 값).
+const GRADE_COLOR: Record<Grade, string> = { great: '#2F5520', good: '#7AA35C', normal: '#9AA096', careful: '#B45309' };
 const ANIMAL_EMOJI = ['🐭', '🐮', '🐯', '🐰', '🐉', '🐍', '🐎', '🐑', '🐒', '🐓', '🐕', '🐷'];
 const SIGN_EMOJI = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
 

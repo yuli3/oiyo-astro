@@ -97,10 +97,10 @@ export const GRADE_LABELS: Record<Lang, Record<Grade, string>> = {
   es: { great: 'Excelente', good: 'Bueno', normal: 'Regular', careful: 'Precaución' },
 };
 
-// 2026-11-22 접근성: 600 계열은 옅은 카드 배경 위 글자 대비가 3:1 남짓이라(axe color-contrast)
-// 700 계열(보통 등급 청록은 800)로 내렸다. PeriodicFortune 의 GRADE_COLOR 와 같은 값을 유지한다.
+// 2026-12-20 OIYO 결 2절 운세 등급 색(대길 #2F5520 · 길 #7AA35C · 평 #9AA096 · 주의 #B45309).
+// PeriodicFortune 의 GRADE_COLOR 와 같은 값을 유지한다.
 export const GRADE_COLORS: Record<Grade, string> = {
-  great: '#b45309', good: '#15803d', normal: '#155e75', careful: '#6d28d9',
+  great: '#2F5520', good: '#7AA35C', normal: '#9AA096', careful: '#B45309',
 };
 
 const PERIODS: Period[] = ['today', 'weekly', 'monthly', 'yearly'];
