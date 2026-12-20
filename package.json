@@ -19,6 +19,7 @@
     "lint": "npm run type-check && npm run lint:shadcn",
     "lint:shadcn": "eslint --pass-on-unpruned-suppressions src",
     "lint:shadcn:prune": "eslint --prune-suppressions src",
+    "audit:nested-cards": "node scripts/audit-nested-cards.mjs",
     "type-check:active": "astro check --tsconfig tsconfig.active.json --minimumSeverity error",
     "test": "vitest",
     "audit:knowledge-catalog": "node scripts/audit-knowledge-catalog.mjs",
