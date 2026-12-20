@@ -146,7 +146,7 @@ const TypingTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
   const wpmMsg = finalWPM >= 80 ? t.excellent : finalWPM >= 50 ? t.great : finalWPM >= 30 ? t.good : t.keep;
 
   return (
-    <div className="not-prose my-8 p-6 sm:p-10 bg-card border border-border rounded-4xl shadow-sm max-w-2xl mx-auto">
+    <div className="not-prose my-8 border-t-2 border-primary bg-muted/40 px-4 py-6 sm:px-8 sm:py-8 max-w-2xl mx-auto">
       <div className="flex justify-between items-end mb-8">
         <div>
           <h2 className="text-2xl font-black">{t.title}</h2>

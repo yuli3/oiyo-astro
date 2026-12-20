@@ -1069,7 +1069,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {reading.readSteps.map((step, index) => (
-                <div key={step} className="rounded-xl border border-gray-100 bg-card p-3">
+                <div key={step} className="border-t border-border py-3">
                   <p className="mb-1 text-xs font-bold text-green-600">0{index + 1}</p>
                   <p className="text-xs leading-relaxed text-gray-700">{step}</p>
                 </div>
@@ -1111,15 +1111,15 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               })}
             </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-3">
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
+              <div className="border-t border-border py-3">
                 <p className="text-xs font-semibold text-muted-foreground">{reading.abundance}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.sortedElements[0]][locale]}</p>
               </div>
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
+              <div className="border-t border-border py-3">
                 <p className="text-xs font-semibold text-muted-foreground">{reading.scarcity}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.scarceElements[0]][locale]}</p>
               </div>
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
+              <div className="border-t border-border py-3">
                 <p className="text-xs font-semibold text-muted-foreground">{reading.missing}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">
                   {result.missingElements.length > 0
@@ -1172,7 +1172,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 rounded-xl border border-gray-100 bg-card p-4">
+                <div className="mt-4 border-t border-border pt-4">
                   <p className="text-xs font-semibold text-gray-700">{reading.balanceQuestions}</p>
                   <ul className="mt-2 space-y-1">
                     {reading.balanceQuestionItems.map((item) => (
