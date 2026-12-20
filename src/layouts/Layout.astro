@@ -334,7 +334,7 @@ const homeLabel = ({ ko: '홈', ja: 'ホーム', zh: '首页', fr: 'Accueil', es
       )}
       {hasLane && <TestLaneLink locale={locale} path={laneRoute} />}
       {testSourceNote && <TestSourceNote locale={locale} note={testSourceNote} />}
-      <ManualAds locale={locale} noindex={noindex} />
+      <ManualAds locale={locale} noindex={noindex || routeWithoutLocale.startsWith('/ontology')} waitForResult={looksLikeTest} />
     </main>
     <Footer locale={locale} />
     <BirthSavedToast locale={locale} />

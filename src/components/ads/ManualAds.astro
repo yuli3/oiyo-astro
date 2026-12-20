@@ -18,12 +18,22 @@ interface Props {
   locale?: Locale;
   noindex?: boolean;
   slot?: string;
+  waitForResult?: boolean;
+  infeedSlot?: string;
+  infeedLayoutKey?: string;
 }
 
 // Off switch: false removes the unit from every page. oiyo-main-result-below has been oiyo.net's own
 // unit since 2026-10-26; before that it borrowed blog's article-end slot, which mixed the per-site numbers.
 const ENABLED = true;
-const { locale = "ko", noindex = false, slot = "9017730065" } = Astro.props as Props;
+const {
+  locale = "ko",
+  noindex = false,
+  slot = "9017730065",
+  waitForResult = false,
+  infeedSlot = "",
+  infeedLayoutKey = "",
+} = Astro.props as Props;
 const client = "ca-pub-9541920090543312";
 
 const LABEL: Record<string, string> = {
@@ -39,12 +49,20 @@ const payload = JSON.stringify({
   client,
   slot,
   articleMidSlot: "7654190271",
+  infeedSlot,
+  infeedLayoutKey,
+  waitForResult,
   label: LABEL[locale] ?? LABEL.en,
 });
 ---
 
 {ENABLED && !noindex && (
-  <aside class="my-10 min-h-72 rounded-2xl border border-border bg-card/60 p-3 shadow-xs max-w-3xl mx-auto" data-manual-ad="oiyo-result-below" aria-label={LABEL[locale] ?? LABEL.en}>
+  <aside
+    class="oiyo-ad-slot-display mx-auto my-8 max-w-3xl rounded-xl border-y border-dashed border-border bg-muted/40 px-2 py-3"
+    data-manual-ad="oiyo-result-below"
+    aria-label={LABEL[locale] ?? LABEL.en}
+    hidden={waitForResult ? true : undefined}
+  >
     <p class="mb-1 text-center text-xs text-muted-foreground">{LABEL[locale] ?? LABEL.en}</p>
     <ins
       class="adsbygoogle block"
@@ -68,18 +86,18 @@ const payload = JSON.stringify({
       if(ins.getAttribute("data-ad-status")==="unfilled")wrap.hidden=true;
     }).observe(ins,{attributes:true,attributeFilter:["data-ad-status"]});
   }
-  var units=[wrap];
-  // 2026-11-06: additional inventory belongs only inside long static reading.
-  // Never place it among questionnaire inputs, result islands or nested charts.
+  var units=cfg.waitForResult?[]:[wrap];
+  // 2026-11-06 / 2026-12-20 OIYO 결 A3: additional inventory inside long static reading, before the 2nd h2.
   var prose=document.querySelector("#main-content .prose");
   if(prose&&!prose.querySelector("astro-island,form,input,textarea,select")&&prose.textContent.trim().length>=4000){
     var headings=Array.from(prose.querySelectorAll(":scope > h2"));
     if(headings.length>=5){
-      var anchor=headings[Math.floor(headings.length/2)];
+      var anchor=headings[1];
       var rect=prose.getBoundingClientRect();
       var y=anchor.getBoundingClientRect().top;
       if(y-rect.top>=600&&rect.bottom-y>=600&&!anchor.previousElementSibling?.querySelector(".adsbygoogle")){
         var mid=wrap.cloneNode(true);
+        mid.hidden=false;
         mid.setAttribute("data-manual-ad","oiyo-article-mid");
         var midIns=mid.querySelector("ins.adsbygoogle");
         midIns.setAttribute("data-ad-slot",cfg.articleMidSlot);
@@ -89,9 +107,27 @@ const payload = JSON.stringify({
       }
     }
   }
+  // 2026-12-20 OIYO 결 A4: oiyo.net A2 인피드 자리(전용 slot ID가 비어 있으면 그리지 않음).
+  if(cfg.infeedSlot){
+    var a2Anchors=document.querySelectorAll('[data-oiyo-ad-anchor="a2"]');
+    for(var i=0;i<a2Anchors.length;i++){
+      var a2=document.createElement("aside");
+      a2.className="oiyo-ad-slot-infeed mx-auto my-6 max-w-3xl rounded-xl border-y border-dashed border-border bg-muted/40 px-2 py-3";
+      a2.setAttribute("data-manual-ad","oiyo-infeed");
+      a2.setAttribute("aria-label",cfg.label);
+      var t=document.createElement("p");t.className="mb-1 text-center text-xs text-muted-foreground";t.textContent=cfg.label;
+      var ai=document.createElement("ins");ai.className="adsbygoogle block";
+      ai.setAttribute("data-ad-client",cfg.client);
+      ai.setAttribute("data-ad-slot",cfg.infeedSlot);
+      ai.setAttribute("data-ad-format","fluid");
+      if(cfg.infeedLayoutKey)ai.setAttribute("data-ad-layout-key",cfg.infeedLayoutKey);
+      a2.appendChild(t);a2.appendChild(ai);
+      a2Anchors[i].parentNode.replaceChild(a2,a2Anchors[i]);
+      units.push(a2);
+    }
+  }
   function fill(el){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}el.setAttribute("data-manual-ad-requested","1")}
-  if(!("IntersectionObserver" in window)){units.forEach(fill);return}
-  var io=new IntersectionObserver(function(entries){
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting)return;
       var el=e.target;
@@ -99,7 +135,17 @@ const payload = JSON.stringify({
       fill(el);
       io.unobserve(el);
     });
-  },{rootMargin:"300px 0px"});
-  units.forEach(function(unit){io.observe(unit)});
+  },{rootMargin:"300px 0px"}):null;
+  function register(unit){
+    if(io)io.observe(unit);
+    else fill(unit);
+  }
+  units.forEach(register);
+  if(cfg.waitForResult){
+    window.addEventListener("oiyo:result-ready",function(){
+      wrap.hidden=false;
+      register(wrap);
+    },{once:true});
+  }
 })()`} />
 )}
