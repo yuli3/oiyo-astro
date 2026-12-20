@@ -64,6 +64,9 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=6144
 
+      - name: Rendered HTML audit ratchet (OIYO 결)
+        run: python3 scripts/audit-gyeol-rendered.py dist
+
       # 2026-10-12: inspect actual six-locale chart output only after HTML exists.
       - name: Audit static bar chart labels, values and scale
         run: npm run audit:bar-chart-html
