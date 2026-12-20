@@ -114,7 +114,7 @@ export default function HanyangFire1426({ locale }: { locale: Locale }) {
           {PROPOSALS.map((p) => {
             const on = sel.includes(p.id);
             return (
-              <label key={p.id} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border p-2 text-sm ${on ? "border-primary bg-primary/10 font-bold text-foreground" : "border-border bg-background"}`}>
+              <label key={p.id} className={`flex min-h-11 cursor-pointer items-start gap-2 border-l-4 p-2 text-sm ${on ? "border-l-primary bg-primary/10 font-bold text-foreground" : "border-l-transparent bg-background"}`}>
                 <input type="checkbox" className="mt-1 size-4" checked={on} disabled={!on && sel.length >= PICKS} onChange={() => toggle(p.id)} />
                 <span>{pick(P[p.id]!, l)}</span>
               </label>
