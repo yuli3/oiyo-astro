@@ -303,7 +303,7 @@ const breadcrumbJsonLd = {
     {lifeKo && (
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">{hasReviewedReading ? '직무와 업무 조건 탐색' : '직업 적성'}</h2>
-        <dl class="mt-4 grid gap-2 rounded-xl border border-border bg-green-50/60 p-4 text-sm">
+        <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '탐색 예시' : '대표 직군'}</dt><dd class="text-green-800">{lifeKo.career.keywords}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '확인할 업무 조건' : '살아나는 환경'}</dt><dd class="text-green-800">{lifeKo.career.thrives}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '확인할 부담' : '시드는 환경'}</dt><dd class="text-green-800">{lifeKo.career.wilts}</dd></div>
@@ -324,7 +324,7 @@ const breadcrumbJsonLd = {
     {lifeKo && (
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">관계와 연애</h2>
-        <dl class="mt-4 grid gap-2 rounded-xl border border-border bg-green-50/60 p-4 text-sm">
+        <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '편한 표현' : '사랑의 언어'}</dt><dd class="text-green-800">{lifeKo.relationship.loveLanguage}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '원하는 관심과 시간' : '설레는 순간'}</dt><dd class="text-green-800">{lifeKo.relationship.spark}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '연락·휴식·갈등 후 대화' : '식는 순간'}</dt><dd class="text-green-800">{lifeKo.relationship.cool}</dd></div>
@@ -356,7 +356,7 @@ const breadcrumbJsonLd = {
     {lifeKo && (
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">공부법</h2>
-        <dl class="mt-4 grid gap-2 rounded-xl border border-border bg-green-50/60 p-4 text-sm">
+        <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '시험해 볼 학습 방식' : '맞는 리듬'}</dt><dd class="text-green-800">{lifeKo.study.rhythm}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">집중을 돕는 것</dt><dd class="text-green-800">{lifeKo.study.helps}</dd></div>
           <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">피해야 할 방식</dt><dd class="text-green-800">{lifeKo.study.avoid}</dd></div>

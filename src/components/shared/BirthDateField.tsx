@@ -98,7 +98,7 @@ export function BirthDateField(props: BirthDateFieldProps) {
         <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {profileDate ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border py-3">
           <span className="min-w-0 text-sm font-black text-green-900">
             <span className="text-green-600">{c.using}</span>
             <span className="mx-2 text-green-300">·</span>
@@ -114,7 +114,7 @@ export function BirthDateField(props: BirthDateFieldProps) {
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-4 text-center">
+        <div className="border-t border-dashed border-border py-4 text-center">
           <p className="text-sm font-bold text-muted-foreground">{c.missing}</p>
           <button
             type="button"
@@ -178,7 +178,7 @@ export function ProfileNameField({ className, label, locale, onChange, value, wa
         <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {name ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border py-3">
           <span className="min-w-0 truncate text-sm font-black text-green-900">
             <span className="text-green-600">{c.using}</span>
             <span className="mx-2 text-green-300">·</span>
@@ -194,7 +194,7 @@ export function ProfileNameField({ className, label, locale, onChange, value, wa
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-4 text-center">
+        <div className="border-t border-dashed border-border py-4 text-center">
           <p className="text-sm font-bold text-muted-foreground">{c.missing}</p>
           <button
             type="button"
@@ -274,7 +274,7 @@ function ProfileChip({
         <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {present ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border py-3">
           <span className="min-w-0 truncate text-sm font-black text-green-900">
             <span className="text-green-600">{c.using}</span>
             <span className="mx-2 text-green-300">·</span>
@@ -290,7 +290,7 @@ function ProfileChip({
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-4 text-center">
+        <div className="border-t border-dashed border-border py-4 text-center">
           <p className="text-sm font-bold text-muted-foreground">{missing}</p>
           {unlock && <p className="mt-1 text-xs leading-5 text-slate-600">{unlock}</p>}
           <button
