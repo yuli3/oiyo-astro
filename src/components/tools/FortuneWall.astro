@@ -61,7 +61,7 @@ const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border 
       <button type="button" role="tab" data-group-tab="animals" aria-selected="true" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.animals}</button>
       <button type="button" role="tab" data-group-tab="signs" aria-selected="false" class={`${tabBase} border-border bg-card text-foreground aria-selected:border-primary aria-selected:bg-surface-subtle aria-selected:text-primary`}>{t.signs}</button>
     </div>
-    <p class="text-xs text-muted-foreground">{TABS.tap}</p>
+    <p class="text-sm text-muted-foreground">{TABS.tap} <span class="ml-2 inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5"><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full bg-grade-great" aria-hidden="true"></span>{g.great}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full bg-grade-good" aria-hidden="true"></span>{g.good}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full bg-grade-normal" aria-hidden="true"></span>{g.normal}</span><span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-full bg-grade-careful" aria-hidden="true"></span>{g.careful}</span></span></p>
   </div>
 
   {sections.map((s) => (
@@ -73,8 +73,8 @@ const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border 
             {group.cards.map((c, idx) => (
               <li
                 data-card={`${group.prefix}-${idx}`}
-                class="rounded-xl border has-[>details[open]]:col-span-full"
-                style={`border-color:${GRADE_COLORS[c.grade]}33; background:${GRADE_COLORS[c.grade]}0d`}
+                class="border-b border-l-4 has-[>details[open]]:col-span-full"
+                style={`border-left-color:${GRADE_COLORS[c.grade]}; border-bottom-color:${GRADE_COLORS[c.grade]}26; background:${GRADE_COLORS[c.grade]}0d`}
               >
                 <details class="group/card">
                   <summary class="block cursor-pointer select-none list-none p-3 [&::-webkit-details-marker]:hidden">
