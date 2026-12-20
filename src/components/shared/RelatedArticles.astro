@@ -65,7 +65,7 @@ if (topic) {
 {related.length > 0 && (
   <nav
     aria-labelledby="related-articles-heading"
-    class="mx-auto mt-12 w-full max-w-3xl px-4 sm:mt-16"
+    class="mx-auto mt-12 w-full max-w-[720px] px-4 sm:mt-16"
   >
     <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <h2
@@ -84,18 +84,18 @@ if (topic) {
       )}
     </div>
 
-    <ul class="divide-y divide-border rounded-2xl border border-border bg-card">
+    <ul class="divide-y divide-border border-t border-border">
       {related.map((a) => (
         <li>
           <a
             href={`/${locale}/${a.slug}/`}
-            class="block px-4 py-3.5 transition-colors hover:bg-surface-subtle"
+            class="block px-1 py-3.5 transition-colors hover:bg-surface-subtle"
           >
             <span class="block text-sm font-semibold leading-snug text-foreground">
               {a.title}
             </span>
             {a.description && (
-              <span class="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
+              <span class="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">
                 {a.description}
               </span>
             )}

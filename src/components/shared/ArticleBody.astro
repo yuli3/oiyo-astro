@@ -60,7 +60,7 @@ const heroSrc = articleHeroSrc(entry.id.split('/').at(-1)?.replace(/\.mdx$/, '')
 ---
 
 <article class:list={[
-  'article-prose mx-auto max-w-2xl px-4 py-10',
+  'article-prose mx-auto max-w-[720px] px-4 py-10',
   { 'article-prose--psychology-foundations': entry.data.series === 'psychology-basics' && entry.data.chapter === 1 },
   { 'article-prose--psychology-comparisons': entry.data.series === 'psychology-basics' && [3, 4].includes(entry.data.chapter ?? 0) },
 ]} data-rising-guide={entry.id.split('/').at(-1)?.replace(/\.mdx$/, '') === 'zodiac-rising-sign-guide' ? 'true' : undefined} data-locus-guide={entry.id.split('/').at(-1)?.replace(/\.mdx$/, '') === 'magazine-locus-of-control-psychology' ? 'true' : undefined} data-treatment-guide={entry.id.split('/').at(-1)?.replace(/\.mdx$/, '') === 'existing-treatments-brain-energy' ? 'true' : undefined} data-course={/^academy-astrology-basics-ch[1-6]$/.test(entry.id.split('/').at(-1) ?? '') ? 'astrology-basics' : undefined} data-reading={['magazine-learning-style-guide', 'life-values-and-happiness', 'adler-environment', 'time-zone-productivity-guide', 'power-of-purpose', 'satisfaction-octagon', 'zodiac-cancer-complete-guide', 'existing-treatments-brain-energy', 'magazine-locus-of-control-psychology'].includes(entry.id.split('/').at(-1)?.replace(/\.mdx$/, '') ?? '') ? 'responsive-tables' : undefined}>
