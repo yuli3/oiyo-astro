@@ -1,6 +1,6 @@
 {
-  "nested": 1592,
+  "nested": 1544,
   "small": 0,
   "updated": "2026-12-20",
-  "note": "OIYO 결 최종 래칫: oiyo.net <=12px small text 0 (215건 정리 완료)"
+  "note": "OIYO 결 8절: Claude 재빌드 실측(1544)으로 기준선 하향, BirthDateField(210)+WisdomNotes(120)+bg-green-50/60(54) 평탄화 추가 반영"
 }
