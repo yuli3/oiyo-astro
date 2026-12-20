@@ -53,7 +53,7 @@ function BirthDateInput({ id, label, value, onChange, min, max, className }: Bir
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">
           {label}
         </label>
       )}
@@ -95,7 +95,7 @@ export function BirthDateField(props: BirthDateFieldProps) {
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {profileDate ? (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">
@@ -175,7 +175,7 @@ export function ProfileNameField({ className, label, locale, onChange, value, wa
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {name ? (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">
@@ -229,7 +229,7 @@ export function BirthTimeField({ id, label, value, onChange, hint, disabled }: B
   return (
     <div>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">
           {label}
           {hint && <span className="font-medium text-slate-600 normal-case"> · {hint}</span>}
         </label>
@@ -271,7 +271,7 @@ function ProfileChip({
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-[11px] font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
       )}
       {present ? (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle px-4 py-3">

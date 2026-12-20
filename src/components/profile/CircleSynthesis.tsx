@@ -304,7 +304,7 @@ export default function CircleSynthesis({
 
   return (
     <section className="mt-8 rounded-[2rem] border border-border bg-card p-4 sm:p-7">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{t.title}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.title}</p>
       {/* 모임의 이름이 먼저 온다. 숫자는 그 이름의 근거로 아래에 따라붙는다. */}
       <h2 className="mt-1 text-2xl font-black leading-tight text-foreground sm:text-3xl">{epithet.title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-foreground">{epithet.line}</p>
@@ -321,7 +321,7 @@ export default function CircleSynthesis({
       )}
       {tags.length > 0 && (
         <div className="mt-3">
-          <p className="text-[11px] font-bold text-muted-foreground">{t.tagsTitle}</p>
+          <p className="text-xs font-bold text-muted-foreground">{t.tagsTitle}</p>
           <ul className="mt-1 space-y-1">
             {tags.map((tag) => (
               <li key={`${tag.system}-${tag.category}`} className="text-xs leading-relaxed text-foreground">
@@ -349,7 +349,7 @@ export default function CircleSynthesis({
             return (
               <span
                 key={element}
-                className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${strong ? "font-black text-white" : "font-bold text-foreground"}`}
+                className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${strong ? "font-black text-white" : "font-bold text-foreground"}`}
                 style={strong ? { backgroundColor: EL_COLOR[element] } : { boxShadow: `inset 0 0 0 1px ${EL_COLOR[element]}` }}
               >
                 {name(element)} {elements.counts[element]}
@@ -382,11 +382,11 @@ export default function CircleSynthesis({
 
       {cares.length > 0 && (
         <div className="mt-4 rounded-2xl bg-muted/40 p-3">
-          <p className="text-[11px] font-bold text-muted-foreground">{t.careTitle}</p>
+          <p className="text-xs font-bold text-muted-foreground">{t.careTitle}</p>
           <ul className="mt-1 space-y-1">
             {cares.map((item) => (
               <li key={`${item.element}-${item.line}`} className="flex gap-2 text-sm leading-relaxed text-foreground">
-                <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-black text-white" style={{ backgroundColor: EL_COLOR[item.element] }}>
+                <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-black text-white" style={{ backgroundColor: EL_COLOR[item.element] }}>
                   {name(item.element)}
                 </span>
                 <span>{item.line}</span>
@@ -397,12 +397,12 @@ export default function CircleSynthesis({
       )}
 
       <div className="mt-4 rounded-2xl border border-border p-3">
-        <p className="text-[11px] font-bold text-muted-foreground">{t.polarity}</p>
+        <p className="text-xs font-bold text-muted-foreground">{t.polarity}</p>
         <div className="mt-2 flex h-3 overflow-hidden rounded-full bg-muted">
           <div className="h-full bg-amber-500" style={{ width: `${(polarity.yang / polarityTotal) * 100}%` }} />
           <div className="h-full bg-slate-600" style={{ width: `${(polarity.yin / polarityTotal) * 100}%` }} />
         </div>
-        <p className="mt-1 text-[11px] text-muted-foreground">
+        <p className="mt-1 text-xs text-muted-foreground">
           {t.yang} {polarity.yang} · {t.yin} {polarity.yin}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-foreground">{tiltLine}</p>
@@ -412,25 +412,25 @@ export default function CircleSynthesis({
       <AstroLayer lang={lang} astro={astroLayer} labels={labels} />
 
       <div className="mt-4">
-        <p className="text-[11px] font-bold text-muted-foreground">{t.who}</p>
+        <p className="text-xs font-bold text-muted-foreground">{t.who}</p>
         {helpers.length ? (
           <ul className="mt-2 space-y-1.5">
             {helpers.map((item) => (
               <li key={item.id} className="flex flex-wrap items-center gap-1.5 text-sm">
                 <span className="font-black text-foreground">{item.label}</span>
                 {item.supplies.map((element) => (
-                  <span key={`s${element}`} className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary-strong">
+                  <span key={`s${element}`} className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary-strong">
                     {t.supplies} · {name(element)}
                   </span>
                 ))}
                 {item.sole.map((element) => (
-                  <span key={`o${element}`} className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                  <span key={`o${element}`} className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
                     {t.sole} · {name(element)}
                   </span>
                 ))}
                 {/* 모두가 한쪽에 몰린 체계에서 혼자 다른 사람 — 모임에 다른 결을 넣는다. */}
                 {item.distinctions.map((d) => (
-                  <span key={`d${d.system}`} className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-900">
+                  <span key={`d${d.system}`} className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-900">
                     {t.oddOne} · {CATEGORY_NAME[lang][d.system]?.[d.category]}
                   </span>
                 ))}

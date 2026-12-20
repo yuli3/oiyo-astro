@@ -374,7 +374,7 @@ export default function TalismanTool({ locale = 'ko' }: { locale?: string }) {
                 variant ? (
                   <figure key={id} className="m-0 text-center">
                     <ResultSymbol id={id} variant={variant} fallback="○" className="mx-auto h-16 w-16" />
-                    <figcaption className="mt-1 text-[11px] text-muted-foreground">{label}</figcaption>
+                    <figcaption className="mt-1 text-xs text-muted-foreground">{label}</figcaption>
                   </figure>
                 ) : null,
               )}

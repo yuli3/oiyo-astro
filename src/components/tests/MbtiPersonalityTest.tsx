@@ -394,7 +394,7 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
               <p className="mt-1 text-2xl font-black text-foreground">{mbtiType.includes(values[0]) ? values[0] : values[1]}</p>
               {preferenceScores && (
                 <>
-                  <p className="mt-1 text-[11px] font-semibold text-muted-foreground">
+                  <p className="mt-1 text-xs font-semibold text-muted-foreground">
                     {values[0]} {preferenceScores[dim as DimKey]}% · {values[1]} {100 - preferenceScores[dim as DimKey]}%
                     {/* 2026-12-14: 문항이 적어 100%·0%가 쉽게 나온다. 숫자 옆에 강도를 말로 붙여 단정처럼 읽히지 않게 한다. */}
                     <span className="block">{preferenceStrength(preferenceScores[dim as DimKey], l)}</span>
@@ -436,7 +436,7 @@ export default function MbtiPersonalityTest({ locale }: { locale?: string }) {
                 ['inferior', deep.cognitiveStack.inferior],
               ] as const).map(([role, fn]) => (
                 <div key={role} className="rounded-lg bg-card p-3 text-center">
-                  <p className="text-[11px] font-semibold text-muted-foreground">{labels.functionRole[role]}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{labels.functionRole[role]}</p>
                   <p className="mt-1 text-lg font-black text-foreground">{fn.code}</p>
                   <p className="mt-1 text-xs text-slate-600">{sl(fn.name, l)}</p>
                   {mbtiType === 'ENFJ' && MBTI_DEEP_DATA.ENFJ.cognitiveReadings?.[fn.code] && (

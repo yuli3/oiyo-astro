@@ -56,7 +56,7 @@ export default function JourneyCourse({ locale, journey, steps }: Props) {
   return (
     <div className="mt-6 rounded-2xl border border-border bg-green-50/50 p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-black uppercase tracking-widest text-primary">{t.heading}</p>
+        <p className="text-xs font-black uppercase tracking-widest text-primary">{t.heading}</p>
         <span className="text-xs font-bold text-green-700">{t.progress(count, steps.length)}</span>
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-green-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>

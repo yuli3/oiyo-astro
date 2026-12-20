@@ -511,7 +511,7 @@ export default function NatalChartCalculator({ locale }: Props) {
                     )}
                     <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{r.label}</p>
-                    <p className="text-[11px] text-slate-600">{r.sub}</p>
+                    <p className="text-xs text-slate-600">{r.sub}</p>
                     </div>
                   </div>
                   <span className="text-3xl" aria-hidden="true">{info.emoji}</span>

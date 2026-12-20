@@ -595,7 +595,7 @@ const LeftBrainTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
       <div className="not-prose my-8 p-6 sm:p-10 bg-card border border-border rounded-4xl shadow-sm max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">{resultConfig.emoji}</div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">{t.result}</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">{t.result}</p>
           <h2 className="text-3xl font-black">{resultConfig.title}</h2>
         </div>
 

@@ -192,7 +192,7 @@ const ChimpTest: React.FC<{ locale?: Locale }> = ({ locale = 'ko' }) => {
                             <div className="h-full bg-primary animate-progress-shrink" />
                             <button 
                                 onClick={() => setStatus('recall')}
-                                className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground rounded-full text-[10px] font-bold shadow-lg"
+                                className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground rounded-full text-xs font-bold shadow-lg"
                             >
                                 {t.ready}
                             </button>

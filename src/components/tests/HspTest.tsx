@@ -256,7 +256,7 @@ export default function HspTest({ locale = 'en' }: { locale?: Locale }) {
         <div className="space-y-6">
           {/* Score card */}
           <div className={`p-8 rounded-[32px] bg-gradient-to-br ${LEVEL_COLORS[level]} text-white text-center space-y-3`}>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">{t.level}</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] opacity-80">{t.level}</p>
             <p className="text-5xl font-black">{t.resultTitle[level]}</p>
             <p className="text-4xl font-light opacity-90">{pct}%</p>
             <p className="text-sm font-bold opacity-70">{t.yourScore}: {total} / {QUESTIONS.length * 5}</p>
@@ -279,7 +279,7 @@ export default function HspTest({ locale = 'en' }: { locale?: Locale }) {
 
           {/* Dimension breakdown */}
           <div className="p-6 rounded-2xl bg-card border border-border space-y-4">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">DOES Profile</p>
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">DOES Profile</p>
             {dimScores.map(({ dim, label, score, max }) => (
               <div key={dim} className="space-y-1">
                 <div className="flex justify-between text-xs font-bold">
@@ -294,7 +294,7 @@ export default function HspTest({ locale = 'en' }: { locale?: Locale }) {
           </div>
 
           {/* Note */}
-          <p className="text-[10px] text-muted-foreground text-center px-4">{t.note}</p>
+          <p className="text-xs text-muted-foreground text-center px-4">{t.note}</p>
 
           <ShareResultButton
             locale={locale}

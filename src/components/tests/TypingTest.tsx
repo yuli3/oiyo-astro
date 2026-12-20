@@ -150,14 +150,14 @@ const TypingTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
       <div className="flex justify-between items-end mb-8">
         <div>
           <h2 className="text-2xl font-black">{t.title}</h2>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mt-1">{t.subtitle}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mt-1">{t.subtitle}</p>
         </div>
         <button onClick={reset} className="px-4 py-2 bg-muted border border-border rounded-xl text-xs font-bold hover:bg-accent transition-colors">{t.restart}</button>
       </div>
 
       {/* Duration selector */}
       <div className="flex gap-2 mb-6">
-        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground self-center mr-2">{t.duration}</p>
+        <p className="text-xs font-black uppercase tracking-widest text-muted-foreground self-center mr-2">{t.duration}</p>
         {([15, 30, 60] as const).map(d => (
           <button
             key={d}
@@ -178,7 +178,7 @@ const TypingTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
           { label: t.errors, value: String(errors) },
         ].map(({ label, value }) => (
           <div key={label} className="p-3 rounded-2xl bg-muted/30 border border-border text-center">
-            <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">{label}</p>
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">{label}</p>
             <p className="text-xl font-black tabular-nums">{value}</p>
           </div>
         ))}
@@ -224,22 +224,22 @@ const TypingTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
       {state === 'done' && (
         <div className="space-y-4">
           <div className="p-8 rounded-[32px] bg-muted/30 border-2 border-border text-center space-y-2">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{t.result}</p>
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">{t.result}</p>
             <p className={`text-6xl font-black ${wpmColor}`}>{finalWPM}</p>
             <p className="text-sm font-bold text-muted-foreground">{t.wpm}</p>
             <p className="text-sm font-medium text-muted-foreground">{wpmMsg}</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="p-4 rounded-2xl bg-muted/20 border border-border text-center">
-              <p className="text-[9px] font-black uppercase text-muted-foreground">{t.accuracy}</p>
+              <p className="text-xs font-black uppercase text-muted-foreground">{t.accuracy}</p>
               <p className="text-2xl font-black">{finalAcc}%</p>
             </div>
             <div className="p-4 rounded-2xl bg-muted/20 border border-border text-center">
-              <p className="text-[9px] font-black uppercase text-muted-foreground">{t.chars}</p>
+              <p className="text-xs font-black uppercase text-muted-foreground">{t.chars}</p>
               <p className="text-2xl font-black">{typed.length}</p>
             </div>
             <div className="p-4 rounded-2xl bg-muted/20 border border-border text-center">
-              <p className="text-[9px] font-black uppercase text-muted-foreground">{t.errors}</p>
+              <p className="text-xs font-black uppercase text-muted-foreground">{t.errors}</p>
               <p className="text-2xl font-black text-destructive">{errors}</p>
             </div>
           </div>

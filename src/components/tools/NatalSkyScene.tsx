@@ -228,7 +228,7 @@ function Planets({
               <button
                 type="button"
                 onClick={() => onSelect(body.key)}
-                className="whitespace-nowrap rounded-full bg-slate-900/70 px-1.5 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/20 hover:bg-slate-800"
+                className="whitespace-nowrap rounded-full bg-slate-900/70 px-1.5 py-0.5 text-xs font-bold text-white ring-1 ring-white/20 hover:bg-slate-800"
               >
                 {source.label}
                 {source.retrograde ? " ℞" : ""}
@@ -260,7 +260,7 @@ export default function NatalSkyScene({ bodies, signs, ascendant, ascLabel, onSe
               <meshBasicMaterial color="#fef08a" transparent opacity={0.6} />
             </mesh>
             <Html center position={ringPoint(Math.PI, R - 0.35, 0.12)} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-              <span className="whitespace-nowrap text-[10px] font-black text-yellow-200">{ascLabel ?? "ASC"}</span>
+              <span className="whitespace-nowrap text-xs font-black text-yellow-200">{ascLabel ?? "ASC"}</span>
             </Html>
           </group>
         ) : null}

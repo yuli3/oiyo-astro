@@ -190,14 +190,14 @@ export default function ConstellationLines({
             type="button"
             onClick={() => setFocus((current) => (current === p.id ? null : p.id))}
             aria-pressed={focus === p.id}
-            className={`absolute flex min-h-8 min-w-8 max-w-[5.5rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-start rounded-full px-1 pt-5 text-[10px] font-bold ${focus === p.id ? "text-amber-200" : focus ? "text-white/40" : "text-white/85"}`}
+            className={`absolute flex min-h-8 min-w-8 max-w-[5.5rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-start rounded-full px-1 pt-5 text-xs font-bold ${focus === p.id ? "text-amber-200" : focus ? "text-white/40" : "text-white/85"}`}
             style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
           >
             <span className="max-w-full truncate">{people[i].label}</span>
           </button>
         ))}
       </div>
-      <p className="mt-2 text-center text-[11px] text-muted-foreground">{focusHint}</p>
+      <p className="mt-2 text-center text-xs text-muted-foreground">{focusHint}</p>
     </div>
   );
 }

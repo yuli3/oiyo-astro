@@ -129,7 +129,7 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground shadow-sm transition-all duration-300">
             {centerIcon}
           </span>
-          <span className="max-w-[92px] text-[11px] font-black leading-tight text-green-900 transition-all duration-300">
+          <span className="max-w-[92px] text-xs font-black leading-tight text-green-900 transition-all duration-300">
             {centerLabel}
           </span>
         </div>
@@ -150,7 +150,7 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-lg shadow-sm transition hover:border-green-400 hover:shadow">
                 {node?.icon ?? "✨"}
               </span>
-              <span className="line-clamp-2 text-[10px] font-bold leading-tight text-green-800">
+              <span className="line-clamp-2 text-xs font-bold leading-tight text-green-800">
                 {labels[id] ?? id}
               </span>
             </button>
@@ -177,7 +177,7 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
 
       {showEmpty ? <p className="mt-2 text-center text-xs font-bold text-green-700">{t.empty}</p> : null}
 
-      <nav aria-label="breadcrumb" className="mt-4 flex flex-wrap items-center justify-center gap-1 text-[11px] font-bold text-green-600">
+      <nav aria-label="breadcrumb" className="mt-4 flex flex-wrap items-center justify-center gap-1 text-xs font-bold text-green-600">
         {breadcrumb.map((id, i) => {
           const isLast = i === breadcrumb.length - 1;
           const label = id === null ? t.center : (labels[id] ?? id);

@@ -495,11 +495,11 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
   return (
     <div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-bold text-muted-foreground">{isToday ? t.dayIs : t.dayIsOther}</span>
+        <span className="text-xs font-bold text-muted-foreground">{isToday ? t.dayIs : t.dayIsOther}</span>
         <span className="rounded-full px-3 py-1 text-sm font-black text-white" style={{ backgroundColor: EL_COLOR[day.element] }}>
           {name(day.element)}
         </span>
-        <time className="ml-auto text-[11px] font-bold text-muted-foreground" dateTime={day.date}>{shortDate(day.date, lang)}</time>
+        <time className="ml-auto text-xs font-bold text-muted-foreground" dateTime={day.date}>{shortDate(day.date, lang)}</time>
       </div>
 
       {/* 그날의 이름. 우리 기운의 별명처럼 한 줄로 먼저 말하고, 설명이 따라온다. */}
@@ -513,7 +513,7 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
       {/* A3 상생 흐름. 그날의 기운이 모임의 순환 어디를 잇거나 막는지. 꼭짓점
           크기는 모임의 몫이고, 흐름의 판정은 엔진(generationFlow)에서 받는다. */}
       <div className="mt-4">
-        <p className="mb-2 text-[11px] font-bold text-muted-foreground">{t.yourDay}</p>
+        <p className="mb-2 text-xs font-bold text-muted-foreground">{t.yourDay}</p>
         <FlowPentagon
           counts={synthesis.elements.counts}
           today={day.element}
@@ -525,12 +525,12 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
       </div>
 
       <div className="mt-4 rounded-2xl bg-muted/40 p-3">
-        <p className="text-[11px] font-bold text-muted-foreground">{isToday ? t.try : t.tryOther}</p>
+        <p className="text-xs font-bold text-muted-foreground">{isToday ? t.try : t.tryOther}</p>
         <p className="mt-1 text-sm leading-relaxed text-foreground">{t[`try${cap(EFFECT_KEY[day.effect])}`]}</p>
       </div>
 
       <div className="mt-4">
-        <p className="text-[11px] font-bold text-muted-foreground">{isToday ? t.who : t.whoOther}</p>
+        <p className="text-xs font-bold text-muted-foreground">{isToday ? t.who : t.whoOther}</p>
         {/* A4 맥동. 아래 목록과 같은 관계(stance)를 그림으로 먼저 보여 준다. */}
         <div className="mt-2">
           <PulseField
@@ -551,7 +551,7 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="min-w-0 truncate font-black text-foreground">{item.label}</span>
                   {/* 이 사람의 일간. 그날과의 관계는 이 글자와 그날 일간 사이에서 나온다. */}
-                  <span className="rounded-full px-2 py-0.5 text-[10px] font-black text-white" style={{ backgroundColor: EL_COLOR[item.dayMaster] }} title={t.dayMaster}>
+                  <span className="rounded-full px-2 py-0.5 text-xs font-black text-white" style={{ backgroundColor: EL_COLOR[item.dayMaster] }} title={t.dayMaster}>
                     {name(item.dayMaster)}
                   </span>
                   <span className="ml-auto shrink-0 font-black text-primary-strong">{t[`stance${cap(item.stance)}`]}</span>
@@ -560,7 +560,7 @@ function DayDetail({ day, isToday, synthesis, t, lang }: {
                 {/* 같은 관계라도 그날 기운이 계절에서 센가 약한가에 따라 뜻이 달라진다 —
                     받는 날에 기운이 약하면 받을 것이 적고, 눌리는 날에 약하면 부담이 덜하다. */}
                 <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{t[`q${cap(item.stance)}${cap(band)}`]}</p>
-                {copy && <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{t.lens} · {copy.label}</p>}
+                {copy && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.lens} · {copy.label}</p>}
               </li>
             );
           })}
@@ -693,7 +693,7 @@ export default function CircleToday({
               그날 기운을 밀어 준다. 누르면 아래 상세가 그날로 바뀐다. */}
           <div className="mt-3 grid max-w-md grid-cols-7 gap-1">
             {weekdayHeads(lang).map((head, index) => (
-              <span key={`h${index}`} className="text-center text-[10px] font-bold text-muted-foreground">{head}</span>
+              <span key={`h${index}`} className="text-center text-xs font-bold text-muted-foreground">{head}</span>
             ))}
             {Array.from({ length: leading }, (_, index) => <span key={`b${index}`} />)}
             {period.days.map((item) => {
@@ -706,7 +706,7 @@ export default function CircleToday({
                   type="button"
                   onClick={() => setSelected(item.date)}
                   title={`${shortDate(item.date, lang)} · ${t[`title${cap(EFFECT_KEY[item.effect])}`]}`}
-                  className={`flex aspect-square flex-col items-center justify-center rounded-lg text-[11px] font-black ${isPicked ? "ring-2 ring-foreground" : isToday ? "ring-1 ring-foreground/50" : ""}`}
+                  className={`flex aspect-square flex-col items-center justify-center rounded-lg text-xs font-black ${isPicked ? "ring-2 ring-foreground" : isToday ? "ring-1 ring-foreground/50" : ""}`}
                   style={{ backgroundColor: EL_COLOR[item.element], opacity: strong ? 0.95 : 0.4, color: "white" }}
                 >
                   {Number(item.date.slice(8))}
@@ -714,17 +714,17 @@ export default function CircleToday({
               );
             })}
           </div>
-          <p className="mt-1 text-[11px] text-muted-foreground">{t.pickDay}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{t.pickDay}</p>
 
           {/* 사람별로 받는 날·눌리는 날을 날짜로 — 기간 보기의 쓸모는 "언제"다. */}
           <div className="mt-4">
-            <p className="text-[11px] font-bold text-muted-foreground">{t.periodWho}</p>
+            <p className="text-xs font-bold text-muted-foreground">{t.periodWho}</p>
             <ul className="mt-2 space-y-1.5">
               {period.members.map((member) => (
                 <li key={member.id} className="rounded-xl border border-border px-3 py-2 text-xs">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-black text-foreground">{member.label}</span>
-                    <span className="rounded-full px-2 py-0.5 text-[10px] font-black text-white" style={{ backgroundColor: EL_COLOR[member.dayMaster] }}>
+                    <span className="rounded-full px-2 py-0.5 text-xs font-black text-white" style={{ backgroundColor: EL_COLOR[member.dayMaster] }}>
                       {name(member.dayMaster)}
                     </span>
                   </div>
@@ -736,7 +736,7 @@ export default function CircleToday({
                       </span>
                     </p>
                   ))}
-                  <p className="mt-1 text-[11px] text-muted-foreground">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {(["peer", "output", "wealth"] as const)
                       .map((stance) => `${t[`stance${cap(stance)}`]} ${t.dayCount.replace("{n}", String(member.stanceDays[stance].length))}`)
                       .join(" · ")}

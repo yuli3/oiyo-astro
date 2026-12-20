@@ -125,7 +125,7 @@ function ScoreRing({ score, label, color }: { score: number; label: string; colo
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-2xl font-black leading-none" style={{ color }}>{score}</span>
-        <span className="mt-0.5 text-[10px] font-bold" style={{ color }}>{label}</span>
+        <span className="mt-0.5 text-xs font-bold" style={{ color }}>{label}</span>
       </div>
     </div>
   );
@@ -267,7 +267,7 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
     <div className="rounded-2xl border bg-card p-4" style={color ? { borderColor: color + '55' } : undefined}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-black" style={color ? { color } : undefined}>{title}</h3>
-        <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-bold" style={color ? { borderColor: color + '55', color } : undefined}>
+        <span className="shrink-0 rounded-full border px-2 py-0.5 text-xs font-bold" style={color ? { borderColor: color + '55', color } : undefined}>
           {t.keywordLabel} · {r.keyword}
         </span>
       </div>
@@ -367,11 +367,11 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
           <div className="min-w-0 flex-1 space-y-1.5">
             {AXES.filter((a) => a !== 'overall').map((a) => (
               <div key={a} className="flex items-center gap-2">
-                <span className="w-16 shrink-0 truncate text-[11px] font-bold text-muted-foreground">{t.axes[a]}</span>
+                <span className="w-16 shrink-0 truncate text-xs font-bold text-muted-foreground">{t.axes[a]}</span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                   <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${result.sc[a]}%`, background: GRADE_COLOR[grade(result.sc[a])] }} />
                 </span>
-                <span className="w-6 shrink-0 text-right text-[11px] font-bold tabular-nums">{result.sc[a]}</span>
+                <span className="w-6 shrink-0 text-right text-xs font-bold tabular-nums">{result.sc[a]}</span>
               </div>
             ))}
           </div>
@@ -397,7 +397,7 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
                 key={a}
                 onClick={() => setFlowAxis(a)}
                 aria-pressed={flowAxis === a}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${flowAxis === a ? 'bg-primary text-primary-foreground' : 'border hover:bg-accent'}`}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${flowAxis === a ? 'bg-primary text-primary-foreground' : 'border hover:bg-accent'}`}
               >{t.axes[a]}</button>
             ))}
           </div>
@@ -412,7 +412,7 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
         <h3 className="text-sm font-black">{t.luckyTitle}</h3>
         <dl className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
           <div className="rounded-xl border p-2.5">
-            <dt className="text-[11px] font-bold text-muted-foreground">{t.luckyColor}</dt>
+            <dt className="text-xs font-bold text-muted-foreground">{t.luckyColor}</dt>
             <dd className="mt-1 flex items-center gap-1.5 text-sm font-bold">
               <span className="h-3.5 w-3.5 shrink-0 rounded-full border" style={{ background: result.lk.colorHex }} aria-hidden="true" />
               {result.lk.colorName}
@@ -420,7 +420,7 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
           </div>
           {([[t.luckyNumber, String(result.lk.number)], [t.luckyDir, result.lk.direction], [t.luckyTime, result.lk.time], [t.luckyItem, result.lk.item]] as const).map(([k, v]) => (
             <div key={k} className="rounded-xl border p-2.5">
-              <dt className="text-[11px] font-bold text-muted-foreground">{k}</dt>
+              <dt className="text-xs font-bold text-muted-foreground">{k}</dt>
               <dd className="mt-1 text-sm font-bold">{v}</dd>
             </div>
           ))}

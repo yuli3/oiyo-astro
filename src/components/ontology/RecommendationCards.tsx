@@ -178,12 +178,12 @@ export function RecommendationCards({ locale }: { locale: string }) {
           <div key={rec.id} className="rounded-[28px] border border-border bg-card p-4 shadow-sm sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-wider text-green-700">
+                <p className="text-xs font-black uppercase tracking-wider text-green-700">
                   {tt(`recommendations.cards.categories.${rec.category}`)}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-black text-foreground">{tt(rec.title)}</p>
               </div>
-              <span className="shrink-0 rounded-full bg-primary px-2.5 py-1 text-[11px] font-black text-primary-foreground">
+              <span className="shrink-0 rounded-full bg-primary px-2.5 py-1 text-xs font-black text-primary-foreground">
                 {tt("recommendations.cards.matchLabel")} {rec.matchScore}
               </span>
             </div>
