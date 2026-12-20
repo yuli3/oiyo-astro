@@ -19,6 +19,14 @@ function firedEvents(): Set<string> | undefined {
 export function gaEvent(name: string, params?: Record<string, string>): void {
   if (typeof window === "undefined" || !window) return;
   firedEvents()?.add(name);
+  if (
+    name === "test_completed" &&
+    typeof window.dispatchEvent === "function" &&
+    typeof CustomEvent === "function"
+  ) {
+    // WHY 2026-12-20 OIYO 결 A1: 검사 페이지에서는 결과가 나온 뒤에만 A1 광고를 노출한다.
+    window.dispatchEvent(new CustomEvent("oiyo:result-ready"));
+  }
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag !== "function") return;
   gtag("event", name, params);

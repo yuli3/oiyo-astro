@@ -459,3 +459,12 @@ main .grid > :has(.google-auto-placed) { min-width: 0; }
 html[data-text-scale="large"] {
   font-size: 118.75%;
 }
+
+/* 2026-12-20 OIYO 결 광고 자리(A1·A2): 카드 상자 없이 배경 띠+점선으로 나누고
+   높이를 ins.adsbygoogle에 직접 걸어 CLS를 막는다. */
+.oiyo-ad-slot-display > ins.adsbygoogle { min-height: 280px; }
+.oiyo-ad-slot-infeed > ins.adsbygoogle { min-height: 160px; }
+@media (min-width: 768px) {
+  .oiyo-ad-slot-display > ins.adsbygoogle { min-height: 250px; }
+  .oiyo-ad-slot-infeed > ins.adsbygoogle { min-height: 140px; }
+}
