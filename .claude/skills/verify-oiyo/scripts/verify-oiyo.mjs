@@ -266,6 +266,67 @@ const journeys = {
     expect('year pillar 庚午 rendered', /년주\(年柱\)[\s\S]{0,80}庚 경 午/.test(snap));
     expect('day master 경(金) shown', snap.includes('일간: 경(金)'));
   },
+
+  // features/birth-sky.md
+  async 'birth-sky'({ page, shot, expect }) {
+    await page.goto(`${BASE}/ko/birth-sky/`, { waitUntil: 'networkidle' });
+    const main = page.locator('main').first();
+    await main.getByRole('textbox', { name: '태어난 날' }).fill('1990-05-15');
+    await main.getByRole('textbox', { name: '태어난 시각' }).fill('14:30');
+    await main.getByRole('combobox', { name: '태어난 곳' }).selectOption({ label: '서울' });
+    const go = main.getByRole('button', { name: '그 순간의 우주 보기' });
+    expect('draw button enabled after birth date', await go.isEnabled());
+    await go.click();
+    await main.getByText('1990년 5월 15일 14:30 · 서울').waitFor();
+    expect('caption names the birth moment', true, '1990년 5월 15일 14:30 · 서울');
+    expect('3D scene image', await main.getByRole('img', { name: '태어난 순간 지구·달·해 3D 장면' }).isVisible());
+    // 1990-05-15 is after 입하 (05-06) and the sun is in Taurus.
+    expect('solar term 입하', await main.getByText(/절기 입하/).isVisible());
+    expect('sun sign Taurus', await main.getByText(/태양 별자리 ♉ 황소자리/).isVisible());
+    await shot('sky');
+    // Second view: the birth data must carry over to the saju calculator without retyping.
+    await main.getByRole('link', { name: '사주 계산기로 가기' }).click();
+    await page.waitForURL('**/ko/saju/calculator/');
+    const saju = page.locator('main').first();
+    await saju.getByRole('button', { name: '사주 보기' }).waitFor();
+    // The profile hydrates from localStorage after first paint; wait for it, not a fixed sleep.
+    await page.waitForFunction(() => (document.querySelector('main')?.innerText || '').includes('1990-05-15'), null, { timeout: 15000 }).catch(() => {});
+    // The label and value are separate text nodes ("내 정보·" + date), so read the ARIA snapshot.
+    const snap = await saju.ariaSnapshot();
+    expect('saju shows carried birth date', /생년월일 내 정보·1990-05-15/.test(snap));
+    expect('saju shows carried birth time', /태어난 시각 내 정보·14:30/.test(snap));
+    expect('saju shows carried birth city', /출생지\n\s*- button "서울"/.test(snap));
+    await shot('saju-carried');
+  },
+
+  // features/fortune-today.md
+  async 'fortune-today'({ page, shot, expect }) {
+    await page.goto(`${BASE}/ko/fortune/today/`, { waitUntil: 'networkidle' });
+    const main = page.locator('main').first();
+    expect('empty-profile prompt', await main.getByText('생년월일이 아직 없어요').isVisible());
+    await main.getByRole('button', { name: '내 정보 입력' }).first().click();
+    const dlg = page.getByRole('dialog', { name: '내 정보' });
+    await dlg.waitFor();
+    await dlg.getByRole('textbox', { name: '생년월일' }).fill('1990-05-15');
+    await dlg.getByRole('button', { name: '저장' }).click();
+    await dlg.waitFor({ state: 'hidden' });
+    // Saving the profile renders the reading at once; there is no separate submit.
+    const result = main.getByRole('heading', { level: 2, name: '오늘의 운세' });
+    await result.waitFor();
+    // Born 1990 (庚午): element metal, animal horse — independent of today's date.
+    expect('saju element card 금(金)', await main.getByRole('heading', { level: 3, name: /사주 오행 · 금\(金\)/ }).isVisible());
+    expect('zodiac animal card 말', await main.getByRole('heading', { level: 3, name: /12지신 · 말/ }).isVisible());
+    const chart = main.getByRole('img', { name: /^운세 흐름/ });
+    expect('7-day flow chart', await chart.isVisible());
+    const before = await chart.getAttribute('aria-label') || await chart.innerText();
+    await shot('reading');
+    // Second view: same day + same profile must give the same reading after a reload.
+    await page.reload({ waitUntil: 'networkidle' });
+    const chart2 = page.locator('main').first().getByRole('img', { name: /^운세 흐름/ });
+    await chart2.waitFor();
+    const after = await chart2.getAttribute('aria-label') || await chart2.innerText();
+    expect('reload keeps the same reading (deterministic seed)', before === after, after);
+  },
 };
 
 async function drive(name) {

@@ -31,5 +31,7 @@ Each feature file has an H1, one paragraph of user-visible behavior, then exactl
 - [Tests hub](./tests-hub.md) — `/tests/` four question lanes and name search.
 - [Locale switch](./locale-switch.md) — header language menu keeps the same page across the six locales.
 - [Saju calculator](./saju-calculator.md) — birth-profile dialog, birth-city search, four pillars and five-element result.
+- [Birth sky](./birth-sky.md) — birth moment 3D sun/moon, solar term and sign; birth data carries over to the saju calculator.
+- [Today's fortune](./fortune-today.md) — profile dialog, deterministic daily reading, 7-day chart.
 
-Not yet mapped (candidates for the next maintain pass): 나의 지도 `/ontology/`, 우리의 지도 `/circle/`, 오늘 운세 `/fortune/today/`, 읽을거리 `/articles/`, tarot.
+Not yet mapped (candidates for the next maintain pass): 나의 지도 `/ontology/`, 우리의 지도 `/circle/`, 읽을거리 `/articles/`, tarot.

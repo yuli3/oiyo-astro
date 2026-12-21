@@ -1,6 +1,6 @@
 ---
 name: verify-oiyo
-description: "Drive oiyo.net (this Astro site) the way a user does — local dev server, headless Chromium, ARIA handles — and capture evidence. Use to prove a change to a test (questionnaire), the /tests hub, the saju calculator or locale switching actually works in the browser, not just that the build passed."
+description: "Drive oiyo.net (this Astro site) the way a user does — local dev server, headless Chromium, ARIA handles — and capture evidence. Use to prove a change to a test (questionnaire), the /tests hub, the saju calculator, birth sky, today's fortune or locale switching actually works in the browser, not just that the build passed."
 ---
 
 # verify-oiyo
@@ -38,6 +38,8 @@ node $S drive big5         # features/big5-test.md
 node $S drive tests-hub    # features/tests-hub.md
 node $S drive locale-switch  # features/locale-switch.md
 node $S drive saju         # features/saju-calculator.md
+node $S drive birth-sky    # features/birth-sky.md
+node $S drive fortune-today  # features/fortune-today.md
 ```
 
 Each journey uses ARIA roles and accessible names only (for example `getByRole('region', { name: '빅파이브 성격 테스트 (OCEAN)' })`, `getByRole('progressbar', { name: '3 / 20' })`). The one exception is the language menu `#lang-switcher > summary`, a `<details>` whose summary has no button role. Exit 0 = every assertion passed, 2 = an assertion failed. To add a journey, add a function to `journeys` in the script and a feature file under `features/`, and make both name the same handles.
