@@ -102,6 +102,7 @@ const jEpisodes = J.map((e) => ({
 export const EPISODES = [...ttiEpisodes, ...qEpisodes, ...jEpisodes];
 
 const imgCache = new Map();
+// Gemini 이미지의 ✦ 표식(오른쪽 아래)은 자르거나 가리지 않는다: 맨 아래 띠는 어둡게 덮지 않음.
 // GIUN_ART_DIR(<slug>-a.jpg, <slug>-b.jpg, Gemini 수채화 12-24)이 있으면 장면 앞 둘은 a, 나머지는 b. 없으면 ep.img.
 function imgData(ep, j = 0) {
   const dir = process.env.GIUN_ART_DIR;
@@ -151,7 +152,7 @@ function html(ep, body, j = 0) {
   html,body { margin:0; width:1080px; height:1920px; overflow:hidden; }
   body { font-family: Gowun, serif; color:#fbf4ea; display:flex; flex-direction:column; justify-content:center; padding:0 110px; box-sizing:border-box;
     background: ${process.env.GIUN_ART_DIR
-      ? `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.08) 30%, rgba(21,13,38,.62) 44%, rgba(18,11,32,.86) 58%, rgba(15,9,28,.92) 100%), url(${imgData(ep, j)}) center / cover no-repeat`
+      ? `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.08) 30%, rgba(21,13,38,.62) 44%, rgba(18,11,32,.86) 58%, rgba(15,9,28,.92) 90%, rgba(15,9,28,.2) 97%), url(${imgData(ep, j)}) center / cover no-repeat`
       : `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.25) 16%, rgba(21,13,38,.8) 28%, #150d26 35%, #150d26 100%), url(${imgData(ep, j)}) center 0 / 100% auto no-repeat`}, #150d26;
     ${process.env.GIUN_ART_DIR ? "justify-content:flex-end; padding-bottom:380px;" : ""}
     text-shadow: 0 4px 24px rgba(0,0,0,.55); }
