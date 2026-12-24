@@ -151,11 +151,11 @@ function html(ep, body, j = 0) {
   html,body { margin:0; width:1080px; height:1920px; overflow:hidden; }
   body { font-family: Gowun, serif; color:#fbf4ea; display:flex; flex-direction:column; justify-content:center; padding:0 110px; box-sizing:border-box;
     background: ${process.env.GIUN_ART_DIR
-      ? `linear-gradient(180deg, rgba(21,13,38,.05) 0%, rgba(21,13,38,.15) 35%, rgba(21,13,38,.62) 55%, rgba(18,11,32,.8) 100%), url(${imgData(ep, j)}) center / cover no-repeat`
+      ? `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.08) 30%, rgba(21,13,38,.62) 44%, rgba(18,11,32,.86) 58%, rgba(15,9,28,.92) 100%), url(${imgData(ep, j)}) center / cover no-repeat`
       : `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.25) 16%, rgba(21,13,38,.8) 28%, #150d26 35%, #150d26 100%), url(${imgData(ep, j)}) center 0 / 100% auto no-repeat`}, #150d26;
-    ${process.env.GIUN_ART_DIR ? "justify-content:flex-end; padding-bottom:580px;" : ""}
+    ${process.env.GIUN_ART_DIR ? "justify-content:flex-end; padding-bottom:380px;" : ""}
     text-shadow: 0 4px 24px rgba(0,0,0,.55); }
-  .brand { position:absolute; top:130px; left:110px; font-size:40px; letter-spacing:.06em; color:${ep.accent}; }
+  .brand { position:absolute; top:130px; left:110px; font-size:40px; letter-spacing:.06em; color:${ep.accent}; background:rgba(20,12,36,.6); padding:8px 24px; border-radius:30px; }
   .eyebrow { font-size:46px; opacity:.85; margin:0 0 36px; }
   h1 { font-size:128px; margin:0; line-height:1.15; word-break:keep-all; }
   h2 { font-size:84px; line-height:1.32; margin:0 0 44px; word-break:keep-all; text-wrap:balance; }
@@ -168,7 +168,7 @@ function html(ep, body, j = 0) {
   .body.big-body { font-size:66px; line-height:1.55; }
   .opt { font-size:66px; margin:0 0 26px; } .opt b { display:inline-block; width:80px; }
   .url { font-size:72px; margin-top:50px; }
-  .foot { position:absolute; left:110px; right:110px; bottom:380px; font-size:32px; opacity:.55; line-height:1.5; word-break:keep-all; }
+  .foot { position:absolute; left:110px; right:110px; bottom:${process.env.GIUN_ART_DIR ? 200 : 380}px; font-size:32px; opacity:.55; line-height:1.5; word-break:keep-all; }
   </style></head><body><div class="brand">${BRAND}</div>${body}<p class="foot">${esc(ep.foot)}</p></body></html>`;
 }
 
