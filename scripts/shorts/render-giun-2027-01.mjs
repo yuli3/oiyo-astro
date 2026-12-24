@@ -2,11 +2,11 @@
 // 「오늘의 기운」 채널 2027년 1월 편 13개(띠 8 · 오늘의 질문 3 · 절기 2) 세로 쇼츠(1080x1920) (2026-12-23).
 // 기획 원본: company-brain projects/social/plans/series-plan-2027Q1.json (GI-TTI·GI-Q·GI-JEOLGI, slug 그대로).
 // 띠 원고는 zodiac-2027-copy.mjs, 절기 사실은 calendar-2027.ts·explainers jeolgi-daehan 과 같다.
-// 배경음은 music-bed.py(직접 합성). 게시는 하지 않는다. 결과: <출력폴더>/<slug>.mp4 + metadata.json
+// 배경음은 GIUN_BGM 곡(없으면 music-bed.py 합성). 12-24 품질 게이트: 그림 배경·움직임·-14 LUFS. 게시는 하지 않는다. 결과: <출력폴더>/<slug>.mp4 + metadata.json
 //
 //   node scripts/shorts/render-giun-2027-01.mjs <출력폴더> [slug...]
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,12 +32,13 @@ const ttiEpisodes = Object.entries(TTI).map(([slug, id]) => {
     scenes: [
       [3, `<p class="eyebrow">${YEAR.label} · ${YEAR.hanja}</p><h1>${esc(z.name)}띠,<br/>올해 한 단어는?</h1><p class="big" style="color:${a}">${esc(z.hanja)}</p><p class="small">${esc(z.years)}년생</p>`],
       [3.5, `<p class="eyebrow">한 단어</p><p class="word" style="color:${a}">${esc(z.tag)}</p><h2>${esc(z.hook)}</h2>`],
-      [6, z.body.map((b) => `<p class="body">${esc(b)}</p>`).join("")],
-      [4.5, `<p class="eyebrow">올해 한 줄</p><h2 class="tip">${esc(z.tip)}</h2>`],
+      ...z.body.map((b) => [3.2, `<p class="body big-body">${esc(b)}</p>`]),
+      [4, `<p class="eyebrow">올해 한 줄</p><h2 class="tip">${esc(z.tip)}</h2>`],
       [3.5, `<h2>내 생일로 보면<br/>더 자세해요</h2><p class="body">띠는 태어난 해 하나만 봐요.</p><p class="url" style="color:${a}">oiyo.net 신년운세</p>`],
     ],
     text: `${YEAR.label}(${YEAR.hanja}), ${z.name}띠(${z.years}년생)의 한 단어는 「${z.tag}」. ${z.hook}. ${z.body.join(" ")} 올해 한 줄: ${z.tip}\n띠만 보는 전통 상징 해석이에요. 생년월일로 보는 신년운세는 oiyo.net 에서.`,
     url: `https://oiyo.net/ko/chinese-zodiac/${id}/`,
+    img: `public/images/article-hero/chinese-zodiac-${id}-complete-guide.webp`,
     tags: `#${z.name}띠 #2027운세 #정미년 #띠별운세 #오늘의기운`,
   };
 });
@@ -57,8 +58,9 @@ const Q = [
            ["B", "짧은 여행", "움직이는 사람. 낯선 길에서 답이 먼저 보여요."],
            ["C", "보고 싶던 사람 만나기", "잇는 사람. 먼저 건넨 연락이 오래 남아요."]] },
 ];
+const Q_IMG = ["tojeong-2027-upper-8-view", "tojeong-2027-upper-2-lamp", "tojeong-2027-upper-5-mountain"];
 const qEpisodes = Q.map((e, n) => ({
-  slug: e.slug, accent: e.accent, title: `오늘의 질문 하나 #${n + 1}`,
+  slug: e.slug, accent: e.accent, img: `public/images/grok-20261106/oiyo-illustration-${Q_IMG[n]}.webp`, title: `오늘의 질문 하나 #${n + 1}`,
   foot: "재미로 하는 고르기 놀이예요. 성격 검사나 진단이 아니에요.",
   scenes: [
     [5, `<p class="eyebrow">오늘의 질문 하나 #${n + 1}</p><h2 class="q">${e.q}</h2>${e.opts.map(([k, t]) => `<p class="opt"><b style="color:${e.accent}">${k}</b> ${esc(t)}</p>`).join("")}<p class="small">마음속으로 하나 골라 보세요</p>`],
@@ -81,13 +83,14 @@ const J = [
     fact: ["대한은 24절기의 마지막이에요.", "다음 절기가 입춘이라, 절기의 한 바퀴가 여기서 끝나고 다시 시작돼요."],
     ohaeng: "깊어진 물 기운이 봄의 나무(木) 기운으로 넘어가기 직전이에요.", tip: "끝낼 일 하나를 골라 이번 주에 마무리하세요." },
 ];
+const J_IMG = { "gi-jeolgi-sohan": "dream-snow", "gi-jeolgi-daehan": "tojeong-2027-upper-1-thaw" };
 const jEpisodes = J.map((e) => ({
-  slug: e.slug, accent: e.accent, title: e.title,
+  slug: e.slug, accent: e.accent, img: `public/images/grok-20261106/oiyo-illustration-${J_IMG[e.slug]}.webp`, title: e.title,
   foot: "절입 시각은 한국천문연구원 기준 계산이에요. 오행 풀이는 전통 상징 해석이에요.",
   scenes: [
     [3, `<p class="eyebrow">2027 · 24절기</p><h1>${esc(e.name)}</h1><p class="big" style="color:${e.accent};font-size:200px">${esc(e.hanja)}</p><p class="small">${esc(e.date)} ${esc(e.time)} 들어요</p>`],
-    [6, e.fact.map((f) => `<p class="body">${esc(f)}</p>`).join("")],
-    [5, `<p class="eyebrow">오늘의 기운</p><h2>${esc(e.ohaeng)}</h2>`],
+    ...e.fact.map((f) => [3.2, `<p class="body big-body">${esc(f)}</p>`]),
+    [4, `<p class="eyebrow">오늘의 기운</p><h2>${esc(e.ohaeng)}</h2>`],
     [4, `<p class="eyebrow">이날 한 줄</p><h2 class="tip">${esc(e.tip)}</h2>`],
     [3, `<h2>내 사주로 보면<br/>더 자세해요</h2><p class="url" style="color:${e.accent}">oiyo.net</p>`],
   ],
@@ -98,14 +101,63 @@ const jEpisodes = J.map((e) => ({
 
 export const EPISODES = [...ttiEpisodes, ...qEpisodes, ...jEpisodes];
 
-function html(ep, body) {
+const imgCache = new Map();
+// Gemini 이미지의 ✦ 표식(오른쪽 아래)은 자르거나 가리지 않는다: 맨 아래 띠는 어둡게 덮지 않음.
+// GIUN_ART_DIR(<slug>-a.jpg, <slug>-b.jpg, Gemini 수채화 12-24)이 있으면 장면 앞 둘은 a, 나머지는 b. 없으면 ep.img.
+function imgData(ep, j = 0) {
+  const dir = process.env.GIUN_ART_DIR;
+  const file = dir ? join(dir, `${ep.slug}-${j < 2 ? "a" : "b"}.jpg`) : join(root, ep.img);
+  if (!imgCache.has(file)) imgCache.set(file, `data:image/${file.endsWith(".jpg") ? "jpeg" : "webp"};base64,${readFileSync(file).toString("base64")}`);
+  return imgCache.get(file);
+}
+
+// 품질 게이트(12-24): 3초 넘게 멈춘 화면 금지 → 화면 전체가 천천히 다가가고 흔들린다.
+const MOTION = "fps=30,scale=w='trunc(1080*(1.035+0.035*sin(2*PI*t/9))/2)*2':h=-2:eval=frame:flags=bicubic," +
+  "crop=1080:1920:'(iw-1080)/2+14*sin(2*PI*t/13)':'(ih-1920)/2+20*sin(2*PI*t/11)',format=yuv420p";
+
+// 소리: GIUN_BGM(유튜브 오디오 보관함·Flow 곡 파일, 맥 ~/coding/_data/music/)이 있으면 그 곡, 없으면 music-bed.py 합성.
+// GIUN_SFX_DIR 에 chime.wav 가 있으면 장면이 바뀔 때마다 작게 넣는다. 음원은 공개 저장소에 넣지 않는다.
+function soundtrack(dir, total, cuts, seed) {
+  const wav = join(dir, "bed.wav");
+  const bgm = process.env.GIUN_BGM;
+  if (!bgm) {
+    execFileSync("python3", [join(root, "scripts/shorts/music-bed.py"), wav, "--seconds", String(total + 0.3), "--seed", String(seed)]);
+    return wav;
+  }
+  const chime = process.env.GIUN_SFX_DIR && join(process.env.GIUN_SFX_DIR, "chime.wav");
+  const ins = ["-stream_loop", "-1", "-i", bgm];
+  let fc = `[0:a]atrim=0:${total},asetpts=N/SR/TB,volume=0.5,afade=t=in:d=0.3,afade=t=out:st=${(total - 1.2).toFixed(2)}:d=1.2[m]`;
+  let mix = "[m]";
+  if (chime && existsSync(chime)) {
+    ins.push("-i", chime);
+    fc += `;[1:a]atrim=0:2.5,volume=0.35,asplit=${cuts.length}${cuts.map((_, k) => `[c${k}]`).join("")}`;
+    cuts.forEach((t, k) => { fc += `;[c${k}]adelay=${Math.round(t * 1000)}:all=1[d${k}]`; mix += `[d${k}]`; });
+    fc += `;${mix}amix=inputs=${cuts.length + 1}:normalize=0:duration=first[out]`;
+  } else fc += ";[m]anull[out]";
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...ins, "-filter_complex", fc, "-map", "[out]", "-ac", "2", "-ar", "44100", "-t", String(total), wav]);
+  return wav;
+}
+
+// 음량 -14 LUFS, 피크 -3 dBTP: 재고 → 선형 보정 두 번 (sound-design.md).
+function loudnorm(wav) {
+  const err = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", wav, "-af", "loudnorm=I=-14:TP=-3:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" }).stderr ?? "";
+  const js = err.slice(err.lastIndexOf("{"), err.lastIndexOf("}") + 1);
+  const m = js ? JSON.parse(js) : null;
+  return m ? `loudnorm=I=-14:TP=-3:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true` : "loudnorm=I=-14:TP=-3:LRA=11";
+}
+
+function html(ep, body, j = 0) {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
   @font-face { font-family: Gowun; src: url(${font}) format("woff2"); }
   html,body { margin:0; width:1080px; height:1920px; overflow:hidden; }
   body { font-family: Gowun, serif; color:#fbf4ea; display:flex; flex-direction:column; justify-content:center; padding:0 110px; box-sizing:border-box;
-    background: radial-gradient(circle at 50% 16%, color-mix(in srgb, ${ep.accent} 35%, #2a1640) 0%, #24133a 46%, #0f0a1c 100%); }
-  .brand { position:absolute; top:130px; left:110px; font-size:40px; letter-spacing:.06em; color:${ep.accent}; }
-  .eyebrow { font-size:46px; opacity:.85; margin:0 0 36px; }
+    background: ${process.env.GIUN_ART_DIR
+      ? `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.08) 30%, rgba(21,13,38,.62) 44%, rgba(18,11,32,.86) 58%, rgba(15,9,28,.92) 90%, rgba(15,9,28,.2) 97%), url(${imgData(ep, j)}) center / cover no-repeat`
+      : `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.25) 16%, rgba(21,13,38,.8) 28%, #150d26 35%, #150d26 100%), url(${imgData(ep, j)}) center 0 / 100% auto no-repeat`}, #150d26;
+    ${process.env.GIUN_ART_DIR ? "justify-content:flex-end; padding-bottom:380px;" : ""}
+    text-shadow: 0 4px 24px rgba(0,0,0,.55); }
+  .brand { position:absolute; top:130px; left:110px; font-size:40px; letter-spacing:.06em; color:${ep.accent}; background:rgba(20,12,36,.6); padding:8px 24px; border-radius:30px; }
+  .eyebrow { font-size:48px; opacity:.95; margin:0 0 36px; text-shadow:0 2px 14px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.7); }
   h1 { font-size:128px; margin:0; line-height:1.15; word-break:keep-all; }
   h2 { font-size:84px; line-height:1.32; margin:0 0 44px; word-break:keep-all; text-wrap:balance; }
   h2.q { font-size:92px; }
@@ -114,9 +166,10 @@ function html(ep, body) {
   .word { font-size:190px; margin:0 0 40px; line-height:1.05; word-break:keep-all; }
   .small { font-size:48px; opacity:.8; margin-top:36px; }
   .body { font-size:58px; line-height:1.6; margin:0 0 30px; opacity:.93; word-break:keep-all; }
+  .body.big-body { font-size:66px; line-height:1.55; }
   .opt { font-size:66px; margin:0 0 26px; } .opt b { display:inline-block; width:80px; }
   .url { font-size:72px; margin-top:50px; }
-  .foot { position:absolute; left:110px; right:110px; bottom:380px; font-size:32px; opacity:.55; line-height:1.5; word-break:keep-all; }
+  .foot { position:absolute; left:110px; right:110px; bottom:${process.env.GIUN_ART_DIR ? 200 : 380}px; font-size:38px; opacity:.75; line-height:1.5; word-break:keep-all; }
   </style></head><body><div class="brand">${BRAND}</div>${body}<p class="foot">${esc(ep.foot)}</p></body></html>`;
 }
 
@@ -132,7 +185,7 @@ for (const [i, ep] of EPISODES.entries()) {
   const list = [];
   let total = 0;
   for (const [j, [sec, body]] of ep.scenes.entries()) {
-    await page.setContent(html(ep, body));
+    await page.setContent(html(ep, body, j));
     await page.evaluate(() => document.fonts.ready);
     const png = join(dir, `s${j}.png`);
     await page.screenshot({ path: png });
@@ -141,12 +194,13 @@ for (const [i, ep] of EPISODES.entries()) {
   }
   list.push(list.at(-2));
   writeFileSync(join(dir, "list.txt"), list.join("\n"));
-  const wav = join(dir, "bed.wav");
-  execFileSync("python3", [join(root, "scripts/shorts/music-bed.py"), wav, "--seconds", String(total + 0.3), "--seed", String(40 + i)]);
+  const cuts = [];
+  ep.scenes.reduce((t, [sec]) => (cuts.push(t), t + sec), 0);
+  const wav = soundtrack(dir, total, cuts.slice(1), 40 + i);
   const out = join(outDir, `${ep.slug}.mp4`);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "list.txt"), "-i", wav,
-    "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-    "-af", "afade=t=out:st=" + (total - 1.2).toFixed(2) + ":d=1.2,loudnorm=I=-16:TP=-1.5", "-c:a", "aac", "-b:a", "128k",
+    "-vf", MOTION, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+    "-af", (process.env.GIUN_BGM ? "" : "afade=t=out:st=" + (total - 1.2).toFixed(2) + ":d=1.2,") + loudnorm(wav), "-ar", "44100", "-c:a", "aac", "-b:a", "160k",
     "-t", String(total), "-movflags", "+faststart", out]);
   metas.push({ slug: ep.slug, title: ep.title, text: ep.text, url: ep.url, tags: ep.tags, seconds: total });
   console.log("✓", out);
