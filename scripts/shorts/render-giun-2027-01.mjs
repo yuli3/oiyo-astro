@@ -32,8 +32,8 @@ const ttiEpisodes = Object.entries(TTI).map(([slug, id]) => {
     scenes: [
       [3, `<p class="eyebrow">${YEAR.label} · ${YEAR.hanja}</p><h1>${esc(z.name)}띠,<br/>올해 한 단어는?</h1><p class="big" style="color:${a}">${esc(z.hanja)}</p><p class="small">${esc(z.years)}년생</p>`],
       [3.5, `<p class="eyebrow">한 단어</p><p class="word" style="color:${a}">${esc(z.tag)}</p><h2>${esc(z.hook)}</h2>`],
-      [6, z.body.map((b) => `<p class="body">${esc(b)}</p>`).join("")],
-      [4.5, `<p class="eyebrow">올해 한 줄</p><h2 class="tip">${esc(z.tip)}</h2>`],
+      ...z.body.map((b) => [3.2, `<p class="body big-body">${esc(b)}</p>`]),
+      [4, `<p class="eyebrow">올해 한 줄</p><h2 class="tip">${esc(z.tip)}</h2>`],
       [3.5, `<h2>내 생일로 보면<br/>더 자세해요</h2><p class="body">띠는 태어난 해 하나만 봐요.</p><p class="url" style="color:${a}">oiyo.net 신년운세</p>`],
     ],
     text: `${YEAR.label}(${YEAR.hanja}), ${z.name}띠(${z.years}년생)의 한 단어는 「${z.tag}」. ${z.hook}. ${z.body.join(" ")} 올해 한 줄: ${z.tip}\n띠만 보는 전통 상징 해석이에요. 생년월일로 보는 신년운세는 oiyo.net 에서.`,
@@ -89,8 +89,8 @@ const jEpisodes = J.map((e) => ({
   foot: "절입 시각은 한국천문연구원 기준 계산이에요. 오행 풀이는 전통 상징 해석이에요.",
   scenes: [
     [3, `<p class="eyebrow">2027 · 24절기</p><h1>${esc(e.name)}</h1><p class="big" style="color:${e.accent};font-size:200px">${esc(e.hanja)}</p><p class="small">${esc(e.date)} ${esc(e.time)} 들어요</p>`],
-    [6, e.fact.map((f) => `<p class="body">${esc(f)}</p>`).join("")],
-    [5, `<p class="eyebrow">오늘의 기운</p><h2>${esc(e.ohaeng)}</h2>`],
+    ...e.fact.map((f) => [3.2, `<p class="body big-body">${esc(f)}</p>`]),
+    [4, `<p class="eyebrow">오늘의 기운</p><h2>${esc(e.ohaeng)}</h2>`],
     [4, `<p class="eyebrow">이날 한 줄</p><h2 class="tip">${esc(e.tip)}</h2>`],
     [3, `<h2>내 사주로 보면<br/>더 자세해요</h2><p class="url" style="color:${e.accent}">oiyo.net</p>`],
   ],
@@ -102,9 +102,12 @@ const jEpisodes = J.map((e) => ({
 export const EPISODES = [...ttiEpisodes, ...qEpisodes, ...jEpisodes];
 
 const imgCache = new Map();
-function imgData(ep) {
-  if (!imgCache.has(ep.img)) imgCache.set(ep.img, `data:image/webp;base64,${readFileSync(join(root, ep.img)).toString("base64")}`);
-  return imgCache.get(ep.img);
+// GIUN_ART_DIR(<slug>-a.jpg, <slug>-b.jpg, Gemini 수채화 12-24)이 있으면 장면 앞 둘은 a, 나머지는 b. 없으면 ep.img.
+function imgData(ep, j = 0) {
+  const dir = process.env.GIUN_ART_DIR;
+  const file = dir ? join(dir, `${ep.slug}-${j < 2 ? "a" : "b"}.jpg`) : join(root, ep.img);
+  if (!imgCache.has(file)) imgCache.set(file, `data:image/${file.endsWith(".jpg") ? "jpeg" : "webp"};base64,${readFileSync(file).toString("base64")}`);
+  return imgCache.get(file);
 }
 
 // 품질 게이트(12-24): 3초 넘게 멈춘 화면 금지 → 화면 전체가 천천히 다가가고 흔들린다.
@@ -142,12 +145,15 @@ function loudnorm(wav) {
   return m ? `loudnorm=I=-14:TP=-3:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true` : "loudnorm=I=-14:TP=-3:LRA=11";
 }
 
-function html(ep, body) {
+function html(ep, body, j = 0) {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
   @font-face { font-family: Gowun; src: url(${font}) format("woff2"); }
   html,body { margin:0; width:1080px; height:1920px; overflow:hidden; }
   body { font-family: Gowun, serif; color:#fbf4ea; display:flex; flex-direction:column; justify-content:center; padding:0 110px; box-sizing:border-box;
-    background: linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.25) 16%, rgba(21,13,38,.8) 28%, #150d26 35%, #150d26 100%), url(${imgData(ep)}) center 0 / 100% auto no-repeat, #150d26;
+    background: ${process.env.GIUN_ART_DIR
+      ? `linear-gradient(180deg, rgba(21,13,38,.05) 0%, rgba(21,13,38,.15) 35%, rgba(21,13,38,.62) 55%, rgba(18,11,32,.8) 100%), url(${imgData(ep, j)}) center / cover no-repeat`
+      : `linear-gradient(180deg, rgba(21,13,38,0) 0%, rgba(21,13,38,.25) 16%, rgba(21,13,38,.8) 28%, #150d26 35%, #150d26 100%), url(${imgData(ep, j)}) center 0 / 100% auto no-repeat`}, #150d26;
+    ${process.env.GIUN_ART_DIR ? "justify-content:flex-end; padding-bottom:580px;" : ""}
     text-shadow: 0 4px 24px rgba(0,0,0,.55); }
   .brand { position:absolute; top:130px; left:110px; font-size:40px; letter-spacing:.06em; color:${ep.accent}; }
   .eyebrow { font-size:46px; opacity:.85; margin:0 0 36px; }
@@ -159,6 +165,7 @@ function html(ep, body) {
   .word { font-size:190px; margin:0 0 40px; line-height:1.05; word-break:keep-all; }
   .small { font-size:48px; opacity:.8; margin-top:36px; }
   .body { font-size:58px; line-height:1.6; margin:0 0 30px; opacity:.93; word-break:keep-all; }
+  .body.big-body { font-size:66px; line-height:1.55; }
   .opt { font-size:66px; margin:0 0 26px; } .opt b { display:inline-block; width:80px; }
   .url { font-size:72px; margin-top:50px; }
   .foot { position:absolute; left:110px; right:110px; bottom:380px; font-size:32px; opacity:.55; line-height:1.5; word-break:keep-all; }
@@ -177,7 +184,7 @@ for (const [i, ep] of EPISODES.entries()) {
   const list = [];
   let total = 0;
   for (const [j, [sec, body]] of ep.scenes.entries()) {
-    await page.setContent(html(ep, body));
+    await page.setContent(html(ep, body, j));
     await page.evaluate(() => document.fonts.ready);
     const png = join(dir, `s${j}.png`);
     await page.screenshot({ path: png });
