@@ -14,6 +14,7 @@ type ZodiacSign =
 
 type Element = "fire" | "earth" | "air" | "water";
 type Modality = "cardinal" | "fixed" | "mutable";
+type ZLang = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 type CompatType = "excellent" | "great" | "good" | "neutral" | "challenging";
 
 // ─── Zodiac Data ──────────────────────────────────────────────────────────────
@@ -53,6 +54,11 @@ interface CompatResult {
   advice: string;
 }
 
+const Z_LANGS: readonly string[] = ["ko", "en", "ja", "zh", "fr", "es"];
+function toZLang(locale: string): ZLang {
+  return (Z_LANGS.includes(locale) ? locale : "en") as ZLang;
+}
+
 function getAspect(a: ZodiacSign, b: ZodiacSign): number {
   const ai = SIGNS.indexOf(a);
   const bi = SIGNS.indexOf(b);
@@ -62,9 +68,8 @@ function getAspect(a: ZodiacSign, b: ZodiacSign): number {
 
 function calcCompatibility(a: ZodiacSign, b: ZodiacSign, locale: string): CompatResult {
   if (a === b) {
-    return SAME_SIGN_DATA[a]?.[locale === "ko" ? "ko" : locale === "ja" ? "ja" : "en"]
-      ?? SAME_SIGN_DATA[a]?.["ko"]
-      ?? buildGeneric(88, "excellent", SIGN_ELEMENT[a], SIGN_ELEMENT[a], SIGN_MODALITY[a], SIGN_MODALITY[a], true, true, 0, a, a, locale === "ko" ? "ko" : locale === "ja" ? "ja" : "en");
+    return SAME_SIGN_DATA[a]?.[toZLang(locale)]
+      ?? buildGeneric(88, "excellent", SIGN_ELEMENT[a], SIGN_ELEMENT[a], SIGN_MODALITY[a], SIGN_MODALITY[a], true, true, 0, a, a, toZLang(locale));
   }
   const aspect = getAspect(a, b);
   const el1 = SIGN_ELEMENT[a];
@@ -100,7 +105,7 @@ function calcCompatibility(a: ZodiacSign, b: ZodiacSign, locale: string): Compat
 
   const key = `${a}-${b}` as const;
   const reversedKey = `${b}-${a}` as const;
-  const lang = locale === "ko" ? "ko" : locale === "ja" ? "ja" : "en";
+  const lang = toZLang(locale);
 
   // Try specific pair data first
   const specific =
@@ -123,75 +128,105 @@ function buildGeneric(
   sameEl: boolean, sameMod: boolean,
   aspect: number,
   a: ZodiacSign, b: ZodiacSign,
-  lang: "ko" | "en" | "ja",
+  lang: ZLang,
 ): CompatResult {
-  const ELEMENT_PAIR_DESC: Record<string, Record<"ko" | "en" | "ja", [string, string, string]>> = {
-    "fire-air": {
+  const ELEMENT_PAIR_DESC: Record<string, Record<ZLang, [string, string, string]>> = {
+    "air-fire": {
       ko: ["활기찬 에너지", "지적 자극과 열정이 시너지를 만듭니다", "감성 표현이 부족할 수 있어 의식적 노력 필요"],
       en: ["Vibrant energy", "Intellect and passion create great synergy", "Emotional expression may need conscious effort"],
       ja: ["活発なエネルギー", "知性と情熱がシナジーを生みます", "感情表現に意識的な努力が必要"],
+      zh: ["充满活力", "智慧与热情相互成就", "情感表达可能需要刻意用心"],
+      fr: ["Énergie pétillante", "L’intellect et la passion se nourrissent", "Exprimer ses émotions demandera un effort conscient"],
+      es: ["Energía vibrante", "El intelecto y la pasión se potencian", "Expresar las emociones puede requerir un esfuerzo consciente"],
     },
     "earth-water": {
       ko: ["안정적인 깊이", "실용성과 감성이 서로를 보완합니다", "변화에 대한 저항이 발목을 잡을 수 있음"],
       en: ["Stable depth", "Practicality and emotion complement each other", "Resistance to change may be a challenge"],
       ja: ["安定した深さ", "実用性と感情が補い合います", "変化への抵抗が足かせになる可能性"],
+      zh: ["稳定而深厚", "务实与感性彼此互补", "抗拒改变可能成为绊脚石"],
+      fr: ["Une profondeur stable", "Le sens pratique et l’émotion se complètent", "La résistance au changement peut freiner le couple"],
+      es: ["Profundidad estable", "Lo práctico y lo emocional se complementan", "La resistencia al cambio puede frenar la relación"],
     },
     "fire-fire": {
       ko: ["폭발적인 열정", "서로의 열정을 증폭시키며 강한 유대감을 형성합니다", "경쟁심이 생길 수 있으니 서로 빛낼 공간 필요"],
       en: ["Explosive passion", "Amplify each other's passion and build strong bonds", "Competition may arise — create space to shine together"],
       ja: ["爆発的な情熱", "互いの情熱を増幅させ強い絆を形成します", "競争心が生まれる場合があるため、輝く空間を"],
+      zh: ["炽烈的热情", "彼此点燃热情，建立牢固的羁绊", "容易互相较劲，要给对方发光的空间"],
+      fr: ["Une passion explosive", "Vous attisez la passion l’un de l’autre et créez un lien fort", "La rivalité peut surgir : laissez chacun briller"],
+      es: ["Pasión explosiva", "Avivan la pasión del otro y crean un vínculo fuerte", "Puede surgir rivalidad: dejen espacio para que ambos brillen"],
     },
     "earth-earth": {
       ko: ["견고한 안정감", "현실적인 가치관을 공유하며 든든한 관계를 만듭니다", "변화와 새로움에 함께 도전하는 용기가 필요"],
       en: ["Solid stability", "Shared practical values build a rock-solid relationship", "Courage to embrace change together is needed"],
       ja: ["揺るぎない安定", "現実的な価値観を共有し、しっかりした関係を築きます", "変化への挑戦をともにする勇気が必要"],
+      zh: ["坚实的安全感", "共同的务实价值观让关系稳如磐石", "需要一起尝试变化和新鲜事的勇气"],
+      fr: ["Une stabilité solide", "Des valeurs concrètes partagées bâtissent une relation solide", "Il faudra oser le changement ensemble"],
+      es: ["Estabilidad sólida", "Los valores prácticos compartidos crean una relación firme", "Hace falta valor para abrazar juntos el cambio"],
     },
     "air-air": {
       ko: ["지적인 공명", "아이디어와 대화가 끊이지 않으며 자유를 존중합니다", "감정적 깊이를 더 표현하려는 노력이 필요"],
       en: ["Intellectual resonance", "Ideas and conversation flow freely with mutual respect", "More emotional depth and expression is needed"],
       ja: ["知的な共鳴", "アイデアと会話が尽きず、自由を尊重します", "感情的な深みをより表現する努力が必要"],
+      zh: ["思想上的共鸣", "想法和话题源源不断，彼此尊重自由", "需要多表达情感上的深度"],
+      fr: ["Une résonance intellectuelle", "Les idées et la conversation circulent, dans le respect de la liberté", "Il faudra exprimer davantage de profondeur émotionnelle"],
+      es: ["Resonancia intelectual", "Ideas y conversación sin fin, con respeto a la libertad", "Hace falta expresar más profundidad emocional"],
     },
     "water-water": {
       ko: ["깊은 감성 연결", "직관적으로 서로를 이해하고 감정적으로 깊이 연결됩니다", "현실적인 방향성과 명확한 경계가 필요"],
       en: ["Deep emotional connection", "Intuitively understand each other with deep emotional bonds", "Practical direction and clear boundaries are needed"],
       ja: ["深い感情の繋がり", "直感的に理解し合い、感情的に深く繋がります", "現実的な方向性と明確な境界線が必要"],
+      zh: ["深厚的情感连结", "凭直觉理解彼此，情感紧密相连", "需要现实的方向和清晰的界限"],
+      fr: ["Un lien émotionnel profond", "Vous vous comprenez d’instinct et vous êtes très liés", "Il faut un cap concret et des limites claires"],
+      es: ["Conexión emocional profunda", "Se entienden por intuición y con un vínculo muy hondo", "Hacen falta un rumbo práctico y límites claros"],
     },
-    "fire-earth": {
+    "earth-fire": {
       ko: ["활력과 안정의 충돌", "서로 배울 점은 많지만 속도와 가치관 차이가 도전 과제입니다", "서로의 강점을 인정하고 중간 지점을 찾는 대화가 핵심"],
       en: ["Vitality meets stability", "Much to learn from each other but pace and values differ", "Find a middle ground through open communication"],
       ja: ["活力と安定のぶつかり合い", "学べることは多いですが、ペースと価値観の違いが課題", "互いの強みを認め、中間点を見つける対話が鍵"],
+      zh: ["活力与稳定的碰撞", "能互相学习很多，但节奏和价值观的差异是考验", "承认彼此的长处，通过沟通找到平衡点"],
+      fr: ["L’élan rencontre la stabilité", "Beaucoup à apprendre l’un de l’autre, mais rythme et valeurs diffèrent", "Reconnaissez vos forces et trouvez un terrain d’entente en parlant"],
+      es: ["La vitalidad se cruza con la estabilidad", "Mucho que aprender el uno del otro, pero difieren en ritmo y valores", "Reconozcan sus fortalezas y busquen un punto medio hablando"],
     },
     "fire-water": {
       ko: ["반대되는 에너지", "강렬한 끌림이 있지만 열정 vs 감성의 충돌이 잦습니다", "서로의 차이를 배움으로 받아들이고 타협점을 만드세요"],
       en: ["Opposing energies", "Strong attraction but frequent clash of passion vs emotion", "Embrace differences as lessons and find compromise"],
       ja: ["相反するエネルギー", "強い引力がありますが、情熱と感情のぶつかり合いが多い", "違いを学びとして受け入れ、妥協点を見つけましょう"],
+      zh: ["相反的能量", "彼此强烈吸引，但热情与感性常常冲突", "把差异当作学习，找到折中点"],
+      fr: ["Des énergies opposées", "Une forte attirance, mais la passion et l’émotion se heurtent souvent", "Voyez vos différences comme des leçons et trouvez des compromis"],
+      es: ["Energías opuestas", "Atracción intensa, pero la pasión y la emoción chocan a menudo", "Vean sus diferencias como aprendizaje y busquen acuerdos"],
     },
     "air-water": {
       ko: ["이성과 감성의 간극", "생각과 감정의 차이를 메우는 것이 이 관계의 핵심 과제입니다", "감성 vs 논리를 존중하며 번갈아 배우는 태도가 중요"],
       en: ["Mind vs heart gap", "Bridging thought and emotion is the core challenge", "Respect feeling vs logic and learn from each other alternately"],
       ja: ["理性と感性のギャップ", "思考と感情の差を埋めることがこの関係の核心課題", "感性と論理を尊重し、交互に学ぶ姿勢が大切"],
+      zh: ["理性与感性的落差", "弥合想法与感受的差距是这段关系的核心课题", "尊重感性与逻辑，轮流向对方学习"],
+      fr: ["L’écart entre la tête et le cœur", "Relier la pensée et l’émotion est le grand défi", "Respectez sentiment et logique, et apprenez tour à tour l’un de l’autre"],
+      es: ["La distancia entre la cabeza y el corazón", "Unir pensamiento y emoción es el gran reto", "Respeten el sentir y la lógica y aprendan uno del otro por turnos"],
     },
     "air-earth": {
       ko: ["이상과 현실의 충돌", "큰 꿈과 실용적 현실 사이에서 균형을 찾는 것이 과제입니다", "서로의 관점이 실제로 서로를 보완해 줄 수 있음을 기억하세요"],
       en: ["Ideals meet reality", "Finding balance between big dreams and practical reality is key", "Remember each other's perspective actually complements the other"],
       ja: ["理想と現実のぶつかり合い", "大きな夢と現実の間でバランスを見つけることが課題", "互いの視点が実は補完し合えることを忘れずに"],
+      zh: ["理想与现实的碰撞", "在远大梦想与务实现实之间找到平衡是关键", "记住，对方的视角其实能补足你"],
+      fr: ["L’idéal rencontre le réel", "Trouver l’équilibre entre grands rêves et réalité est essentiel", "N’oubliez pas que vos points de vue se complètent"],
+      es: ["El ideal se encuentra con la realidad", "La clave es equilibrar grandes sueños y realidad práctica", "Recuerden que sus puntos de vista se complementan"],
     },
   };
 
   const elKey = [el1, el2].sort().join("-") as keyof typeof ELEMENT_PAIR_DESC;
-  const pairDesc = ELEMENT_PAIR_DESC[elKey]?.[lang] ?? ["조화로운 관계", "균형 잡힌 에너지", "소통을 통해 더 강해집니다"] as [string, string, string];
+  const pairDesc = ELEMENT_PAIR_DESC[elKey]?.[lang] ?? ELEMENT_PAIR_DESC["air-fire"].en;
 
-  const ASPECT_ADVICE: Record<number, Record<"ko" | "en" | "ja", string>> = {
-    6: { ko: "반대 별자리 사이의 자석 같은 끌림. 서로의 차이가 강점이 됩니다.", en: "Magnetic attraction between opposites — your differences become strengths.", ja: "反対のサインの磁石のような引力。互いの違いが強みになります。" },
-    4: { ko: "같은 원소의 트라인 측면. 자연스럽고 조화로운 흐름.", en: "Same-element trine — natural and harmonious flow.", ja: "同じエレメントのトライン。自然で調和のとれた流れ。" },
-    2: { ko: "섹스타일 각도의 부드러운 조화. 서로 격려하고 성장을 돕습니다.", en: "Gentle sextile harmony — encourage and support each other's growth.", ja: "セクスタイルの穏やかな調和。互いを励まし成長を助け合います。" },
-    3: { ko: "같은 모달리티의 스퀘어. 마찰이 있지만 서로를 성장시킵니다.", en: "Same-modality square — friction exists but drives mutual growth.", ja: "同じモダリティのスクエア。摩擦はありますが互いを成長させます。" },
-    0: { ko: "같은 별자리. 서로를 거울처럼 비추는 독특한 관계.", en: "Same sign — a unique mirror-like relationship.", ja: "同じサイン。互いを鏡のように映し出すユニークな関係。" },
+  const ASPECT_ADVICE: Record<number, Record<ZLang, string>> = {
+    6: { ko: "반대 별자리 사이의 자석 같은 끌림. 서로의 차이가 강점이 됩니다.", en: "Magnetic attraction between opposites — your differences become strengths.", ja: "反対のサインの磁石のような引力。互いの違いが強みになります。", zh: "相对星座之间磁铁般的吸引，差异反而成为优势。", fr: "Attirance magnétique entre signes opposés : vos différences deviennent des forces.", es: "Atracción magnética entre opuestos: sus diferencias se vuelven fortalezas." },
+    4: { ko: "같은 원소의 트라인 측면. 자연스럽고 조화로운 흐름.", en: "Same-element trine — natural and harmonious flow.", ja: "同じエレメントのトライン。自然で調和のとれた流れ。", zh: "同元素的三分相，自然而和谐。", fr: "Trigone du même élément : une entente naturelle et harmonieuse.", es: "Trígono del mismo elemento: una armonía natural." },
+    2: { ko: "섹스타일 각도의 부드러운 조화. 서로 격려하고 성장을 돕습니다.", en: "Gentle sextile harmony — encourage and support each other's growth.", ja: "セクスタイルの穏やかな調和。互いを励まし成長を助け合います。", zh: "六分相的温和和谐，互相鼓励、一起成长。", fr: "Sextile en douceur : vous vous encouragez et grandissez ensemble.", es: "Sextil armonioso: se animan y crecen juntos." },
+    3: { ko: "같은 모달리티의 스퀘어. 마찰이 있지만 서로를 성장시킵니다.", en: "Same-modality square — friction exists but drives mutual growth.", ja: "同じモダリティのスクエア。摩擦はありますが互いを成長させます。", zh: "同模式的四分相，有摩擦但能推动彼此成长。", fr: "Carré de même mode : des frictions, mais qui font grandir.", es: "Cuadratura de la misma modalidad: hay roces, pero impulsan el crecimiento." },
+    0: { ko: "같은 별자리. 서로를 거울처럼 비추는 독특한 관계.", en: "Same sign — a unique mirror-like relationship.", ja: "同じサイン。互いを鏡のように映し出すユニークな関係。", zh: "同一星座，像镜子一样映照彼此的独特关系。", fr: "Même signe : une relation unique, comme un miroir.", es: "Mismo signo: una relación única, como un espejo." },
   };
 
   const advice = ASPECT_ADVICE[aspect]?.[lang] ??
     ASPECT_ADVICE[aspect === 9 ? 3 : aspect === 8 ? 4 : aspect === 10 ? 2 : 2]?.[lang] ??
-    ({ ko: "솔직한 소통이 관계의 핵심입니다.", en: "Open communication is the key.", ja: "率直なコミュニケーションが鍵です。" })[lang];
+    ({ ko: "솔직한 소통이 관계의 핵심입니다.", en: "Open communication is the key.", ja: "率直なコミュニケーションが鍵です。", zh: "坦诚沟通是关键。", fr: "Une communication franche est la clé.", es: "La comunicación sincera es la clave." })[lang];
 
   return {
     score, type,
@@ -204,59 +239,86 @@ function buildGeneric(
 
 // ─── Specific Pair Data (top popular pairs) ──────────────────────────────────
 
-const PAIR_DATA: Partial<Record<string, Record<"ko" | "en" | "ja", Omit<CompatResult, "score" | "type">>>> = {
+const PAIR_DATA: Partial<Record<string, Record<ZLang, Omit<CompatResult, "score" | "type">>>> = {
   "aries-leo": {
     ko: { aspect: "불꽃 시너지", strengths: ["폭발적인 열정과 서로의 꿈을 응원하는 에너지", "리더십을 인정하며 함께 빛나는 파트너십"], challenges: ["두 리더가 만나면 주도권 다툼이 생길 수 있음"], advice: "서로의 왕좌를 존중하면 최고의 팀이 됩니다." },
     en: { aspect: "Fire synergy", strengths: ["Explosive passion and mutual encouragement", "Two leaders who shine brighter together"], challenges: ["Both want to lead — ego clashes possible"], advice: "Respect each other's throne and you'll be an unbeatable team." },
     ja: { aspect: "炎のシナジー", strengths: ["爆発的な情熱と互いの夢を応援するエネルギー", "リーダーシップを認め合い、ともに輝くパートナーシップ"], challenges: ["二人のリーダーが出会うとリードを巡る争いが生まれることも"], advice: "互いの玉座を尊重すれば最高のチームになります。" },
+    zh: { aspect: "火焰般的默契", strengths: ["爆发的热情，互相为梦想加油", "彼此认可领导力，一起闪耀"], challenges: ["两个领导者在一起，可能争夺主导权"], advice: "尊重彼此的王座，你们就是最强的组合。" },
+    fr: { aspect: "Synergie de feu", strengths: ["Une passion explosive et un soutien mutuel", "Deux leaders qui brillent davantage ensemble"], challenges: ["Tous deux veulent mener : gare aux heurts d’ego"], advice: "Respectez le trône de l’autre et vous formerez une équipe imbattable." },
+    es: { aspect: "Sinergia de fuego", strengths: ["Pasión explosiva y apoyo mutuo a los sueños", "Dos líderes que brillan más juntos"], challenges: ["Ambos quieren mandar: pueden chocar los egos"], advice: "Respeten el trono del otro y serán un equipo imbatible." },
   },
   "taurus-virgo": {
     ko: { aspect: "흙의 동반자", strengths: ["실용적인 목표를 공유하며 차분하게 쌓아가는 관계", "서로의 꼼꼼함과 안정감을 깊이 이해"], challenges: ["변화를 거부하거나 지나친 완벽주의가 관계를 딱딱하게 만들 수 있음"], advice: "작은 즉흥성을 허용하면 관계가 더욱 풍성해집니다." },
     en: { aspect: "Earth companions", strengths: ["Shared practical goals built steadily together", "Deep understanding of each other's detail-oriented nature"], challenges: ["Resistance to change or perfectionism can make the relationship rigid"], advice: "Allow small spontaneity to enrich the relationship." },
     ja: { aspect: "土のパートナー", strengths: ["実用的な目標を共有し、着実に積み上げる関係", "互いの細やかさと安定感を深く理解し合う"], challenges: ["変化を拒んだり完璧主義が関係を硬直させることも"], advice: "少しの即興性を許すと関係がより豊かになります。" },
+    zh: { aspect: "大地的伙伴", strengths: ["共享务实目标，踏实地一起积累", "深深理解彼此的细致与稳重"], challenges: ["抗拒改变或过度追求完美，会让关系变得僵硬"], advice: "偶尔来点即兴，关系会更丰富。" },
+    fr: { aspect: "Compagnons de terre", strengths: ["Des objectifs concrets construits pas à pas", "Une compréhension profonde du souci du détail de l’autre"], challenges: ["Le refus du changement ou le perfectionnisme peuvent rigidifier la relation"], advice: "Un peu de spontanéité enrichira votre relation." },
+    es: { aspect: "Compañeros de tierra", strengths: ["Metas prácticas construidas paso a paso", "Se entienden a fondo en lo meticulosos que son"], challenges: ["La resistencia al cambio o el perfeccionismo pueden volver rígida la relación"], advice: "Un poco de espontaneidad enriquecerá la relación." },
   },
   "gemini-libra": {
     ko: { aspect: "바람의 지성", strengths: ["끊이지 않는 대화와 지적 탐구의 즐거움", "서로의 독립성을 존중하는 자유로운 파트너십"], challenges: ["감정적 깊이 표현이 부족해 표면적 관계에 머물 수 있음"], advice: "가끔은 머리보다 마음으로 대화하세요." },
     en: { aspect: "Air intellect", strengths: ["Endless conversation and shared love of ideas", "Freedom-respecting partnership with mutual independence"], challenges: ["Lack of emotional depth may keep the relationship surface-level"], advice: "Sometimes speak from the heart, not just the head." },
     ja: { aspect: "風の知性", strengths: ["尽きない会話と知的探求の楽しみ", "互いの独立性を尊重する自由なパートナーシップ"], challenges: ["感情的な深みの表現不足で表面的な関係にとどまることも"], advice: "時には頭よりも心で話してみましょう。" },
+    zh: { aspect: "风的智慧", strengths: ["聊不完的话题，一起探索想法的乐趣", "尊重彼此独立的自由关系"], challenges: ["情感表达不足，关系可能停留在表面"], advice: "偶尔也用心而不只是用脑去交谈。" },
+    fr: { aspect: "Intelligence aérienne", strengths: ["Des conversations sans fin et le goût partagé des idées", "Une relation libre qui respecte l’indépendance de chacun"], challenges: ["Le manque de profondeur émotionnelle peut garder la relation en surface"], advice: "Parlez parfois avec le cœur, pas seulement avec la tête." },
+    es: { aspect: "Intelecto de aire", strengths: ["Conversaciones sin fin y amor compartido por las ideas", "Una relación libre que respeta la independencia de cada uno"], challenges: ["La falta de profundidad emocional puede dejar la relación en la superficie"], advice: "A veces hablen desde el corazón y no solo desde la cabeza." },
   },
   "cancer-scorpio": {
     ko: { aspect: "물의 깊이", strengths: ["말하지 않아도 서로를 이해하는 직관적 유대", "강한 감정적 헌신과 깊은 신뢰 형성"], challenges: ["집착이나 질투가 관계를 옥죄는 함정이 될 수 있음"], advice: "신뢰는 쌓는 데 시간이 걸리지만, 한번 쌓이면 가장 강한 유대가 됩니다." },
     en: { aspect: "Water depth", strengths: ["Intuitive bond — understanding without words", "Deep emotional commitment and strong trust"], challenges: ["Possessiveness or jealousy can become a trap"], advice: "Trust takes time to build but becomes the strongest bond once established." },
     ja: { aspect: "水の深さ", strengths: ["言葉がなくても理解し合える直感的な絆", "強い感情的なコミットメントと深い信頼の形成"], challenges: ["執着や嫉妬が関係を締め付ける罠になることも"], advice: "信頼は築くのに時間がかかりますが、一度築かれれば最強の絆になります。" },
+    zh: { aspect: "水的深度", strengths: ["不用说也能懂彼此的直觉羁绊", "强烈的情感投入与深厚的信任"], challenges: ["占有欲或嫉妒可能成为束缚关系的陷阱"], advice: "信任需要时间累积，但一旦建立，就是最牢固的羁绊。" },
+    fr: { aspect: "Profondeur de l’eau", strengths: ["Un lien intuitif : se comprendre sans mots", "Un engagement émotionnel fort et une confiance profonde"], challenges: ["La possessivité ou la jalousie peuvent devenir un piège"], advice: "La confiance met du temps à naître, mais devient ensuite le lien le plus solide." },
+    es: { aspect: "Profundidad del agua", strengths: ["Un vínculo intuitivo: entenderse sin palabras", "Compromiso emocional intenso y confianza profunda"], challenges: ["La posesividad o los celos pueden convertirse en una trampa"], advice: "La confianza tarda en construirse, pero luego es el vínculo más fuerte." },
   },
   "leo-sagittarius": {
     ko: { aspect: "불의 모험", strengths: ["서로의 꿈과 모험을 응원하는 뜨거운 지지자", "삶을 함께 즐기고 성장하는 최고의 파트너"], challenges: ["둘 다 자유를 중요시해 진지한 약속을 미룰 수 있음"], advice: "모험을 즐기면서도 함께할 미래를 그려보세요." },
     en: { aspect: "Fire adventure", strengths: ["Passionate supporters of each other's dreams and adventures", "Best partners for enjoying and growing through life"], challenges: ["Both value freedom — may delay serious commitments"], advice: "Enjoy the adventure while also envisioning a shared future." },
     ja: { aspect: "炎の冒険", strengths: ["互いの夢と冒険を応援する熱い支持者", "人生を一緒に楽しみ成長する最高のパートナー"], challenges: ["二人とも自由を重んじ、真剣なコミットメントを先延ばしにすることも"], advice: "冒険を楽しみながら、共に歩む未来も描いてみましょう。" },
+    zh: { aspect: "火焰的冒险", strengths: ["热烈支持彼此的梦想和冒险", "一起享受人生、一起成长的最佳伙伴"], challenges: ["两人都看重自由，可能迟迟不做认真的承诺"], advice: "享受冒险的同时，也描绘一下共同的未来。" },
+    fr: { aspect: "Aventure de feu", strengths: ["Des soutiens passionnés des rêves et aventures de l’autre", "Les meilleurs partenaires pour profiter de la vie et grandir"], challenges: ["Tous deux tiennent à leur liberté : l’engagement peut tarder"], advice: "Profitez de l’aventure tout en imaginant un avenir commun." },
+    es: { aspect: "Aventura de fuego", strengths: ["Apoyo apasionado a los sueños y aventuras del otro", "Los mejores compañeros para disfrutar la vida y crecer"], challenges: ["Ambos valoran la libertad: el compromiso serio puede retrasarse"], advice: "Disfruten la aventura mientras imaginan un futuro juntos." },
   },
   "aries-libra": {
     ko: { aspect: "반대 별자리의 끌림", strengths: ["서로의 부족한 부분을 채워주는 완벽한 보완", "행동력(양자리)과 조화(천칭)의 이상적 균형"], challenges: ["주도권 vs 조화를 원하는 방식의 차이로 충돌 가능"], advice: "정반대이기에 서로에게서 가장 많이 배울 수 있는 파트너입니다." },
     en: { aspect: "Opposite attraction", strengths: ["Perfect complement — each fills what the other lacks", "Ideal balance of action (Aries) and harmony (Libra)"], challenges: ["Clash between Aries's initiative and Libra's need for consensus"], advice: "Precisely because you're opposites, you'll learn the most from each other." },
     ja: { aspect: "反対のサインの引力", strengths: ["互いの不足を補い合う完璧な補完関係", "行動力（牡羊）と調和（天秤）の理想的なバランス"], challenges: ["主導権と調和を求める方法の違いによる衝突の可能性"], advice: "正反対だからこそ、互いから最も多く学べるパートナーです。" },
+    zh: { aspect: "对宫星座的吸引", strengths: ["互相补足对方欠缺的部分", "行动力（白羊）与和谐（天秤）的理想平衡"], challenges: ["白羊想主导、天秤要共识，方式不同容易冲突"], advice: "正因为截然相反，你们能从对方身上学到最多。" },
+    fr: { aspect: "L’attirance des opposés", strengths: ["Un complément parfait : chacun apporte ce qui manque à l’autre", "L’équilibre idéal entre action (Bélier) et harmonie (Balance)"], challenges: ["L’initiative du Bélier peut heurter le besoin de consensus de la Balance"], advice: "C’est justement parce que vous êtes opposés que vous apprendrez le plus l’un de l’autre." },
+    es: { aspect: "Atracción de opuestos", strengths: ["Complemento perfecto: cada uno aporta lo que al otro le falta", "Equilibrio ideal entre acción (Aries) y armonía (Libra)"], challenges: ["La iniciativa de Aries puede chocar con la búsqueda de consenso de Libra"], advice: "Precisamente por ser opuestos, aprenderán muchísimo el uno del otro." },
   },
   "taurus-scorpio": {
     ko: { aspect: "반대의 자석", strengths: ["강렬한 감성적 이끌림과 깊은 신뢰 기반", "안정(황소)과 심화(전갈)가 결합한 변치 않는 헌신"], challenges: ["소유욕과 고집이 맞부딪히면 강한 충돌 발생"], advice: "서로의 다름이 실은 당신이 갖지 못한 강점입니다. 배우는 마음으로 접근하세요." },
     en: { aspect: "Opposite magnets", strengths: ["Intense emotional pull and deep foundation of trust", "Unwavering commitment combining stability and depth"], challenges: ["Possessiveness meets stubbornness — powerful clashes possible"], advice: "Your differences are actually strengths you lack — approach each other to learn." },
     ja: { aspect: "反対の磁石", strengths: ["強烈な感情的な引力と深い信頼の基盤", "安定（牡牛）と深化（蠍）が結合した変わらぬコミットメント"], challenges: ["所有欲と頑固さがぶつかると強い衝突が発生"], advice: "互いの違いは実は持っていない強みです。学ぶ気持ちで近づいてください。" },
+    zh: { aspect: "相反的磁铁", strengths: ["强烈的情感吸引与深厚的信任基础", "稳定（金牛）与深度（天蝎）结合的坚定承诺"], challenges: ["占有欲碰上固执，可能爆发激烈冲突"], advice: "对方的不同，其实正是你缺少的长处。抱着学习的心态靠近吧。" },
+    fr: { aspect: "Aimants opposés", strengths: ["Une forte attirance émotionnelle et une confiance profonde", "Un engagement inébranlable qui allie stabilité et profondeur"], challenges: ["Possessivité et entêtement : des heurts puissants sont possibles"], advice: "Vos différences sont des forces qui vous manquent : rapprochez-vous pour apprendre." },
+    es: { aspect: "Imanes opuestos", strengths: ["Atracción emocional intensa y una base profunda de confianza", "Compromiso firme que une estabilidad y profundidad"], challenges: ["Posesividad y terquedad: pueden surgir choques fuertes"], advice: "Sus diferencias son fortalezas que a ti te faltan: acérquense con ganas de aprender." },
   },
   "cancer-pisces": {
     ko: { aspect: "감성의 교감", strengths: ["말보다 감정으로 통하는 깊은 연결감", "서로를 위로하고 치유하는 따뜻한 안식처"], challenges: ["현실 감각이 부족해 실질적인 문제 해결이 미뤄질 수 있음"], advice: "꿈 같은 유대를 가지고 있으니, 현실도 함께 직면하는 용기를 더해보세요." },
     en: { aspect: "Emotional resonance", strengths: ["Deep connection through feeling rather than words", "Warm sanctuary of mutual comfort and healing"], challenges: ["Lack of practicality may delay real-world problem-solving"], advice: "You have a dream-like bond — add the courage to face reality together." },
     ja: { aspect: "感性の共鳴", strengths: ["言葉より感情で通じ合う深い繋がり", "互いを慰め、癒す温かい安らぎの場所"], challenges: ["現実感覚が不足し、実質的な問題解決が先延ばしになることも"], advice: "夢のような絆を持っているので、現実にも一緒に向き合う勇気を加えてみて。" },
+    zh: { aspect: "感性的共鸣", strengths: ["比起言语，更靠感觉相通的深厚连结", "互相安慰、疗愈的温暖港湾"], challenges: ["现实感不足，实际问题可能一拖再拖"], advice: "你们有梦一般的羁绊，再加上一起面对现实的勇气吧。" },
+    fr: { aspect: "Résonance émotionnelle", strengths: ["Un lien profond qui passe par le ressenti plus que par les mots", "Un refuge chaleureux de réconfort et de guérison"], challenges: ["Le manque de sens pratique peut retarder la résolution des problèmes concrets"], advice: "Votre lien a quelque chose d’un rêve : ajoutez-y le courage d’affronter la réalité ensemble." },
+    es: { aspect: "Resonancia emocional", strengths: ["Una conexión profunda que pasa más por el sentir que por las palabras", "Un refugio cálido de consuelo y sanación"], challenges: ["La falta de sentido práctico puede retrasar la solución de problemas reales"], advice: "Tienen un vínculo de ensueño: súmenle el valor de afrontar juntos la realidad." },
   },
 };
 
 // ─── Same sign data ───────────────────────────────────────────────────────────
 
-const SAME_SIGN_DATA: Partial<Record<ZodiacSign, Record<"ko" | "en" | "ja", CompatResult>>> = {};
+const SAME_SIGN_DATA: Partial<Record<ZodiacSign, Record<ZLang, CompatResult>>> = {};
 // Filled lazily below with a helper
 
-function getSameSignResult(sign: ZodiacSign, lang: "ko" | "en" | "ja"): CompatResult {
-  const LABELS: Record<"ko" | "en" | "ja", [string, string, string, string]> = {
+function getSameSignResult(sign: ZodiacSign, lang: ZLang): CompatResult {
+  const LABELS: Record<ZLang, [string, string, string, string]> = {
     ko: ["완벽한 거울", "서로를 즉각적으로 이해하고 공통점이 무수히 많습니다", "비슷한 약점이 증폭될 수 있고 성장을 위한 자극이 부족할 수 있음", "서로 다른 경험을 나누며 서로를 더욱 성장시키세요."],
     en: ["Perfect mirror", "Instant mutual understanding and countless common ground", "Shared weaknesses may amplify; growth stimulus may be lacking", "Share different experiences to help each other grow further."],
     ja: ["完璧な鏡", "お互いを即座に理解し、共通点が無数にあります", "似た弱点が増幅されたり、成長のための刺激が不足することも", "異なる経験を共有し、互いをより成長させましょう。"],
+    zh: ["完美的镜子", "一眼就懂彼此，共同点数不胜数", "相似的弱点可能被放大，也可能缺少成长的刺激", "多分享不同的经历，帮助彼此继续成长。"],
+    fr: ["Le miroir parfait", "Une compréhension immédiate et d’innombrables points communs", "Les faiblesses partagées peuvent s’amplifier et le moteur de progression manquer", "Partagez des expériences différentes pour vous aider à grandir."],
+    es: ["El espejo perfecto", "Se entienden al instante y tienen muchísimo en común", "Las debilidades compartidas pueden crecer y faltar estímulo para avanzar", "Compartan experiencias distintas para seguir creciendo juntos."],
   };
   const [aspect, strength, challenge, advice] = LABELS[lang];
   return { score: 85, type: "excellent", aspect, strengths: [strength], challenges: [challenge], advice };
@@ -264,10 +326,13 @@ function getSameSignResult(sign: ZodiacSign, lang: "ko" | "en" | "ja"): CompatRe
 
 // ─── i18n UI ──────────────────────────────────────────────────────────────────
 
-const SIGN_NAMES: Record<"ko" | "en" | "ja", Record<ZodiacSign, string>> = {
+const SIGN_NAMES: Record<ZLang, Record<ZodiacSign, string>> = {
   ko: { aries:"양자리",taurus:"황소자리",gemini:"쌍둥이자리",cancer:"게자리",leo:"사자자리",virgo:"처녀자리",libra:"천칭자리",scorpio:"전갈자리",sagittarius:"사수자리",capricorn:"염소자리",aquarius:"물병자리",pisces:"물고기자리" },
   en: { aries:"Aries",taurus:"Taurus",gemini:"Gemini",cancer:"Cancer",leo:"Leo",virgo:"Virgo",libra:"Libra",scorpio:"Scorpio",sagittarius:"Sagittarius",capricorn:"Capricorn",aquarius:"Aquarius",pisces:"Pisces" },
   ja: { aries:"牡羊座",taurus:"牡牛座",gemini:"双子座",cancer:"蟹座",leo:"獅子座",virgo:"乙女座",libra:"天秤座",scorpio:"蠍座",sagittarius:"射手座",capricorn:"山羊座",aquarius:"水瓶座",pisces:"魚座" },
+  zh: { aries:"白羊座",taurus:"金牛座",gemini:"双子座",cancer:"巨蟹座",leo:"狮子座",virgo:"处女座",libra:"天秤座",scorpio:"天蝎座",sagittarius:"射手座",capricorn:"摩羯座",aquarius:"水瓶座",pisces:"双鱼座" },
+  fr: { aries:"Bélier",taurus:"Taureau",gemini:"Gémeaux",cancer:"Cancer",leo:"Lion",virgo:"Vierge",libra:"Balance",scorpio:"Scorpion",sagittarius:"Sagittaire",capricorn:"Capricorne",aquarius:"Verseau",pisces:"Poissons" },
+  es: { aries:"Aries",taurus:"Tauro",gemini:"Géminis",cancer:"Cáncer",leo:"Leo",virgo:"Virgo",libra:"Libra",scorpio:"Escorpio",sagittarius:"Sagitario",capricorn:"Capricornio",aquarius:"Acuario",pisces:"Piscis" },
 };
 
 const SIGN_DATES: Record<ZodiacSign, string> = {
@@ -324,13 +389,39 @@ const UI_TEXT = {
     element:{ fire:"火 ♈♌♐",earth:"土 ♉♍♑",air:"風 ♊♎♒",water:"水 ♋♏♓" },
     modality:{ cardinal:"活動宮",fixed:"固定宮",mutable:"柔軟宮" },
   },
+  zh: {
+    title:"星座配对计算器",subtitle:"选两个星座，看看你们合不合",
+    person1:"我的星座",person2:"对方的星座",calcBtn:"查看配对",resetBtn:"重新开始",
+    scoreLabel:"配对分数",aspectLabel:"关系特点",strengthLabel:"这段关系的优点",
+    challengeLabel:"需要注意",adviceLabel:"建议",
+    compatLabel:{ excellent:"天作之合 ✨",great:"非常合拍 ⭐",good:"配对不错 💫",neutral:"一般 🌙",challenging:"需要磨合 🔥" },
+    element:{ fire:"火 ♈♌♐",earth:"土 ♉♍♑",air:"风 ♊♎♒",water:"水 ♋♏♓" },
+    modality:{ cardinal:"本位",fixed:"固定",mutable:"变动" },
+  },
+  fr: {
+    title:"Compatibilité astrologique",subtitle:"Choisissez deux signes pour découvrir votre compatibilité",
+    person1:"Mon signe",person2:"Le signe de l’autre",calcBtn:"Voir la compatibilité",resetBtn:"Recommencer",
+    scoreLabel:"Score de compatibilité",aspectLabel:"Nature de la relation",strengthLabel:"Points forts",
+    challengeLabel:"Points de vigilance",adviceLabel:"Conseil",
+    compatLabel:{ excellent:"Âmes sœurs ✨",great:"Très bonne entente ⭐",good:"Bonne compatibilité 💫",neutral:"Compatibilité moyenne 🌙",challenging:"Relation exigeante 🔥" },
+    element:{ fire:"Feu ♈♌♐",earth:"Terre ♉♍♑",air:"Air ♊♎♒",water:"Eau ♋♏♓" },
+    modality:{ cardinal:"Cardinal",fixed:"Fixe",mutable:"Mutable" },
+  },
+  es: {
+    title:"Compatibilidad de signos",subtitle:"Elige dos signos para ver su compatibilidad",
+    person1:"Mi signo",person2:"Signo de la otra persona",calcBtn:"Ver compatibilidad",resetBtn:"Volver a empezar",
+    scoreLabel:"Puntuación de compatibilidad",aspectLabel:"Naturaleza de la relación",strengthLabel:"Puntos fuertes",
+    challengeLabel:"A tener en cuenta",adviceLabel:"Consejo",
+    compatLabel:{ excellent:"Almas gemelas ✨",great:"Muy compatibles ⭐",good:"Buena compatibilidad 💫",neutral:"Compatibilidad media 🌙",challenging:"Relación con retos 🔥" },
+    element:{ fire:"Fuego ♈♌♐",earth:"Tierra ♉♍♑",air:"Aire ♊♎♒",water:"Agua ♋♏♓" },
+    modality:{ cardinal:"Cardinal",fixed:"Fijo",mutable:"Mutable" },
+  },
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) {
-  // 2026-12-26: zh/fr/es fell through to Korean; English is the closer fallback until those tables exist.
-  const lang: "ko" | "en" | "ja" = locale === "ja" ? "ja" : locale === "ko" ? "ko" : "en";
+  const lang: ZLang = toZLang(locale);
   const ui = UI_TEXT[lang];
   const names = SIGN_NAMES[lang];
 
