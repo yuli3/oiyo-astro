@@ -329,7 +329,8 @@ const UI_TEXT = {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) {
-  const lang: "ko" | "en" | "ja" = locale === "ja" ? "ja" : locale === "en" ? "en" : "ko";
+  // 2026-12-26: zh/fr/es fell through to Korean; English is the closer fallback until those tables exist.
+  const lang: "ko" | "en" | "ja" = locale === "ja" ? "ja" : locale === "ko" ? "ko" : "en";
   const ui = UI_TEXT[lang];
   const names = SIGN_NAMES[lang];
 

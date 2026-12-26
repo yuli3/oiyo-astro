@@ -47,7 +47,7 @@ export default function YongsinSection({
             {tt(C.strengthLabel[strength.category], locale)}
           </span>
           <span className="text-xs text-primary">
-            {Math.round(strength.ratio * 100)}% {locale === "ko" ? "신강도" : "self-strength"}
+            {Math.round(strength.ratio * 100)}% {({ ko: "신강도", en: "self-strength", ja: "身強度", zh: "身强度", fr: "force du moi", es: "fuerza del yo" } as Record<string, string>)[locale] ?? "self-strength"}
           </span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-green-900">

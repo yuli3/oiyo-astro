@@ -597,10 +597,10 @@ ${listLines(form.nextExperiments)}
         const labelsForLocale = COORDINATE_LABELS[L] ?? COORDINATE_LABELS.en;
         const ontologyItems = ontologyRecords;
         const items = [
-          { key: 'birthDate', label: L === 'ko' ? '생년월일·사주' : 'Birth · Saju', href: `/${L}/saju/calculator/` },
+          { key: 'birthDate', label: ({ ko: "생년월일·사주", en: "Birth · Saju", ja: "生年月日・四柱推命", zh: "出生日期・八字", fr: "Naissance · saju", es: "Nacimiento · saju" } as Record<string, string>)[L] ?? "Birth · Saju", href: `/${L}/saju/calculator/` },
           { key: 'mbtiType', label: 'MBTI', href: `/${L}/mbti/test/` },
-          { key: 'zodiacSign', label: L === 'ko' ? '별자리' : 'Zodiac', href: `/${L}/zodiac/personality/` },
-          { key: 'bloodType', label: L === 'ko' ? '혈액형' : 'Blood type', href: null as string | null },
+          { key: 'zodiacSign', label: ({ ko: "별자리", en: "Zodiac", ja: "星座", zh: "星座", fr: "Signe astrologique", es: "Signo del zodiaco" } as Record<string, string>)[L] ?? "Zodiac", href: `/${L}/zodiac/personality/` },
+          { key: 'bloodType', label: ({ ko: "혈액형", en: "Blood type", ja: "血液型", zh: "血型", fr: "Groupe sanguin", es: "Grupo sanguíneo" } as Record<string, string>)[L] ?? "Blood type", href: null as string | null },
         ];
         const filled = items.filter((it) => form[it.key as keyof ProfileForm]).length;
         const pct = Math.round((filled / items.length) * 100);
@@ -696,7 +696,7 @@ ${listLines(form.nextExperiments)}
                 {lbl}
               </button>
             ))}
-            <span className="ml-auto text-xs text-slate-600">🔒 {locale === 'ko' ? '로컬에서만 생성 · 서버 전송 없음' : 'generated locally · never uploaded'}</span>
+            <span className="ml-auto text-xs text-slate-600">🔒 {({ ko: "이 기기에서만 만들고 서버로 보내지 않아요", en: "generated locally · never uploaded", ja: "この端末だけで作成・サーバー送信なし", zh: "仅在本机生成・不会上传", fr: "créé sur votre appareil · jamais envoyé", es: "se crea en tu dispositivo · nunca se sube" } as Record<string, string>)[L] ?? "generated locally · never uploaded"}</span>
           </div>
           <pre className="max-h-[720px] overflow-auto rounded-lg bg-slate-950 p-4 text-xs leading-6 text-slate-100">{active.content}</pre>
         </div>
