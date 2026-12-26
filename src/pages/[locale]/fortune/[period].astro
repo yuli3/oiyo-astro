@@ -442,11 +442,11 @@ const breadcrumbJsonLd = {
     </section>
 
     <div class="mt-8 flex flex-wrap justify-center gap-2 border-t pt-6 text-sm">
-      <a href={`/${locale}/tarot/reading/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🃏 {locale === 'ko' ? '타로 리딩' : 'Tarot'}</a>
-      <a href={`/${locale}/saju/today/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">☯️ {locale === 'ko' ? '사주 오늘' : 'Saju today'}</a>
-      <a href={`/${locale}/chinese-zodiac/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🐉 {locale === 'ko' ? '띠' : 'Zodiac'}</a>
-      <a href={`/${locale}/circle/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🤝 {locale === 'ko' ? '우리의 지도' : 'Our map'}</a>
-      <a href={`/${locale}/saju/calculator/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🔮 {locale === 'ko' ? '사주 계산기' : 'Saju'}</a>
+      <a href={`/${locale}/tarot/reading/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🃏 {({ ko: '타로 리딩', en: 'Tarot', ja: 'タロット', zh: '塔罗', fr: 'Tarot', es: 'Tarot' } as Record<string, string>)[locale] ?? 'Tarot'}</a>
+      <a href={`/${locale}/saju/today/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">☯️ {({ ko: '사주 오늘', en: 'Saju today', ja: '今日の四柱推命', zh: '今日八字', fr: 'Saju du jour', es: 'Saju de hoy' } as Record<string, string>)[locale] ?? 'Saju today'}</a>
+      <a href={`/${locale}/chinese-zodiac/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🐉 {({ ko: '띠', en: 'Zodiac', ja: '干支', zh: '生肖', fr: 'Zodiaque chinois', es: 'Horóscopo chino' } as Record<string, string>)[locale] ?? 'Zodiac'}</a>
+      <a href={`/${locale}/circle/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🤝 {({ ko: '우리의 지도', en: 'Our map', ja: 'わたしたちの地図', zh: '我们的地图', fr: 'Notre carte', es: 'Nuestro mapa' } as Record<string, string>)[locale] ?? 'Our map'}</a>
+      <a href={`/${locale}/saju/calculator/`} class="rounded-full border bg-card px-4 py-2 font-semibold hover:bg-accent">🔮 {({ ko: '사주 계산기', en: 'Saju', ja: '四柱推命計算', zh: '八字计算器', fr: 'Calcul du saju', es: 'Calculadora de saju' } as Record<string, string>)[locale] ?? 'Saju'}</a>
     </div>
 
     <p class="mt-5 text-center text-xs leading-6 text-muted-foreground">{c.disclaimer}</p>

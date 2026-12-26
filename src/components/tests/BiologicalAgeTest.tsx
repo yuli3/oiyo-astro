@@ -80,7 +80,7 @@ export default function BiologicalAgeTest({ locale }: Props) {
         beforeQuestions={(
           <div className="space-y-2 border-t border-border pt-4">
             <label htmlFor="biological-age-chrono" className="text-sm font-medium">
-              {isKo ? '현재 나이' : 'Current Age'}
+              {({ ko: "현재 나이", en: "Current age", ja: "現在の年齢", zh: "当前年龄", fr: "Âge actuel", es: "Edad actual" } as Record<string, string>)[locale] ?? "Current age"}
             </label>
             <div className="flex items-center gap-3">
               <input id="biological-age-chrono" type="range" min={15} max={80} value={chrono} onChange={e=>setChrono(+e.target.value)} className="min-h-11 flex-1 accent-primary" />
@@ -91,7 +91,7 @@ export default function BiologicalAgeTest({ locale }: Props) {
         completedLabel={(completed, total) => isKo ? `${completed} / ${total} 응답` : `${completed} / ${total} answered`}
         unansweredLabel={(count) => isKo ? `미응답 ${count}개` : `${count} unanswered`}
         submitLabel={l.calculate}
-        validationLabel={isKo ? '응답하지 않은 첫 문항으로 이동했습니다.' : 'Moved to the first unanswered question.'}
+        validationLabel={({ ko: "응답하지 않은 첫 문항으로 이동했습니다.", en: "Moved to the first unanswered question.", ja: "未回答の最初の質問に移動しました。", zh: "已跳到第一个未作答的问题。", fr: "Retour à la première question sans réponse.", es: "Te llevamos a la primera pregunta sin responder." } as Record<string, string>)[locale] ?? "Moved to the first unanswered question."}
         onAnswer={(questionId, value) => setAnswers(a => ({ ...a, [questionId]: value }))}
         onSubmit={() => setResult(1)}
       />
