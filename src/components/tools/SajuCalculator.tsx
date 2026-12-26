@@ -285,7 +285,7 @@ const L: Record<Locale, {
     methodNote: 'Desde septiembre de 2026, los pilares de año y mes siguen los términos solares. Antes se usaban el año y el mes del calendario, así que un resultado que guardaste o compartiste puede diferir.',
   },
   zh: {
-    title: '四柱推命计算机', subtitle: '依生年月日时分析四柱八字',
+    title: '四柱八字排盘', subtitle: '依生年月日时分析四柱八字',
     birthDate: '出生日期', birthTime: '出生时间',
     calcBtn: '查看我的四柱', resetBtn: '重置',
     unknownTime: '不知道',

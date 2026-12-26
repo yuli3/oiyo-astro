@@ -59,7 +59,7 @@ const COPY: Record<ToolLocale, Partial<Record<ToolKey, Copy>>> = {
     travel: { lead: '出発の前に', label: '旅行予算計算機で予算を立てる' },
   },
   zh: {
-    compound: { lead: '了解了理财性格之后', label: '用复利计算机看看10年后的存款' },
+    compound: { lead: '了解了理财性格之后', label: '用复利计算器看看10年后的存款' },
     leave: { lead: '想休息？先看年假', label: '年休假计算器：算算法定年假' },
     travel: { lead: '出发之前', label: '用旅行预算计算器做预算' },
   },
