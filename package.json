@@ -66,6 +66,7 @@
     "audit:i18n-runtime-namespaces": "node scripts/audit-i18n-runtime-namespaces.mjs",
     "audit:i18n-quality": "node scripts/audit-i18n-quality.mjs --check",
     "audit:i18n-quality:report": "node scripts/audit-i18n-quality.mjs --markdown",
+    "audit:i18n-quality:ts": "node scripts/audit-i18n-quality.mjs --include-ts --check",
     "eval:i18n-ab": "node scripts/compare-i18n-ab.mjs",
     "test:i18n-quality": "node --test scripts/audit-i18n-quality.test.mjs",
     "archive:ontology-platform": "node scripts/archive-ontology-platform.mjs",

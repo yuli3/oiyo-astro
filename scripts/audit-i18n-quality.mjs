@@ -315,13 +315,118 @@ export function formatMarkdownReport(result) {
   return lines.join('\n');
 }
 
+const TS_CORPUS_FILES = [
+  'src/lib/fortune/periodic.ts',
+  'src/data/dream-symbols.ts',
+  'src/data/tarot-minor-arcana.ts',
+  'src/data/test-explainers.ts',
+  'src/lib/ontology/tension-copy.ts',
+];
+
+/**
+ * 대용량 TS 해석 코퍼스 정적 감사 (AST 의존성 없이 라인 단위 안전 스캔).
+ * 비-한국어 로케일 키(`en/ja/zh/es/fr`)의 문자열 리터럴에 한글이 유입되거나
+ * 금지어가 섞인 경우를 조기 검출한다.
+ */
+export function auditTsCorpus({ repoRoot = REPO_ROOT, policy = loadPolicy() } = {}) {
+  const reports = [];
+  let totalIssues = 0;
+
+  for (const rel of TS_CORPUS_FILES) {
+    const abs = path.join(repoRoot, rel);
+    if (!fs.existsSync(abs)) continue;
+    const text = fs.readFileSync(abs, 'utf8');
+    const lines = text.split('\n');
+    const nonKoHangul = [];
+    const blocklistHits = [];
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) continue;
+
+      // Single-line JSON/object style entries like: "ja": "..." or en: '...'
+      const locMatches = line.matchAll(/(?:["'])(en|ja|zh|es|fr)(?:["'])\s*:\s*(["'])((?:\\.|(?!\2).)*)\2/g);
+      for (const m of locMatches) {
+        const loc = m[1];
+        const val = m[3];
+        if (HANGUL_RE.test(val)) {
+          nonKoHangul.push({ line: i + 1, locale: loc, value: val.slice(0, 80) });
+        }
+        for (const rule of policy.blocklist[loc] || []) {
+          if (rule.files.includes('*') && val.includes(rule.term)) {
+            blocklistHits.push({ line: i + 1, locale: loc, term: rule.term, suggested: rule.suggested });
+          }
+        }
+      }
+    }
+
+    const localeMentions = {};
+    for (const l of policy.locales) {
+      const re = new RegExp(`(?:["']?${l}["']?)\\s*:`, 'g');
+      localeMentions[l] = (text.match(re) || []).length;
+    }
+
+    const extra = {};
+    if (rel.endsWith('dream-symbols.ts')) {
+      extra.traditionalCount = (text.match(/\btraditional\s*:/g) || []).length;
+      extra.psychCount = (text.match(/\bpsych\s*:/g) || []).length;
+    }
+
+    const issueCount = nonKoHangul.length + blocklistHits.length;
+    totalIssues += issueCount;
+    reports.push({
+      file: rel,
+      bytes: Buffer.byteLength(text, 'utf8'),
+      lines: lines.length,
+      localeMentions,
+      nonKoHangul,
+      blocklistHits,
+      issueCount,
+      extra,
+    });
+  }
+
+  return { totalIssues, pass: totalIssues === 0, files: reports };
+}
+
+export function formatTsCorpusMarkdown(tsResult) {
+  const lines = [
+    '',
+    '## TS 해석 코퍼스 정적 감사 (`--include-ts`)',
+    '',
+    `- 스캔 파일: **${tsResult.files.length}개** · 검출 이슈: **${tsResult.totalIssues}건** (${tsResult.pass ? 'PASS ✅' : 'FAIL ❌'})`,
+    '',
+    '| 파일 | 크기(KB) | 라인 | 비한국어 한글혼입 | 금지어 | 비고 |',
+    '|---|---:|---:|---:|---:|---|',
+  ];
+  for (const f of tsResult.files) {
+    const note = f.extra?.traditionalCount !== undefined
+      ? `traditional:${f.extra.traditionalCount} / psych:${f.extra.psychCount}`
+      : `ko:${f.localeMentions.ko} en:${f.localeMentions.en} ja:${f.localeMentions.ja} zh:${f.localeMentions.zh}`;
+    lines.push(
+      `| \`${f.file}\` | ${(f.bytes / 1024).toFixed(1)} | ${f.lines} | ${f.nonKoHangul.length} | ${f.blocklistHits.length} | ${note} |`,
+    );
+  }
+  for (const f of tsResult.files) {
+    for (const h of f.nonKoHangul.slice(0, 10)) {
+      lines.push(`- [P0·TS혼입] \`${f.file}:${h.line}\` (\`${h.locale}\`): ${h.value}`);
+    }
+    for (const b of f.blocklistHits.slice(0, 10)) {
+      lines.push(`- [P0·TS금지어] \`${f.file}:${b.line}\` (\`${b.locale}\`): \`${b.term}\` → 권장 \`${b.suggested}\``);
+    }
+  }
+  return lines.join('\n');
+}
+
 function parseArgs(argv) {
-  const opts = { mode: 'check', file: null, messagesDir: DEFAULT_MESSAGES, policyPath: DEFAULT_POLICY };
+  const opts = { mode: 'check', file: null, includeTs: false, messagesDir: DEFAULT_MESSAGES, policyPath: DEFAULT_POLICY };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--json') opts.mode = 'json';
     else if (a === '--markdown') opts.mode = 'markdown';
     else if (a === '--check') opts.mode = 'check';
+    else if (a === '--include-ts') opts.includeTs = true;
     else if (a === '--file') opts.file = argv[++i];
     else if (a === '--messages-dir') opts.messagesDir = path.resolve(argv[++i]);
     else if (a === '--policy') opts.policyPath = path.resolve(argv[++i]);
@@ -333,14 +438,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const opts = parseArgs(process.argv.slice(2));
   const policy = loadPolicy(opts.policyPath);
   const result = auditMessagesDir({ messagesDir: opts.messagesDir, policy, onlyFile: opts.file });
+  const tsResult = opts.includeTs ? auditTsCorpus({ repoRoot: REPO_ROOT, policy }) : null;
   if (opts.mode === 'json') {
-    console.log(JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(tsResult ? { ...result, tsCorpus: tsResult } : result, null, 2));
   } else if (opts.mode === 'markdown') {
-    console.log(formatMarkdownReport(result));
+    console.log(formatMarkdownReport(result) + (tsResult ? formatTsCorpusMarkdown(tsResult) : ''));
   } else {
-    console.log(formatMarkdownReport(result));
-    if (!result.pass) {
-      console.error(`\n[FAIL] i18n P0 위반 ${result.totalP0}건 검출.`);
+    console.log(formatMarkdownReport(result) + (tsResult ? formatTsCorpusMarkdown(tsResult) : ''));
+    const ok = result.pass && (!tsResult || tsResult.pass);
+    if (!ok) {
+      console.error(`\n[FAIL] i18n P0 위반 JSON=${result.totalP0}건 TS=${tsResult?.totalIssues ?? 0}건 검출.`);
       process.exit(1);
     }
     console.log(`\n[PASS] i18n P0 위반 0건 · 평균 ${result.overallScore}/100 (${result.overallGrade})`);

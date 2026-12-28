@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OntologySignal } from "@/assessments";
-import { weaveAssessmentSignals } from "./assessment-weave";
+import { weaveAssessmentSignals, weaveAssessmentTensions } from "./assessment-weave";
+import { TENSION_COPY } from "./tension-copy";
 
 const signal = (constructId: string, value: number): OntologySignal => ({
   confidence: 0.7,
@@ -69,5 +70,53 @@ describe("weaveAssessmentSignals", () => {
       ...riasec({ R: 50, I: 50, A: 50, S: 50, E: 50, C: 50 }),
       signal("values.work.achievement", 55),
     ])).toEqual([]);
+  });
+});
+
+describe("weaveAssessmentTensions", () => {
+  it("surfaces divergent cross-layer patterns when convergent weave returns empty", () => {
+    const divergent = [
+      ...big5(50, 50, 82, 50), // personality -> drive
+      ...riasec({ R: 20, I: 80, A: 30, S: 25, E: 35, C: 20 }), // interest -> curiosity
+      signal("values.work.security", 90), // values -> structure
+    ];
+    expect(weaveAssessmentSignals(divergent)).toEqual([]);
+    const tensions = weaveAssessmentTensions(divergent);
+    expect(tensions.map((t) => t.pair).sort()).toEqual([
+      "curiosity-structure",
+      "drive-curiosity",
+      "drive-structure",
+    ]);
+  });
+
+  it("stays silent on boundary scores and single-layer disagreements", () => {
+    // Only Big Five disagrees internally (same personality layer) -> not a cross-layer tension
+    expect(weaveAssessmentTensions(big5(80, 80, 50, 50))).toEqual([]);
+    // Boundary scores -> silent
+    expect(weaveAssessmentTensions([
+      ...big5(60, 60, 60, 60),
+      ...riasec({ R: 50, I: 50, A: 50, S: 50, E: 50, C: 50 }),
+      signal("values.work.security", 55),
+    ])).toEqual([]);
+  });
+
+  it("provides complete 6-locale tension copy with >=4 coaching questions and zero Hangul leakage", () => {
+    const locales = ["ko", "en", "ja", "zh", "es", "fr"] as const;
+    const hangulRe = /[\uac00-\ud7a3\u3131-\u318e]/;
+    const pairs = Object.keys(TENSION_COPY) as (keyof typeof TENSION_COPY)[];
+    expect(pairs).toHaveLength(6);
+    for (const pair of pairs) {
+      for (const loc of locales) {
+        const entry = TENSION_COPY[pair][loc];
+        expect(entry.title.length).toBeGreaterThan(2);
+        expect(entry.summary.length).toBeGreaterThan(10);
+        expect(entry.balanceTip.length).toBeGreaterThan(10);
+        expect(entry.coachingQuestions.length).toBeGreaterThanOrEqual(4);
+        if (loc !== "ko") {
+          const joined = [entry.title, entry.summary, entry.balanceTip, ...entry.coachingQuestions].join(" ");
+          expect(hangulRe.test(joined)).toBe(false);
+        }
+      }
+    }
   });
 });
