@@ -41,7 +41,7 @@ const REMEDY: Record<FiveElement, Record<SupportedLang, Remedy>> = {
   [FiveElement.WOOD]: {
     ko: { colorName: '초록·청록색', direction: '동쪽', season: '봄', energy: '성장·생명력·유연함', people: '목(木) 기운이 강한 사람 — 따뜻하고 성장 지향적이며 배움을 즐기는 사람',
       items: ['초록 식물·나무 소품 곁에 두기', '목재 가구·천연 소재 활용', '독서와 새로운 배움', '아침 산책과 숲', '신맛 음식(매실·식초·녹색 채소)'],
-      advice: '새로운 시작과 꾸준한 배움이 당신의 부족한 생명력을 채워줍니다.' },
+      advice: '새로 배우는 일이 도움이 돼요. 하루 10분, 배우고 싶던 것 하나를 시작해 보세요.' },
     en: { colorName: 'green / teal', direction: 'East', season: 'spring', energy: 'growth, vitality, flexibility', people: 'people strong in Wood — warm, growth-oriented, and fond of learning',
       items: ['keep green plants and wooden items nearby', 'use wooden furniture and natural materials', 'reading and learning something new', 'morning walks and forests', 'sour foods (plum, vinegar, greens)'],
       advice: 'Fresh starts and steady learning replenish the vitality you lack.' },
@@ -52,7 +52,7 @@ const REMEDY: Record<FiveElement, Record<SupportedLang, Remedy>> = {
   [FiveElement.FIRE]: {
     ko: { colorName: '빨강·주황색', direction: '남쪽', season: '여름', energy: '열정·표현·활력', people: '화(火) 기운이 강한 사람 — 밝고 활기차며 표현이 풍부한 사람',
       items: ['따뜻한 조명과 촛불', '빨강·주황 포인트 소품', '운동과 활발한 활동', '햇빛 쬐기', '쓴맛 음식(커피·나물)'],
-      advice: '열정을 표현하고 사람들과 어울리는 시간이 당신의 부족한 활력을 채워줍니다.' },
+      advice: '사람을 만나는 일이 도움이 돼요. 이번 주에 얼굴 보고 이야기할 약속 하나를 잡아 보세요.' },
     en: { colorName: 'red / orange', direction: 'South', season: 'summer', energy: 'passion, expression, vitality', people: 'people strong in Fire — bright, energetic, and expressive',
       items: ['warm lighting and candles', 'red/orange accent items', 'exercise and lively activity', 'sunlight', 'bitter foods (coffee, leafy greens)'],
       advice: 'Expressing passion and connecting with people replenish the vitality you lack.' },
@@ -63,7 +63,7 @@ const REMEDY: Record<FiveElement, Record<SupportedLang, Remedy>> = {
   [FiveElement.EARTH]: {
     ko: { colorName: '노랑·황토색', direction: '중앙', season: '환절기', energy: '안정·신뢰·중심', people: '토(土) 기운이 강한 사람 — 든든하고 신뢰감 있으며 포용하는 사람',
       items: ['도자기·흙 소재 소품', '노랑·베이지 톤 인테리어', '규칙적인 생활 리듬', '자연·흙과 가까이', '단맛 음식(곡물·고구마·대추)'],
-      advice: '꾸준한 루틴과 안정된 환경이 당신의 부족한 중심을 채워줍니다.' },
+      advice: '정해진 습관이 도움이 돼요. 일어나는 시간과 자는 시간부터 일주일만 맞춰 보세요.' },
     en: { colorName: 'yellow / ochre', direction: 'Center', season: 'transition seasons', energy: 'stability, trust, centeredness', people: 'people strong in Earth — dependable, trustworthy, and embracing',
       items: ['ceramic and earthen items', 'yellow/beige tones', 'a regular daily rhythm', 'closeness to nature and soil', 'sweet foods (grains, sweet potato, jujube)'],
       advice: 'Steady routines and a stable environment replenish the center you lack.' },
@@ -74,7 +74,7 @@ const REMEDY: Record<FiveElement, Record<SupportedLang, Remedy>> = {
   [FiveElement.METAL]: {
     ko: { colorName: '흰색·은색', direction: '서쪽', season: '가을', energy: '결단·질서·정제', people: '금(金) 기운이 강한 사람 — 명료하고 원칙 있으며 깔끔한 사람',
       items: ['금속·은색 소품', '흰색 정돈된 공간', '정리정돈과 규칙', '깊은 호흡·명상', '매운맛 음식(생강·마늘·무)'],
-      advice: '정리하고 비우며 원칙을 세우는 일이 당신의 부족한 결단력을 채워줍니다.' },
+      advice: '버리고 정리하는 일이 도움이 돼요. 오늘 안 쓰는 물건 하나를 버리고, 미룬 결정 하나를 정하세요.' },
     en: { colorName: 'white / silver', direction: 'West', season: 'autumn', energy: 'decisiveness, order, refinement', people: 'people strong in Metal — clear, principled, and tidy',
       items: ['metal/silver items', 'clean white spaces', 'organizing and structure', 'deep breathing and meditation', 'pungent foods (ginger, garlic, radish)'],
       advice: 'Decluttering and setting clear principles replenish the resolve you lack.' },
@@ -85,7 +85,7 @@ const REMEDY: Record<FiveElement, Record<SupportedLang, Remedy>> = {
   [FiveElement.WATER]: {
     ko: { colorName: '검정·남색', direction: '북쪽', season: '겨울', energy: '지혜·유연·휴식', people: '수(水) 기운이 강한 사람 — 깊이 있고 지혜로우며 차분한 사람',
       items: ['물·어항·분수 가까이', '검정·남색 포인트', '충분한 휴식과 수면', '명상과 사색', '짠맛 음식(해조류·콩)'],
-      advice: '깊이 쉬고 사색하며 흐름에 맡기는 일이 당신의 부족한 지혜를 채워줍니다.' },
+      advice: '푹 쉬는 일이 도움이 돼요. 자기 전 30분은 휴대폰을 내려놓고 오늘 일을 세 줄로 적어 보세요.' },
     en: { colorName: 'black / navy', direction: 'North', season: 'winter', energy: 'wisdom, flow, rest', people: 'people strong in Water — deep, wise, and calm',
       items: ['be near water, aquariums, fountains', 'black/navy accents', 'ample rest and sleep', 'meditation and reflection', 'salty foods (seaweed, beans)'],
       advice: 'Deep rest, reflection, and going with the flow replenish the wisdom you lack.' },

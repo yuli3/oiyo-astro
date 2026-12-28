@@ -45,6 +45,9 @@ jobs:
       - name: Nested cards ratchet (OIYO 결)
         run: npm run audit:nested-cards
 
+      - name: Vague Korean ratchet (상황 + 할 일)
+        run: npm run audit:vague-korean
+
       - name: Install type checker
         run: npm i --no-save @astrojs/check typescript
 

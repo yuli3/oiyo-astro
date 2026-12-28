@@ -58,7 +58,7 @@ export const SAJU_GLOSSARY: Record<string, GlossaryHint> = {
       en: "Ten relational archetypes derived from the interaction between your Day Master and other pillars. They describe how energy flows in your chart.",
       es: "Diez arquetipos relacionales derivados de la interacción entre tu Maestro del Día y otros pilares.",
       ja: "日干と他の柱との相互作用から導き出される10の関係的アーキタイプ。あなたのチャートでエネルギーがどのように流れるかを説明します。",
-      ko: "일간과 다른 기둥 간의 상호작용에서 도출되는 10가지 관계적 원형. 사주에서 에너지가 어떻게 흐르는지 설명합니다.",
+      ko: "내 일간(태어난 날의 글자)과 다른 글자의 관계를 10가지로 나눈 것. 사주에서 돈·일·사람 중 무엇이 두드러지는지 볼 때 써요.",
       zh: "从日主与其他柱的互动中衍生的十种关系原型。描述能量在你的命盘中如何流动。",
     },
     term: "Ten Gods (십신)",
@@ -168,7 +168,7 @@ export const ZIWEI_GLOSSARY: Record<string, GlossaryHint> = {
   ziweiBureau: {
     definition: {
       en: "The elemental bureau (Wood, Fire, Earth, Metal, Water) that determines how cosmic energy flows through your Zi Wei chart.",
-      ko: "자미두수 차트를 통해 우주 에너지가 어떻게 흐르는지 결정하는 오행국 (목국, 화국, 토국, 금국, 수국).",
+      ko: "자미두수 차트의 기본 틀을 정하는 오행국 (목국, 화국, 토국, 금국, 수국). 대운이 몇 살부터 바뀌는지가 여기서 정해져요.",
     },
     term: "Bureau (국)",
   },
