@@ -89,6 +89,15 @@ function safeTruncate(text: string, maxLen: number): string {
 }
 
 /**
+ * Joins a CTA sentence after a description. A description ending in a full-width stop (。！？) keeps it
+ * and takes the CTA straight after; adding ". " there produced "不收费。. 基于…" in zh (2026-12-28).
+ */
+function appendSentence(desc: string, sentence: string): string {
+  if (/[。！？]$/.test(desc)) return `${desc}${sentence}`;
+  return `${desc.replace(/[.]+$/, '')}. ${sentence}`;
+}
+
+/**
  * Builds an optimized, informative meta description for SEO (Google, Bing) and AIEO (Copilot, SGE, ChatGPT).
  */
 export function buildMetaDescription(opts: BuildMetaDescriptionOptions): string {
@@ -150,13 +159,13 @@ export function buildMetaDescription(opts: BuildMetaDescriptionOptions): string 
   if (rawDesc.length < minLength) {
     // Append the appropriate CTA if not already present
     if (isTest && !rawDesc.includes('무료') && !rawDesc.includes('free') && !rawDesc.includes('無料')) {
-      rawDesc = `${rawDesc.replace(/[.]+$/, '')}. ${cta.testCta}`;
+      rawDesc = appendSentence(rawDesc, cta.testCta);
     } else if (isDream && !rawDesc.includes('메시지') && !rawDesc.includes('message')) {
-      rawDesc = `${rawDesc.replace(/[.]+$/, '')}. ${cta.dreamCta}`;
+      rawDesc = appendSentence(rawDesc, cta.dreamCta);
     } else if (isSaju && !rawDesc.includes('운세') && !rawDesc.includes('fortune')) {
-      rawDesc = `${rawDesc.replace(/[.]+$/, '')}. ${cta.sajuCta}`;
+      rawDesc = appendSentence(rawDesc, cta.sajuCta);
     } else {
-      rawDesc = `${rawDesc.replace(/[.]+$/, '')}. ${cta.generalCta}`;
+      rawDesc = appendSentence(rawDesc, cta.generalCta);
     }
   }
 

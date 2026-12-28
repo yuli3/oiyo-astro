@@ -48,6 +48,14 @@ const mapHref = localePath(locale, '/ontology');
     if (window.location.pathname.replace(/\/$/, '') === mapPath) return;
     const label = toast.querySelector('[data-toast-text]');
     if (label) label.textContent = message;
+    // 저장 직후 결과가 화면 아래쪽에 바로 열리는 페이지는 data-birth-toast-top 으로 알림을
+    // 고정 머리글 바로 밑에 띄운다. 아래에 두면 신년 사주의 1월 줄을 5초 동안 가렸다(2026-12-28).
+    if (document.querySelector('[data-birth-toast-top]')) {
+      const header = document.querySelector('[data-site-header]');
+      const top = Math.max(16, Math.round((header?.getBoundingClientRect().bottom ?? 0) + 8));
+      toast.style.top = `${top}px`;
+      toast.style.bottom = 'auto';
+    }
     toast.hidden = false;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => { toast.hidden = true; }, ms);
