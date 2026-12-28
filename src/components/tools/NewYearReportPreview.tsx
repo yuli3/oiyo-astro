@@ -68,12 +68,12 @@ export default function NewYearReportPreview({ locale }: Props) {
             <p className="mt-2 text-sm text-muted-foreground">{copy.ui.monthsNote}</p>
             <ol className="mt-4 divide-y divide-border border-y border-border">
               {report.months.map((m) => (
-                <li key={m.month} className="grid grid-cols-[4rem_1fr] gap-3 py-4">
-                  <div>
+                <li key={m.month} className="flex gap-3 py-4">
+                  <div className="w-16 shrink-0">
                     <p className="text-base font-black">{monthName(locale, m.month, "short")}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{pillarLabel(m)}</p>
                   </div>
-                  <div className="min-w-0 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <h3 className="text-base font-bold">
                       <span aria-hidden="true">{ROLE_EMOJI[m.stemRole]}</span> {copy.role[m.stemRole].label}
                     </h3>
