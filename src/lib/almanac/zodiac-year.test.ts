@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  birthAnimalOf,
   lichunOf,
   lunarNewYearOf,
   sexagenaryOf,
@@ -44,12 +45,27 @@ describe("입춘", () => {
   it("2024년 입춘은 2월 4일", () => {
     expect(ymd(lichunOf(2024))).toBe("2024-02-04");
   });
+
+  // 자정에 가까워 하루가 갈리기 쉬운 해.
+  it.each([
+    [1951, "1951-02-05"],
+    [1984, "1984-02-05"],
+    [2021, "2021-02-03"],
+    [2025, "2025-02-03"],
+    [2027, "2027-02-04"],
+  ])("%i년 입춘은 %s", (year, expected) => {
+    expect(ymd(lichunOf(year))).toBe(expected);
+  });
 });
 
 describe("음력 설날", () => {
   // 공표값. 하나라도 어긋나면 삭 계산이나 창 선택 규칙이 틀린 것이다.
   it.each([
     [1990, "1990-01-27"],
+    [1920, "1920-02-20"], // 창에 삭이 둘(1/21, 2/20)
+    [1985, "1985-02-20"], // 창에 삭이 둘(1/21, 2/20)
+    [1988, "1988-02-18"], // 중국은 2/17
+    [1997, "1997-02-08"], // 중국은 2/7
     [2020, "2020-01-25"],
     [2024, "2024-02-10"],
     [2025, "2025-01-29"],
@@ -99,5 +115,20 @@ describe("세 관례", () => {
     const r = zodiacYearOf(utc(2020, 1, 28));
     expect(r.byConvention.lunarNewYear.sexagenary).toBe("경자");
     expect(r.byConvention.lichun.sexagenary).toBe("기해");
+  });
+});
+
+describe("화면에 내는 띠 (입춘 기준)", () => {
+  it.each([
+    // [생일, 입춘 띠, 설 띠(같으면 null)]
+    [1993, 5, 20, 9, null],
+    [1991, 2, 3, 6, null], // 입춘 전: 두 기준 모두 말
+    [1991, 2, 10, 7, 6], // 입춘 뒤·설 전: 양, 설 기준 말
+    [1990, 1, 30, 5, 6], // 설 뒤·입춘 전: 뱀, 설 기준 말
+    [1985, 2, 10, 1, 0], // 소, 설(2/20) 기준 쥐
+    [1997, 2, 7, 1, 0], // 한국 설은 2/8
+    [1988, 2, 17, 4, 3], // 한국 설은 2/18
+  ] as const)("%i-%i-%i", (y, m, d, animal, lunarAnimal) => {
+    expect(birthAnimalOf(y, m, d)).toMatchObject({ animal, lunarAnimal });
   });
 });

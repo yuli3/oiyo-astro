@@ -1,4 +1,4 @@
-// 2027 신년운세 리포트 미리보기 문구(6개 로케일). 엔진은 new-year-report.ts.
+// 2027 신년 사주 문구(6개 로케일). 엔진은 new-year-report.ts. 2026-12-20 세운 결정: 유료 리포트 취소, 열두 달 모두 무료 공개.
 import type { Locale } from "./periodic";
 import type { Role } from "./new-year-report";
 
@@ -36,14 +36,6 @@ export interface NewYearReportCopy {
     undercurrent: (label: string) => string;
     monthsHeading: string;
     monthsNote: string;
-    previewHeading: (month: string) => string;
-    lockedHeading: string;
-    lockedItems: string[];
-    lockedBadge: string;
-    waitlistCta: string;
-    waitlistDone: string;
-    /** 출시 알림 메일 신청 링크 문구. ko 외 언어는 news의 영어 신청 페이지로 가므로 (영어) 표시를 붙인다 (2026-10-19). */
-    notifyCta?: string;
     disclaimer: string;
   };
   role: Record<Role, RoleText>;
@@ -55,38 +47,31 @@ export interface NewYearReportCopy {
 
 const ko: NewYearReportCopy = {
   page: {
-    title: "2027 신년운세 무료 미리보기 | 정미년 사주로 보는 한 해 | OIYO",
-    description: "생년월일만 입력하면 2027년 정미년(丁未年) 붉은 양의 해가 내 일간에 어떤 해인지, 12달 핵심 테마 지도와 1월 월별 운세를 즉시 무료로 미리 볼 수 있습니다. 대운의 흐름과 일간 궁합 조언을 지금 확인하세요.",
+    title: "2027 신년 사주 무료 | 정미년 열두 달 운세 | OIYO",
+    description: "생년월일만 넣으면 2027 정미년(丁未年)이 나에게 어떤 해인지, 1월부터 12월까지 달마다 무엇을 챙기면 좋은지 무료로 볼 수 있어요. 가입도 결제도 없어요.",
     eyebrow: "2027 정미년 신년운세",
-    h1: "2027 신년운세 미리보기",
-    sub: "생년월일만 넣으면 2027년이 나에게 어떤 해인지 바로 보여 드려요. 시각은 몰라도 괜찮아요.",
+    h1: "2027 신년 사주",
+    sub: "생년월일만 넣으면 2027년이 나에게 어떤 해인지, 열두 달을 모두 보여 드려요. 태어난 시각은 몰라도 괜찮아요.",
     aboutHeading: "어떻게 읽나요",
     about: [
       "2027년은 정미(丁未)년이에요. 천간 정(丁)은 촛불 같은 음의 불, 지지 미(未)는 한여름 끝의 음의 흙이에요. 같은 해라도 사람마다 의미가 다른 이유는, 그해의 간지가 내 일간(태어난 날의 천간)과 어떤 관계인지가 사람마다 다르기 때문이에요.",
-      "이 미리보기는 그해의 천간을 '겉으로 드러나는 주제', 지지를 '바탕에 깔린 흐름'으로 읽고, 내 일지와 충(沖)·합(合)인지를 함께 봐요. 달마다 같은 방식으로 월주를 읽어 12달의 주제를 정리했어요. 결과는 생년월일과 달력만으로 정해지는 계산이라, 같은 날 태어난 사람은 같은 결과를 봐요.",
+      "이 풀이는 그해의 천간을 '겉으로 드러나는 주제', 지지를 '바탕에 깔린 흐름'으로 읽고, 내 일지와 충(沖)·합(合)인지를 함께 봐요. 달마다 같은 방식으로 월주를 읽어 12달의 주제를 정리했어요. 결과는 생년월일과 달력만으로 정해지는 계산이라, 같은 날 태어난 사람은 같은 결과를 봐요.",
     ],
     faqHeading: "자주 묻는 질문",
     faqs: [
-      { question: "태어난 시각을 몰라도 되나요?", answer: "네. 이 미리보기는 일간과 일지만 쓰기 때문에 생년월일만으로 계산돼요. 시각이 필요한 용신 분석은 사주 계산기에서 따로 볼 수 있어요." },
+      { question: "태어난 시각을 몰라도 되나요?", answer: "네. 이 풀이는 일간과 일지만 쓰기 때문에 생년월일만으로 계산돼요. 시각이 필요한 용신 분석은 사주 계산기에서 따로 볼 수 있어요." },
       { question: "1월이 왜 아직 병오년이에요?", answer: "사주의 해는 입춘(2월 4일 무렵)에 바뀌어요. 그래서 2027년 1월은 병오년의 마지막 달(신축월)로 읽어요." },
-      { question: "전체 리포트에는 무엇이 들어가나요?", answer: "2~12월 달별 해석, 재물·일·관계 흐름, 좋은 달과 조심할 달 정리를 담을 예정이에요. 관심 수를 보고 출시 여부를 정해요." },
+      { question: "정말 모두 무료인가요?", answer: "네. 한 해 풀이와 1월부터 12월까지 달별 풀이를 모두 무료로 볼 수 있어요. 가입이나 결제는 없어요." },
     ],
   },
   ui: {
     birthDate: "생년월일",
-    empty: "생년월일을 넣으면 바로 미리보기가 나와요.",
+    empty: "생년월일을 넣으면 결과가 바로 나와요.",
     yearHeading: "2027 정미년, 나에게는",
     surface: "겉으로 드러나는 주제",
     undercurrent: (label) => `바탕에는 ${label}의 흐름이 깔려 있어요.`,
-    monthsHeading: "12달 주제 한눈에",
+    monthsHeading: "열두 달 풀이",
     monthsNote: "월주는 매달 15일 기준이에요. 사주의 달은 절기(매달 4~8일 무렵)에 바뀌어요.",
-    previewHeading: (month) => `${month} 미리보기`,
-    lockedHeading: "전체 리포트에 들어갈 것",
-    lockedItems: ["2~12월 달별 자세한 해석", "재물·일·관계 흐름", "좋은 달과 조심할 달 정리", "저장해 두고 보는 PDF"],
-    lockedBadge: "전체 리포트",
-    waitlistCta: "전체 리포트 나오면 볼래요",
-    waitlistDone: "관심 고마워요. 누른 분이 충분하면 전체 리포트를 만들어 이 페이지에 열게요.",
-    notifyCta: "나오면 메일로 알려 주세요 →",
     disclaimer: "전통 명리의 상징 해석이에요. 중요한 결정은 사실과 전문가 조언을 바탕으로 하세요.",
   },
   role: {
@@ -104,38 +89,31 @@ const ko: NewYearReportCopy = {
 
 const en: NewYearReportCopy = {
   page: {
-    title: "2027 Year Ahead Saju Reading, Free Preview | Year of the Fire Goat | OIYO",
-    description: "Enter your birth date to see what 2027, the Ding-Wei (Fire Goat) year, means for your day master. Explore your 12-month theme map, January horoscope, and personal energy flow online instantly for free.",
+    title: "Free 2027 Saju Reading, All 12 Months | Year of the Fire Goat | OIYO",
+    description: "Enter your birth date to see what 2027, the Ding-Wei (Fire Goat) year, means for your day master, with a short reading for every month from January to December. Free, with no sign-up or payment.",
     eyebrow: "2027 Fire Goat year reading",
-    h1: "2027 Year Ahead Reading, Preview",
-    sub: "Enter your birth date and see what kind of year 2027 is for you. You don't need your birth time.",
+    h1: "Your 2027 Saju Reading",
+    sub: "Enter your birth date and see what kind of year 2027 is for you, month by month. You don't need your birth time.",
     aboutHeading: "How this reading works",
     about: [
       "2027 is the Ding-Wei (丁未) year. The stem Ding is yin fire, like candlelight; the branch Wei is yin earth at the end of high summer. The same year means different things to different people because its pillar relates differently to each person's day master, the stem of the day they were born.",
-      "This preview reads the year's stem as the theme that shows on the surface and its branch as the undercurrent, then checks whether the branch clashes or harmonizes with your day branch. Each month is read the same way from its month pillar. Everything is calculated from your birth date and the calendar, so people born on the same day see the same result.",
+      "This reading takes the year's stem as the theme that shows on the surface and its branch as the undercurrent, then checks whether the branch clashes or harmonizes with your day branch. Each month is read the same way from its month pillar. Everything is calculated from your birth date and the calendar, so people born on the same day see the same result.",
     ],
     faqHeading: "FAQ",
     faqs: [
-      { question: "Do I need my birth time?", answer: "No. This preview uses only your day master and day branch, which your birth date fixes. Analyses that need the hour, such as the favorable element, are in the Saju calculator." },
+      { question: "Do I need my birth time?", answer: "No. This reading uses only your day master and day branch, which your birth date fixes. Analyses that need the hour, such as the favorable element, are in the Saju calculator." },
       { question: "Why is January still the previous year?", answer: "The Saju year turns at Lichun, around February 4. January 2027 is read as the last month (Xin-Chou) of the Bing-Wu year." },
-      { question: "What will the full report include?", answer: "Detailed readings for February to December, money, work and relationship trends, and your best and most careful months. Whether we publish it depends on how many people ask for it." },
+      { question: "Is all of it really free?", answer: "Yes. The reading for the year and for each month from January to December is free, with no sign-up or payment." },
     ],
   },
   ui: {
     birthDate: "Birth date",
-    empty: "Enter your birth date to see the preview.",
+    empty: "Enter your birth date to see your reading.",
     yearHeading: "2027, the Fire Goat year, for you",
     surface: "Theme on the surface",
     undercurrent: (label) => `Underneath runs a current of ${label.toLowerCase()}.`,
-    monthsHeading: "12 months at a glance",
+    monthsHeading: "Month by month",
     monthsNote: "Month pillars are taken on the 15th. Saju months turn at the solar terms, around the 4th to 8th of each month.",
-    previewHeading: (month) => `${month} preview`,
-    lockedHeading: "In the full report",
-    lockedItems: ["Detailed readings for February to December", "Money, work and relationship trends", "Your best and most careful months", "A PDF to keep"],
-    lockedBadge: "Full report",
-    waitlistCta: "I'd read the full report",
-    waitlistDone: "Thanks. If enough people ask, we'll build the full report and open it on this page.",
-    notifyCta: "Email me when it's out →",
     disclaimer: "This is a symbolic reading from traditional Saju. Base important decisions on facts and professional advice.",
   },
   role: {
@@ -153,38 +131,31 @@ const en: NewYearReportCopy = {
 
 const ja: NewYearReportCopy = {
   page: {
-    title: "2027年 新年運勢 無料プレビュー | 丁未年の四柱推命 | OIYO",
-    description: "生年月日を入れるだけで、2027年・丁未年があなたの日干にとってどんな年か、12か月のテーマと1月の運勢を無料で確認できます。",
+    title: "2027年の運勢 無料 | 丁未年を四柱推命で12か月 | OIYO",
+    description: "生年月日を入れるだけで、2027年・丁未年があなたにとってどんな年か、1月から12月までの月ごとの読み解きを無料で見られます。登録も支払いも不要です。",
     eyebrow: "2027年 丁未年の新年運勢",
-    h1: "2027年 新年運勢プレビュー",
-    sub: "生年月日を入れると、2027年があなたにとってどんな年かすぐに分かります。出生時刻は不要です。",
+    h1: "2027年の四柱推命",
+    sub: "生年月日を入れると、2027年があなたにとってどんな年か、12か月すべてを表示します。出生時刻は不要です。",
     aboutHeading: "読み方",
     about: [
       "2027年は丁未(ひのとひつじ)年です。天干の丁はろうそくの灯のような陰の火、地支の未は盛夏の終わりの陰の土です。同じ年でも人によって意味が違うのは、その年の干支とあなたの日干(生まれた日の天干)との関係が人ごとに異なるからです。",
-      "このプレビューでは、年の天干を「表に出るテーマ」、地支を「底に流れる流れ」として読み、あなたの日支と冲・合の関係かどうかも見ます。各月も同じ方法で月柱を読み、12か月のテーマをまとめました。生年月日と暦だけで決まる計算なので、同じ日に生まれた人は同じ結果になります。",
+      "この読み解きでは、年の天干を「表に出るテーマ」、地支を「底に流れる流れ」として読み、あなたの日支と冲・合の関係かどうかも見ます。各月も同じ方法で月柱を読み、12か月のテーマをまとめました。生年月日と暦だけで決まる計算なので、同じ日に生まれた人は同じ結果になります。",
     ],
     faqHeading: "よくある質問",
     faqs: [
-      { question: "出生時刻が分からなくても大丈夫ですか?", answer: "はい。このプレビューは日干と日支だけを使うので、生年月日だけで計算できます。時刻が必要な用神の分析は四柱推命計算機で確認できます。" },
+      { question: "出生時刻が分からなくても大丈夫ですか?", answer: "はい。この読み解きは日干と日支だけを使うので、生年月日だけで計算できます。時刻が必要な用神の分析は四柱推命計算機で確認できます。" },
       { question: "なぜ1月はまだ前の年なのですか?", answer: "四柱推命の年は立春(2月4日ごろ)で切り替わります。そのため2027年1月は丙午年の最後の月(辛丑月)として読みます。" },
-      { question: "完全版には何が入りますか?", answer: "2〜12月の月別の詳しい解説、金運・仕事・人間関係の流れ、良い月と注意する月のまとめを入れる予定です。関心の数を見て公開を決めます。" },
+      { question: "本当にすべて無料ですか?", answer: "はい。一年の読み解きと、1月から12月までの月ごとの読み解きをすべて無料で見られます。登録や支払いはありません。" },
     ],
   },
   ui: {
     birthDate: "生年月日",
-    empty: "生年月日を入れるとプレビューが表示されます。",
+    empty: "生年月日を入れると結果が表示されます。",
     yearHeading: "2027年 丁未年、あなたにとっては",
     surface: "表に出るテーマ",
     undercurrent: (label) => `底には「${label}」の流れがあります。`,
-    monthsHeading: "12か月のテーマ",
+    monthsHeading: "月ごとの読み解き",
     monthsNote: "月柱は毎月15日基準です。四柱推命の月は節気(毎月4〜8日ごろ)で切り替わります。",
-    previewHeading: (month) => `${month}のプレビュー`,
-    lockedHeading: "完全版に入るもの",
-    lockedItems: ["2〜12月の月別の詳しい解説", "金運・仕事・人間関係の流れ", "良い月と注意する月のまとめ", "保存できるPDF"],
-    lockedBadge: "完全版",
-    waitlistCta: "完全版が出たら読みたい",
-    waitlistDone: "ありがとうございます。希望が十分集まったら完全版を作り、このページで公開します。",
-    notifyCta: "出たらメールで知らせて（英語のメール）→",
     disclaimer: "伝統的な命理の象徴的な解釈です。大切な決定は事実と専門家の助言に基づいて行ってください。",
   },
   role: {
@@ -202,38 +173,31 @@ const ja: NewYearReportCopy = {
 
 const zh: NewYearReportCopy = {
   page: {
-    title: "2027年运势免费预览 | 丁未年八字流年 | OIYO",
-    description: "输入出生日期,即可免费查看2027丁未年对你的日主意味着什么,包括12个月的主题和1月运势。",
+    title: "2027年八字流年运势免费看 | 丁未年十二个月 | OIYO",
+    description: "输入出生日期,即可免费查看2027丁未年对你来说是怎样的一年,以及1月到12月的逐月解读。无需注册,也不收费。",
     eyebrow: "2027丁未年流年运势",
-    h1: "2027年运势预览",
-    sub: "输入出生日期,马上看到2027年对你来说是怎样的一年。不需要出生时辰。",
+    h1: "2027年八字流年",
+    sub: "输入出生日期,马上看到2027年对你来说是怎样的一年,十二个月全部显示。不需要出生时辰。",
     aboutHeading: "怎么解读",
     about: [
       "2027年是丁未年。天干丁是如烛光般的阴火,地支未是盛夏将尽时的阴土。同一年对不同的人意义不同,是因为当年的干支与每个人日主(出生当天的天干)的关系各不相同。",
-      "本预览把流年天干读作\"表面的主题\",地支读作\"底下的暗流\",并看它与你的日支是冲还是合。每个月也用同样的方法读月柱,整理出12个月的主题。结果只由出生日期和历法计算得出,同一天出生的人会看到相同的结果。",
+      "本解读把流年天干读作\"表面的主题\",地支读作\"底下的暗流\",并看它与你的日支是冲还是合。每个月也用同样的方法读月柱,整理出12个月的主题。结果只由出生日期和历法计算得出,同一天出生的人会看到相同的结果。",
     ],
     faqHeading: "常见问题",
     faqs: [
-      { question: "不知道出生时辰可以吗?", answer: "可以。本预览只用日主和日支,出生日期就能确定。需要时辰的用神分析请到八字计算器查看。" },
+      { question: "不知道出生时辰可以吗?", answer: "可以。本解读只用日主和日支,出生日期就能确定。需要时辰的用神分析请到八字计算器查看。" },
       { question: "为什么1月还是上一年?", answer: "八字的年份在立春(2月4日前后)交接。所以2027年1月按丙午年的最后一个月(辛丑月)来读。" },
-      { question: "完整报告包括什么?", answer: "2至12月的逐月详解、财运·事业·人际的走势,以及好月份和需谨慎月份的整理。我们会根据感兴趣的人数决定是否推出。" },
+      { question: "真的全部免费吗?", answer: "是的。全年解读和1月到12月的逐月解读都可以免费查看,无需注册或付款。" },
     ],
   },
   ui: {
     birthDate: "出生日期",
-    empty: "输入出生日期即可看到预览。",
+    empty: "输入出生日期即可看到结果。",
     yearHeading: "2027丁未年,对你来说",
     surface: "表面的主题",
     undercurrent: (label) => `底下流动着\"${label}\"的暗流。`,
-    monthsHeading: "12个月主题一览",
+    monthsHeading: "逐月解读",
     monthsNote: "月柱以每月15日为准。八字的月份在节气(每月4至8日前后)交接。",
-    previewHeading: (month) => `${month}预览`,
-    lockedHeading: "完整报告包括",
-    lockedItems: ["2至12月逐月详解", "财运·事业·人际走势", "好月份与需谨慎月份", "可保存的PDF"],
-    lockedBadge: "完整报告",
-    waitlistCta: "完整版出来我想看",
-    waitlistDone: "谢谢。想看的人足够多时,我们会制作完整报告并在本页开放。",
-    notifyCta: "上线时发邮件通知我（英文邮件）→",
     disclaimer: "这是传统命理的象征性解读。重要决定请以事实和专业意见为依据。",
   },
   role: {
@@ -251,38 +215,31 @@ const zh: NewYearReportCopy = {
 
 const fr: NewYearReportCopy = {
   page: {
-    title: "Horoscope Saju 2027, aperçu gratuit | Année de la Chèvre de Feu | OIYO",
-    description: "Entrez votre date de naissance pour voir ce que 2027, l'année Ding-Wei (Chèvre de Feu), signifie pour votre maître du jour, avec les thèmes des 12 mois et un aperçu gratuit de janvier.",
+    title: "Saju 2027 gratuit, mois par mois | Année de la Chèvre de Feu | OIYO",
+    description: "Entrez votre date de naissance pour voir ce que 2027, l'année Ding-Wei (Chèvre de Feu), signifie pour vous, avec une lecture pour chaque mois de janvier à décembre. Gratuit, sans inscription ni paiement.",
     eyebrow: "Année 2027 de la Chèvre de Feu",
-    h1: "Aperçu de votre année 2027",
-    sub: "Entrez votre date de naissance pour voir quel genre d'année 2027 sera pour vous. L'heure de naissance n'est pas nécessaire.",
-    aboutHeading: "Comment lire cet aperçu",
+    h1: "Votre année 2027 en Saju",
+    sub: "Entrez votre date de naissance pour voir quel genre d'année 2027 sera pour vous, mois par mois. L'heure de naissance n'est pas nécessaire.",
+    aboutHeading: "Comment lire ce résultat",
     about: [
       "2027 est l'année Ding-Wei (丁未). Le tronc Ding est un feu yin, comme une flamme de bougie ; la branche Wei est une terre yin de la fin de l'été. La même année a un sens différent pour chacun, car son pilier se relie différemment au maître du jour de chaque personne, c'est-à-dire au tronc du jour de naissance.",
-      "Cet aperçu lit le tronc de l'année comme le thème visible et la branche comme le courant de fond, puis vérifie si la branche entre en clash ou en harmonie avec votre branche du jour. Chaque mois est lu de la même façon à partir de son pilier. Tout est calculé à partir de la date de naissance et du calendrier : les personnes nées le même jour voient le même résultat.",
+      "Cette lecture prend le tronc de l'année comme le thème visible et la branche comme le courant de fond, puis vérifie si la branche entre en clash ou en harmonie avec votre branche du jour. Chaque mois est lu de la même façon à partir de son pilier. Tout est calculé à partir de la date de naissance et du calendrier : les personnes nées le même jour voient le même résultat.",
     ],
     faqHeading: "Questions fréquentes",
     faqs: [
-      { question: "Faut-il connaître son heure de naissance ?", answer: "Non. Cet aperçu n'utilise que le maître du jour et la branche du jour, fixés par la date de naissance. Les analyses qui demandent l'heure, comme l'élément favorable, sont dans le calculateur Saju." },
+      { question: "Faut-il connaître son heure de naissance ?", answer: "Non. Cette lecture n'utilise que le maître du jour et la branche du jour, fixés par la date de naissance. Les analyses qui demandent l'heure, comme l'élément favorable, sont dans le calculateur Saju." },
       { question: "Pourquoi janvier appartient-il encore à l'année précédente ?", answer: "L'année Saju change à Lichun, vers le 4 février. Janvier 2027 se lit donc comme le dernier mois (Xin-Chou) de l'année Bing-Wu." },
-      { question: "Que contiendra le rapport complet ?", answer: "Des lectures détaillées de février à décembre, les tendances argent, travail et relations, et vos meilleurs mois et ceux où rester prudent. Sa publication dépendra du nombre de personnes intéressées." },
+      { question: "Est-ce vraiment entièrement gratuit ?", answer: "Oui. La lecture de l'année et celle de chaque mois, de janvier à décembre, sont gratuites, sans inscription ni paiement." },
     ],
   },
   ui: {
     birthDate: "Date de naissance",
-    empty: "Entrez votre date de naissance pour voir l'aperçu.",
+    empty: "Entrez votre date de naissance pour voir votre lecture.",
     yearHeading: "2027, année de la Chèvre de Feu, pour vous",
     surface: "Thème visible",
     undercurrent: (label) => `En fond, un courant de ${label.toLowerCase()}.`,
-    monthsHeading: "Les 12 mois en un coup d'œil",
+    monthsHeading: "Mois par mois",
     monthsNote: "Les piliers du mois sont pris le 15. Les mois Saju changent aux termes solaires, vers le 4 à 8 de chaque mois.",
-    previewHeading: (month) => `Aperçu de ${month}`,
-    lockedHeading: "Dans le rapport complet",
-    lockedItems: ["Lectures détaillées de février à décembre", "Tendances argent, travail et relations", "Vos meilleurs mois et ceux où rester prudent", "Un PDF à garder"],
-    lockedBadge: "Rapport complet",
-    waitlistCta: "Je lirais le rapport complet",
-    waitlistDone: "Merci. Si assez de personnes le demandent, nous préparerons le rapport complet et l'ouvrirons sur cette page.",
-    notifyCta: "Prévenez-moi par e-mail (en anglais) →",
     disclaimer: "Il s'agit d'une lecture symbolique du Saju traditionnel. Fondez vos décisions importantes sur les faits et des conseils professionnels.",
   },
   role: {
@@ -300,38 +257,31 @@ const fr: NewYearReportCopy = {
 
 const es: NewYearReportCopy = {
   page: {
-    title: "Horóscopo Saju 2027, vista previa gratis | Año de la Cabra de Fuego | OIYO",
-    description: "Introduce tu fecha de nacimiento y descubre qué significa 2027, el año Ding-Wei (Cabra de Fuego), para tu maestro del día, con los temas de los 12 meses y una lectura gratuita de enero.",
+    title: "Saju 2027 gratis, mes a mes | Año de la Cabra de Fuego | OIYO",
+    description: "Introduce tu fecha de nacimiento y descubre qué significa 2027, el año Ding-Wei (Cabra de Fuego), para ti, con una lectura para cada mes de enero a diciembre. Gratis, sin registro ni pago.",
     eyebrow: "Año 2027 de la Cabra de Fuego",
-    h1: "Vista previa de tu año 2027",
-    sub: "Introduce tu fecha de nacimiento y mira qué tipo de año será 2027 para ti. No necesitas la hora de nacimiento.",
+    h1: "Tu año 2027 en Saju",
+    sub: "Introduce tu fecha de nacimiento y mira qué tipo de año será 2027 para ti, mes a mes. No necesitas la hora de nacimiento.",
     aboutHeading: "Cómo se lee",
     about: [
       "2027 es el año Ding-Wei (丁未). El tronco Ding es fuego yin, como la luz de una vela; la rama Wei es tierra yin del final del verano. El mismo año significa cosas distintas para cada persona porque su pilar se relaciona de forma diferente con el maestro del día de cada uno, el tronco del día en que nació.",
-      "Esta vista previa lee el tronco del año como el tema visible y la rama como la corriente de fondo, y comprueba si la rama choca o armoniza con tu rama del día. Cada mes se lee igual a partir de su pilar. Todo se calcula con la fecha de nacimiento y el calendario, así que quienes nacieron el mismo día ven el mismo resultado.",
+      "Esta lectura toma el tronco del año como el tema visible y la rama como la corriente de fondo, y comprueba si la rama choca o armoniza con tu rama del día. Cada mes se lee igual a partir de su pilar. Todo se calcula con la fecha de nacimiento y el calendario, así que quienes nacieron el mismo día ven el mismo resultado.",
     ],
     faqHeading: "Preguntas frecuentes",
     faqs: [
-      { question: "¿Necesito mi hora de nacimiento?", answer: "No. Esta vista previa solo usa el maestro del día y la rama del día, que fija tu fecha de nacimiento. Los análisis que requieren la hora, como el elemento favorable, están en la calculadora Saju." },
+      { question: "¿Necesito mi hora de nacimiento?", answer: "No. Esta lectura solo usa el maestro del día y la rama del día, que fija tu fecha de nacimiento. Los análisis que requieren la hora, como el elemento favorable, están en la calculadora Saju." },
       { question: "¿Por qué enero sigue siendo el año anterior?", answer: "El año Saju cambia en Lichun, hacia el 4 de febrero. Por eso enero de 2027 se lee como el último mes (Xin-Chou) del año Bing-Wu." },
-      { question: "¿Qué incluirá el informe completo?", answer: "Lecturas detalladas de febrero a diciembre, tendencias de dinero, trabajo y relaciones, y tus mejores meses y los de más cuidado. Publicarlo dependerá de cuántas personas lo pidan." },
+      { question: "¿Es todo gratis de verdad?", answer: "Sí. La lectura del año y la de cada mes, de enero a diciembre, son gratis, sin registro ni pago." },
     ],
   },
   ui: {
     birthDate: "Fecha de nacimiento",
-    empty: "Introduce tu fecha de nacimiento para ver la vista previa.",
+    empty: "Introduce tu fecha de nacimiento para ver tu lectura.",
     yearHeading: "2027, año de la Cabra de Fuego, para ti",
     surface: "Tema visible",
     undercurrent: (label) => `Debajo corre una corriente de ${label.toLowerCase()}.`,
-    monthsHeading: "Los 12 meses de un vistazo",
+    monthsHeading: "Mes a mes",
     monthsNote: "Los pilares del mes se toman el día 15. Los meses Saju cambian en los términos solares, hacia el 4 a 8 de cada mes.",
-    previewHeading: (month) => `Vista previa de ${month}`,
-    lockedHeading: "En el informe completo",
-    lockedItems: ["Lecturas detalladas de febrero a diciembre", "Tendencias de dinero, trabajo y relaciones", "Tus mejores meses y los de más cuidado", "Un PDF para guardar"],
-    lockedBadge: "Informe completo",
-    waitlistCta: "Leería el informe completo",
-    waitlistDone: "Gracias. Si lo piden suficientes personas, prepararemos el informe completo y lo abriremos en esta página.",
-    notifyCta: "Avísenme por correo (en inglés) →",
     disclaimer: "Es una lectura simbólica del Saju tradicional. Basa las decisiones importantes en hechos y en consejo profesional.",
   },
   role: {
