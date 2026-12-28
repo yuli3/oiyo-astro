@@ -1,5 +1,7 @@
 import { useMemo, useState, useEffect } from 'react';
-import { reading, periodKey, animalOf, signOf, FIVE_ELEMENTS, civilDay, civilDateString, type Locale, type Period } from '../../lib/fortune/periodic';
+import { animalSplitNote } from '../../lib/almanac/zodiac-note';
+import { birthAnimalOf } from '../../lib/almanac/zodiac-year';
+import { reading, periodKey, signOf, FIVE_ELEMENTS, civilDay, civilDateString, type Locale, type Period } from '../../lib/fortune/periodic';
 import { comparisonFromCivil, dayMasterElement } from '@/lib/symbolic-tradition/circle-input';
 import { makeFortuneAnchor } from '@/lib/symbolic-tradition/day-harmony';
 import { AXES, scores, flow, delta, grade, lucky, animalRanking, signRanking, type Axis, type Grade } from '../../lib/fortune/score';
@@ -210,7 +212,8 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
     // 없어도 일주는 정해지므로 이 화면이 가진 y/m/d 만으로 충분하다.
     const birthDate = `${String(birth.y).padStart(4, '0')}-${String(birth.m).padStart(2, '0')}-${String(birth.d).padStart(2, '0')}`;
     const elemIdx = FIVE_ELEMENTS.indexOf(dayMasterElement(birthDate) as typeof FIVE_ELEMENTS[number]);
-    const aIdx = animalOf(birth.y);
+    // 띠는 양력 생년이 아니라 입춘 기준이다. 1월 1일~입춘 전 생일은 앞 해 띠다(2026-12-28).
+    const { animal: aIdx, lunarAnimal } = birthAnimalOf(birth.y, birth.m, birth.d);
     const sIdx = signOf(birth.m, birth.d);
     // 시드에 월·일까지 넣는다. 생년만 쓰면 같은 해에 태어난 모든 사람이
     // 글자 하나까지 같은 사주 카드를 받았다. (2026-09-09)
@@ -248,7 +251,7 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
       now,
       saju: { el: FIVE_ELEMENTS[elemIdx], r: distinct(elemIdx, seed, grade(sc.overall)) },
       // 12지신·별자리도 오행에 매핑해 어조를 달리(축을 바꿔 다른 문장이 나오게 base 다르게)
-      animal: { idx: aIdx, r: distinct((aIdx * 2 + 1) % 5, `animal-${aIdx}`, grade(aScore)) },
+      animal: { idx: aIdx, lunar: lunarAnimal, r: distinct((aIdx * 2 + 1) % 5, `animal-${aIdx}`, grade(aScore)) },
       sign: { idx: sIdx, r: distinct((sIdx + 2) % 5, `sign-${sIdx}`, grade(sScore)) },
       sc,
       dl: delta(seed, period, now, anchor),
@@ -429,6 +432,9 @@ export default function PeriodicFortune({ locale = 'ko', period = 'today', focus
 
       {(focus === 'trinity' || focus === 'saju') && <Card title={`${t.saju} · ${t.elements[result.saju.el]}`} color={ELEM_COLOR[result.saju.el]} r={result.saju.r} />}
       {focus === 'trinity' && <Card title={`${t.animal} · ${t.animals[result.animal.idx]}`} r={result.animal.r} />}
+      {focus !== 'zodiac' && result.animal.lunar !== null && (
+        <p className="text-sm text-muted-foreground">{animalSplitNote(locale, result.animal.idx, result.animal.lunar)}</p>
+      )}
       {(focus === 'trinity' || focus === 'zodiac') && <Card title={`${t.sign} · ${t.signs[result.sign.idx]}`} r={result.sign.r} />}
 
       {/* 순위 — "나는 오늘 몇 위인가"는 가장 강한 재방문 동기다. */}

@@ -115,7 +115,10 @@ function solarLongitude(jd: number): number {
     (1.914602 - 0.004817 * t) * Math.sin(m) +
     0.019993 * Math.sin(2 * m) +
     0.000289 * Math.sin(3 * m);
-  return ((l0 + c) % 360 + 360) % 360;
+  // 광행차와 장동까지 넣는다. 빼면 8~14분 이르게 나와 1951년 입춘이 하루 당겨졌다(2026-12-28).
+  const omega = rad(125.04 - 1934.136 * t);
+  const apparent = -0.00569 - 0.00478 * Math.sin(omega);
+  return ((l0 + c + apparent) % 360 + 360) % 360;
 }
 
 /** 그 해의 입춘 시각(KST). 이분법으로 황경 315°가 되는 순간을 찾는다. */
@@ -162,17 +165,20 @@ function newMoonJd(k: number): number {
  * 그 해의 음력 설날(KST 날짜).
  *
  * 정식 규칙은 "동지를 포함하는 달의 다음다음 삭" 이지만 윤달 때문에 예외가 붙는다.
- * 설날이 1월 21일과 2월 20일 사이에만 온다는 성질이 그 예외까지 포함해 답을
- * 유일하게 골라준다 — 그 창에 드는 삭은 언제나 하나뿐이다.
+ * 설날이 1월 21일과 2월 20일 사이에만 온다는 성질로 고른다. 창에 드는 삭이 둘인 해가
+ * 있다(1900~2100년에 9번). 대부분 앞의 것이 설날이고, 1920년과 1985년만 뒤의 것(2월 20일)이다.
  * 1990·2020·2024·2025·2026 공표값으로 확인했다.
  */
+const SECOND_NEW_MOON_YEARS = new Set([1920, 1985]);
+
 export function lunarNewYearOf(year: number): Date {
   const k0 = Math.round((year - 2000 - 0.05) * 12.3685) - 3;
   for (let k = k0; k < k0 + 6; k += 1) {
     const { y, m, d } = fromJulianDay(newMoonJd(k) + KST_OFFSET_DAYS);
     if (y !== year) continue;
     const inWindow = (m === 1 && d >= 21) || (m === 2 && d <= 20);
-    if (inWindow) return new Date(Date.UTC(y, m - 1, d));
+    if (!inWindow || (m === 1 && SECOND_NEW_MOON_YEARS.has(year))) continue;
+    return new Date(Date.UTC(y, m - 1, d));
   }
   throw new Error(`lunar new year not found for ${year}`);
 }
@@ -206,5 +212,28 @@ export function zodiacYearOf(birth: Date): ZodiacResult {
       byConvention.solar.year === byConvention.lunarNewYear.year,
     lichun,
     lunarNewYear: lunar,
+  };
+}
+
+// ── 화면에 내는 띠 ──────────────────────────────────────────────────────────
+export type BirthAnimal = {
+  /** 입춘 기준 띠의 해. */
+  year: number;
+  /** 입춘 기준 띠 번호 0-11 (쥐=0). 화면에는 이것을 낸다. */
+  animal: number;
+  /** 설 기준으로 다른 띠가 되는 생일이면 그 띠 번호, 같으면 null. */
+  lunarAnimal: number | null;
+};
+
+/**
+ * OIYO 화면의 띠는 모두 여기서 받는다. 사주와 같은 입춘 기준이고, 설 기준과 갈리면 함께 알린다.
+ * 나라 명절 페이지(chunjie-2027, oshogatsu-2027)만 그 나라 관습을 따로 쓴다.
+ */
+export function birthAnimalOf(year: number, month: number, day: number): BirthAnimal {
+  const { lichun, lunarNewYear } = zodiacYearOf(new Date(Date.UTC(year, month - 1, day))).byConvention;
+  return {
+    year: lichun.year,
+    animal: lichun.animalIndex,
+    lunarAnimal: lunarNewYear.animalIndex === lichun.animalIndex ? null : lunarNewYear.animalIndex,
   };
 }

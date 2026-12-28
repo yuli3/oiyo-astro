@@ -1,10 +1,8 @@
 // 2027 신년운세 모음의 계산. 생년월일 하나로 띠·별자리·개인년을 함께 낸다.
 //
-// 띠는 양력 생년이 아니라 음력 새해(설) 기준이다. 1~2월생은 설 이전이면 앞 해 띠라서
-// solarlunar 로 음력 연도를 구한다(중국 달력이라 설 당일 전후 하루는 한국과 다를 수 있다).
-import solarlunar from 'solarlunar';
-
-import { animalOf, signOf } from '@/lib/fortune/periodic';
+// 띠는 사주와 같은 입춘 기준이다. 설 기준과 갈리는 생일에는 lunarAnimal 로 함께 알린다.
+import { birthAnimalOf } from '@/lib/almanac/zodiac-year';
+import { signOf } from '@/lib/fortune/periodic';
 import { personalYearOf } from '@/lib/symbolic-tradition/numerology';
 
 export const NEW_YEAR = 2027;
@@ -25,8 +23,8 @@ export function relationTo2027(animal: number): Relation {
 
 export interface NewYearProfile {
   animal: number;
-  /** 음력 기준으로 앞 해 띠가 된 경우 */
-  beforeLunarNewYear: boolean;
+  /** 설 기준으로는 다른 띠일 때 그 띠 번호, 같으면 null */
+  lunarAnimal: number | null;
   sign: number;
   personalYear: number;
   relation: Relation;
@@ -35,14 +33,12 @@ export interface NewYearProfile {
 export function newYearProfile(year: number, month: number, day: number): NewYearProfile {
   const date = new Date(year, month - 1, day);
   if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) throw new RangeError('date');
-  const lunar = solarlunar.solar2lunar(year, month, day);
-  const lunarYear = lunar === -1 ? year : lunar.lYear;
-  const animal = animalOf(lunarYear);
+  const { animal, lunarAnimal } = birthAnimalOf(year, month, day);
   const mm = String(month).padStart(2, '0');
   const dd = String(day).padStart(2, '0');
   return {
     animal,
-    beforeLunarNewYear: lunarYear !== year,
+    lunarAnimal,
     sign: signOf(month, day),
     personalYear: personalYearOf(`${year}-${mm}-${dd}`, `${NEW_YEAR}-06-01`),
     relation: relationTo2027(animal),
