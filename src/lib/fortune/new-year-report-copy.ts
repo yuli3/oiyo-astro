@@ -47,7 +47,7 @@ export interface NewYearReportCopy {
 
 const ko: NewYearReportCopy = {
   page: {
-    title: "2027 신년 사주 무료 | 정미년 열두 달 운세 | OIYO",
+    title: "2027 신년 사주 무료 | 정미년 열두 달 운세",
     description: "생년월일만 넣으면 2027 정미년(丁未年)이 나에게 어떤 해인지, 1월부터 12월까지 달마다 무엇을 챙기면 좋은지 무료로 볼 수 있어요. 가입도 결제도 없어요.",
     eyebrow: "2027 정미년 신년운세",
     h1: "2027 신년 사주",
@@ -89,7 +89,7 @@ const ko: NewYearReportCopy = {
 
 const en: NewYearReportCopy = {
   page: {
-    title: "Free 2027 Saju Reading, All 12 Months | Year of the Fire Goat | OIYO",
+    title: "Free 2027 Saju Reading, All 12 Months | Year of the Fire Goat",
     description: "Enter your birth date to see what 2027, the Ding-Wei (Fire Goat) year, means for your day master, with a short reading for every month from January to December. Free, with no sign-up or payment.",
     eyebrow: "2027 Fire Goat year reading",
     h1: "Your 2027 Saju Reading",
@@ -131,7 +131,7 @@ const en: NewYearReportCopy = {
 
 const ja: NewYearReportCopy = {
   page: {
-    title: "2027年の運勢 無料 | 丁未年を四柱推命で12か月 | OIYO",
+    title: "2027年の運勢 無料 | 丁未年を四柱推命で12か月",
     description: "生年月日を入れるだけで、2027年・丁未年があなたにとってどんな年か、1月から12月までの月ごとの読み解きを無料で見られます。登録も支払いも不要です。",
     eyebrow: "2027年 丁未年の新年運勢",
     h1: "2027年の四柱推命",
@@ -173,7 +173,7 @@ const ja: NewYearReportCopy = {
 
 const zh: NewYearReportCopy = {
   page: {
-    title: "2027年八字流年运势免费看 | 丁未年十二个月 | OIYO",
+    title: "2027年八字流年运势免费看 | 丁未年十二个月",
     description: "输入出生日期,即可免费查看2027丁未年对你来说是怎样的一年,以及1月到12月的逐月解读。无需注册,也不收费。",
     eyebrow: "2027丁未年流年运势",
     h1: "2027年八字流年",
@@ -215,7 +215,7 @@ const zh: NewYearReportCopy = {
 
 const fr: NewYearReportCopy = {
   page: {
-    title: "Saju 2027 gratuit, mois par mois | Année de la Chèvre de Feu | OIYO",
+    title: "Saju 2027 gratuit, mois par mois | Année de la Chèvre de Feu",
     description: "Entrez votre date de naissance pour voir ce que 2027, l'année Ding-Wei (Chèvre de Feu), signifie pour vous, avec une lecture pour chaque mois de janvier à décembre. Gratuit, sans inscription ni paiement.",
     eyebrow: "Année 2027 de la Chèvre de Feu",
     h1: "Votre année 2027 en Saju",
@@ -237,7 +237,8 @@ const fr: NewYearReportCopy = {
     empty: "Entrez votre date de naissance pour voir votre lecture.",
     yearHeading: "2027, année de la Chèvre de Feu, pour vous",
     surface: "Thème visible",
-    undercurrent: (label) => `En fond, un courant de ${label.toLowerCase()}.`,
+    undercurrent: (label) =>
+      `En fond, un courant ${/^[aeiouhéèê]/i.test(label) ? "d'" : "de "}${label.toLowerCase()}.`,
     monthsHeading: "Mois par mois",
     monthsNote: "Les piliers du mois sont pris le 15. Les mois Saju changent aux termes solaires, vers le 4 à 8 de chaque mois.",
     disclaimer: "Il s'agit d'une lecture symbolique du Saju traditionnel. Fondez vos décisions importantes sur les faits et des conseils professionnels.",
@@ -257,7 +258,7 @@ const fr: NewYearReportCopy = {
 
 const es: NewYearReportCopy = {
   page: {
-    title: "Saju 2027 gratis, mes a mes | Año de la Cabra de Fuego | OIYO",
+    title: "Saju 2027 gratis, mes a mes | Año de la Cabra de Fuego",
     description: "Introduce tu fecha de nacimiento y descubre qué significa 2027, el año Ding-Wei (Cabra de Fuego), para ti, con una lectura para cada mes de enero a diciembre. Gratis, sin registro ni pago.",
     eyebrow: "Año 2027 de la Cabra de Fuego",
     h1: "Tu año 2027 en Saju",
