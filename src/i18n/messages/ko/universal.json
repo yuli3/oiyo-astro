@@ -54,12 +54,12 @@
       "description": "{element} 기운이 강한 사람과 잘 어우러져요."
     },
     "compatible": {
-      "description": "귀하의 리듬과 호환됩니다."
+      "description": "내 리듬과 편안하게 어우러지는 흐름이에요."
     }
   },
   "title": "유니버설 청사진",
   "subtitle": "당신의 영혼의 수렴 스레드를 발견하십시오.",
-  "description": "다차원적 특성을 포괄적으로 정렬합니다.",
+  "description": "여러 관점의 특성을 한눈에 보기 쉽게 정리해 드려요.",
   "tabs": {
     "essence": "내면의 본질",
     "destiny": "운명의 길",
@@ -68,7 +68,7 @@
   "close": "아카이브 닫기",
   "essence": {
     "title": "본질",
-    "quote": "당신 존재의 진실은 내면에 있습니다.",
+    "quote": "나를 이해하는 실마리는 늘 내 안에 있어요.",
     "soulFormula": "소울 포뮬러",
     "humanDesign": "휴먼 디자인",
     "authority": "권한",

@@ -47,10 +47,26 @@
     "nav.payPal",
     "dashboard.labels.wingLabel",
     "elements.wood.careers[2]",
+    "elements.metal.name",
     "catalog.dialogs.saju.label",
     "catalog.systems.ziwei",
+    "catalog.tests.hexaco.title",
     "dashboard.systems.ziwei",
-    "dashboard.humanDesign.types.Reflector"
+    "dashboard.humanDesign.types.Reflector",
+    "legal.terms.sections[7].heading",
+    "legal.privacy.sections[6].heading",
+    "ontology.dashboard.labels.typeLabel",
+    "recommendations.cards.sources.big5",
+    "saju-daymaster.GAP.name",
+    "saju-daymaster.EUL.name",
+    "saju-daymaster.BYEONG.name",
+    "saju-daymaster.JEONG.name",
+    "saju-daymaster.MU.name",
+    "saju-daymaster.GI.name",
+    "saju-daymaster.GYEONG.name",
+    "saju-daymaster.SIN.name",
+    "saju-daymaster.IM.name",
+    "saju-daymaster.GYE.name"
   ],
   "blocklist": {
     "ko": [

@@ -3,18 +3,18 @@
   "guidanceSubtitle": "내면의 공명과 일치하는 경로",
   "recommendedCareers": "추천 채용",
   "recommendedHobbies": "추천 취미",
-  "soulGuidance": "당신의 영혼의 부르심은 이러한 방향을 향하고 있습니다.",
+  "soulGuidance": "지금 내 마음이 자연스럽게 끌리는 방향이에요.",
   "common": {
-    "noGuidance": "현재로서는 안내가 없습니다."
+    "noGuidance": "아직 불러올 안내가 없어요."
   },
   "nodes": {
     "woodworking": {
       "name": "목공예",
-      "description": "나무 조각을 통해 질서와 형상을 창조하며 마음의 평온을 얻습니다."
+      "description": "나무를 다듬고 형태를 만들면서 차분하게 마음을 정리해요."
     },
     "boxing-kickboxing": {
       "name": "복싱 & 킥복싱",
-      "description": "내면의 불꽃을 발산하여 스트레스를 태우고 강인한 자아를 구축합니다."
+      "description": "몸을 힘차게 움직여 스트레스를 털어 내고 단단한 에너지를 키워요."
     },
     "tea-ceremony-meditation": {
       "name": "다도와 명상",
@@ -22,11 +22,11 @@
     },
     "gardening": {
       "name": "가드닝 (원예)",
-      "description": "생명의 순환을 돌보며 자연의 속도에 맞춰 자신을 치유합니다."
+      "description": "식물이 자라는 속도에 맞춰 일상을 돌보며 자연스럽게 쉼을 얻어요."
     },
     "astrophotography": {
       "name": "천체 사진",
-      "description": "광활한 우주의 찰나를 기록하며 존재의 경이로움을 마주합니다."
+      "description": "넓은 밤하늘의 순간을 기록하며 일상의 시선을 한결 넓혀 봐요."
     }
   }
 }
