@@ -1978,7 +1978,7 @@ const DREAM_BASE: DreamSymbol[] = [
     l10n: {
       ko: { name: '해 꿈 (태양)', keywords: ['시작', '귀함', '태몽', '밝음'],
         traditional: '해가 떠오르는 꿈은 새 출발과 일이 밝게 풀리는 것으로 읽혔습니다. 해가 품에 들어오거나 해를 삼키는 꿈은 큰 인물을 낳을 태몽으로 이름난 꿈이고, 해가 지거나 가려지는 꿈은 한 시기가 저무는 것으로 보았습니다.',
-        psych: '해는 활력·희망·드러남을 함께 담는 이미지라 기운이 차오르는 시기나 새 계획을 세울 때 떠오르기 쉽다고 보는 편입니다. 태몽을 포함해 실제 일을 예고하지는 않습니다.',
+        psych: '해는 활력·희망·드러남을 함께 담는 이미지라 일이 잘 풀리기 시작할 때나 새 계획을 세울 때 꿈에 나오기 쉽다고 보는 편입니다. 태몽을 포함해 실제 일을 예고하지는 않습니다.',
         scenes: [ { when: '해가 떠오른다', reads: '새 출발과 밝은 앞날로 보았습니다.' }, { when: '해가 품에 들어온다', reads: '귀한 자식을 얻는 태몽으로 읽혔습니다.' }, { when: '해가 진다', reads: '한 시기를 마무리한다고 보았습니다.' } ] },
       en: { name: 'The sun', keywords: ['beginning', 'eminence', 'conception', 'brightness'],
         traditional: 'A rising sun was read as a fresh start and matters brightening. The sun entering your arms, or swallowing the sun, is a famous Korean conception dream foretelling a great child; a setting or hidden sun meant a period drawing to a close.',

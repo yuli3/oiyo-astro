@@ -10,7 +10,9 @@ import { join } from "node:path";
 
 const ABS = /(기운|에너지|운기|흐름|파동|우주|별들?이|행운|좋은 일|나쁜 일|운이|운세가)/;
 const VAGUE = /(감돌|흐르|흐릅|차오르|솟|넘치|넘칩|깃들|찾아오|찾아옵|함께하|함께합|열리|열립|빛나|빛납|가득|충만|상승|하락|강해지|약해지|풍성)/;
-const ADVICE = /(신중하게|신중히|자신감을|긍정적|마음을 열|충전의 시간|에너지를|조심하세요|주의하세요|좋은 결과|기회를 잡|행운을|현명한 날|흐름을 타|흐름에 맡)/;
+const ADVICE = /((신중하게|신중히)[가-힣 ]{0,12}(세요|십시오)|자신감을 갖|긍정적인 에너지|긍정 에너지|마음을 열어|충전의 시간|(에너지를|기운을|에너지|기운) ?(모으|모아|펼치|아끼|아껴|충전|끌어당|발산|표현하)|(풍요|우주|통합된|원시)의? 에너지|조심하세요|주의하세요|좋은 결과를 기대|기회를 잡으|행운을 (부르|불러)|현명한 날|흐름을 타 보|흐름에 맡기)/;
+// 「에너지가 넘치는 아이」처럼 흔히 쓰는 말은 빼고, 장면이 안 그려지는 짝만 본다.
+const PLAIN_ENERGY = /에너지(가|를)? ?(넘치|넘칩|가득)/;
 const CONCRETE = /([0-9０-９]|오전|오후|점심|저녁|아침|밤|자기 전|분 |분간|시간|퇴근|출근|메시지|문자|전화|답장|메일|회의|약속|산책|커피|목록|적어|메모|정리|미루|보내|끄고|걷|일찍|한 가지|하나만|한 줄|이름|통화|장보|청소|운동|계단|물 한|창문|휴대폰|카톡|일정|달력|지갑|영수증|부탁|거절|사과|칭찬|인사)/;
 const OTHER_LOCALE = /[\\/](en|ja|zh|fr|es)[\\/]/;
 const CODE_EXT = /\.(ts|tsx|astro|json|js|mjs)$/;
@@ -18,9 +20,15 @@ const TEXT_EXT = /\.(md|mdx|txt)$/;
 const LITERAL = /(["'`])((?:\\.|(?!\1).)*?[가-힣](?:\\.|(?!\1).)*?)\1/g;
 
 export function isVague(sentence) {
-  const abstract = ABS.test(sentence) && VAGUE.test(sentence);
+  const abstract = ABS.test(sentence) && VAGUE.test(sentence) && !onlyPlainEnergy(sentence);
   const advice = ADVICE.test(sentence);
   return (abstract || advice) && !CONCRETE.test(sentence);
+}
+
+function onlyPlainEnergy(s) {
+  if (!PLAIN_ENERGY.test(s)) return false;
+  const rest = s.replace(new RegExp(PLAIN_ENERGY.source, "g"), "");
+  return !(ABS.test(rest) && VAGUE.test(rest));
 }
 
 function* sentences(text) {
