@@ -2,10 +2,11 @@ import type { Locale } from '../../i18n';
 import { pickCycled } from '../../lib/fortune/rotation';
 import { ELEMENT_FOUNDATION_CARDS } from './elements';
 import { DAYMASTER_FOUNDATION_CARDS } from './daymaster';
-import type { DayMasterKey, ElementKey, FoundationCardLocale } from './types';
+import { ZODIAC_FOUNDATION_CARDS } from './zodiac';
+import type { DayMasterKey, ElementKey, FoundationCardLocale, ZodiacKey } from './types';
 
-export { ELEMENT_FOUNDATION_CARDS, DAYMASTER_FOUNDATION_CARDS };
-export type { DayMasterKey, ElementKey, FoundationCardLocale };
+export { ELEMENT_FOUNDATION_CARDS, DAYMASTER_FOUNDATION_CARDS, ZODIAC_FOUNDATION_CARDS };
+export type { DayMasterKey, ElementKey, FoundationCardLocale, ZodiacKey };
 
 export function getElementFoundationCard(key: ElementKey, locale: Locale): FoundationCardLocale {
   return ELEMENT_FOUNDATION_CARDS[key][locale];
@@ -13,6 +14,10 @@ export function getElementFoundationCard(key: ElementKey, locale: Locale): Found
 
 export function getDayMasterFoundationCard(key: DayMasterKey, locale: Locale): FoundationCardLocale {
   return DAYMASTER_FOUNDATION_CARDS[key][locale];
+}
+
+export function getZodiacFoundationCard(key: ZodiacKey, locale: Locale): FoundationCardLocale {
+  return ZODIAC_FOUNDATION_CARDS[key][locale];
 }
 
 /**

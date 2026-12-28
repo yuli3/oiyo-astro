@@ -323,6 +323,8 @@ const TS_CORPUS_FILES = [
   'src/lib/ontology/tension-copy.ts',
   'src/data/foundation-cards/elements.ts',
   'src/data/foundation-cards/daymaster.ts',
+  'src/data/foundation-cards/zodiac.ts',
+  'src/lib/ontology/symbolic-bridge.ts',
 ];
 
 /**

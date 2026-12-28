@@ -1,6 +1,19 @@
 import type { Locale } from '../../i18n';
 
 export type ElementKey = 'wood' | 'fire' | 'earth' | 'metal' | 'water';
+export type ZodiacKey =
+  | 'aries'
+  | 'taurus'
+  | 'gemini'
+  | 'cancer'
+  | 'leo'
+  | 'virgo'
+  | 'libra'
+  | 'scorpio'
+  | 'sagittarius'
+  | 'capricorn'
+  | 'aquarius'
+  | 'pisces';
 export type DayMasterKey =
   | 'GAP'
   | 'EUL'
