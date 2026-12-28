@@ -25,8 +25,8 @@
     "flower": "Fleur",
     "takeTest": "Commencer le Test",
     "viewFormula": "Voir la Formule",
-    "sajuTitle": "The Celestial Formula",
-    "sajuSubtitle": "The Eight Pillars & Elemental Resonance"
+    "sajuTitle": "Quatre Piliers (Saju)",
+    "sajuSubtitle": "Les huit caractères de votre naissance et le mouvement des cinq éléments."
   },
   "explanation": {
     "wolf": "Pic d'énergie en soirée, tempérament créatif et intense.",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Compatible with your rhythm."
+      "description": "Vous vous équilibrez bien avec les personnes portées par l’élément {element}."
     },
     "compatible": {
       "description": "Compatible avec votre rythme."
@@ -84,6 +84,5 @@
     "title": "Biologie",
     "chronotype": "Chronotype",
     "constitution": "Constitution Physique"
-  },
-  " ": ""
+  }
 }

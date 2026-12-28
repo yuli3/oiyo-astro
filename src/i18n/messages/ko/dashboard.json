@@ -126,11 +126,11 @@
   },
   "humanDesign": {
     "types": {
-      "Generator": "발전기",
-      "Projector": "영사기",
+      "Generator": "제너레이터",
+      "Projector": "프로젝터",
       "Manifestor": "매니페스터",
-      "Reflector": "반사기",
-      "Manifesting Generator": "매니페스트 생성기"
+      "Reflector": "리플렉터",
+      "Manifesting Generator": "매니페스팅 제너레이터"
     }
   },
   "celticTrees": {
@@ -323,7 +323,7 @@
     "excellent": "훌륭한"
   },
   "card": {
-    "score": "점수: {점수}/100",
+    "score": "점수: {score}/100",
     "advice": "💡 조언",
     "luckyNumbers": "행운의 숫자",
     "luckyColors": "행운의 색상",

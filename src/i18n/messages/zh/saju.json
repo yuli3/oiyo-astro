@@ -1,10 +1,7 @@
 {
-  "title": "四柱命理 (Four Pillars)",
+  "title": "四柱命理",
   "systemName": "四柱命理",
   "narrative": "您的四柱命理原局",
-  "@/components/ontology/FactionCard": "",
-  "@/components/ontology/GenericFactionCard": "",
-  "": "",
   "labels": {
     "undiscovered": "未探索",
     "meaning": "含义",
@@ -107,11 +104,9 @@
       "synergy": "协同"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "紫微斗数"
   },
-  "_": "",
   "elements": {
     "wood": {
       "name": "木",

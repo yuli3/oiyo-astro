@@ -5,7 +5,7 @@
       "traits": "Firma de temperamento",
       "description": "Informe de análisis de existencia",
       "compatibility": "Interacción armoniosa",
-      "shareText": "Resultado de mi análisis: {tipo}. Ver aquí: {url}",
+      "shareText": "Resultado de mi análisis: {type}. Ver aquí: {url}",
       "share": "Compartir resultados",
       "copy": "Copiar enlace",
       "copied": "¡Copiada!",
@@ -35,11 +35,11 @@
     "growthComingSoonDesc": "Los datos de desarrollo continuo estarán disponibles pronto.",
     "saveImage": "Guardar resultado",
     "backToHome": "Volver al panel",
-    "perfectMatch": "¡Alta sinergia alcanzada con {nombre}!"
+    "perfectMatch": "¡Alta sinergia alcanzada con {name}!"
   },
   "akashic": {
-    "title": "Registros Akáshicos",
-    "subtitle": "LA BIBLIOTECA ETERNA",
+    "title": "Archivo Integrado",
+    "subtitle": "Tu biblioteca de registros e interpretaciones",
     "description": "Los Registros Akáshicos son un compendio de todos los eventos humanos, pensamientos, palabras, emociones e intenciones que han ocurrido en el pasado, presente o futuro.",
     "close": "Cerrar Registro",
     "tabs": {
@@ -96,8 +96,8 @@
       "syncingData": "Sincronizando datos cósmicos...",
       "returnToHome": "Regreso al Santuario",
       "contactSupport": "Consulta con los Oráculos",
-      "typeLabel": "Escriba {tipo}",
-      "wingLabel": "w{ala}",
+      "typeLabel": "Tipo {type}",
+      "wingLabel": "w{wing}",
       "alignment": "Alineación"
     },
     "beginJourney": "Iniciar Viaje",
@@ -623,7 +623,7 @@
     }
   },
   "chosun": {
-    "title": "Análisis histórico de facciones (Chosun)",
+    "title": "Análisis histórico de facciones (Joseon)",
     "subtitle": "Fusión de valores tradicionales y tendencias sociales",
     "description": "Analiza tu naturaleza innata y tus tendencias de comportamiento en un contexto histórico.",
     "labels": {

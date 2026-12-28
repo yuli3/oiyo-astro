@@ -108,9 +108,6 @@
   },
   "title": "灵魂制图学 (Soul's Cartography)",
   "description": "描绘您生命中静谧的纬度。通过我们精心打造的深层测评，开启一场平和的内在景观探索之旅。",
-  "@/components/ontology/FactionCard": "",
-  "@/components/ontology/GenericFactionCard": "",
-  "": "",
   "labels": {
     "undiscovered": "未探索",
     "meaning": "含义",
@@ -213,9 +210,7 @@
       "synergy": "协同"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "紫微斗数"
-  },
-  "_": ""
+  }
 }

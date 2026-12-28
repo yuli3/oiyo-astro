@@ -38,8 +38,8 @@
     "perfectMatch": "与{name}达成高度协同！"
   },
   "akashic": {
-    "title": "阿卡西记录",
-    "subtitle": "永恒的图书馆",
+    "title": "综合档案库",
+    "subtitle": "汇总记录与解读的个人图书馆",
     "description": "阿卡西记录是过去、现在和未来所有人类事件、思想、言语、情感和意图的汇总。",
     "close": "关闭记录",
     "tabs": {
@@ -96,8 +96,8 @@
       "syncingData": "同步宇宙数据...",
       "returnToHome": "返回庇护所",
       "contactSupport": "向 Oracle 询问",
-      "typeLabel": "类型{类型}",
-      "wingLabel": "w{翼}",
+      "typeLabel": "类型 {type}",
+      "wingLabel": "w{wing}",
       "alignment": "环境和谐"
     },
     "beginJourney": "开始旅程",

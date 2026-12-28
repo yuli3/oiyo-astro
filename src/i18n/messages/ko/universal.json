@@ -10,8 +10,8 @@
   "labels": {
     "stars": "{count}개의 별이 귀하의 경로에 영향을 미치고 있습니다",
     "moonIn": "달이 뜬 {sign}",
-    "sephira": "세피라: {이름}",
-    "lifePath": "인생의 길 {숫자}",
+    "sephira": "세피라: {name}",
+    "lifePath": "인생 수: {number}",
     "unknown": "알려지지 않은",
     "physical": "물리적",
     "emotional": "감정적인",
@@ -25,8 +25,8 @@
     "flower": "꽃",
     "takeTest": "테스트 받기",
     "viewFormula": "수식 보기",
-    "sajuTitle": "신성한 성좌의 공식",
-    "sajuSubtitle": "여덟 자의 기운과 오행의 흐름"
+    "sajuTitle": "사주명리 (네 기둥)",
+    "sajuSubtitle": "태어난 시간의 여덟 글자와 오행의 흐름이에요."
   },
   "explanation": {
     "wolf": "저녁 피크, 창의적이고 강렬한 성격.",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Compatible with your rhythm."
+      "description": "{element} 기운이 강한 사람과 잘 어우러져요."
     },
     "compatible": {
       "description": "귀하의 리듬과 호환됩니다."
@@ -84,6 +84,5 @@
     "title": "생물학",
     "chronotype": "크로노타입",
     "constitution": "체질"
-  },
-  " ": " "
+  }
 }

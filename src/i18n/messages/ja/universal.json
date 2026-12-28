@@ -25,8 +25,8 @@
     "flower": "花",
     "takeTest": "テストを開始する",
     "viewFormula": "四柱推命の理を視る",
-    "sajuTitle": "The Celestial Formula",
-    "sajuSubtitle": "The Eight Pillars & Elemental Resonance"
+    "sajuTitle": "四柱推命",
+    "sajuSubtitle": "生まれた時間の八つの文字と五行の流れです。"
   },
   "explanation": {
     "wolf": "夜にエネルギーが頂点に達し、創造的で強烈な気質を持ちます。",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Compatible with your rhythm."
+      "description": "{element}の気が強い人と心地よく響き合います。"
     },
     "compatible": {
       "description": "自分のリズムに合わせて。"
@@ -84,6 +84,5 @@
     "title": "生物学",
     "chronotype": "クロノタイプ",
     "constitution": "体質"
-  },
-  " ": ""
+  }
 }

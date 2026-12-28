@@ -108,9 +108,6 @@
   },
   "title": "Soul's Cartography",
   "description": "Mapping the silent latitudes of your being. Experience a tranquil exploration of your inner landscape through our curated assessments.",
-  "@/components/ontology/FactionCard": "Faction Card",
-  "@/components/ontology/GenericFactionCard": "Generic Faction Card",
-  "": "",
   "labels": {
     "undiscovered": "Undiscovered",
     "meaning": "Meaning",
@@ -213,9 +210,7 @@
       "synergy": "Synergy"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "Zi Wei"
-  },
-  "_": ""
+  }
 }

@@ -25,8 +25,8 @@
     "flower": "Flor",
     "takeTest": "Comenzar el Test",
     "viewFormula": "Ver la Fórmula",
-    "sajuTitle": "The Celestial Formula",
-    "sajuSubtitle": "The Eight Pillars & Elemental Resonance"
+    "sajuTitle": "Cuatro Pilares (Saju)",
+    "sajuSubtitle": "Los ocho caracteres de tu nacimiento y el flujo de los cinco elementos."
   },
   "explanation": {
     "wolf": "Pico de energía al anochecer, temperamento creativo e intenso.",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Compatible with your rhythm."
+      "description": "Conectarás bien con personas que tengan mucha energía de {element}."
     },
     "compatible": {
       "description": "Compatible con tu ritmo."
@@ -84,6 +84,5 @@
     "title": "Biología",
     "chronotype": "Cronotipo",
     "constitution": "Constitución Física"
-  },
-  " ": ""
+  }
 }

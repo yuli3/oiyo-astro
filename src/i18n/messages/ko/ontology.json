@@ -400,11 +400,11 @@
     "humanDesign": {
       "title": "라이프스타일 전략",
       "types": {
-        "Generator": "발전기",
-        "Manifesting Generator": "매니페스트 생성기",
+        "Generator": "제너레이터",
+        "Manifesting Generator": "매니페스팅 제너레이터",
         "Manifestor": "매니페스터",
-        "Projector": "영사기",
-        "Reflector": "반사기"
+        "Projector": "프로젝터",
+        "Reflector": "리플렉터"
       }
     },
     "akashic": {
@@ -434,14 +434,14 @@
       "guidingStar": "참조 인자"
     },
     "moonPhase": {
-      "New": "초승달",
-      "Waxing Crescent": "왁싱 초승달",
-      "First Quarter": "1분기",
-      "Waxing Gibbous": "왁싱",
-      "Full": "만월",
-      "Waning Gibbous": "쇠퇴하는 기버스",
-      "Last Quarter": "지난 분기",
-      "Waning Crescent": "쇠퇴하는 초승달"
+      "New": "삭 (신월)",
+      "Waxing Crescent": "초승달",
+      "First Quarter": "상현달",
+      "Waxing Gibbous": "상현망간달",
+      "Full": "보름달",
+      "Waning Gibbous": "하현망간달",
+      "Last Quarter": "하현달",
+      "Waning Crescent": "그믐달"
     },
     "modern": {
       "economic": {
@@ -513,8 +513,8 @@
     }
   },
   "akashic": {
-    "title": "통합생활아카이브",
-    "subtitle": "데이터 라이브러리",
+    "title": "통합 아카이브",
+    "subtitle": "내 기록과 해석을 한곳에 모은 라이브러리",
     "description": "개인 라이프사이클 데이터 및 성향 정보를 체계적으로 관리합니다.",
     "close": "아카이브 닫기",
     "tabs": {
@@ -623,7 +623,7 @@
     "perfectMatch": "{name}님과 높은 시너지 효과를 얻었습니다!"
   },
   "chosun": {
-    "title": "역사적 세력분석(조선)",
+    "title": "역사적 세력 분석 (조선)",
     "subtitle": "전통적 가치와 사회적 경향의 융합",
     "description": "당신의 타고난 본성과 행동 경향을 역사적 맥락에서 분석해보세요.",
     "labels": {
@@ -763,7 +763,7 @@
   "badge": "존재론",
   "resultTitle": "분석결과",
   "restart": "분석 다시 시작",
-  "title": "존재론적 프레임워크",
+  "title": "나를 이해하는 프레임",
   "mayan": {
     "systemName": "마야 드림스펠",
     "narrative": "은하계 동기화",

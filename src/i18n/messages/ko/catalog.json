@@ -108,9 +108,6 @@
   },
   "title": "영혼의 지도 제작",
   "description": "당신 존재의 조용한 위도를 매핑합니다. 엄선된 평가를 통해 내면의 풍경을 평온하게 탐색해 보세요.",
-  "@/components/ontology/FactionCard": "@/components/ontology/FactionCard",
-  "@/components/ontology/GenericFactionCard": "@/components/ontology/GenericFactionCard",
-  "": "",
   "labels": {
     "undiscovered": "아직 기록 없음",
     "meaning": "의미",
@@ -213,9 +210,7 @@
       "synergy": "시너지"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "지 웨이"
-  },
-  "_": "_"
+  }
 }

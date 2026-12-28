@@ -38,8 +38,8 @@
     "perfectMatch": "{name} との高い相乗効果に達しました!"
   },
   "akashic": {
-    "title": "アカシックレコード",
-    "subtitle": "永遠の図書館",
+    "title": "統合アーカイブ",
+    "subtitle": "記録と解釈をひとつにまとめたライブラリ",
     "description": "アカシックレコードは、過去、現在、未来に起こったすべての人間の出来事、思考、言葉、感情、意図の集大成です。",
     "close": "レコードを閉じる",
     "tabs": {
@@ -97,7 +97,7 @@
       "returnToHome": "聖域に戻る",
       "contactSupport": "信託に問い合わせる",
       "typeLabel": "タイプ {type}",
-      "wingLabel": "w{翼}",
+      "wingLabel": "w{wing}",
       "alignment": "環境との調和"
     },
     "beginJourney": "旅を始める",
@@ -763,7 +763,7 @@
   "badge": "バッジ",
   "resultTitle": "分析結果",
   "restart": "再診断する",
-  "title": "タイトル",
+  "title": "自己理解フレーム",
   "mayan": {
     "systemName": "マヤ暦",
     "narrative": "古代マヤの知恵があなたの魂のサイクルを解き明かします。",

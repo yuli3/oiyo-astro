@@ -25,8 +25,8 @@
     "flower": "Flower",
     "takeTest": "Take Test",
     "viewFormula": "View Formula",
-    "sajuTitle": "The Celestial Formula",
-    "sajuSubtitle": "The Eight Pillars & Elemental Resonance"
+    "sajuTitle": "Four Pillars (Saju)",
+    "sajuSubtitle": "Eight characters of your birth moment and how the five elements move."
   },
   "explanation": {
     "wolf": "Evening peak, creative, and intense disposition.",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Seek those with strong {element} energy."
+      "description": "You balance well with people who carry strong {element} energy."
     },
     "compatible": {
       "description": "Compatible with your rhythm."
@@ -84,6 +84,5 @@
     "title": "Biology",
     "chronotype": "Chronotype",
     "constitution": "Physical Constitution"
-  },
-  " ": ""
+  }
 }
