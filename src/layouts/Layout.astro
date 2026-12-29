@@ -350,5 +350,7 @@ const homeLabel = ({ ko: '홈', ja: 'ホーム', zh: '首页', fr: 'Accueil', es
       const beacon = document.querySelector<HTMLElement>('[data-test-beacon]');
       if (beacon?.dataset.testBeacon) initTestPlayBeacon(beacon.dataset.testBeacon);
     </script>
+    <!-- 의견 새: 쪽마다 좋아요·아쉬워요·한마디 (세운 12-29, api-oiyo feedback/, company-brain projects/ops-dashboard/feedback-loop.md) -->
+    <script is:inline src="https://feedback.oiyo.net/widget.js" defer></script>
   </body>
 </html>
