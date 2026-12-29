@@ -53,14 +53,32 @@ export function usePixiStage(host: RefObject<HTMLDivElement | null>, scene: () =
     const boot = async () => {
       const pixi = await import("pixi.js");
       if (disposed) return;
-      const instance = new pixi.Application();
-      await instance.init({
+      // 2026-12-14: 그리는 방식을 2D 캔버스로 바꿨다. 한 페이지에 무대가 여섯이고
+      // 사람을 넣을 때마다 전부 다시 만드는데, WebGL 은 무대마다 GPU 컨텍스트를
+      // 하나씩 쓴다. 휴대폰 브라우저는 그 개수를 제한하고 오래된 것부터 버려서
+      // 검은 상자만 남는 것으로 보인다(휴대폰에서 그림이 안 보인다는 신고, 데스크톱 재현 불가). 2D 캔버스는 개수 제한도,
+      // 잃어버릴 컨텍스트도 없다. 장면은 점·선·글자뿐이라 결과가 같다.
+      // 2D 가 실패하는 환경이면 WebGL 로 한 번 더 시도한다.
+      const options = {
         resizeTo: el,
         backgroundAlpha: 0,
         antialias: true,
         autoDensity: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
-      });
+      };
+      let instance = new pixi.Application();
+      try {
+        await instance.init({ ...options, preference: ["canvas", "webgl"] });
+      } catch {
+        instance = new pixi.Application();
+        try {
+          await instance.init({ ...options, preference: "webgl" });
+        } catch {
+          // 둘 다 안 되면 빈 검은 상자를 남기지 않는다.
+          el.dataset.stageFailed = "true";
+          return;
+        }
+      }
       if (disposed) {
         instance.destroy(true, { children: true });
         return;

@@ -50,6 +50,17 @@ describe('buildMetaDescription', () => {
     expect(result).toContain('무의식');
   });
 
+  it('does not add a Latin stop after a full-width stop (zh new-year page)', () => {
+    const desc = buildMetaDescription({
+      title: '2027年八字流年运势免费看',
+      locale: 'zh',
+      pathname: '/zh/saju/new-year-2027/',
+      description: '输入出生日期,即可免费查看2027丁未年对你来说是怎样的一年,以及1月到12月的逐月解读。无需注册,也不收费。',
+    });
+    expect(desc).not.toMatch(/[。！？]\./);
+    expect(desc).toContain('不收费。');
+  });
+
   it('handles multilingual locales properly', () => {
     const enResult = buildMetaDescription({
       title: 'Workaholic Self-Test',

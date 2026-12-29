@@ -91,7 +91,7 @@ const resultLevels = {
   ko: [
     { min: 1, max: 2.5, emoji: "😔", label: "낮은 행복도", description: "지금 어려운 시기를 보내고 있을 수 있습니다. 작은 기쁨의 순간부터 주의를 기울여보세요.", color: "#ef4444" },
     { min: 2.5, max: 4, emoji: "😐", label: "보통 행복도", description: "긍정적인 감정과 부정적인 감정이 섞여 있습니다. 기쁨을 주는 활동을 더 자주 찾아보세요.", color: "#f59e0b" },
-    { min: 4, max: 5.5, emoji: "🙂", label: "높은 행복도", description: "행복하게 지내고 있습니다. 이 긍정적인 에너지를 주변과 나눠보세요.", color: "#10b981" },
+    { min: 4, max: 5.5, emoji: "🙂", label: "높은 행복도", description: "행복하게 지내고 있어요. 오늘 좋았던 일 하나를 가까운 사람에게 말해 보세요.", color: "#10b981" },
     { min: 5.5, max: 7, emoji: "😄", label: "매우 높은 행복도", description: "예외적으로 높은 행복도를 보여줍니다. 뛰어난 감정적 회복력을 가지고 있습니다.", color: "#059669" },
   ],
   en: [
@@ -213,7 +213,7 @@ export default function HappinessMeterTest({ locale: localeProp }: Props) {
           <div className="space-y-2">
             {tips[locale].map((tip, i) => (
               <div key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                <span className="text-green-500 font-bold flex-shrink-0">✓</span>
+                <span className="text-green-700 font-bold flex-shrink-0">✓</span>
                 <span>{tip}</span>
               </div>
             ))}

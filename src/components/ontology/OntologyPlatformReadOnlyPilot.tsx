@@ -41,7 +41,7 @@ export function OntologyPlatformReadOnlyPilot({ locale }: { locale: OntologyPlat
 
   const badge = (provenance: "curated" | "derived") => provenance === "curated" ? text.curated : text.derived;
   return (
-    <section className="mt-8 rounded-3xl border border-border bg-green-50/60 p-4 text-foreground shadow-sm sm:p-6" aria-labelledby="ontology-platform-pilot-title">
+    <section className="mt-8 border-t-2 border-primary bg-muted/40 px-4 py-5 text-foreground sm:px-6" aria-labelledby="ontology-platform-pilot-title">
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground" aria-hidden="true"><Compass size={23} /></span>
         <div><h2 id="ontology-platform-pilot-title" className="text-lg font-black">{text.title}</h2><p className="mt-1 text-sm leading-6 text-slate-700">{text.note}</p></div>

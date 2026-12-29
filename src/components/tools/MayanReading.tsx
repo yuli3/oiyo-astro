@@ -5,6 +5,8 @@ import { useProfilePrefill } from "@/lib/user/useProfilePrefill";
 import { BirthDateField } from "@/components/shared/BirthDateField";
 import ResultSymbol, { resultSymbolSrc } from "@/components/shared/ResultSymbol";
 import ShareResultButton from "@/components/shared/ShareResultButton";
+import FunTypeCards from "@/components/shared/FunTypeCards";
+import { MAYAN_SEAL_FUN, funSystemName, pickFunCard } from "@/lib/fun-type-cards";
 import { mayanSealName, mayanToneName } from "@/lib/symbolic-tradition/symbol-names";
 
 type Lang = "ko" | "en" | "ja" | "zh" | "fr" | "es";
@@ -46,6 +48,19 @@ export default function MayanReading({ locale = "ko" }: { locale?: string }) {
         <p className="text-sm font-black text-amber-950">{t.kin} {result.kinNumber} · {kinName}</p>
       </div>
       <p className="mt-2 text-sm text-amber-800">{t.tone} {result.tone.number} · {result.seal.mayanName}</p>
+      {result.kinNumber > 0 && (
+        <div className="mt-4">
+          <FunTypeCards
+            locale={lang}
+            card={pickFunCard(MAYAN_SEAL_FUN, String(result.seal.id), lang)}
+            systemName={funSystemName("mayan", lang)}
+            resultName={`${t.kin} ${result.kinNumber} · ${kinName}`}
+            facts={[`${t.tone}: ${result.tone.number}`]}
+            pageUrl={`https://oiyo.net/${lang}/mayan/reading/`}
+            analyticsId="mayan-reading"
+          />
+        </div>
+      )}
       <div className="mt-4">
         <ShareResultButton
           locale={lang}

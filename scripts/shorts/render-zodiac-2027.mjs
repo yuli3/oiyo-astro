@@ -55,7 +55,7 @@ function page(z, scene) {
     `<p class="badge" style="border-color:${m.accent};color:${m.accent}">${z.tag === m.word ? m.word : `${esc(z.tag)} · ${m.word}`}</p>
      <h2>${esc(z.hook)}</h2>${z.body.map((b) => `<p class="body">${esc(b)}</p>`).join("")}`,
     `<p class="eyebrow">올해 한 줄</p><h2 class="tip">${esc(z.tip)}</h2>`,
-    `<h2>내 생일로 보면<br/>더 정확해요</h2><p class="body">띠는 태어난 해 하나만 봐요.<br/>신년운세 미리보기는 생년월일로 봐요.</p>
+    `<h2>내 생일로 보면<br/>더 정확해요</h2><p class="body">띠는 태어난 해 하나만 봐요.<br/>신년 사주는 생년월일로 봐요.</p>
      <p class="url" style="color:${m.accent}">oiyo.net 신년운세</p>`,
   ];
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>

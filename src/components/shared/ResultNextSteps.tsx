@@ -40,7 +40,7 @@ export default function ResultNextSteps({ locale, links }: Props) {
 
   return (
     <section className="mt-6 rounded-xl border border-border bg-card p-4" aria-labelledby="result-next-steps-heading">
-      <p id="result-next-steps-heading" className="text-[11px] font-black uppercase tracking-widest text-primary">
+      <p id="result-next-steps-heading" className="text-xs font-black uppercase tracking-widest text-primary">
         {HEADING[(locale as Locale)] ?? HEADING.en}
       </p>
       <ItemGroup className="mt-3 gap-2">

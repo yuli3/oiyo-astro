@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { zodiacYearOf } from "../../lib/almanac/zodiac-year";
+import { animalSplitNote } from "../../lib/almanac/zodiac-note";
+import { birthAnimalOf } from "../../lib/almanac/zodiac-year";
 import { useProfilePrefill } from "../../lib/user/useProfilePrefill";
 import type { Locale } from "../../i18n";
 import ResultSymbol, { resultSymbolSrc } from "../shared/ResultSymbol";
 import ShareResultButton from "../shared/ShareResultButton";
+import FunTypeCards from "../shared/FunTypeCards";
+import { CHINESE_ZODIAC_FUN, funSystemName, pickFunCard } from "../../lib/fun-type-cards";
 
 interface Props {
   locale: Locale;
@@ -979,17 +982,19 @@ export default function ChineseZodiac({ locale }: Props) {
   const [selected, setSelected] = useState<ZodiacAnimal | null>(null);
   const [yearElement, setYearElement] = useState<Element | null>(null);
   const [error, setError] = useState("");
+  const [splitNote, setSplitNote] = useState<string | null>(null);
   // 2026-09-28 O5 감사: 저장된 생년월일이 있으면 연도를 다시 묻지 않고 바로 띠를 보여 준다.
-  // 1~2월생은 달력 연도와 띠가 다를 수 있어, 이 페이지 안내대로 설날 경계로 띠의 해를 정한다.
+  // 1~2월생은 달력 연도와 띠가 다를 수 있어, 사주와 같은 입춘 경계로 띠의 해를 정하고, 설 기준과 갈리면 아래에 알린다.
   const { parsed: birth } = useProfilePrefill();
   useEffect(() => {
     if (!birth) return;
-    const yr = zodiacYearOf(new Date(Date.UTC(birth.year, birth.month - 1, birth.day))).byConvention.lunarNewYear.year;
+    const { year: yr, animal, lunarAnimal } = birthAnimalOf(birth.year, birth.month, birth.day);
     // 사용자가 이미 연도를 넣었거나 띠를 골랐으면 덮어쓰지 않는다.
     if (yr < 1900 || yr > 2100 || yearInput !== "" || selected) return;
     setYearInput(String(yr));
     setSelected(getZodiacFromYear(yr));
     setYearElement(getElementFromYear(yr));
+    setSplitNote(animalSplitNote(locale, animal, lunarAnimal));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 프로필이 도착한 순간 한 번만 채운다.
   }, [birth]);
 
@@ -1009,6 +1014,7 @@ export default function ChineseZodiac({ locale }: Props) {
     setSelected(animal);
     setYearElement(null);
     setYearInput("");
+    setSplitNote(null);
   };
 
   const data = selected ? ZODIACS[selected] : null;
@@ -1030,7 +1036,7 @@ export default function ChineseZodiac({ locale }: Props) {
           <input
             type="number"
             value={yearInput}
-            onChange={(e) => { setYearInput(e.target.value); setError(""); }}
+            onChange={(e) => { setYearInput(e.target.value); setError(""); setSplitNote(null); }}
             onKeyDown={(e) => e.key === "Enter" && handleFind()}
             placeholder={t.yearPlaceholder}
             className="flex-1 border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-300"
@@ -1044,7 +1050,8 @@ export default function ChineseZodiac({ locale }: Props) {
             {t.findBtn}
           </button>
         </div>
-        {error && <p className="text-sm text-rose-500">{error}</p>}
+        {error && <p className="text-sm text-rose-600">{error}</p>}
+        {splitNote && <p className="text-sm text-muted-foreground">{splitNote}</p>}
       </div>
 
       {/* Browse grid */}
@@ -1135,7 +1142,7 @@ export default function ChineseZodiac({ locale }: Props) {
               </ul>
             </div>
             <div className="bg-card bg-opacity-60 rounded-xl p-3">
-              <p className="text-xs font-semibold text-rose-500 mb-2">⚠️ {t.weaknessesLabel}</p>
+              <p className="text-xs font-semibold text-rose-600 mb-2">⚠️ {t.weaknessesLabel}</p>
               <ul className="space-y-1">
                 {data.weaknesses[locale].map((w) => (
                   <li key={w} className="text-xs text-gray-700">• {w}</li>
@@ -1164,7 +1171,7 @@ export default function ChineseZodiac({ locale }: Props) {
               </div>
             </div>
             <div className="bg-card bg-opacity-60 rounded-xl p-3">
-              <p className="text-xs font-semibold text-rose-500 mb-2">⚡ {t.worstMatchLabel}</p>
+              <p className="text-xs font-semibold text-rose-600 mb-2">⚡ {t.worstMatchLabel}</p>
               <div className="flex flex-wrap gap-1.5">
                 {data.worstMatch.map((m) => {
                   const z = ZODIACS[m];
@@ -1214,6 +1221,20 @@ export default function ChineseZodiac({ locale }: Props) {
               ))}
             </div>
           </div>
+
+          <FunTypeCards
+            locale={locale}
+            card={pickFunCard(CHINESE_ZODIAC_FUN, data.animal, locale)}
+            systemName={funSystemName("chineseZodiac", locale)}
+            resultName={`${data.name[locale]} (${data.chineseChar})`}
+            facts={[
+              `${t.elementLabel}: ${t.elements[yearElement ?? data.element]}`,
+              data.yin ? "Yin" : "Yang",
+              ...data.traits[locale].slice(0, 3),
+            ]}
+            pageUrl={`https://oiyo.net/${locale}/chinese-zodiac/`}
+            analyticsId="chinese-zodiac"
+          />
 
           <ShareResultButton
             locale={locale}

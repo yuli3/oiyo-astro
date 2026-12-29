@@ -52,7 +52,7 @@ export function TarotCardFace({
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[0.65rem] border-2 border-amber-200 bg-[#f7f1e1] text-[#3f2a14]">
       <div className="pointer-events-none absolute inset-1 rounded-[0.45rem] border border-amber-800/25" />
       <div className={`flex flex-1 flex-col ${reversed ? "rotate-180" : ""}`}>
-        <header className="flex items-start justify-between px-2 pt-1.5 text-[10px] font-black tracking-widest">
+        <header className="flex items-start justify-between px-2 pt-1.5 text-xs font-black tracking-widest">
           <span>{roman ?? (rank ? String(rank) : "")}</span>
           <span style={{ color }}>{knownSuit ? SUIT_MARK[knownSuit] : "✦"}</span>
         </header>
@@ -71,7 +71,7 @@ export function TarotCardFace({
             <MajorGlyph symbol={symbol ?? "✦"} color={color} />
           )}
         </div>
-        <footer className="px-2 pb-1.5 pt-1 text-center font-serif text-[10px] font-bold leading-tight">
+        <footer className="px-2 pb-1.5 pt-1 text-center font-serif text-xs font-bold leading-tight">
           {name}
         </footer>
       </div>

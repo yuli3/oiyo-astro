@@ -64,7 +64,7 @@ const MAJOR_ARCANA: TarotCard[] = [
     name: { ko: '광대 (The Fool)', en: 'The Fool', ja: '愚者', fr: 'Le Mat', es: 'El Loco', cn: '愚者', zh: '愚者' },
     keywords: { ko: '새 출발·순수·모험', en: 'New beginnings · Innocence · Adventure', ja: '新たな始まり・純粋・冒険', fr: 'Nouveau départ · Innocence · Aventure', es: 'Nuevo comienzo · Inocencia · Aventura', cn: '新開始·純真·冒險', zh: '新开始·纯真·冒险' },
     upright: { ko: '새로운 시작, 자유로운 정신, 무한한 가능성이 열려있습니다. 두려움 없이 앞으로 나아가세요.', en: 'A new journey begins. Embrace freedom and infinite possibility — step forward without fear.', ja: '新しい旅の始まり。恐れなく前に進み、無限の可能性を受け入れましょう。', fr: 'Un nouveau voyage commence. Avancez sans crainte et embrassez les possibilités infinies.', es: 'Un nuevo viaje comienza. Avanza sin miedo y abraza las posibilidades infinitas.', cn: '新旅程開始，無所畏懼地前進，接受無限可能。', zh: '新旅程开始，无所畏惧地前进，接受无限可能。' },
-    reversed: { ko: '경솔함, 무모한 결정에 주의하세요. 충동적인 행동은 예상치 못한 결과를 가져올 수 있습니다.', en: 'Recklessness may lead you astray. Pause before acting on impulse.', ja: '無謀さに注意。衝動的な行動は予期せぬ結果を招くかもしれません。', fr: "L'imprudence peut vous égarer. Faites une pause avant d'agir impulsivement.", es: 'La imprudencia puede desviarte. Pausa antes de actuar impulsivamente.', cn: '魯莽可能導致偏差，在衝動行事前請停下來思考。', zh: '鲁莽可能导致偏差，在冲动行事前请停下来思考。' },
+    reversed: { ko: '서두르다 일을 그르치기 쉬운 때예요. 크게 결정할 일은 하룻밤 자고 나서 정하세요.', en: 'Recklessness may lead you astray. Pause before acting on impulse.', ja: '無謀さに注意。衝動的な行動は予期せぬ結果を招くかもしれません。', fr: "L'imprudence peut vous égarer. Faites une pause avant d'agir impulsivement.", es: 'La imprudencia puede desviarte. Pausa antes de actuar impulsivamente.', cn: '魯莽可能導致偏差，在衝動行事前請停下來思考。', zh: '鲁莽可能导致偏差，在冲动行事前请停下来思考。' },
   },
   {
     id: 1, symbol: '🪄',
@@ -84,7 +84,7 @@ const MAJOR_ARCANA: TarotCard[] = [
     id: 3, symbol: '🌸',
     name: { ko: '여황제 (The Empress)', en: 'The Empress', ja: '女帝', fr: "L'Impératrice", es: 'La Emperatriz', cn: '皇后', zh: '皇后' },
     keywords: { ko: '풍요·창조·자연·모성', en: 'Abundance · Creativity · Nature · Nurturing', ja: '豊かさ・創造・自然・母性', fr: 'Abondance · Créativité · Nature · Soin', es: 'Abundancia · Creatividad · Naturaleza · Cuidado', cn: '豐盛·創造·自然·養育', zh: '丰盛·创造·自然·养育' },
-    upright: { ko: '풍요와 창의성이 넘치는 시기입니다. 자신을 돌보고 창조적 에너지를 펼치세요.', en: 'A time of abundance and creativity. Nurture yourself and let your creative energy bloom.', ja: '豊かさと創造性に満ちた時期です。自分を大切にし、創造的なエネルギーを発揮しましょう。', fr: "Une période d'abondance et de créativité. Prenez soin de vous et laissez votre énergie créative s'épanouir.", es: 'Un tiempo de abundancia y creatividad. Cuídate y deja que tu energía creativa florezca.', cn: '豐盛與創造力的時期，照顧好自己，讓創造能量綻放。', zh: '丰盛与创造力的时期，照顾好自己，让创造能量绽放。' },
+    upright: { ko: '손이 잘 가고 만드는 일이 즐거운 때예요. 잘 먹고 잘 잔 뒤, 미뤄 둔 만들기 하나를 시작해 보세요.', en: 'A time of abundance and creativity. Nurture yourself and let your creative energy bloom.', ja: '豊かさと創造性に満ちた時期です。自分を大切にし、創造的なエネルギーを発揮しましょう。', fr: "Une période d'abondance et de créativité. Prenez soin de vous et laissez votre énergie créative s'épanouir.", es: 'Un tiempo de abundancia y creatividad. Cuídate y deja que tu energía creativa florezca.', cn: '豐盛與創造力的時期，照顧好自己，讓創造能量綻放。', zh: '丰盛与创造力的时期，照顾好自己，让创造能量绽放。' },
     reversed: { ko: '자기 돌봄 부족, 창의적 막힘. 자신의 필요를 먼저 채우세요.', en: 'Self-neglect or creative blocks. Prioritize your own needs first.', ja: '自己ケアの不足や創造的な詰まり。まず自分のニーズを満たしましょう。', fr: 'Manque de soins pour soi ou blocages créatifs. Priorisez vos propres besoins.', es: 'Descuido propio o bloqueos creativos. Prioriza tus propias necesidades primero.', cn: '忽視自我照顧或創意阻塞，先滿足自身需求。', zh: '忽视自我照顾或创意阻塞，先满足自身需求。' },
   },
   {
@@ -106,14 +106,14 @@ const MAJOR_ARCANA: TarotCard[] = [
     name: { ko: '연인들 (The Lovers)', en: 'The Lovers', ja: '恋人', fr: 'Les Amoureux', es: 'Los Enamorados', cn: '戀人', zh: '恋人' },
     keywords: { ko: '사랑·선택·조화·가치', en: 'Love · Choice · Harmony · Values', ja: '愛・選択・調和・価値観', fr: 'Amour · Choix · Harmonie · Valeurs', es: 'Amor · Elección · Armonía · Valores', cn: '愛·選擇·和諧·價值觀', zh: '爱·选择·和谐·价值观' },
     upright: { ko: '중요한 선택의 순간입니다. 자신의 가치관에 맞는 선택을 하세요. 관계의 조화가 깊어집니다.', en: 'A pivotal choice is before you. Choose in alignment with your values. Relationships deepen in harmony.', ja: '重要な選択の瞬間です。自分の価値観に合った選択をしましょう。関係の調和が深まります。', fr: "Un choix crucial se présente. Choisissez en accord avec vos valeurs. L'harmonie dans les relations s'approfondit.", es: 'Una elección crucial está ante ti. Elige en alineación con tus valores. Las relaciones se profundizan en armonía.', cn: '面臨重要選擇，按照您的價值觀做選擇，關係中的和諧加深。', zh: '面临重要选择，按照您的价值观做选择，关系中的和谐加深。' },
-    reversed: { ko: '관계의 불균형이나 잘못된 선택. 내면의 갈등과 가치 충돌에 주의하세요.', en: 'Imbalance in relationships or a wrong choice. Address inner conflict and conflicting values.', ja: '関係の不均衡や誤った選択。内なる葛藤や価値の衝突に注意しましょう。', fr: 'Déséquilibre dans les relations ou mauvais choix. Adressez les conflits intérieurs.', es: 'Desequilibrio en relaciones o una mala elección. Aborda los conflictos internos y de valores.', cn: '關係不平衡或錯誤選擇，注意內心衝突和價值觀衝突。', zh: '关系不平衡或错误选择，注意内心冲突和价值观冲突。' },
+    reversed: { ko: '한쪽만 애쓰는 관계이거나 마음과 다른 선택을 했을 수 있어요. 정말 원하는 게 뭔지 한 줄로 적어 보세요.', en: 'Imbalance in relationships or a wrong choice. Address inner conflict and conflicting values.', ja: '関係の不均衡や誤った選択。内なる葛藤や価値の衝突に注意しましょう。', fr: 'Déséquilibre dans les relations ou mauvais choix. Adressez les conflits intérieurs.', es: 'Desequilibrio en relaciones o una mala elección. Aborda los conflictos internos y de valores.', cn: '關係不平衡或錯誤選擇，注意內心衝突和價值觀衝突。', zh: '关系不平衡或错误选择，注意内心冲突和价值观冲突。' },
   },
   {
     id: 7, symbol: '🏆',
     name: { ko: '전차 (The Chariot)', en: 'The Chariot', ja: '戦車', fr: 'Le Chariot', es: 'El Carro', cn: '戰車', zh: '战车' },
     keywords: { ko: '승리·의지·통제·추진력', en: 'Victory · Will · Control · Drive', ja: '勝利・意志・制御・推進力', fr: 'Victoire · Volonté · Contrôle · Élan', es: 'Victoria · Voluntad · Control · Impulso', cn: '勝利·意志·控制·推進力', zh: '胜利·意志·控制·推进力' },
     upright: { ko: '강한 의지로 장애물을 극복하세요. 승리가 가까이 있습니다. 집중력을 유지하세요.', en: 'Overcome obstacles with strong will. Victory is near — maintain focus and drive.', ja: '強い意志で障害を乗り越えましょう。勝利は近い。集中力を維持してください。', fr: 'Surmontez les obstacles avec une forte volonté. La victoire est proche — gardez le cap.', es: 'Supera los obstáculos con fuerte voluntad. La victoria está cerca — mantén el enfoque.', cn: '以強大意志克服障礙，勝利即將到來，保持專注力。', zh: '以强大意志克服障碍，胜利即将到来，保持专注力。' },
-    reversed: { ko: '방향을 잃거나 통제력을 상실하고 있습니다. 목표를 재정비하고 에너지를 모으세요.', en: 'Loss of direction or control. Regroup, set your goals clearly, and gather your energy.', ja: '方向感覚や制御を失っています。目標を再設定し、エネルギーを集めましょう。', fr: 'Perte de direction ou de contrôle. Regroupez-vous et rassemblez vos énergies.', es: 'Pérdida de dirección o control. Reagrúpate, define tus metas y reúne tu energía.', cn: '失去方向感或控制力，重新整理目標並聚集能量。', zh: '失去方向感或控制力，重新整理目标并聚集能量。' },
+    reversed: { ko: '일이 이리저리 끌려다니는 때예요. 할 일을 세 개만 남기고 나머지는 이번 주에서 빼세요.', en: 'Loss of direction or control. Regroup, set your goals clearly, and gather your energy.', ja: '方向感覚や制御を失っています。目標を再設定し、エネルギーを集めましょう。', fr: 'Perte de direction ou de contrôle. Regroupez-vous et rassemblez vos énergies.', es: 'Pérdida de dirección o control. Reagrúpate, define tus metas y reúne tu energía.', cn: '失去方向感或控制力，重新整理目標並聚集能量。', zh: '失去方向感或控制力，重新整理目标并聚集能量。' },
   },
   {
     id: 8, symbol: '🦁',
@@ -133,8 +133,8 @@ const MAJOR_ARCANA: TarotCard[] = [
     id: 10, symbol: '☸️',
     name: { ko: '운명의 수레바퀴 (Wheel of Fortune)', en: 'Wheel of Fortune', ja: '運命の輪', fr: 'La Roue de Fortune', es: 'La Rueda de la Fortuna', cn: '命運之輪', zh: '命运之轮' },
     keywords: { ko: '변화·운명·순환·전환점', en: 'Change · Destiny · Cycles · Turning point', ja: '変化・運命・循環・転換点', fr: 'Changement · Destin · Cycles · Tournant', es: 'Cambio · Destino · Ciclos · Punto de inflexión', cn: '變化·命運·循環·轉折點', zh: '变化·命运·循环·转折点' },
-    upright: { ko: '운명이 당신 편입니다. 변화의 흐름을 받아들이고 기회를 잡으세요.', en: 'Fortune turns in your favor. Embrace the flow of change and seize the opportunity.', ja: '運命があなたの味方です。変化の流れを受け入れ、チャンスをつかみましょう。', fr: 'La fortune tourne en votre faveur. Embrassez le flux du changement et saisissez l\'opportunité.', es: 'La fortuna gira a tu favor. Abraza el flujo del cambio y aprovecha la oportunidad.', cn: '命運對您有利，接受變化的流動並抓住機會。', zh: '命运对您有利，接受变化的流动并抓住机会。' },
-    reversed: { ko: '불운과 저항. 변화에 저항하지 말고 흐름에 맡기세요.', en: 'Bad luck or resistance to change. Stop resisting and go with the flow.', ja: '不運や変化への抵抗。変化に抵抗せず、流れに任せましょう。', fr: 'Malchance ou résistance au changement. Cessez de résister et suivez le courant.', es: 'Mala suerte o resistencia al cambio. Deja de resistir y fluye con la corriente.', cn: '運氣不佳或抵制變化，停止抵抗，順其自然。', zh: '运气不佳或抵制变化，停止抵抗，顺其自然。' },
+    upright: { ko: '상황이 내 쪽으로 돌아서는 때예요. 들어온 제안이 있다면 미루지 말고 답해 보세요.', en: 'Fortune turns in your favor. Embrace the flow of change and seize the opportunity.', ja: '運命があなたの味方です。変化の流れを受け入れ、チャンスをつかみましょう。', fr: 'La fortune tourne en votre faveur. Embrassez le flux du changement et saisissez l\'opportunité.', es: 'La fortuna gira a tu favor. Abraza el flujo del cambio y aprovecha la oportunidad.', cn: '命運對您有利，接受變化的流動並抓住機會。', zh: '命运对您有利，接受变化的流动并抓住机会。' },
+    reversed: { ko: '일이 뜻대로 안 풀리는 때예요. 바뀐 상황을 되돌리려 애쓰기보다 다음 할 일 하나만 정하세요.', en: 'Bad luck or resistance to change. Stop resisting and go with the flow.', ja: '不運や変化への抵抗。変化に抵抗せず、流れに任せましょう。', fr: 'Malchance ou résistance au changement. Cessez de résister et suivez le courant.', es: 'Mala suerte o resistencia al cambio. Deja de resistir y fluye con la corriente.', cn: '運氣不佳或抵制變化，停止抵抗，順其自然。', zh: '运气不佳或抵制变化，停止抵抗，顺其自然。' },
   },
   {
     id: 11, symbol: '⚖️',
@@ -570,7 +570,7 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
                 {/* Interpretation */}
                 {isFlipped && (
                   <div className="bg-card rounded-xl border border-border p-3 space-y-1.5">
-                    <p className="text-[10px] font-semibold text-muted-foreground">{dc.card.keywords[locale]}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{dc.card.keywords[locale]}</p>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       {dc.reversed ? dc.card.reversed[locale] : dc.card.upright[locale]}
                     </p>
@@ -590,7 +590,7 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
       )}
 
       {drawn && !shuffle && flipped.size < drawn.length && (
-        <p className="text-center text-sm text-gray-400">
+        <p className="text-center text-sm text-gray-600">
           {locale === 'ko' ? '카드를 탭해서 뒤집으세요' :
            locale === 'ja' ? 'カードをタップして裏返しましょう' :
            locale === 'fr' ? 'Tapez sur une carte pour la retourner' :

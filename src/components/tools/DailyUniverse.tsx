@@ -31,7 +31,7 @@ const ELEMENT_LABEL: Record<Element, Partial<Record<string, string>>> = {
 // 일진 오행별 오늘의 가이드
 const DAY_GUIDE: Record<Element, Partial<Record<string, string>>> = {
   Wood: {
-    ko: "자라나는 나무의 기운 — 새로운 일을 시작하거나 배움을 넓히기 좋은 날입니다.",
+    ko: "나무(木)의 날 — 새로 시작하기 좋아요. 미뤄 둔 강의 한 편이나 책 첫 장을 오늘 열어 보세요.",
     en: "The energy of growing wood — a good day to start something new or learn.",
     ja: "伸びゆく木の気 — 新しいことを始めたり学びを広げるのに良い日です。",
     zh: "生长之木的能量 — 适合开始新事物或扩展学习的一天。",
@@ -39,7 +39,7 @@ const DAY_GUIDE: Record<Element, Partial<Record<string, string>>> = {
     es: "La energía de la madera que crece — buen día para empezar algo nuevo o aprender.",
   },
   Fire: {
-    ko: "타오르는 불의 기운 — 표현하고 알리고 만나기에 좋은 활동적인 날입니다.",
+    ko: "불(火)의 날 — 말과 만남이 잘 풀려요. 연락이 뜸했던 사람에게 먼저 안부를 보내 보세요.",
     en: "The energy of blazing fire — an active day for expressing, sharing, meeting.",
     ja: "燃え上がる火の気 — 表現し、伝え、出会うのに良い活動的な日です。",
     zh: "燃烧之火的能量 — 适合表达、分享、会面的活跃日子。",
@@ -47,7 +47,7 @@ const DAY_GUIDE: Record<Element, Partial<Record<string, string>>> = {
     es: "La energía del fuego ardiente — un día activo para expresar y conectar.",
   },
   Earth: {
-    ko: "든든한 땅의 기운 — 약속을 지키고 기반을 다지기 좋은 안정의 날입니다.",
+    ko: "흙(土)의 날 — 약속을 챙기기 좋아요. 이번 주 일정표를 열어 겹친 약속부터 정리하세요.",
     en: "The energy of steady earth — a stable day for keeping promises and building foundations.",
     ja: "どっしりした土の気 — 約束を守り基盤を固めるのに良い安定の日です。",
     zh: "稳固之土的能量 — 适合履行承诺、夯实基础的安定日子。",
@@ -55,7 +55,7 @@ const DAY_GUIDE: Record<Element, Partial<Record<string, string>>> = {
     es: "La energía de la tierra firme — un día estable para cumplir y consolidar.",
   },
   Metal: {
-    ko: "단단한 금의 기운 — 정리하고 결단하고 마무리 짓기에 좋은 날입니다.",
+    ko: "쇠(金)의 날 — 끝내기 좋아요. 오래 붙잡은 일 하나를 오늘 마무리하고 지워 보세요.",
     en: "The energy of firm metal — a good day for deciding, organizing, finishing.",
     ja: "硬い金の気 — 整理し、決断し、締めくくるのに良い日です。",
     zh: "坚硬之金的能量 — 适合整理、决断、收尾的一天。",
@@ -63,7 +63,7 @@ const DAY_GUIDE: Record<Element, Partial<Record<string, string>>> = {
     es: "La energía del metal firme — buen día para decidir, ordenar y concluir.",
   },
   Water: {
-    ko: "흐르는 물의 기운 — 듣고 읽고 생각을 깊게 하기 좋은 차분한 날입니다.",
+    ko: "물(水)의 날 — 차분히 읽기 좋아요. 저장만 해 둔 글 한 편을 끝까지 읽어 보세요.",
     en: "The energy of flowing water — a calm day for listening, reading, reflecting.",
     ja: "流れる水の気 — 聞き、読み、考えを深めるのに良い穏やかな日です。",
     zh: "流动之水的能量 — 适合倾听、阅读、深思的平静日子。",
@@ -229,7 +229,7 @@ export default function DailyUniverse({ locale }: Props) {
 
   const cardBase =
     "rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5 flex flex-col gap-3";
-  const labelBase = "font-mono text-[11px] tracking-widest uppercase text-amber-300/80";
+  const labelBase = "font-mono text-xs tracking-widest uppercase text-amber-300/80";
 
   return (
     <section

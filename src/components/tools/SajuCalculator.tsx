@@ -17,6 +17,7 @@ import {
   type BirthRecordV2,
 } from '../../lib/user/birth-record';
 import YongsinSection from './saju/YongsinSection';
+import SajuFunCards from './saju/SajuFunCards';
 import LifeCategoriesSection from './saju/LifeCategoriesSection';
 import FiveElementsOrbit from './saju/FiveElementsOrbit';
 import SajuElementCube3D from './saju/SajuElementCube3D';
@@ -284,7 +285,7 @@ const L: Record<Locale, {
     methodNote: 'Desde septiembre de 2026, los pilares de año y mes siguen los términos solares. Antes se usaban el año y el mes del calendario, así que un resultado que guardaste o compartiste puede diferir.',
   },
   zh: {
-    title: '四柱推命计算机', subtitle: '依生年月日时分析四柱八字',
+    title: '四柱八字排盘', subtitle: '依生年月日时分析四柱八字',
     birthDate: '出生日期', birthTime: '出生时间',
     calcBtn: '查看我的四柱', resetBtn: '重置',
     unknownTime: '不知道',
@@ -876,10 +877,10 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
         <div className="text-xs text-muted-foreground mb-1">{STEM_NAMES[locale][stemIdx]}</div>
         <div className="text-2xl font-bold text-foreground mb-0.5">{BRANCHES[branchIdx]}</div>
         <div className="text-xs text-muted-foreground mb-1">{BRANCH_EMOJIS[branchIdx]} {BRANCH_ANIMALS[locale][branchIdx]}</div>
-        <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${c.text} bg-card bg-opacity-60`}>
+        <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${c.text} bg-card bg-opacity-60`}>
           {ELEMENTS[elem][locale]}
         </span>
-        <p className="mt-2 min-h-[2.25rem] text-[11px] leading-relaxed text-gray-600">{role}</p>
+        <p className="mt-2 min-h-[2.25rem] text-xs leading-relaxed text-gray-600">{role}</p>
       </div>
     );
   };
@@ -987,7 +988,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               {reading.quickAnswerBody.replace('%s', ELEMENTS[result.sortedElements[0]][locale])}
             </p>
             {jeolgiBadge && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] leading-5 text-gray-600 sm:text-xs">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs leading-5 text-gray-600 sm:text-xs">
                 <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-900">
                   {reading.jeolgiBadgeLabel}
                   {': '}
@@ -1002,7 +1003,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                   </span>
                 )}
                 {jeolgiBadge.status === 'ok' && (
-                  <span className="text-gray-400">
+                  <span className="text-gray-600">
                     · {jeolgiBadge.source === 'kasi' ? reading.jeolgiSourceKasi : reading.jeolgiSourceLocal}
                   </span>
                 )}
@@ -1037,7 +1038,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             {/* 2026-09-01: 연·월주 산식이 역법 기준에서 절기 기준으로 바뀌었다.
                 월주는 사실상 모든 출생에서 값이 달라지므로, 예전 결과를 저장·공유한
                 사람이 어긋난 값을 보게 된다. 조용히 바꾸지 않는다. */}
-            <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">
+            <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
               {t.methodNote}
             </p>
             <div className={`grid gap-3 ${result.pillars.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
@@ -1068,8 +1069,8 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {reading.readSteps.map((step, index) => (
-                <div key={step} className="rounded-xl border border-gray-100 bg-card p-3">
-                  <p className="mb-1 text-[11px] font-bold text-green-600">0{index + 1}</p>
+                <div key={step} className="border-t border-border py-3">
+                  <p className="mb-1 text-xs font-bold text-green-600">0{index + 1}</p>
                   <p className="text-xs leading-relaxed text-gray-700">{step}</p>
                 </div>
               ))}
@@ -1110,16 +1111,16 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               })}
             </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-3">
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.abundance}</p>
+              <div className="border-t border-border py-3">
+                <p className="text-xs font-semibold text-muted-foreground">{reading.abundance}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.sortedElements[0]][locale]}</p>
               </div>
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.scarcity}</p>
+              <div className="border-t border-border py-3">
+                <p className="text-xs font-semibold text-muted-foreground">{reading.scarcity}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.scarceElements[0]][locale]}</p>
               </div>
-              <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.missing}</p>
+              <div className="border-t border-border py-3">
+                <p className="text-xs font-semibold text-muted-foreground">{reading.missing}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">
                   {result.missingElements.length > 0
                     ? result.missingElements.map(el => ELEMENTS[el][locale]).join(', ')
@@ -1128,6 +1129,17 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               </div>
             </div>
           </div>
+
+          {/* 2026-12-10 비어 있는 오행 재미 카드 + AI 매운맛 프롬프트 복사 (lib/saju-element-fun.ts) */}
+          <SajuFunCards
+            locale={locale}
+            missingElements={result.missingElements}
+            scarceElements={result.scarceElements}
+            elementCounts={result.elementCount}
+            elementLabels={{ Wood: ELEMENTS.Wood[locale], Fire: ELEMENTS.Fire[locale], Earth: ELEMENTS.Earth[locale], Metal: ELEMENTS.Metal[locale], Water: ELEMENTS.Water[locale] }}
+            pillars={result.pillars.map((p) => ({ label: p.label, ganzhi: `${STEMS[p.stem]}${BRANCHES[p.branch]}` }))}
+            hourKnown={result.pillars.length >= 4}
+          />
 
           {/* Element relations */}
           {(() => {
@@ -1144,23 +1156,23 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className={`rounded-xl border p-4 ${supportColor.bg} ${supportColor.border}`}>
-                    <p className="text-[11px] font-semibold text-muted-foreground">{reading.generates}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{reading.generates}</p>
                     <div className="mt-2 flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-gray-800">{ELEMENTS[strong][locale]}</span>
-                      <span className="text-xs text-gray-400">→</span>
+                      <span className="text-xs text-gray-600">→</span>
                       <span className={`text-sm font-bold ${supportColor.text}`}>{ELEMENTS[support][locale]}</span>
                     </div>
                   </div>
                   <div className={`rounded-xl border p-4 ${regulateColor.bg} ${regulateColor.border}`}>
-                    <p className="text-[11px] font-semibold text-muted-foreground">{reading.controls}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{reading.controls}</p>
                     <div className="mt-2 flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-gray-800">{ELEMENTS[strong][locale]}</span>
-                      <span className="text-xs text-gray-400">↘</span>
+                      <span className="text-xs text-gray-600">↘</span>
                       <span className={`text-sm font-bold ${regulateColor.text}`}>{ELEMENTS[regulate][locale]}</span>
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 rounded-xl border border-gray-100 bg-card p-4">
+                <div className="mt-4 border-t border-border pt-4">
                   <p className="text-xs font-semibold text-gray-700">{reading.balanceQuestions}</p>
                   <ul className="mt-2 space-y-1">
                     {reading.balanceQuestionItems.map((item) => (
@@ -1197,7 +1209,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                     <ul className="space-y-0.5">
                       {traits.strengths.map((s, i) => (
                         <li key={i} className="text-sm text-gray-700 flex gap-1">
-                          <span className="text-gray-400">·</span>{s}
+                          <span className="text-gray-600">·</span>{s}
                         </li>
                       ))}
                     </ul>
@@ -1207,7 +1219,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                     <ul className="space-y-0.5">
                       {traits.weaknesses.map((w, i) => (
                         <li key={i} className="text-sm text-gray-700 flex gap-1">
-                          <span className="text-gray-400">·</span>{w}
+                          <span className="text-gray-600">·</span>{w}
                         </li>
                       ))}
                     </ul>
@@ -1227,7 +1239,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                   ].map(item => (
                     <div key={item.label} className="bg-card bg-opacity-60 rounded-lg p-2 text-center">
                       <p className="text-base mb-0.5">{item.icon}</p>
-                      <p className="text-[10px] text-muted-foreground mb-0.5">{item.label}</p>
+                      <p className="text-xs text-muted-foreground mb-0.5">{item.label}</p>
                       <p className="text-xs font-semibold text-gray-800">{item.value}</p>
                     </div>
                   ))}

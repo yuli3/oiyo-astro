@@ -697,16 +697,10 @@ export default function BigFivePersonalityTest({ locale: lp = 'ko' }: Props) {
         description={`${lb.secondaryTrait}: ${DIM_META[secondary][locale].label} ${scores[secondary]}%`}
       />
       <CopyResultLink locale={locale} />
-      <a
-        href={resultSummary.primaryHref}
-        className="flex min-h-12 w-full items-center justify-between rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
-      >
-        <span>{resultSummary.primaryAction}</span>
-        <span aria-hidden="true">→</span>
-      </a>
       <ResultNextSteps
         locale={locale}
         links={[
+          { href: resultSummary.primaryHref, label: resultSummary.primaryAction },
           { href: `/${locale}/mbti/test/`, label: (({ ko: '🧠 MBTI 테스트', en: '🧠 MBTI test', ja: '🧠 MBTIテスト', zh: '🧠 MBTI 测验', fr: '🧠 Test MBTI', es: '🧠 Test MBTI' } as Record<string, string>)[locale] ?? '🧠 MBTI test') },
           { href: `/${locale}/enneagram/test/`, label: (({ ko: '🔮 에니어그램 테스트', en: '🔮 Enneagram test', ja: '🔮 エニアグラムテスト', zh: '🔮 九型人格测验', fr: '🔮 Test de l’ennéagramme', es: '🔮 Test del eneagrama' } as Record<string, string>)[locale] ?? '🔮 Enneagram test') },
         ]}

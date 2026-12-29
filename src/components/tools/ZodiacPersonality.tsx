@@ -3,6 +3,8 @@ import type { Locale } from "../../i18n";
 import { BirthDateField } from "../shared/BirthDateField";
 import ResultSymbol, { resultSymbolSrc } from "../shared/ResultSymbol";
 import ShareResultButton from "../shared/ShareResultButton";
+import FunTypeCards from "../shared/FunTypeCards";
+import { ZODIAC_FUN, funSystemName, pickFunCard } from "../../lib/fun-type-cards";
 
 interface Props {
   locale: Locale;
@@ -741,7 +743,7 @@ export default function ZodiacPersonality({ locale }: Props) {
           )}
         </div>
 
-        <p className="text-center text-xs text-gray-400 font-medium uppercase tracking-wide">{ui.selectPrompt}</p>
+        <p className="text-center text-xs text-gray-600 font-medium uppercase tracking-wide">{ui.selectPrompt}</p>
 
         {/* Sign grid */}
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -856,6 +858,16 @@ export default function ZodiacPersonality({ locale }: Props) {
           </div>
         </div>
       </div>
+
+      <FunTypeCards
+        locale={locale}
+        card={pickFunCard(ZODIAC_FUN, selected, locale)}
+        systemName={funSystemName("zodiac", locale)}
+        resultName={z.name[locale]}
+        facts={[`${ui.elementLabel}: ${ELEMENT_LABEL[el][locale]}`, `${ui.rulerLabel}: ${z.ruler[locale]}`, `${ui.dateRangeLabel}: ${z.dateRange[locale]}`]}
+        pageUrl={`https://oiyo.net/${locale}/zodiac/personality/`}
+        analyticsId="zodiac-personality"
+      />
 
       <ShareResultButton
         locale={locale}

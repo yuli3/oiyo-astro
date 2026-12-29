@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
 import { Questionnaire } from '@/components/ui/questionnaire'
 import ShareResultButton from '../shared/ShareResultButton'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLang = 'ko' | 'en' | 'ja' | 'zh' | 'fr' | 'es'
 type AnimalType = 'eagle' | 'wolf' | 'fox' | 'bear' | 'dolphin' | 'owl' | 'tiger' | 'rabbit'
@@ -346,13 +347,13 @@ export default function AnimalPersonalityTest({ locale: lp = 'ko' }: Props) {
       <div className="text-center space-y-2">
         <p className="text-sm text-muted-foreground">{lb.yourAnimal}</p>
         <div className="text-6xl">{r.emoji}</div>
-        <h2 className="text-2xl font-bold">{r.name}</h2>
+        <h2 className="text-2xl font-bold"><ScrambleText text={r.name} /></h2>
         <p className="font-medium text-muted-foreground">{r.tagline}</p>
         <p className="text-sm text-muted-foreground leading-relaxed">{r.description}</p>
       </div>
       <div className="rounded-xl border bg-card p-4 space-y-2">
         <h3 className="font-bold text-sm text-primary">{lb.strengths}</h3>
-        <ul className="space-y-1">{r.strengths.map(s => <li key={s} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-500 flex-none">→</span>{s}</li>)}</ul>
+        <ul className="space-y-1">{r.strengths.map(s => <li key={s} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-700 flex-none">→</span>{s}</li>)}</ul>
       </div>
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
         <h3 className="font-bold text-sm text-amber-700">{lb.shadow}</h3>

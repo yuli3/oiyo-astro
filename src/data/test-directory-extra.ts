@@ -75,6 +75,11 @@ export const TEST_DIRECTORY_EXTRA: TestDirectoryExtraEntry[] = [
     description: {"ko": "15가지 Likert 문항으로 나의 공동의존 성향을 진단해보세요. 독립형부터 강한 공동의존까지 4단계 분석과 회복 가이드를 제공합니다.", "en": "Assess your codependency tendencies with 15 Likert questions. Get a 4-level analysis from independent to strong codependency, with recovery guidance.", "ja": "15のリカート問題で共依存傾向を診断しましょう。自立型から強い共依存まで4段階の分析と回復ガイドを提供します。", "zh": "通过15道李克特量表题诊断你的共依存倾向，从独立型到强共依存，4段分析及恢复指南。", "fr": "Évaluez vos tendances codépendantes avec 15 questions. Analyse en 4 niveaux avec des conseils de rétablissement.", "es": "Evalúa tus tendencias de codependencia con 15 preguntas. Análisis de 4 niveles con guía de recuperación."},
   },
   {
+    slug: "christmas-personality-test",
+    title: {"ko": "크리스마스 성격 테스트 — 나는 산타형? 눈사람형?", "en": "Christmas Personality Test — Are You a Santa or a Snowman?", "ja": "クリスマス性格テスト — あなたはサンタ？雪だるま？", "zh": "圣诞性格测试 — 你是圣诞老人还是雪人？", "fr": "Test de personnalité de Noël — Père Noël ou Bonhomme de neige ?", "es": "Test de personalidad navideña — ¿Papá Noel o Muñeco de nieve?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 크리스마스 유형. 산타·순록·눈사람·생강쿠키·트리 중 나는?", "en": "Eight quick questions: are you a Santa, Reindeer, Snowman, Gingerbread or Tree?", "ja": "8つの質問でわかるあなたのクリスマスタイプ。サンタ・トナカイ・雪だるま・ジンジャーブレッド・ツリー。", "zh": "8 道题找出你的圣诞类型：圣诞老人、驯鹿、雪人、姜饼人还是圣诞树？", "fr": "Huit questions : Père Noël, Renne, Bonhomme de neige, Pain d’épice ou Sapin ?", "es": "Ocho preguntas: ¿Papá Noel, Reno, Muñeco de nieve, Galleta de jengibre o Árbol?"},
+  },
+  {
     slug: "coffee-personality-test",
     title: {"ko": "커피 성격 테스트 — 나는 어떤 커피 타입?", "en": "Coffee Personality Test — Which Coffee Are You?", "ja": "コーヒー性格テスト — あなたはどのコーヒータイプ？", "zh": "咖啡性格测验 — 你是哪种咖啡类型？", "fr": "Test de personnalité café — Quel café êtes-vous ?", "es": "Test de personalidad del café — ¿Qué café eres tú?"},
     description: {"ko": "에스프레소, 라떼, 콜드브루, 카푸치노, 아메리카노 — 8가지 질문으로 나의 커피 성격을 발견하세요!", "en": "Espresso, Latte, Cold Brew, Cappuccino, or Americano? Find your coffee personality with 8 fun questions.", "ja": "エスプレッソ、ラテ、コールドブリュー、カプチーノ、アメリカーノ。8つの質問であなたのコーヒー性格を発見。", "zh": "义式浓缩、拿铁、冷萃、卡布奇诺还是美式咖啡？透过8个问题发现你的咖啡性格。", "fr": "Espresso, Latte, Cold Brew, Cappuccino ou Americano ? Découvrez votre personnalité café en 8 questions.", "es": "Espresso, Latte, Cold Brew, Cappuccino o Americano. Descubre tu personalidad cafetera con 8 preguntas."},
@@ -500,6 +505,136 @@ export const TEST_DIRECTORY_EXTRA: TestDirectoryExtraEntry[] = [
     description: {"ko": "골품별 승진 상한과 공복 색으로 나의 관등과 골품의 벽을 보여줘요.", "en": "Your court rank under the real bone-rank ceilings and robe colours.", "ja": "骨品ごとの上限と公服の色で官位を見せます。", "zh": "按骨品上限与公服颜色展示你的官等。", "fr": "Votre rang sous les vrais plafonds du rang d'os.", "es": "Tu rango bajo los techos reales del rango de hueso."},
   },
   {
+    slug: "sejong-birthdays",
+    title: {"ko": "다른 해의 내 생일 실록 — 세종 32년", "en": "My birthday across Sejong's reign", "ja": "別の年の誕生日の実録", "zh": "其他年份的生日实录", "fr": "Mon anniversaire sous Sejong", "es": "Mi cumpleaños bajo Sejong"},
+    description: {"ko": "1419~1450년 해마다 내 생일의 실록 기사.", "en": "Your birthday in the Annals, 1419–1450.", "ja": "1419〜1450年の毎年の誕生日の記事。", "zh": "1419–1450年每年生日的记事。", "fr": "Votre anniversaire dans les Annales, 1419–1450.", "es": "Tu cumpleaños en los Anales, 1419–1450."},
+  },
+  {
+    slug: "hanyang-fire-1426",
+    title: {"ko": "1426 한양 대화재로 회귀 — 불 대책 5가지", "en": "Back to the 1426 Hanyang fire", "ja": "1426漢陽大火へ回帰", "zh": "回到1426汉阳大火", "fr": "Retour au grand incendie de 1426", "es": "Regreso al gran incendio de 1426"},
+    description: {"ko": "대화재 날로 돌아가 불 대책을 골라 실록과 맞춰요.", "en": "Pick fire measures and check them against the Annals.", "ja": "防火策を選んで実録と照合。", "zh": "选防火对策，与实录对照。", "fr": "Choisissez des mesures et comparez aux Annales.", "es": "Elige medidas y compáralas con los Anales."},
+  },
+  {
+    slug: "cotton-1426",
+    title: {"ko": "면포 환율 계산기 — 1426 내 월급은 면포 몇 필", "en": "Cotton exchange 1426", "ja": "綿布レート計算機1426", "zh": "棉布汇率计算器1426", "fr": "Change en coton 1426", "es": "Cambio en algodón 1426"},
+    description: {"ko": "월급을 1426년 면포·쌀·저화·동전으로 바꿔요.", "en": "Convert your pay into 1426 cotton, rice, notes and coins.", "ja": "月給を1426年の綿布・米・楮貨・銅銭に換算。", "zh": "把月薪换算成1426年的棉布、米、楮货、铜钱。", "fr": "Convertissez votre salaire en monnaies de 1426.", "es": "Convierte tu sueldo en monedas de 1426."},
+  },
+  {
+    slug: "sillok-name-hanja",
+    title: {"ko": "실록 속 내 이름 한자 — 세종실록 1426 한자 검색", "en": "My name in the 1426 Annals", "ja": "実録の中の私の名前の漢字", "zh": "实录里我名字的汉字", "fr": "Mon nom dans les Annales de 1426", "es": "Mi nombre en los Anales de 1426"},
+    description: {"ko": "이름 한자가 1426년 실록에 몇 번, 어디서 처음 나오는지 찾아요.", "en": "Count your name's characters in the 1426 Annals.", "ja": "名前の漢字が1426年の実録に何回出るか。", "zh": "查名字汉字在1426年实录中的次数。", "fr": "Comptez les caractères de votre nom dans les Annales.", "es": "Cuenta los caracteres de tu nombre en los Anales."},
+  },
+  {
+    slug: "night-sky-1426",
+    title: {"ko": "내 생일 밤 1426 하늘 — 실록 달력과 오성 위치", "en": "The 1426 sky on my birthday", "ja": "誕生日の夜の1426年の空", "zh": "生日那晚的1426年星空", "fr": "Le ciel de 1426 à mon anniversaire", "es": "El cielo de 1426 en mi cumpleaños"},
+    description: {"ko": "1426년 생일 밤 한양의 달 모양과 다섯 행성 위치를 계산해요.", "en": "Moon phase and the five planets over Hanyang on your birthday in 1426.", "ja": "1426年の誕生日の夜の月と五星。", "zh": "1426年生日夜的月相和五星。", "fr": "Phase de la Lune et cinq planètes en 1426.", "es": "Fase lunar y cinco planetas en 1426."},
+  },
+  {
+    slug: "gyeonggongjang",
+    title: {"ko": "경공장 장적 속 나 — 경국대전 장인 뽑기", "en": "Me in the royal artisan register", "ja": "京工匠の匠籍の中の私", "zh": "京工匠匠籍里的我", "fr": "Moi, artisan royal de Joseon", "es": "Yo, artesano real de Joseon"},
+    description: {"ko": "경국대전 경공장 인원 비율로 내 직종과 관청을 뽑아요.", "en": "Draw your trade and office by the 1485 artisan headcounts.", "ja": "経国大典の人数比で職種と官庁を引きます。", "zh": "按经国大典人数比例抽行当和官署。", "fr": "Tirez votre métier et votre office selon les effectifs de 1485.", "es": "Sortea tu oficio y oficina según las cifras de 1485."},
+  },
+  {
+    slug: "joseon-time",
+    title: {"ko": "지금 시각을 조선 시각으로 — 12시·각·경점 변환", "en": "Now, in Joseon time", "ja": "今を朝鮮の時刻で", "zh": "此刻的朝鲜时刻", "fr": "Maintenant, à l'heure de Joseon", "es": "Ahora, en hora de Joseon"},
+    description: {"ko": "지금 시각을 12시·각·경점과 인정·파루로 바꿔요.", "en": "Convert the time to Joseon double hours, kak and night watches.", "ja": "今の時刻を十二時・刻・更点に。", "zh": "把现在的时间换成时辰、刻和更点。", "fr": "Convertit l'heure en heures doubles, kak et veilles.", "es": "Convierte la hora en horas dobles, kak y vigilias."},
+  },
+  {
+    slug: "future-2626",
+    title: {"ko": "2626 미래 박물관 속 내 물건 — 거꾸로 타임슬립", "en": "Your things in a museum, 2626", "ja": "2626年の博物館の私の物", "zh": "2626年博物馆里的我的东西", "fr": "Vos affaires au musée en 2626", "es": "Tus cosas en un museo en 2626"},
+    description: {"ko": "지금 내 물건 세 가지가 600년 뒤 박물관 유물 설명으로 바뀌어요.", "en": "Three of your things as museum labels 600 years from now.", "ja": "私の物3つが600年後の博物館ラベルに。", "zh": "你的三件东西变成六百年后的文物说明。", "fr": "Trois de vos objets en étiquettes de musée.", "es": "Tres de tus objetos como etiquetas de museo."},
+  },
+  {
+    slug: "joseon-names",
+    title: {"ko": "조선 시대 내 이름 짓기 — 아명·관명·자·호", "en": "My names in Joseon Korea", "ja": "朝鮮時代の私の名前", "zh": "我在朝鲜时代的名字", "fr": "Mes noms dans la Corée de Joseon", "es": "Mis nombres en la Corea de Joseon"},
+    description: {"ko": "아명부터 항렬자가 든 관명, 자, 호까지 조선 시대 평생의 이름을 받아요.", "en": "Childhood name, formal name, courtesy name and pen name.", "ja": "幼名・冠名・字・号をもらいます。", "zh": "乳名、冠名、字和号。", "fr": "Nom d'enfance, officiel, de courtoisie et de plume.", "es": "Nombre de infancia, oficial, de cortesía y seudónimo."},
+  },
+  {
+    slug: "jinshin-1872",
+    title: {"ko": "1872 임신호적 속 우리 집 — 평민·사족·화족, 봉인된 호적", "en": "Your household in Japan's 1872 Jinshin koseki", "ja": "壬申戸籍の中のわが家", "zh": "1872年壬申户籍里的我家", "fr": "Votre foyer au koseki Jinshin de 1872", "es": "Tu hogar en el koseki Jinshin de 1872"},
+    description: {"ko": "1872년 실제 족칭 집계로 우리 집을 뽑고, 주소·족칭·직업·절·수호신이 적힌 호적을 재구성해요.", "en": "Your household drawn by the real 1872 status totals, in a reconstructed koseki.", "ja": "明治5年の族籍集計で、わが家の戸籍を再構成。", "zh": "按1872年族称统计，重构我家的户籍。", "fr": "Votre foyer selon les totaux de 1872, dans un koseki reconstitué.", "es": "Tu hogar según los totales de 1872, en un koseki reconstruido."},
+  },
+  {
+    slug: "huangce-1391",
+    title: {"ko": "1391 명나라 황책 속 우리 집 — 민호·군호·장호, 이장일까 갑수일까", "en": "Your household in the 1391 Ming Yellow Register", "ja": "1391年明の黄冊の中のわが家", "zh": "1391年明代黄册里的我家", "fr": "Votre foyer au registre jaune Ming de 1391", "es": "Tu hogar en el registro amarillo Ming de 1391"},
+    description: {"ko": "명 초 호적 비율로 우리 집을 뽑고, 황책의 구관·신수·개제·실재 칸에 식구와 재산을 적어요.", "en": "Your household drawn by early Ming categories, written in the four columns of the register.", "ja": "明初の戸籍比率で、黄冊の四柱にわが家を。", "zh": "按明初户籍比例，在黄册四柱上写下我家。", "fr": "Votre foyer selon les catégories Ming, en quatre colonnes.", "es": "Tu hogar según las categorías Ming, en cuatro columnas."},
+  },
+  {
+    slug: "census-1911",
+    title: {"ko": "1911 영국 센서스 속 나 — 하녀·광부·방직공, 그리고 조사 거부", "en": "You in the 1911 census of England and Wales", "ja": "1911年英国国勢調査の中の私", "zh": "1911年英国人口普查中的我", "fr": "Vous au recensement anglais de 1911", "es": "Tú en el censo inglés de 1911"},
+    description: {"ko": "1911년 실제 남녀별 직업 비율로 나를 뽑고, 가구 조사표 칸(관계·결혼 햇수·자녀·직업·출생지)에 내 한 줄을 적어요.", "en": "Your line on the 1911 household schedule, drawn by the real occupations by sex.", "ja": "1911年の実際の男女別職業比率で、世帯調査票に私の一行を。", "zh": "按1911年真实男女职业比例，在住户普查表上写下我的一行。", "fr": "Votre ligne sur le bulletin de 1911, selon les vrais métiers par sexe.", "es": "Tu línea en la hoja de 1911, según las ocupaciones reales por sexo."},
+  },
+  {
+    slug: "ellis-1907",
+    title: {"ko": "1907 엘리스섬 승객 명부 속 나 — 이민 최고 기록의 해", "en": "You on a 1907 Ellis Island passenger manifest", "ja": "1907年エリス島の乗客名簿の中の私", "zh": "1907年埃利斯岛乘客名单中的我", "fr": "Vous à Ellis Island en 1907", "es": "Tú en Ellis Island en 1907"},
+    description: {"ko": "1907년 실제 출신국 비율로 나를 뽑고, 승객 명부 칸(나이·직업·가진 돈·목적지·마중 나온 사람)에 내 한 줄을 적어요.", "en": "Your line on a 1907 manifest, drawn by the real countries of origin.", "ja": "1907年の実際の出身国比率で、乗客名簿に私の一行を。", "zh": "按1907年真实来源国比例，在乘客名单上写下我的一行。", "fr": "Votre ligne sur une liste de 1907, selon les vrais pays d'origine.", "es": "Tu línea en una lista de 1907, según los países de origen reales."},
+  },
+  {
+    slug: "parallel-lives",
+    title: {"ko": "나의 평행 인생 연표 — 타임슬립 시리즈 속 나를 한 장에", "en": "My parallel lives — every time-slip result on one timeline", "ja": "わたしの並行人生年表", "zh": "我的平行人生年表", "fr": "Mes vies parallèles", "es": "Mis vidas paralelas"},
+    description: {"ko": "신라부터 오늘까지, 타임슬립 시리즈에서 뽑은 나를 시대순 연표로 모아 이미지로 저장해요.", "en": "Your time-slip results from Silla to today, in date order, saved as one image.", "ja": "新羅から今日まで、引いた結果を年表にして画像で保存。", "zh": "从新罗到今天，把抽到的结果排成年表并保存为图片。", "fr": "Vos résultats, de Silla à aujourd'hui, sur une frise à enregistrer.", "es": "Tus resultados, de Silla a hoy, en una línea para guardar."},
+  },
+  {
+    slug: "birth-sky",
+    title: {"ko": "태어난 순간의 해와 달 — 생일 그 시각 3D 우주", "en": "The Sun and Moon when you were born (3D)", "ja": "生まれた瞬間の太陽と月（3D）", "zh": "出生那一刻的太阳和月亮（3D）", "fr": "Le Soleil et la Lune à votre naissance (3D)", "es": "El Sol y la Luna cuando naciste (3D)"},
+    description: {"ko": "태어난 날·시각·장소로 그 순간 해·달의 실제 위치와 달 모양을 3D로 봐요.", "en": "Real Sun and Moon positions and Moon phase at your birth moment, in 3D.", "ja": "誕生の瞬間の太陽と月の位置と月相を3Dで。", "zh": "用3D看出生瞬间日月的位置和月相。", "fr": "Positions réelles du Soleil et de la Lune et phase lunaire, en 3D.", "es": "Posiciones reales del Sol y la Luna y fase lunar, en 3D."},
+  },
+  {
+    slug: "birthday-calendars",
+    title: {"ko": "내 생일, 옛 달력 7개로 — 프랑스 혁명력 '당근의 날'부터 마야력까지", "en": "My birthday in 7 old calendars", "ja": "誕生日を7つの暦で", "zh": "我的生日，7种历法", "fr": "Mon anniversaire en 7 calendriers", "es": "Mi cumpleaños en 7 calendarios"},
+    description: {"ko": "생일을 프랑스 혁명력(그날의 식물·동물 이름), 60갑자, 마야 장주기력, 율리우스력, 이슬람력, 히브리력, 일본 연호로 한 번에 바꿔요.", "en": "French Republican day name, sexagenary cycle, Maya Long Count, Julian, Islamic, Hebrew and Japanese era dates for your birthday.", "ja": "革命暦の日の名前、干支、マヤ長期暦、ユリウス暦、イスラム暦、ヘブライ暦、元号に一度に変換。", "zh": "一次换算成法国共和历日名、干支、玛雅长纪历、儒略历、伊斯兰历、希伯来历和日本年号。", "fr": "Le nom de votre jour dans le calendrier républicain, et six autres calendriers.", "es": "El nombre de tu día en el calendario republicano y seis calendarios más."},
+  },
+  {
+    slug: "hoebinghwan-1789",
+    title: {"ko": "회빙환 시뮬레이터 — 1789년 정조 시대로 넘어가면 내 기술은 통할까", "en": "Isekai simulator: 1789 Joseon", "ja": "転生シミュレーター 1789", "zh": "穿越模拟器 1789", "fr": "Simulateur d'isekai : 1789", "es": "Simulador isekai: 1789"},
+    description: {"ko": "빙의·환생·타임슬립으로 1789년 조선에 가서, 가져간 현대 기술(한글·영어·요리·코딩…)이 통하는지 실제 역사로 판정해요.", "en": "Cross into 1789 Joseon and see which modern skills would work, judged on dated facts.", "ja": "1789年の朝鮮へ渡り、現代の技術が通じるかを史実で判定します。", "zh": "穿越到1789年的朝鲜，按史实判定你的现代技能是否管用。", "fr": "Passez en 1789 et voyez quels talents modernes serviraient.", "es": "Cruza a 1789 y mira qué habilidades modernas servirían."},
+  },
+  {
+    slug: "domesday-1086",
+    title: {"ko": "1086 둠즈데이 북 속 나 — 정복왕 윌리엄의 잉글랜드 대조사", "en": "You in Domesday Book, 1086", "ja": "1086年ドゥームズデイ・ブックの中の私", "zh": "1086年末日审判书中的我", "fr": "Vous dans le Domesday Book (1086)", "es": "Tú en el Domesday Book (1086)"},
+    description: {"ko": "기록된 26만 8,984명의 신분 비율(빌런 40.6%, 보더 30.4%, 노예 10.5% 등)로 나를 뽑고, 내 장원의 기록을 보여줘요.", "en": "Your class among the 268,984 people recorded in 1086, and the entry for your manor.", "ja": "1086年に記録された26万8984人の身分割合で自分を引き、荘園の記録を見せます。", "zh": "按1086年记录的268,984人的阶层比例抽出你，并展示你的庄园条目。", "fr": "Votre condition parmi les 268 984 recensés de 1086 et l'article de votre manoir.", "es": "Tu clase entre las 268.984 personas registradas en 1086 y la entrada de tu feudo."},
+  },
+  {
+    slug: "census-1850",
+    title: {"ko": "1850 미국 센서스 속 나 — 처음으로 한 사람씩 이름을 적은 조사", "en": "You in the 1850 U.S. census", "ja": "1850年アメリカ国勢調査の中の私", "zh": "1850年美国普查中的我", "fr": "Vous dans le recensement américain de 1850", "es": "Tú en el censo de EE. UU. de 1850"},
+    description: {"ko": "1850년 미국 2,319만 명의 실제 구성(노예 320만, 아일랜드 이민 100만 등)으로 나를 뽑고, 조사표에 적힌 한 줄을 보여줘요.", "en": "Who you were among 23.2 million Americans in 1850, and your line on the census form.", "ja": "1850年アメリカ2319万人の構成で自分を引き、調査票の一行を見せます。", "zh": "按1850年美国2319万人的构成抽出你，并展示普查表上的一行。", "fr": "Qui vous étiez parmi 23,2 millions d'Américains, et votre ligne au recensement.", "es": "Quién eras entre 23,2 millones de estadounidenses, y tu línea en el censo."},
+  },
+  {
+    slug: "ninbetsu-edo",
+    title: {"ko": "에도 인별장 속 나 — 종문인별개장과 에도 시대 신분", "en": "You in an Edo-period temple register", "ja": "江戸の人別帳の中の私 — 宗門人別改帳と身分", "zh": "江户人别帐中的我", "fr": "Vous dans un registre de l'époque d'Edo", "es": "Tú en un registro del período Edo"},
+    description: {"ko": "에도 시대 신분 비율(백성 82.5%, 상인 6%, 무사 5.5% 등)로 내 신분을 뽑고, 종문인별개장 한 줄로 보여줘요.", "en": "Your Edo-period status by real population shares, written as a line in the temple register.", "ja": "江戸時代の身分構成（百姓82.5%、商人6%、武士5.5%など）で身分を引き、人別帳の一行で見せます。", "zh": "按江户时代身份比例抽出身份，以人别帐的一行呈现。", "fr": "Votre statut à Edo selon les vraies proportions, sous forme de ligne de registre.", "es": "Tu estatus en Edo según las proporciones reales, como línea de registro."},
+  },
+  {
+    slug: "tongsinsa-1763",
+    title: {"ko": "조선통신사 일행 속 나 — 1763년 계미통신사 477명", "en": "You in the 1763 Joseon embassy to Japan", "ja": "朝鮮通信使一行の中の私", "zh": "朝鲜通信使团中的我", "fr": "Vous dans l'ambassade coréenne de 1763", "es": "Tú en la embajada coreana de 1763"},
+    description: {"ko": "1763년 통신사 477명(격군 228명 포함) 가운데 내 역할과 332일 여정, 실제 사건을 보여줘요.", "en": "Your role among the 477 of the 1763 embassy, its 332-day journey and what really happened.", "ja": "1763年通信使477人の中の役割と332日の旅。", "zh": "1763年通信使477人中你的角色与332天的旅程。", "fr": "Votre rôle parmi les 477 et le voyage de 332 jours.", "es": "Tu papel entre los 477 y el viaje de 332 días."},
+  },
+  {
+    slug: "banchado-1795",
+    title: {"ko": "1795 화성 행차 반차도 속 나 — 정조 행렬 1,779명 중 내 자리", "en": "You in King Jeongjo's 1795 procession", "ja": "1795年 華城行幸の班次図の中の私", "zh": "1795华城行幸班次图中的我", "fr": "Vous dans le cortège royal de 1795", "es": "Tú en el cortejo real de 1795"},
+    description: {"ko": "원행을묘정리의궤 반차도에 그려진 1,779명·말 779필 가운데 내 역할을 뽑고, 7박 8일 여정과 배다리 이야기를 보여줘요.", "en": "Your role among the 1,779 people and 779 horses of the 1795 procession painting, with the eight-day journey.", "ja": "班次図の1,779人・馬779頭の中の役割と、7泊8日の旅程。", "zh": "班次图1,779人、779匹马中你的角色，以及七夜八天的行程。", "fr": "Votre rôle parmi les 1 779 personnages et 779 chevaux, et le voyage de huit jours.", "es": "Tu papel entre las 1.779 personas y 779 caballos, y el viaje de ocho días."},
+  },
+  {
+    slug: "gwageo-1426",
+    title: {"ko": "과거시험 보러 가기 — 1426년 세종 식년 문과", "en": "Sit the 1426 Joseon civil exam", "ja": "科挙を受けに行く — 1426年の式年文科", "zh": "去考科举 — 1426年式年文科", "fr": "Passer l'examen civil de 1426", "es": "Presentar el examen civil de 1426"},
+    description: {"ko": "경서 강경·부 운 맞추기·세종의 실제 책문(경원 문제)을 풀고, 1426년 실제 급제자 34명 명단 속 내 자리를 확인해요.", "en": "Classics, rhymes and Sejong's real question on the northern frontier, then your place among the 34 real passers.", "ja": "講経・賦・世宗の実際の策問を解き、実際の合格者34人の中の順位を見ます。", "zh": "讲经、作赋、回答世宗真实策问，看你在34名真实及第者中的位置。", "fr": "Classiques, rimes et la vraie question de Sejong, puis votre place parmi les 34 reçus.", "es": "Clásicos, rimas y la pregunta real de Sejong, y tu lugar entre los 34 aprobados."},
+  },
+  {
+    slug: "lunch-1426",
+    title: {"ko": "오늘 점심을 600년 전으로 — 1426년 조선 밥상 재료 생존율", "en": "Your lunch in 1426 Korea — which ingredients survive?", "ja": "今日のランチを600年前へ", "zh": "把今天的午餐带回600年前", "fr": "Votre déjeuner dans la Corée de 1426", "es": "Tu almuerzo en la Corea de 1426"},
+    description: {"ko": "김치찌개·짜장면·피자 등 25가지 메뉴의 재료가 1426년에 있었는지, 고추·감자·설탕의 전래 시기와 함께 보여줘요.", "en": "25 dishes checked ingredient by ingredient against what Korea had in 1426, with arrival dates for chili, potato and sugar.", "ja": "25のメニューの食材が1426年にあったかを、唐辛子・じゃがいも・砂糖の伝来とともに。", "zh": "逐一核对25道菜的食材在1426年是否存在，附辣椒、土豆、糖的传入时间。", "fr": "25 plats vérifiés ingrédient par ingrédient pour la Corée de 1426.", "es": "25 platos revisados ingrediente por ingrediente para la Corea de 1426."},
+  },
+  {
+    slug: "sillok-1426",
+    title: {"ko": "내 생일의 실록 — 세종 8년 그날의 기록", "en": "Your birthday in the 1426 Sejong annals", "ja": "誕生日の実録 — 世宗8年のその日", "zh": "我生日那天的实录", "fr": "Votre anniversaire dans les annales de 1426", "es": "Tu cumpleaños en los anales de 1426"},
+    description: {"ko": "양력·음력 생일을 세종 8년 날짜로 바꿔 그날 실록 기사를 원문과 쉬운 풀이로 보여줘요.", "en": "Your birthday converted to Sejong's 8th year, with that day's annals entry and a plain summary.", "ja": "誕生日を世宗8年の日付に換算し、その日の実録を原文と要約で。", "zh": "把生日换算成世宗八年的日期，展示当天实录原文与摘要。", "fr": "Votre date convertie en l'an 8 de Sejong, avec l'entrée des annales du jour.", "es": "Tu fecha convertida al año 8 de Sejong, con la entrada de los anales de ese día."},
+  },
+  {
+    slug: "hometown-1426",
+    title: {"ko": "내 동네는 600년 전 어느 고을? — 세종실록 지리지 호구·토산", "en": "Your Korean town in 1432 — Sejong Sillok gazetteer", "ja": "600年前、わが町はどの郡県？", "zh": "600年前我家乡是哪个郡县？", "fr": "Votre ville coréenne en 1432", "es": "Tu ciudad coreana en 1432"},
+    description: {"ko": "지금 사는 시·군을 세종실록 지리지 337개 고을에 맞춰 호·구, 고을 순위, 토산을 보여줘요.", "en": "Match your city to one of 337 counties in the gazetteer: households, head count, rank and local products.", "ja": "市・郡を地理志の337郡県に対応させ、戸口・順位・土産を見せます。", "zh": "把你的市郡对应到地理志337个郡县，显示户口、排名与土产。", "fr": "Votre ville parmi les 337 districts du registre : foyers, inscrits, rang et produits.", "es": "Tu ciudad entre los 337 distritos del registro: hogares, personas, puesto y productos."},
+  },
+  {
     slug: "ancestors-1426",
     title: {"ko": "600년 전 내 조상은 몇 명? — 족보 칸과 실제 조상", "en": "How many ancestors did you have in 1426?", "ja": "600年前の祖先は何人？", "zh": "600年前我有多少祖先？", "fr": "Combien d'ancêtres aviez-vous en 1426 ?", "es": "¿Cuántos antepasados tenías en 1426?"},
     description: {"ko": "족보 칸 2ⁿ과 그때 인구로 서로 다른 조상 수, 그때 사람 몇 명 중 1명이 내 조상인지 계산해요.", "en": "Tree slots (2ⁿ) against the 1426 population: distinct ancestors and what share of people then are yours.", "ja": "家系図の枠2ⁿと当時の人口から、異なる祖先の数と当時の何人に1人が祖先かを計算します。", "zh": "用家谱格子2ⁿ与当时人口，计算不同祖先数，以及当时每多少人中有1人是你的祖先。", "fr": "Cases de l'arbre (2ⁿ) contre la population de 1426 : ancêtres distincts et part des gens d'alors.", "es": "Casillas del árbol (2ⁿ) frente a la población de 1426: antepasados distintos y qué parte de la gente de entonces."},
@@ -523,5 +658,124 @@ export const TEST_DIRECTORY_EXTRA: TestDirectoryExtraEntry[] = [
     slug: "past-life-1426",
     title: {"ko": "600년 전 나는? 조선 관직·유럽 왕좌·미국 주", "en": "600 years ago: your Joseon office, European throne and US state", "ja": "600年前のわたし：朝鮮の官職・欧州の玉座・米国の州", "zh": "600年前的我：朝鲜官职·欧洲王座·美国州", "fr": "Il y a 600 ans : charge à Joseon, trône européen, État américain", "es": "Hace 600 años: cargo en Joseon, trono europeo y estado de EE. UU."},
     description: {"ko": "경국대전 정원, 1426년 실제 군주, 2024년 미국 출생 통계로 뽑아요. 랜덤 또는 성향 맞춤.", "en": "Drawn from Gyeongguk daejeon seats, the real rulers of 1426 and 2024 US births. Random or matched to your traits.", "ja": "経国大典の定員、1426年の実在の君主、米国2024年の出生統計で抽選。ランダムまたは性格マッチ。", "zh": "依据经国大典编制、1426年真实君主与美国2024年出生统计抽取。随机或按性格匹配。", "fr": "D'après le Gyeongguk daejeon, les vrais souverains de 1426 et les naissances américaines 2024. Au hasard ou selon votre profil.", "es": "Según el Gyeongguk daejeon, los gobernantes reales de 1426 y los nacimientos de EE. UU. de 2024. Al azar o según tu perfil."},
+  },
+  // 2026-11-22 연말·새해 시즌 유형 테스트 6종 (data/season-quizzes). 제목·설명은 각 데이터 page 블록에서 복사.
+  {
+    slug: "new-year-resolution-test",
+    title: {"ko": "2027 새해 다짐 유형 테스트 — 나에게 맞는 새해 목표 세우는 법", "en": "2027 New Year’s Resolution Type Test — Find a Style That Sticks", "ja": "2027 新年の抱負タイプ診断 — 続く目標の立て方がわかる", "zh": "2027 新年愿望类型测试 — 找到能坚持下去的方式", "fr": "Test bonnes résolutions 2027 — Trouvez le style qui tient", "es": "Test de propósitos de Año Nuevo 2027 — Encuentra un estilo que dure"},
+    description: {"ko": "8개 질문으로 알아보는 나의 새해 다짐 유형. 설계자·도전가·루틴 장인·쉼표 힐러·관계 부자 중 나는? 2027년 다짐 추천과 같이 하면 좋은 메이트까지 알려 줘요.", "en": "Eight questions to find your resolution type: Architect, Challenger, Routine Master, Gentle Healer or Connector. Get a 2027 tip and your best resolution buddy.", "ja": "8つの質問でわかるあなたの抱負タイプ。設計士・チャレンジャー・ルーティン職人・ひと休みヒーラー・つながり上手のどれ？2027年のおすすめと一緒にがんばれる相手も。", "zh": "8 道题找出你的新年愿望类型：规划师、挑战者、习惯匠人、疗愈系还是人缘达人？附 2027 建议和最佳搭档。", "fr": "Huit questions pour découvrir votre type de résolutions : Architecte, Aventurier, Maître des routines, Doux Réparateur ou Rassembleur. Avec un conseil 2027 et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu tipo de propósitos: Arquitecto, Aventurero, Maestro de la rutina, Sanador tranquilo o Conector. Con un consejo para 2027 y tu compañero ideal."},
+  },
+  {
+    slug: "year-end-party-role-test",
+    title: {"ko": "연말 모임 캐릭터 테스트 — 송년회에서 나는 어떤 역할?", "en": "Holiday Party Role Test — Who Are You at the Year-End Party?", "ja": "忘年会キャラ診断 — 忘年会でのあなたの役割は？", "zh": "年末聚会角色测试 — 聚会上的你是哪种人？", "fr": "Test soirée de fin d’année — Quel personnage êtes-vous ?", "es": "Test de la cena de fin de año — ¿Qué personaje eres?"},
+    description: {"ko": "8개 질문으로 알아보는 송년회 속 나의 캐릭터. 분위기 메이커·총무·리액션 장인·추억 기록가·귀가 요정 중 나는? 송년회 생존 팁과 옆자리 짝까지.", "en": "Eight questions to find your party character: Life of the Party, Organizer, Super Listener, Memory Keeper or Early Exit. Get a survival tip and who to sit next to.", "ja": "8つの質問でわかる忘年会でのキャラ。盛り上げ隊長・幹事・リアクション職人・思い出記録係・帰宅の妖精のどれ？サバイバル術と隣に座るべき相手も。", "zh": "8 道题找出你在年末聚会中的角色：气氛担当、组织者、捧场王、回忆记录官还是早退精灵？附聚会生存小贴士和最该坐你旁边的人。", "fr": "Huit questions pour découvrir votre rôle : Boute-en-train, Organisateur, Super Public, Gardien des souvenirs ou Fée du départ. Avec un conseil de survie et votre voisin de table idéal.", "es": "Ocho preguntas para descubrir tu papel: Alma de la fiesta, Organizador, Gran Oyente, Guardián de recuerdos o Hada de la retirada. Con un consejo de supervivencia y a quién sentarte al lado."},
+  },
+  {
+    slug: "gift-style-test",
+    title: {"ko": "선물 스타일 테스트 — 나는 실용파? 감성파? 서프라이즈파?", "en": "Gift-Giving Style Test — Practical, Sentimental or Surprise?", "ja": "プレゼントの選び方タイプ診断 — 実用派？エモ派？サプライズ派？", "zh": "送礼风格测试 — 你是实用派、感性派还是惊喜派？", "fr": "Test style de cadeaux — Pratique, sentimental ou surprise ?", "es": "Test de estilo de regalos — ¿Práctico, sentimental o sorpresa?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 선물 스타일. 실용파·감성파·트렌드파·경험파·서프라이즈파 중 나는? 올해 선물 고르는 팁과 선물 교환하면 즐거운 짝까지.", "en": "Eight questions to find your gift-giving style: Practical, Sentimental, Trendsetter, Experience or Surprise Maker. Get this year’s gift tip and your best gift-swap partner.", "ja": "8つの質問でわかるあなたのプレゼントタイプ。実用派・エモ派・トレンド派・体験派・サプライズ派のどれ？今年のプレゼント選びのコツと交換すると楽しい相手も。", "zh": "8 道题找出你的送礼风格：实用派、感性派、潮流派、体验派还是惊喜派？附今年的选礼建议和最适合交换礼物的搭档。", "fr": "Huit questions pour découvrir votre style de cadeaux : Pratique, Sentimental, Branché, Créateur de souvenirs ou Magicien des surprises. Avec un conseil et le partenaire d’échange idéal.", "es": "Ocho preguntas para descubrir tu estilo de regalar: Práctico, Sentimental, Tendencias, Experiencias o Mago de las sorpresas. Con un consejo y tu pareja ideal para intercambiar."},
+  },
+  {
+    slug: "first-snow-love-test",
+    title: {"ko": "첫눈 연애 스타일 테스트 — 첫눈 오는 날 나는 고백형?", "en": "First Snow Love Style Test — What’s Your Winter Love Style?", "ja": "初雪の恋愛スタイル診断 — 初雪の日、あなたは告白する？", "zh": "初雪恋爱风格测试 — 初雪那天你会告白吗？", "fr": "Test amour première neige — Quel est votre style amoureux d’hiver ?", "es": "Test de amor con la primera nevada — ¿Cuál es tu estilo de invierno?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 겨울 연애 스타일. 직진 고백형·은근 스며드는 형·이벤트 기획형·다정한 챙김형·자유 영혼형 중 나는? 이번 겨울 연애 팁과 잘 맞는 상대까지.", "en": "Eight questions to find your winter love style: Straight Shooter, Slow Burn, Surprise Planner, Caretaker or Free Spirit. Get a winter love tip and your best matching style.", "ja": "8つの質問でわかる冬の恋愛スタイル。まっすぐ告白・じわじわ浸透・サプライズ企画・やさしい世話焼き・自由人のどれ？この冬の恋愛アドバイスと相性のいい相手も。", "zh": "8 道题找出你的冬日恋爱风格：直球告白型、细水长流型、惊喜策划型、暖心照顾型还是自由灵魂型？附冬日恋爱建议和最合拍的对象风格。", "fr": "Huit questions pour découvrir votre style amoureux d’hiver : Franc-Tireur, Feu doux, Pro des surprises, Attentionné ou Esprit libre. Avec un conseil et le style qui vous va.", "es": "Ocho preguntas para descubrir tu estilo amoroso de invierno: Directo, Fuego lento, Rey de las sorpresas, Cuidador o Espíritu libre. Con un consejo y el estilo que mejor te va."},
+  },
+  {
+    slug: "winter-hibernation-test",
+    title: {"ko": "겨울잠 동물 유형 테스트 — 이번 겨울 나는 곰? 고양이?", "en": "Winter Hibernation Animal Test — Bear, Penguin or Cat?", "ja": "冬ごもり動物診断 — この冬のあなたはクマ？ネコ？", "zh": "冬眠动物类型测试 — 这个冬天你是熊还是猫？", "fr": "Test animal d’hiver — Ours, manchot ou chat ?", "es": "Test del animal de invierno — ¿Oso, pingüino o gato?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 겨울 충전 방식. 곰·펭귄·다람쥐·여우·고양이 중 나는 어떤 겨울잠 동물일까요? 이번 겨울 충전법과 같이 겨울나기 좋은 짝까지.", "en": "Eight questions to find how you recharge in winter: Bear, Penguin, Squirrel, Fox or Cat. Get your winter recharge tip and best winter buddy.", "ja": "8つの質問でわかる冬の充電スタイル。クマ・ペンギン・リス・キツネ・ネコのどれ？この冬の充電法と、一緒に冬を越すのにぴったりな相手も。", "zh": "8 道题找出你的冬季充电方式：熊、企鹅、松鼠、狐狸还是猫？附这个冬天的充电建议和最佳过冬伙伴。", "fr": "Huit questions pour découvrir comment vous rechargez en hiver : Ours, Manchot, Écureuil, Renard ou Chat. Avec votre conseil d’hiver et votre compagnon idéal.", "es": "Ocho preguntas para descubrir cómo recargas en invierno: Oso, Pingüino, Ardilla, Zorro o Gato. Con tu consejo de invierno y tu compañero ideal."},
+  },
+  {
+    slug: "family-gathering-test",
+    title: {"ko": "명절 가족 모임 생존 유형 테스트 — 설날에 나는 어떤 유형?", "en": "Holiday Family Gathering Survival Test — What’s Your Type?", "ja": "年末年始の帰省サバイバル診断 — 親戚の集まりでのあなたは？", "zh": "春节回家生存类型测试 — 过年聚会你是哪一型？", "fr": "Test repas de famille des fêtes — Quel survivant êtes-vous ?", "es": "Test de la comida familiar de las fiestas — ¿Qué tipo eres?"},
+    description: {"ko": "8개 질문으로 알아보는 설날·연말 가족 모임 속 나의 유형. 평화 협상가·주방 지휘관·조카 전담 반장·산책 탈출러·대화 MC 중 나는? 다음 모임 생존 팁까지.", "en": "Eight questions to find your type at the holiday family get-together: Peacekeeper, Kitchen Commander, Kids’ Favorite, Fresh-Air Escaper or Family MC. Plus a survival tip for next time.", "ja": "8つの質問でわかる、お正月・年末の親戚の集まりでのあなたのタイプ。平和の調整役・台所の司令官・子ども担当リーダー・散歩で脱出・おしゃべりMCのどれ？次の帰省サバイバル術も。", "zh": "8 道题找出你在春节家庭聚会中的类型：和事佬、厨房总指挥、孩子王、散步逃离型还是聊天主持人？附下次聚会生存小贴士。", "fr": "Huit questions pour découvrir votre type au repas de famille des fêtes : Pacificateur, Chef de cuisine, Chouchou des enfants, Évadé du grand air ou Animateur de famille. Avec un conseil de survie.", "es": "Ocho preguntas para descubrir tu tipo en la reunión familiar: Pacificador, Comandante de cocina, Favorito de los niños, Escapista del paseo o Presentador familiar. Con un consejo para la próxima."},
+  },
+  // 2026-11-22 연말·새해 시즌 유형 테스트 2차 6종 (data/season-quizzes). 제목·설명은 각 데이터 page 블록에서 복사.
+  {
+    slug: "year-end-review-style-test",
+    title: {"ko": "연말 회고 스타일 테스트 — 나는 한 해를 어떻게 돌아볼까?", "en": "Year-End Reflection Style Test — How Do You Review Your Year?", "ja": "年末のふり返りスタイル診断 — あなたは1年をどうふり返る？", "zh": "年终复盘风格测试 — 你会怎样回顾这一年？", "fr": "Test bilan de fin d’année — Comment faites-vous le point ?", "es": "Test de balance de fin de año — ¿Cómo repasas tu año?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 연말 회고 스타일. 숫자 회고형·이야기 회고형·감사 회고형·교훈 정리형·앞만 보는 형 중 나는? 나에게 맞는 회고 방법과 같이 회고하면 좋은 짝까지.", "en": "Eight questions to find your year-end reflection style: Data Reviewer, Storyteller, Grateful Reviewer, Lesson Finder or Forward Looker. Get a review method that fits and your best reflection partner.", "ja": "8つの質問でわかる年末のふり返りスタイル。数字・物語・感謝・教訓まとめ・前だけ見るのどれ？自分に合うふり返り方と、一緒にふり返ると良い相手も。", "zh": "8 道题找出你的年终复盘风格：数据复盘型、故事复盘型、感恩复盘型、提炼教训型还是向前看型？附适合你的复盘方法和最佳复盘伙伴。", "fr": "Huit questions pour découvrir votre style de bilan : Bilan chiffré, Conteur, Reconnaissant, Chercheur de leçons ou Tourné vers l’avenir. Avec une méthode adaptée et votre partenaire de bilan.", "es": "Ocho preguntas para descubrir tu estilo de balance: En cifras, Narrador, Agradecido, Buscador de lecciones o El que mira adelante. Con un método a tu medida y tu compañero ideal."},
+  },
+  {
+    slug: "travel-style-test",
+    title: {"ko": "여행 스타일 테스트 — 나는 일정표형? 골목 산책형?", "en": "Travel Style Test — Planner, Foodie or Wanderer?", "ja": "旅行スタイル診断 — 行程表派？路地さんぽ派？", "zh": "旅行风格测试 — 你是计划派还是漫游派？", "fr": "Test style de voyage — Planificateur, gourmand ou flâneur ?", "es": "Test de estilo de viaje — ¿Planificador, foodie o callejeador?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 여행 스타일. 일정표 장인·맛집 탐방가·휴양 마스터·액티비티 러버·골목 산책가 중 나는? 연휴 여행 팁과 같이 떠나면 좋은 여행 메이트까지.", "en": "Eight questions to find your travel style: Itinerary Master, Food Explorer, Relaxation Master, Adventure Lover or Wanderer. Get a holiday travel tip and your best travel buddy.", "ja": "8つの質問でわかるあなたの旅行スタイル。行程表の達人・グルメ探検家・のんびりマスター・アクティビティ好き・路地さんぽ派のどれ？連休の旅のコツと一緒に旅すると楽しい相手も。", "zh": "8 道题找出你的旅行风格：行程表达人、美食探索家、度假大师、户外活动控还是小巷漫游者？附假期旅行小贴士和最佳旅伴。", "fr": "Huit questions pour découvrir votre style de voyage : Maître de l’itinéraire, Explorateur gourmand, Maître de la détente, Amateur d’aventure ou Flâneur. Avec un conseil et votre compagnon idéal.", "es": "Ocho preguntas para descubrir tu estilo de viaje: Maestro del itinerario, Explorador gastronómico, Maestro del relax, Amante de la aventura o Callejeador. Con un consejo y tu compañero ideal."},
+  },
+  {
+    slug: "winter-hobby-test",
+    title: {"ko": "겨울 취미 유형 테스트 — 이번 겨울 나에게 맞는 취미는?", "en": "Winter Hobby Test — Which Hobby Suits You This Winter?", "ja": "冬の趣味タイプ診断 — この冬あなたに合う趣味は？", "zh": "冬季爱好类型测试 — 这个冬天适合你的爱好是？", "fr": "Test loisir d’hiver — Quel loisir vous va cet hiver ?", "es": "Test de afición de invierno — ¿Qué afición te va este invierno?"},
+    description: {"ko": "8개 질문으로 알아보는 나에게 맞는 겨울 취미. 손끝 공방형·홈베이킹형·겨울 독서가·아늑한 게이머·설원 질주형 중 나는? 시작하는 방법과 같이 하면 좋은 메이트까지.", "en": "Eight questions to find your winter hobby: Handcrafter, Home Baker, Winter Reader, Cozy Gamer or Snow Chaser. Get a how-to-start tip and your best hobby buddy.", "ja": "8つの質問でわかる、あなたに合う冬の趣味。手しごと工房・おうちベーキング・冬の読書家・ぬくぬくゲーマー・雪原ダッシュのどれ？始め方のコツと一緒に楽しめる相手も。", "zh": "8 道题找出适合你的冬季爱好：手作工坊型、家庭烘焙型、冬日读书人、被窝玩家还是雪原飞驰型？附入门建议和最佳爱好搭档。", "fr": "Huit questions pour trouver votre loisir d’hiver : Artisan, Pâtissier maison, Lecteur d’hiver, Gamer cocooning ou Fonceur des neiges. Avec un conseil pour démarrer et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu afición de invierno: Artesano, Repostero casero, Lector de invierno, Gamer de manta o Corredor de nieve. Con un consejo para empezar y tu compañero ideal."},
+  },
+  {
+    slug: "declutter-style-test",
+    title: {"ko": "연말 대청소 정리 스타일 테스트 — 나는 비움형? 보관형?", "en": "Year-End Decluttering Style Test — Minimalist or Memory Keeper?", "ja": "年末大掃除の片づけタイプ診断 — 手放す派？保管派？", "zh": "年末大扫除整理风格测试 — 你是断舍离型还是珍藏型？", "fr": "Test grand rangement de fin d’année — Minimaliste ou gardien de souvenirs ?", "es": "Test de limpieza de fin de año — ¿Minimalista o guardián de recuerdos?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 정리 스타일. 과감 비움형·분류 정리형·추억 보관형·몰아치기형·매일 조금형 중 나는? 연말 대청소 공략법과 같이 정리하면 좋은 짝까지.", "en": "Eight questions to find your decluttering style: Bold Minimalist, Organizer, Memory Keeper, Sprint Cleaner or Little-and-Often Tidier. Get a year-end clean-up plan and your best tidying partner.", "ja": "8つの質問でわかるあなたの片づけタイプ。思いきり手放す・分類整理・思い出保管・一気に片づけ・毎日ちょっとずつのどれ？大掃除攻略法と一緒に片づけるといい相手も。", "zh": "8 道题找出你的整理风格：果断断舍离型、分类收纳型、回忆珍藏型、一口气冲刺型还是每天一点型？附大扫除攻略和最适合一起整理的人。", "fr": "Huit questions pour découvrir votre style de rangement : Minimaliste audacieux, Organisateur, Gardien des souvenirs, Sprinteur du ménage ou Rangeur au quotidien. Avec un plan de grand ménage et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu estilo de orden: Minimalista valiente, Organizador, Guardián de recuerdos, Velocista de la limpieza o El de poco a poco. Con un plan de limpieza y tu compañero ideal."},
+  },
+  {
+    slug: "winter-break-test",
+    title: {"ko": "겨울방학 유형 테스트 — 나는 계획형? 휴식형? 탐험형?", "en": "Winter Break Type Test — Planner, Recharger or Explorer?", "ja": "冬休みタイプ診断 — 計画派？おやすみ派？おでかけ派？", "zh": "寒假类型测试 — 你是计划型、休息型还是探险型？", "fr": "Test vacances d’hiver — Planificateur, recharge-batteries ou explorateur ?", "es": "Test de vacaciones de invierno — ¿Planificador, recargador o explorador?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 겨울방학 유형. 계획 실천형·충전 휴식형·탐험 여행형·한 우물 몰입형·인싸 모임형 중 나는? 방학 200% 활용법과 같이 보내면 좋은 짝까지.", "en": "Eight questions to find your winter break type: Planner, Recharger, Explorer, Skill Builder or Social Butterfly. Get tips to make the most of your break and your best break buddy.", "ja": "8つの質問でわかるあなたの冬休みタイプ。計画実行・充電おやすみ・探検おでかけ・ひとつに没頭・みんなで集まるのどれ？冬休みを200%楽しむコツと一緒に過ごすといい相手も。", "zh": "8 道题找出你的寒假类型：计划执行型、充电休息型、探险旅行型、专注一技型还是社交聚会型？附寒假 200% 活用法和最适合一起过寒假的人。", "fr": "Huit questions pour découvrir votre type de vacances d’hiver : Planificateur, Recharge-batteries, Explorateur, Passionné ou Papillon social. Avec des conseils pour en profiter et votre compagnon idéal.", "es": "Ocho preguntas para descubrir tu tipo de vacaciones de invierno: Planificador, Recargador, Explorador, Apasionado o Alma de la fiesta. Con consejos para aprovecharlas y tu compañero ideal."},
+  },
+  {
+    slug: "new-year-greeting-test",
+    title: {"ko": "새해 인사 스타일 테스트 — 나는 장문형? 짤형? 0시 땡형?", "en": "New Year Greeting Style Test — Heartfelt, Meme or Midnight First?", "ja": "新年のあいさつスタイル診断 — 長文派？ネタ派？0時ぴったり派？", "zh": "新年问候风格测试 — 你是长文型、表情包型还是零点抢先型？", "fr": "Test vœux de Nouvel An — Plume sincère, roi du mème ou premier à minuit ?", "es": "Test de felicitación de Año Nuevo — ¿Sincero, meme o primero a medianoche?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 새해 인사 스타일. 진심 장문형·짤 센스형·0시 땡 선착순형·손수 카드형·목소리 직접형 중 나는? 올해 새해 인사 꿀팁과 인사를 주고받으면 좋은 짝까지.", "en": "Eight questions to find your New Year greeting style: Heartfelt Writer, Meme Master, Midnight First, Card Crafter or Voice Caller. Get this year’s greeting tip and your best greeting partner.", "ja": "8つの質問でわかるあなたの新年あいさつスタイル。真心長文・ネタ画像センス・0時ぴったり一番乗り・手作りカード・声で直接のどれ？今年のあいさつのコツと、あいさつを交わすといい相手も。", "zh": "8 道题找出你的新年问候风格：真心长文型、表情包达人型、零点抢先型、手作贺卡型还是亲口问候型？附今年拜年小妙招和最适合互相拜年的人。", "fr": "Huit questions pour découvrir votre style de vœux : Plume sincère, Roi du mème, Premier à minuit, Artisan des cartes ou Adepte du coup de fil. Avec l’astuce vœux de l’année et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu estilo de felicitación: Escritor sincero, Rey del meme, Primero a medianoche, Artesano de tarjetas o El de la llamada. Con el consejo del año y tu compañero ideal."},
+  },
+  // 2026-11-22 연말·새해 시즌 유형 테스트 3차 6종 (data/season-quizzes). 제목·설명은 각 데이터 page 블록에서 복사.
+  {
+    slug: "winter-snack-test",
+    title: {"ko": "겨울 간식 유형 테스트 — 나는 붕어빵? 군고구마? 귤?", "en": "Which Winter Snack Are You? — Pastry, Sweet Potato or Tangerine?", "ja": "冬のおやつタイプ診断 — たい焼き？焼き芋？みかん？", "zh": "冬季小吃类型测试 — 你是鲷鱼烧、烤红薯还是橘子？", "fr": "Quelle douceur d’hiver êtes-vous ? — Gaufre, patate douce ou clémentine ?", "es": "¿Qué snack de invierno eres? — ¿Pastel, boniato o mandarina?"},
+    description: {"ko": "8개 질문으로 알아보는 나를 닮은 겨울 간식. 붕어빵형·군고구마형·어묵 꼬치형·핫초코형·귤형 중 나는? 이번 겨울 나를 위한 처방과 같이 먹으면 더 맛있는 짝까지.", "en": "Eight questions to find the winter snack most like you: Fish-Shaped Pastry, Roasted Sweet Potato, Fish-Cake Skewer, Hot Chocolate or Tangerine. Get your winter self-care tip and your perfect pairing.", "ja": "8つの質問でわかる、あなたに似た冬のおやつ。たい焼き・焼き芋・おでん・ホットチョコ・みかんのどれ？この冬の自分へのごほうびと、一緒に食べるともっとおいしい相手も。", "zh": "8 道题找出最像你的冬季小吃：鲷鱼烧型、烤红薯型、关东煮型、热可可型还是橘子型？附这个冬天给自己的处方和一起吃更香的搭档。", "fr": "Huit questions pour trouver l’en-cas d’hiver qui vous ressemble : Gaufre-poisson, Patate douce rôtie, Brochette fumante, Chocolat chaud ou Clémentine. Avec votre ordonnance d’hiver et votre duo parfait.", "es": "Ocho preguntas para descubrir el snack de invierno que más se te parece: Pastel con forma de pez, Boniato asado, Brocheta humeante, Chocolate caliente o Mandarina. Con tu receta de invierno y tu pareja perfecta."},
+  },
+  {
+    slug: "karaoke-role-test",
+    title: {"ko": "연말 노래방 역할 테스트 — 나는 메인 보컬? 탬버린 응원단?", "en": "Year-End Karaoke Role Test — Lead Vocalist or Tambourine Cheerleader?", "ja": "忘年会カラオケ役割診断 — メインボーカル？タンバリン応援団？", "zh": "年末 KTV 角色测试 — 你是主唱还是铃鼓啦啦队？", "fr": "Test karaoké de fin d’année — Voix principale ou supporter au tambourin ?", "es": "Test del karaoke de fin de año — ¿Voz principal o animador de pandereta?"},
+    description: {"ko": "8개 질문으로 알아보는 송년회 노래방 속 나의 역할. 메인 보컬형·퍼포먼스형·선곡 DJ형·탬버린 응원단형·감성 발라더형 중 나는? 노래방 활약 팁과 함께 가면 최고의 짝까지.", "en": "Eight questions to find your role at the holiday karaoke night: Lead Vocalist, Performer, Song DJ, Tambourine Cheerleader or Ballad Singer. Get a tip to shine and your best karaoke partner.", "ja": "8つの質問でわかる、忘年会カラオケでのあなたの役割。メインボーカル・パフォーマンス・選曲DJ・タンバリン応援団・エモバラードのどれ？活躍のコツと一緒に行くと最高の相手も。", "zh": "8 道题找出你在年终聚会 KTV 里的角色：主唱型、表演型、点歌 DJ 型、铃鼓啦啦队型还是深情抒情型？附 KTV 高光秘诀和一起去最合拍的人。", "fr": "Huit questions pour découvrir votre rôle au karaoké des fêtes : Voix principale, Showman, DJ de la soirée, Supporter au tambourin ou Chanteur de ballades. Avec une astuce pour briller et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu papel en el karaoke de las fiestas: Voz principal, Showman, DJ de la noche, Animador de pandereta o Cantante de baladas. Con un consejo para brillar y tu compañero ideal."},
+  },
+  {
+    slug: "winter-outfit-test",
+    title: {"ko": "겨울 옷차림 스타일 테스트 — 나는 레이어드? 롱패딩? 코트?", "en": "Winter Outfit Style Test — Layers, Long Puffer or Coat?", "ja": "冬コーデスタイル診断 — レイヤード？ロングダウン？コート？", "zh": "冬季穿搭风格测试 — 你是叠穿、长款羽绒服还是大衣派？", "fr": "Test tenue d’hiver — Superpositions, doudoune ou manteau ?", "es": "Test de ropa de invierno — ¿Capas, plumífero o abrigo?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 겨울 옷차림 스타일. 레이어드 멋쟁이형·롱패딩 실속형·코트 클래식형·기능성 아웃도어형·포근 니트형 중 나는? 이번 겨울 옷차림 꿀팁과 같이 걸으면 잘 어울리는 짝까지.", "en": "Eight questions to find your winter outfit style: Layering Stylist, Long-Puffer Pragmatist, Classic Coat, Outdoor Tech or Cozy Knit. Get this winter’s outfit tip and who you look great walking beside.", "ja": "8つの質問でわかるあなたの冬コーデスタイル。レイヤードおしゃれ・ロングダウン実用・コートクラシック・機能派アウトドア・ぬくぬくニットのどれ？この冬のコーデのコツと、並んで歩くと似合う相手も。", "zh": "8 道题找出你的冬季穿搭风格：叠穿达人型、长款羽绒服实用型、经典大衣型、功能户外型还是软糯毛衣型？附这个冬天的穿搭妙招和并肩走最搭的人。", "fr": "Huit questions pour découvrir votre style d’hiver : Pro de la superposition, Pragmatique en doudoune, Classique en manteau, Outdoor technique ou Pull douillet. Avec l’astuce tenue de l’hiver et votre duo assorti.", "es": "Ocho preguntas para descubrir tu estilo de invierno: Rey de las capas, Práctico del plumífero, Clásico del abrigo, Técnico de montaña o Jersey acogedor. Con el consejo de ropa del invierno y con quién combinas mejor."},
+  },
+  {
+    slug: "holiday-movie-test",
+    title: {"ko": "연말 영화 취향 테스트 — 나는 로맨스? 코미디? 판타지?", "en": "Holiday Movie Taste Test — Romance, Comedy or Fantasy?", "ja": "年末映画の好み診断 — ロマンス？コメディ？ファンタジー？", "zh": "年末电影口味测试 — 你是爱情、喜剧还是奇幻？", "fr": "Quel film des fêtes êtes-vous ? — Romance, comédie ou fantastique ?", "es": "¿Qué película de las fiestas eres? — ¿Romance, comedia o fantasía?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 연말 영화 장르. 겨울 로맨스형·빵 터지는 코미디형·가족 감동형·판타지 몰입형·블록버스터 액션형 중 나는? 연휴 영화 감상 팁과 같이 보면 좋은 짝까지.", "en": "Eight questions to find your holiday movie genre: Winter Romantic, Comedy Lover, Family Feel-Good, Fantasy Dreamer or Blockbuster Fan. Get a movie-night tip and your best movie buddy.", "ja": "8つの質問でわかるあなたの年末映画ジャンル。冬のロマンス・大爆笑コメディ・家族で感動・ファンタジー没入・大作アクションのどれ？連休の映画の楽しみ方と一緒に観るといい相手も。", "zh": "8 道题找出你的年末电影类型：冬日浪漫型、爆笑喜剧型、温情家庭型、奇幻沉浸型还是动作大片型？附假期观影妙招和最适合一起看的人。", "fr": "Huit questions pour découvrir votre genre de film des fêtes : Romantique d’hiver, Fan de comédie, Film de famille, Rêveur fantastique ou Fan de blockbusters. Avec une astuce soirée ciné et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu género de las fiestas: Romántico de invierno, Fan de la comedia, Cine en familia, Soñador fantástico o Fan de los taquillazos. Con un consejo para tu noche de cine y tu compañero ideal."},
+  },
+  {
+    slug: "new-year-workout-test",
+    title: {"ko": "새해 운동 스타일 테스트 — 나는 헬스? 러닝? 요가?", "en": "New Year Workout Style Test — Gym, Running or Yoga?", "ja": "新年の運動スタイル診断 — ジム？ランニング？ヨガ？", "zh": "新年运动风格测试 — 你是健身、跑步还是瑜伽？", "fr": "Test sport du Nouvel An — Salle, running ou yoga ?", "es": "Test de ejercicio de Año Nuevo — ¿Gimnasio, running o yoga?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 새해 운동 스타일. 헬스 성장형·러닝 도전형·요가·홈트 균형형·팀 스포츠형·생활 걷기형 중 나는? 작심삼일 넘기는 법과 같이 운동하면 좋은 짝까지.", "en": "Eight questions to find your New Year workout style: Gym Builder, Running Challenger, Yoga & Home Balancer, Team Player or Everyday Walker. Get tips to last past week one and your best workout buddy.", "ja": "8つの質問でわかるあなたの新年運動スタイル。ジム成長・ランニング挑戦・ヨガ・宅トレのバランス・チームスポーツ・生活ウォーキングのどれ？三日坊主を乗り越えるコツと一緒に運動するといい相手も。", "zh": "8 道题找出你的新年运动风格：健身成长型、跑步挑战型、瑜伽居家平衡型、团队运动型还是生活步行型？附坚持过三天的秘诀和最适合一起运动的人。", "fr": "Huit questions pour découvrir votre style sportif : Bâtisseur en salle, Coureur challenger, Équilibriste yoga-maison, Esprit d’équipe ou Marcheur du quotidien. Avec des conseils pour tenir et votre partenaire idéal.", "es": "Ocho preguntas para descubrir tu estilo de ejercicio: Constructor del gimnasio, Corredor retador, Equilibrista de yoga en casa, Jugador de equipo o Caminante del día a día. Con consejos para no abandonar y tu compañero ideal."},
+  },
+  {
+    slug: "christmas-date-test",
+    title: {"ko": "크리스마스 데이트 코스 테스트 — 나는 집콕? 일루미네이션? 깜짝 이벤트?", "en": "Christmas Date Style Test — Homebody, Light Walk or Surprise?", "ja": "クリスマスデートコース診断 — おうち？イルミネーション？サプライズ？", "zh": "圣诞约会路线测试 — 你是宅家、灯光散步还是惊喜派？", "fr": "Test rendez-vous de Noël — Cocooning, illuminations ou surprise ?", "es": "Test de cita de Navidad — ¿Hogareño, paseo de luces o sorpresa?"},
+    description: {"ko": "8개 질문으로 알아보는 나의 크리스마스 데이트 코스. 포근한 집콕형·일루미네이션 산책형·겨울 여행형·로맨틱 디너형·깜짝 이벤트형 중 나는? 이번 크리스마스 꿀팁과 코스 취향이 잘 맞는 짝까지.", "en": "Eight questions to find your Christmas date style: Cozy Homebody, Light-Walk Lover, Winter Traveler, Romantic Diner or Surprise Planner. Get this Christmas’s tip and who matches your style.", "ja": "8つの質問でわかるあなたのクリスマスデートコース。ぬくぬくおうち・イルミネーション散歩・冬の旅・ロマンチックディナー・サプライズ演出のどれ？今年のクリスマスのコツとコースの好みが合う相手も。", "zh": "8 道题找出你的圣诞约会路线：温馨宅家型、灯光散步型、冬日旅行型、浪漫晚餐型还是惊喜策划型？附今年圣诞小妙招和路线口味最合拍的人。", "fr": "Huit questions pour découvrir votre style de rendez-vous de Noël : Cocooning, Promeneur des illuminations, Voyageur d’hiver, Dîner romantique ou Organisateur de surprises. Avec l’astuce de ce Noël et votre partenaire assorti.", "es": "Ocho preguntas para descubrir tu estilo de cita navideña: Hogareño acogedor, Paseante de luces, Viajero de invierno, Cenador romántico u Organizador de sorpresas. Con el consejo de esta Navidad y quién encaja contigo."},
+  },
+  // 2026-11-24 연말·새해 시즌 유형 테스트 4차 5종 (data/season-quizzes). 제목·설명은 각 데이터 page 블록에서 복사.
+  {
+    slug: "christmas-tree-test",
+    title: {"ko":"크리스마스 트리 유형 테스트 — 나는 클래식? 미니멀? 반짝이 전구?","en":"Which Christmas Tree Are You? — Classic, Minimal or Twinkle Lights?","ja":"クリスマスツリータイプ診断 — クラシック？ミニマル？きらきらライト？","zh":"圣诞树类型测试 — 你是经典、极简还是闪闪灯串？","fr":"Quel sapin de Noël êtes-vous ? — Classique, minimal ou guirlandes ?","es":"¿Qué árbol de Navidad eres? — ¿Clásico, minimalista o de lucecitas?"},
+    description: {"ko":"8개 질문으로 알아보는 나를 닮은 크리스마스 트리. 클래식 레드·골드형·미니멀 화이트형·캐릭터 오너먼트형·핸드메이드 우드형·반짝 전구형 중 나는? 이번 연말 나를 위한 한 가지와 나란히 두면 더 예쁜 트리까지.","en":"Eight questions to find the Christmas tree most like you: Classic Red & Gold, Minimal White, Character Ornament, Handmade Wood or Twinkle-Light. Get one thing for you this season and the tree you look best next to.","ja":"8つの質問でわかる、あなたに似たクリスマスツリー。クラシック・ミニマル・キャラオーナメント・ハンドメイド・きらきらライトのどれ？この年末の自分へのひと言と、並べるともっと映えるツリーも。","zh":"8 道题找出最像你的圣诞树：经典红金型、极简白树型、卡通挂件型、手作木质型还是闪闪灯串型？附这个年末给自己的一件事和并排摆放更好看的树。","fr":"Huit questions pour trouver le sapin qui vous ressemble : Classique rouge et or, Minimal blanc, Sapin à figurines, Bois fait main ou Guirlandes lumineuses. Avec une chose pour vous cette saison et le sapin qui vous va le mieux à côté.","es":"Ocho preguntas para descubrir el árbol de Navidad que más se te parece: Clásico rojo y oro, Minimalista blanco, de Muñequitos, de Madera hecho a mano o de Lucecitas. Con una cosa para ti estas fiestas y el árbol con el que mejor luces."},
+  },
+  {
+    slug: "sunrise-spot-test",
+    title: {"ko":"새해 해돋이 장소 유형 테스트 — 나는 바다? 산 정상? 우리 집 창가?","en":"Where Should You Watch the First Sunrise? — Seaside, Summit or Window?","ja":"初日の出スポットタイプ診断 — 海？山頂？わが家の窓辺？","zh":"新年日出地点类型测试 — 你是海边、山顶还是自家窗边？","fr":"Où voir le premier lever de soleil ? — Mer, sommet ou fenêtre ?","es":"¿Dónde ver el primer amanecer? — ¿Mar, cima o ventana?"},
+    description: {"ko":"8개 질문으로 알아보는 나를 닮은 새해 첫 해돋이 장소. 동해 바닷가형·산 정상형·도시 전망대형·섬 여행형·우리 집 창가형 중 나는? 새해 첫날 나를 위한 한 가지와 같이 해 뜨는 걸 보면 좋은 짝까지.","en":"Eight questions to find the New Year sunrise spot most like you: Seaside, Mountaintop, City Rooftop, Island or the Window at Home. Get one thing for New Year’s Day and your best sunrise companion.","ja":"8つの質問でわかる、あなたに似た初日の出スポット。海辺・山頂・都会の展望台・島旅・わが家の窓辺のどれ？元日の自分へのひとつと、一緒に日の出を見たい相手も。","zh":"8 道题找出最像你的新年看日出地点：海边型、山顶型、城市观景台型、海岛之旅型还是自家窗边型？附元旦给自己的一件事和一起看日出的好搭档。","fr":"Huit questions pour trouver le lieu du lever de soleil du Nouvel An qui vous ressemble : Bord de mer, Sommet, Toit de la ville, Île ou Fenêtre de chez soi. Avec une chose pour le 1er janvier et votre compagnon idéal pour l’aube.","es":"Ocho preguntas para descubrir el lugar para el amanecer de Año Nuevo que más se te parece: Junto al mar, Cima, Azotea de la ciudad, Isla o Ventana de casa. Con una cosa para el día de Año Nuevo y tu mejor compañía al amanecer."},
+  },
+  {
+    slug: "snowman-style-test",
+    title: {"ko":"눈사람 유형 테스트 — 나는 동글 눈사람? 키다리? 눈오리?","en":"What Kind of Snowman Are You? — Round, Tall or Snow Duck?","ja":"雪だるまタイプ診断 — まんまる？のっぽ？雪あひる？","zh":"雪人类型测试 — 你是圆滚滚、高个子还是雪鸭子？","fr":"Quel bonhomme de neige êtes-vous ? — Rond, grand ou canard de neige ?","es":"¿Qué muñeco de nieve eres? — ¿Redondo, alto o patito de nieve?"},
+    description: {"ko":"8개 질문으로 알아보는 나를 닮은 눈사람. 동글동글 클래식형·키다리 탑형·손바닥 미니형·눈오리 눈토끼형·눈 조각가형 중 나는? 눈 오는 날 나를 위한 한 가지와 옆에 세우면 잘 어울리는 눈사람까지.","en":"Eight questions to find the snowman most like you: Classic Round, Tall Tower, Palm-Sized Mini, Snow Duck & Bunny or Snow Sculptor. Get one thing for a snowy day and the snowman you look best next to.","ja":"8つの質問でわかる、あなたに似た雪だるま。まんまるクラシック・のっぽタワー・手のひらミニ・雪あひる雪うさぎ・雪の彫刻家のどれ？雪の日の自分へのひとつと、隣に並べるとお似合いの雪だるまも。","zh":"8 道题找出最像你的雪人：圆滚滚经典型、高个子塔型、巴掌大迷你型、雪鸭子雪兔子型还是雪雕艺术家型？附下雪天给自己的一件事和并排站最搭的雪人。","fr":"Huit questions pour trouver le bonhomme de neige qui vous ressemble : Classique tout rond, Grand bonhomme tour, Mini de poche, Canard et lapin de neige ou Sculpteur. Avec une chose pour un jour de neige et le bonhomme qui vous va le mieux.","es":"Ocho preguntas para descubrir el muñeco de nieve que más se te parece: Clásico redondito, Torre, Mini de bolsillo, Patito y conejito de nieve o Escultor. Con una cosa para un día de nieve y el muñeco con el que mejor quedas."},
+  },
+  {
+    slug: "new-year-planner-test",
+    title: {"ko":"새해 다이어리 유형 테스트 — 나는 불렛저널? 앱 캘린더? 다꾸?","en":"What’s Your New Year Planner Style? — Bullet Journal, App or Deco?","ja":"新年の手帳タイプ診断 — バレットジャーナル？アプリ？手帳デコ？","zh":"新年手账类型测试 — 你是子弹笔记、日历 App 还是手账装饰？","fr":"Quel agenda du Nouvel An êtes-vous ? — Bullet journal, appli ou déco ?","es":"¿Qué estilo de agenda de Año Nuevo eres? — ¿Bullet journal, app o decorada?"},
+    description: {"ko":"8개 질문으로 알아보는 나를 닮은 2027 다이어리 스타일. 불렛저널 설계자형·앱 캘린더 마스터형·한 줄 일기형·다꾸 아티스트형·자유 낙서형 중 나는? 작심삼일을 넘기는 한 가지와 같이 쓰면 오래가는 짝까지.","en":"Eight questions to find the 2027 planner style most like you: Bullet Journal Architect, Calendar App Master, One-Line-a-Day Writer, Journal-Deco Artist or Free Doodler. Get one trick to get past the first week and the style you last longer with.","ja":"8つの質問でわかる、あなたに似た2027年の手帳スタイル。バレットジャーナル設計者・カレンダーアプリ達人・一行日記・手帳デコアーティスト・自由らくがきのどれ？三日坊主を越えるコツと、一緒に書くと長続きする相手も。","zh":"8 道题找出最像你的 2027 手账风格：子弹笔记设计师型、日历 App 达人型、一句话日记型、手账装饰艺术家型还是自由涂鸦型？附跨过三分钟热度的办法和一起写更持久的搭档。","fr":"Huit questions pour trouver le style d’agenda 2027 qui vous ressemble : Architecte du bullet journal, Maître de l’appli calendrier, Journal en une ligne, Artiste de la déco ou Gribouilleur libre. Avec une astuce pour tenir et le style qui vous fait durer.","es":"Ocho preguntas para descubrir el estilo de agenda 2027 que más se te parece: Arquitecto del bullet journal, Maestro de la app de calendario, Diario de una línea, Artista de la agenda decorada o Garabateador libre. Con un truco para no abandonar y el estilo con el que duras más."},
+  },
+  {
+    slug: "winter-sport-test",
+    title: {"ko":"겨울 스포츠 유형 테스트 — 나는 스키? 스노보드? 라운지 힐링?","en":"Which Winter Sport Are You? — Skier, Snowboarder or Lodge Lounger?","ja":"ウインタースポーツタイプ診断 — スキー？スノボ？ラウンジ癒やし？","zh":"冬季运动类型测试 — 你是双板、单板还是休息室治愈型？","fr":"Quel sport d’hiver êtes-vous ? — Skieur, snowboardeur ou pro du chalet ?","es":"¿Qué deporte de invierno eres? — ¿Esquiador, snowboarder o rey del refugio?"},
+    description: {"ko":"8개 질문으로 알아보는 나를 닮은 겨울 스포츠. 스키형·스노보드형·아이스 스케이트형·눈썰매형·라운지 힐링형 중 나는? 이번 겨울 나를 위한 한 가지와 같이 가면 더 신나는 짝까지.","en":"Eight questions to find the winter sport most like you: Skier, Snowboarder, Ice Skater, Sledder or Lodge Lounger. Get one thing for you this winter and who you have the most fun with.","ja":"8つの質問でわかる、あなたに似たウインタースポーツ。スキー・スノーボード・アイススケート・そり・ラウンジ癒やしのどれ？この冬の自分へのひとつと、一緒に行くともっと楽しい相手も。","zh":"8 道题找出最像你的冬季运动：双板滑雪型、单板滑雪型、滑冰型、雪橇型还是休息室治愈型？附这个冬天给自己的一件事和一起去更开心的搭档。","fr":"Huit questions pour trouver le sport d’hiver qui vous ressemble : Skieur, Snowboardeur, Patineur, Lugeur ou Pro du chalet. Avec une chose pour vous cet hiver et la personne avec qui vous vous amusez le plus.","es":"Ocho preguntas para descubrir el deporte de invierno que más se te parece: Esquiador, Snowboarder, Patinador, el del Trineo o Rey del refugio. Con una cosa para ti este invierno y con quién te diviertes más."},
   },
 ];

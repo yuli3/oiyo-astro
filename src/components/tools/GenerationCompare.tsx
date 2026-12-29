@@ -142,7 +142,7 @@ export default function GenerationCompare({ locale = 'ko', period = 'today' }: {
           ))}
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground">{t.note}</p>
+      <p className="text-xs text-muted-foreground">{t.note}</p>
     </div>
   );
 }

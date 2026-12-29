@@ -11,7 +11,8 @@ const NOINDEX_PATTERNS = [
   /^\/$/,                                  // 루트 로케일 감지 스플래시
   /^\/about\/?$/,                          // 로케일 없는 about
   /^\/[a-z]{2}\/contact\/?$/,
-  /^\/[a-z]{2}\/labs\//,
+  // 2026-11-30: 온라인 산사는 불멍·물멍(game ember-tide 리다이렉트 도착지)을 품으면서 색인 대상이 됐다.
+  /^\/[a-z]{2}\/labs\/(?!sanctuary\/?$)/,
   /^\/[a-z]{2}\/profile\/relationship-comparison\/?$/,
   /^\/[a-z]{2}\/circle\/pair\/?$/,        // 두 사람 보기 — 이 브라우저의 원을 읽는 개인 화면
   /^\/[a-z]{2}\/profile\/year-2026\/?$/,  // 2026 결산 — 이 브라우저의 검사 기록을 읽는 개인 화면

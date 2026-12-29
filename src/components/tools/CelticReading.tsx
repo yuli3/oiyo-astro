@@ -7,6 +7,9 @@ import { BirthDateField } from "@/components/shared/BirthDateField";
 import CelticWheel from "./celtic/CelticWheel";
 import ResultSymbol, { resultSymbolSrc } from "../shared/ResultSymbol";
 import ShareResultButton from "../shared/ShareResultButton";
+import { celticTreeName } from "@/lib/symbolic-tradition/symbol-names";
+import FunTypeCards from "../shared/FunTypeCards";
+import { CELTIC_TREE_FUN, funSystemName, pickFunCard } from "../../lib/fun-type-cards";
 
 type Lang = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 const COPY: Record<Lang, { birthDate: string; tree: string; heading: string }> = {
@@ -46,6 +49,17 @@ export default function CelticReading({ locale = "ko" }: { locale?: string }) {
         total={CELTIC_TREES.length}
         myIndex={CELTIC_TREES.findIndex((sign) => sign.id === result.id)}
       />
+      <div className="mt-4">
+        <FunTypeCards
+          locale={lang}
+          card={pickFunCard(CELTIC_TREE_FUN, result.id, lang)}
+          systemName={funSystemName("celtic", lang)}
+          resultName={`${t.tree} · ${celticTreeName(result.id, lang)}`}
+          facts={[`${result.ogham} · ${result.celticName}`]}
+          pageUrl={`https://oiyo.net/${lang}/celtic/reading/`}
+          analyticsId="celtic-reading"
+        />
+      </div>
       <div className="mt-4">
         <ShareResultButton
           locale={lang}

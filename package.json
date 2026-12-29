@@ -8,6 +8,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "dev": "astro dev",
     "build": "npm run redirects:check && npm run build:ontology-platform:public && NODE_OPTIONS=--max-old-space-size=6144 astro build",
     "preview": "astro preview",
@@ -18,6 +19,7 @@
     "lint": "npm run type-check && npm run lint:shadcn",
     "lint:shadcn": "eslint --pass-on-unpruned-suppressions src",
     "lint:shadcn:prune": "eslint --prune-suppressions src",
+    "audit:nested-cards": "node scripts/audit-nested-cards.mjs",
     "type-check:active": "astro check --tsconfig tsconfig.active.json --minimumSeverity error",
     "test": "vitest",
     "audit:knowledge-catalog": "node scripts/audit-knowledge-catalog.mjs",
@@ -25,6 +27,7 @@
     "audit:bar-chart-html": "node --test scripts/audit-bar-chart-html.mjs",
     "audit:bar-chart-fixtures": "node scripts/audit-bar-chart-fixtures.mjs",
     "audit:content-depth-baseline": "node scripts/audit-content-depth-baseline.mjs",
+    "audit:vague-korean": "node scripts/check-vague-korean.mjs src --max 52",
     "audit:mystic-seo": "python3 scripts/audit-mystic-seo.py",
     "audit:assessment-release-gates": "node scripts/audit-assessment-release-gates.mjs",
     "audit:assessment-analytics": "node scripts/audit-assessment-analytics-contracts.mjs",
@@ -89,7 +92,7 @@
     "sanctuary:smoke": "node workers/sanctuary/smoke.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.2",
+    "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/mdx": "8.0.3",
     "@astrojs/react": "7.0.1",
     "@astrojs/sitemap": "^3.7.3",
@@ -117,7 +120,7 @@
     "@tailwindcss/vite": "^4.3.0",
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
-    "astro": "7.3.8",
+    "astro": "7.4.13",
     "astro-robots-txt": "^1.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -156,6 +159,7 @@
     "@typescript-eslint/parser": "^8.71.1",
     "ajv": "^8.20.0",
     "astro-eslint-parser": "^3.2.0",
+    "astronomy-engine": "^2.1.19",
     "eslint": "^10.12.0",
     "fast-check": "^4.8.0",
     "jsdom": "^30.1.2",

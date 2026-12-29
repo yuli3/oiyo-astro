@@ -79,7 +79,7 @@ export default function TarotSpread({ locale, cards }: TarotSpreadProps) {
           </Suspense>
         )}
       </div>
-      <p className="px-3 py-2 text-[11px] font-medium text-emerald-200">{copy.hint}</p>
+      <p className="px-3 py-2 text-xs font-medium text-emerald-200">{copy.hint}</p>
     </div>
   );
 }

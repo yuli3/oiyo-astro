@@ -108,7 +108,7 @@ export default function EmotionDiary({ locale = 'ko' }: { locale?: Locale }) {
       <div className="space-y-4">
         <div className="flex gap-1.5">
           {t.steps.map((s, i) => (
-            <span key={s} className={`flex-1 rounded-full py-1 text-center text-[11px] font-bold ${i === step ? 'bg-primary text-primary-foreground' : i < step ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>{s}</span>
+            <span key={s} className={`flex-1 rounded-full py-1 text-center text-xs font-bold ${i === step ? 'bg-primary text-primary-foreground' : i < step ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>{s}</span>
           ))}
         </div>
         <div className="rounded-2xl border bg-card p-5 space-y-3">
@@ -139,7 +139,7 @@ export default function EmotionDiary({ locale = 'ko' }: { locale?: Locale }) {
             ? <button onClick={() => setStep(step + 1)} disabled={!stepOk} className="ml-auto rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground disabled:opacity-40">{t.next}</button>
             : <button onClick={saveDraft} disabled={!stepOk} className="ml-auto rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground disabled:opacity-40">{t.save}</button>}
         </div>
-        <p className="text-center text-[11px] text-muted-foreground">{t.privacy}</p>
+        <p className="text-center text-xs text-muted-foreground">{t.privacy}</p>
       </div>
     );
   }
@@ -180,7 +180,7 @@ export default function EmotionDiary({ locale = 'ko' }: { locale?: Locale }) {
       <button onClick={startWrite} className="w-full rounded-2xl bg-primary py-3.5 text-sm font-black text-primary-foreground hover:opacity-90 transition-opacity">
         ✏️ {t.newEntry}
       </button>
-      <p className="text-center text-[11px] text-muted-foreground">{t.privacy}</p>
+      <p className="text-center text-xs text-muted-foreground">{t.privacy}</p>
       <h2 className="pt-2 text-sm font-black uppercase tracking-wider text-muted-foreground">{t.listTitle}</h2>
       {entries.length === 0 && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t.empty}</p>}
       <div className="space-y-3">

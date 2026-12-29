@@ -597,10 +597,10 @@ ${listLines(form.nextExperiments)}
         const labelsForLocale = COORDINATE_LABELS[L] ?? COORDINATE_LABELS.en;
         const ontologyItems = ontologyRecords;
         const items = [
-          { key: 'birthDate', label: L === 'ko' ? '생년월일·사주' : 'Birth · Saju', href: `/${L}/saju/calculator/` },
+          { key: 'birthDate', label: ({ ko: "생년월일·사주", en: "Birth · Saju", ja: "生年月日・四柱推命", zh: "出生日期・八字", fr: "Naissance · saju", es: "Nacimiento · saju" } as Record<string, string>)[L] ?? "Birth · Saju", href: `/${L}/saju/calculator/` },
           { key: 'mbtiType', label: 'MBTI', href: `/${L}/mbti/test/` },
-          { key: 'zodiacSign', label: L === 'ko' ? '별자리' : 'Zodiac', href: `/${L}/zodiac/personality/` },
-          { key: 'bloodType', label: L === 'ko' ? '혈액형' : 'Blood type', href: null as string | null },
+          { key: 'zodiacSign', label: ({ ko: "별자리", en: "Zodiac", ja: "星座", zh: "星座", fr: "Signe astrologique", es: "Signo del zodiaco" } as Record<string, string>)[L] ?? "Zodiac", href: `/${L}/zodiac/personality/` },
+          { key: 'bloodType', label: ({ ko: "혈액형", en: "Blood type", ja: "血液型", zh: "血型", fr: "Groupe sanguin", es: "Grupo sanguíneo" } as Record<string, string>)[L] ?? "Blood type", href: null as string | null },
         ];
         const filled = items.filter((it) => form[it.key as keyof ProfileForm]).length;
         const pct = Math.round((filled / items.length) * 100);
@@ -616,22 +616,22 @@ ${listLines(form.nextExperiments)}
             <div className="flex flex-wrap gap-2">
               {items.map((it) => {
                 const has = !!form[it.key as keyof ProfileForm];
-                if (has) return <span key={it.key} className="rounded-md bg-green-100 px-2 py-1 text-[11px] font-semibold text-green-800">✓ {it.label}</span>;
+                if (has) return <span key={it.key} className="rounded-md bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">✓ {it.label}</span>;
                 return it.href
-                  ? <a key={it.key} href={it.href} className="rounded-md border border-green-300 bg-card px-2 py-1 text-[11px] font-semibold text-primary hover:bg-surface-subtle">{it.label} · {m.go} →</a>
-                  : <span key={it.key} className="rounded-md bg-surface-subtle px-2 py-1 text-[11px] font-medium text-slate-400">{it.label}</span>;
+                  ? <a key={it.key} href={it.href} className="rounded-md border border-green-300 bg-card px-2 py-1 text-xs font-semibold text-primary hover:bg-surface-subtle">{it.label} · {m.go} →</a>
+                  : <span key={it.key} className="rounded-md bg-surface-subtle px-2 py-1 text-xs font-medium text-slate-600">{it.label}</span>;
               })}
             </div>
             {ontologyItems.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
                 {ontologyItems.map((record) => record && (
-                  <span key={record.id} className="rounded-md bg-emerald-100 px-2 py-1 text-[11px] font-semibold text-emerald-800">
+                  <span key={record.id} className="rounded-md bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">
                     ✓ {labelsForLocale[record.id] ?? record.id}: {record.resultLabel || 'recorded'}
                   </span>
                 ))}
               </div>
             )}
-            <p className="mt-2 text-[11px] text-muted-foreground">{m.hint}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{m.hint}</p>
           </div>
         );
       })()}
@@ -696,7 +696,7 @@ ${listLines(form.nextExperiments)}
                 {lbl}
               </button>
             ))}
-            <span className="ml-auto text-[11px] text-slate-400">🔒 {locale === 'ko' ? '로컬에서만 생성 · 서버 전송 없음' : 'generated locally · never uploaded'}</span>
+            <span className="ml-auto text-xs text-slate-600">🔒 {({ ko: "이 기기에서만 만들고 서버로 보내지 않아요", en: "generated locally · never uploaded", ja: "この端末だけで作成・サーバー送信なし", zh: "仅在本机生成・不会上传", fr: "créé sur votre appareil · jamais envoyé", es: "se crea en tu dispositivo · nunca se sube" } as Record<string, string>)[L] ?? "generated locally · never uploaded"}</span>
           </div>
           <pre className="max-h-[720px] overflow-auto rounded-lg bg-slate-950 p-4 text-xs leading-6 text-slate-100">{active.content}</pre>
         </div>

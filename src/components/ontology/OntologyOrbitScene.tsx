@@ -296,7 +296,7 @@ function RingNodes({
               className="flex w-20 flex-col items-center gap-0.5 rounded-xl bg-white/90 px-1.5 py-1 text-center shadow-sm ring-1 ring-green-100 backdrop-blur transition hover:ring-green-400 focus-visible:outline-2 focus-visible:outline-green-700"
             >
               <span className="text-base leading-none">{node.icon}</span>
-              <span className="line-clamp-2 text-[10px] font-bold leading-tight text-green-800">{node.label}</span>
+              <span className="line-clamp-2 text-xs font-bold leading-tight text-green-800">{node.label}</span>
             </button>
           </Html>
         </group>

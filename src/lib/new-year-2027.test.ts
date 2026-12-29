@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { newYearProfile, relationTo2027 } from './new-year-2027';
 
 describe('newYearProfile', () => {
-  it('uses the lunar new year for the animal', () => {
-    // 1991-02-14 is before 1991 lunar new year (02-15): still a horse (1990).
-    expect(newYearProfile(1991, 2, 14)).toMatchObject({ animal: 6, beforeLunarNewYear: true });
-    expect(newYearProfile(1991, 2, 16)).toMatchObject({ animal: 7, beforeLunarNewYear: false });
+  it('uses Lichun for the animal and reports the lunar new year animal when it differs', () => {
+    // 1991: Lichun 02-04, lunar new year 02-15.
+    expect(newYearProfile(1991, 2, 3)).toMatchObject({ animal: 6, lunarAnimal: null });
+    expect(newYearProfile(1991, 2, 14)).toMatchObject({ animal: 7, lunarAnimal: 6 });
+    expect(newYearProfile(1991, 2, 16)).toMatchObject({ animal: 7, lunarAnimal: null });
   });
 
   it('gives sun sign and 2027 personal year', () => {

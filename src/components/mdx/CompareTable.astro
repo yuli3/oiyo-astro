@@ -33,6 +33,10 @@ const {
 } = Astro.props;
 
 const grid = isGridCompareTable(headers, rows);
+// 2026-12-26: the row-label header was Korean on every locale; pick it from the URL's locale segment.
+const LABEL_HEADER: Record<string, string> = { ko: "구분", en: "Aspect", ja: "項目", zh: "项目", fr: "Critère", es: "Aspecto" };
+const pageLocale = Astro.url.pathname.split("/")[1] ?? "ko";
+const labelHeader = LABEL_HEADER[pageLocale] ?? LABEL_HEADER.ko;
 const compareRows = grid ? [] : (rows as CompareObjectRow[]);
 ---
 
@@ -64,7 +68,7 @@ const compareRows = grid ? [] : (rows as CompareObjectRow[]);
     <table>
       <thead>
         <tr>
-          <th class="edu-compare-table__label-header">구분</th>
+          <th class="edu-compare-table__label-header">{labelHeader}</th>
           <th style={`border-top: 3px solid ${leftColor}; color: ${leftColor};`}
             set:html={inlineMd(leftTitle ?? "")}
           ></th>

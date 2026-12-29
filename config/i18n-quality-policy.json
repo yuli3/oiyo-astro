@@ -19,6 +19,9 @@
       "F": 0
     }
   },
+  "allowedHangulProperNouns": [
+    "OIYO 경제 속보"
+  ],
   "allowedEnglishTerms": [
     "OIYO",
     "Ko-fi",

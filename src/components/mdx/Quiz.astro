@@ -4,10 +4,11 @@
  * 늘리지 않는다. */
 import type { Locale } from '../../i18n';
 interface Props { locale?: Locale }
-const { locale = 'ko' } = Astro.props;
+// 2026-12-26: pages that omit the prop got the Korean title; fall back to the URL's locale segment.
+const { locale = (Astro.url.pathname.split('/')[1] || 'ko') as Locale } = Astro.props;
 const TITLE: Record<string, string> = {
   ko: '이해했는지 확인하기', en: 'Knowledge check', ja: '理解度チェック',
-  zh: '知识检查', fr: 'Vérification', es: 'Comprobación',
+  zh: '小测验', fr: 'Testez vos connaissances', es: 'Pon a prueba lo aprendido',
 };
 ---
 <div class="my-6 rounded-xl border border-primary/20 bg-primary/5 p-6">

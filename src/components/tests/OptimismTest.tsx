@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useRecordFinishedTest } from "@/lib/user/use-record-finished-test";
 import { Questionnaire } from "@/components/ui/questionnaire";
 import ShareResultButton from "../shared/ShareResultButton";
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLocale = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -466,13 +467,13 @@ export default function OptimismTest({ locale: localeProp }: Props) {
         <div className="rounded-2xl p-6 text-center" style={{ background: `${lv.color}12`, border: `1px solid ${lv.color}40` }}>
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{lv.emoji}</div>
-          <h2 className="text-2xl font-bold text-foreground">{ld.title}</h2>
+          <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={ld.title} /></h2>
           <p className="mt-2 text-sm text-muted-foreground">{tx.yourScore}: {result.score} / {maxScore}</p>
           <div className="mx-auto mt-4 max-w-xs">
             <div className="relative h-3 w-full overflow-hidden rounded-full bg-surface-subtle">
               <div className="h-full rounded-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: lv.color }} />
             </div>
-            <div className="mt-1 flex justify-between text-xs text-gray-400">
+            <div className="mt-1 flex justify-between text-xs text-gray-600">
               <span>{tx.pessimism}</span>
               <span>{tx.optimism}</span>
             </div>
@@ -487,7 +488,7 @@ export default function OptimismTest({ locale: localeProp }: Props) {
             <p className="mt-1 text-sm text-gray-600">{ld.strength}</p>
           </div>
           <div>
-            <h3 className="font-semibold text-orange-600">⚠️ {tx.watch}</h3>
+            <h3 className="font-semibold text-orange-700">⚠️ {tx.watch}</h3>
             <p className="mt-1 text-sm text-gray-600">{ld.watch}</p>
           </div>
           <div className="rounded-lg p-4" style={{ background: `${lv.color}10` }}>

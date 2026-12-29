@@ -158,7 +158,7 @@ export default function AttachmentStyleTest({ locale: rawLocale = "ko" }: Props)
         progress={Math.round((current / questions.length) * 100)}
         options={t.scale.map((label, index) => ({ label, value: index + 1 }))}
         selectedValue={answers[current]}
-        previousLabel={locale === "ko" ? "이전 질문" : locale === "ja" ? "前の質問" : "Previous question"}
+        previousLabel={({ ko: "이전 질문", en: "Previous question", ja: "前の質問", zh: "上一题", fr: "Question précédente", es: "Pregunta anterior" } as Record<string, string>)[locale] ?? "Previous question"}
         onPrevious={current > 0 ? () => setCurrent(current - 1) : undefined}
         onSelect={answer}
       />
@@ -200,8 +200,8 @@ export default function AttachmentStyleTest({ locale: rawLocale = "ko" }: Props)
     <p className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold leading-6 text-rose-950">{t.korea}</p>
     <details className="rounded-xl border border-rose-200 bg-rose-50 p-4"><summary className="cursor-pointer font-bold text-rose-950">{t.helpTitle}</summary><p className="mt-3 text-sm leading-6 text-rose-900">{t.help}</p></details>
     <ResultNextSteps locale={locale} links={[
-      { href: `/${locale}/love-language/test/`, label: locale === "ko" ? "사랑의 언어 살펴보기" : "Love language reflection" },
-      { href: `/${locale}/personal-boundaries-test/`, label: locale === "ko" ? "관계 경계 살펴보기" : "Personal boundaries reflection" },
+      { href: `/${locale}/love-language/test/`, label: ({ ko: "사랑의 언어 살펴보기", en: "Love language reflection", ja: "愛の言語をみる", zh: "看看你的爱之语", fr: "Explorer vos langages de l’amour", es: "Explora tus lenguajes del amor" } as Record<string, string>)[locale] ?? "Love language reflection" },
+      { href: `/${locale}/personal-boundaries-test/`, label: ({ ko: "관계 경계 살펴보기", en: "Personal boundaries reflection", ja: "人との境界線をみる", zh: "看看你的人际边界", fr: "Explorer vos limites personnelles", es: "Explora tus límites personales" } as Record<string, string>)[locale] ?? "Personal boundaries reflection" },
     ]} />
     <button onClick={restart} className="w-full rounded-lg border bg-card px-4 py-3 text-sm font-medium hover:bg-accent">{t.restart}</button>
   </div>;

@@ -90,6 +90,7 @@ export function auditMessagesDir({ messagesDir = DEFAULT_MESSAGES, policy = load
   const pivot = policy.pivotLocale || 'en';
   const allowedTerms = new Set(policy.allowedEnglishTerms.map((t) => t.toLowerCase()));
   const allowedKeys = new Set(policy.allowedExactIdenticalKeys || []);
+  const allowedHangulProperNouns = policy.allowedHangulProperNouns || [];
 
   const pivotDir = path.join(messagesDir, pivot);
   const allFiles = fs
@@ -195,8 +196,14 @@ export function auditMessagesDir({ messagesDir = DEFAULT_MESSAGES, policy = load
           }
         }
 
-        if (l !== 'ko' && HANGUL_RE.test(val)) {
-          stats.scriptLeaks.push({ file, key: k, value: val.slice(0, 80) });
+        if (l !== 'ko') {
+          let stripped = val;
+          for (const noun of allowedHangulProperNouns) {
+            stripped = stripped.split(noun).join('');
+          }
+          if (HANGUL_RE.test(stripped)) {
+            stats.scriptLeaks.push({ file, key: k, value: val.slice(0, 80) });
+          }
         }
 
         for (const rule of rules) {

@@ -140,7 +140,7 @@ export default function TypingSpeedTest({ locale }: Props) {
     return targetText.split('').map((char, i) => {
       let cls = 'text-muted-foreground'
       if (i < typed.length) {
-        cls = typed[i] === char ? 'text-green-600' : 'text-red-500 bg-red-100'
+        cls = typed[i] === char ? 'text-green-600' : 'text-red-600 bg-red-100'
       } else if (i === typed.length) {
         cls = 'text-foreground border-b-2 border-primary'
       }
@@ -166,7 +166,7 @@ export default function TypingSpeedTest({ locale }: Props) {
         ].map(({ label, val, unit }) => (
           <div key={label} className="rounded-xl border p-2.5">
             <p className="text-lg font-black">{val}<span className="text-xs font-normal">{unit}</span></p>
-            <p className="text-[10px] text-muted-foreground leading-tight">{label}</p>
+            <p className="text-xs text-muted-foreground leading-tight">{label}</p>
           </div>
         ))}
       </div>

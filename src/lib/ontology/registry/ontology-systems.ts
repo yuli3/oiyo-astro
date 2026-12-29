@@ -85,6 +85,26 @@ const CHOSEN: OntologySystem[] = [
 ];
 
 export const ONTOLOGY_SYSTEMS: OntologySystem[] = [...INNATE, ...TEST, ...CHOSEN];
+
+// 2026-12-15: 지도 칸 ID와 검사가 실제로 저장하는 testId가 달라 다섯 칸이
+// 검사를 끝내도 「완료」로 바뀌지 않았다(tci·hexaco·economics·joseon은
+// 11-05 Codex 감사가 찾았고 political은 12-14 고찰에서 새로 찾음).
+// 이미 사람들 기기에 저장된 ID를 바꾸면 기록이 끊기므로 저장 쪽은 그대로
+// 두고, 읽을 때 별칭으로 맞춘다. 칸 ID 자체도 그대로 남겨 예전 이름으로
+// 저장된 기록이 있어도 함께 인정한다.
+export const TEST_ID_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  tci: ['tci-personality'],
+  hexaco: ['hexaco-personality'],
+  economics: ['economics-school'],
+  joseon: ['joseon-faction'],
+  political: ['political-compass'],
+};
+
+/** Every stored testId that marks this system as recorded, primary first. */
+export function storedTestIdsOf(system: Pick<OntologySystem, 'testId'>): string[] {
+  if (!system.testId) return [];
+  return [system.testId, ...(TEST_ID_ALIASES[system.testId] ?? [])];
+}
 export const laneOf = (lane: Lane) => ONTOLOGY_SYSTEMS.filter((s) => s.lane === lane);
 
 // `part` 는 세 lane 을 한 그루의 나무로 읽게 하는 구조 이름이다. 이 페이지는

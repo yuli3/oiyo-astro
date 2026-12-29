@@ -81,7 +81,7 @@ export function AkashicSymbolicProfile({ locale: rawLocale }: { locale: string }
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {profile.branches.map((branch, index) => (
               <li key={branch.id} className="akashic-branch rounded-xl bg-white/9 p-3" style={{ '--branch-index': index } as React.CSSProperties}>
-                <p className="text-[11px] font-black uppercase tracking-[0.12em] text-lime-200">{systems[locale][branch.id]}</p>
+                <p className="text-xs font-black uppercase tracking-[0.12em] text-lime-200">{systems[locale][branch.id]}</p>
                 <p className="mt-1 break-words text-sm font-black tabular-nums text-white">{branch.value}</p>
                 {branch.motifs.length > 0 && <p className="mt-2 text-xs leading-5 text-green-100">{branch.motifs.map((motif) => motifLabels[locale][motif]).join(' · ')}</p>}
               </li>

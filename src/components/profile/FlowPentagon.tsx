@@ -164,12 +164,12 @@ export default function FlowPentagon({
         return (
           <span
             key={element}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-center text-[11px] font-black leading-tight text-white"
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-center text-xs font-black leading-tight text-white"
             style={{ left: `${v.x * 100}%`, top: `${v.y * 100}%` }}
             aria-hidden="true"
           >
             {elementName(element)}
-            <span className="block text-[9px] font-bold opacity-70">{counts[element]}</span>
+            <span className="block text-xs font-bold opacity-70">{counts[element]}</span>
           </span>
         );
       })}
@@ -181,7 +181,7 @@ export default function FlowPentagon({
           aria-hidden="true"
         >
           <span className="h-2 w-2 rounded-full ring-1 ring-white/70" style={{ backgroundColor: `#${ELEMENT_HEX[element].toString(16).padStart(6, "0")}` }} />
-          <span className="mt-0.5 max-w-[4.5rem] truncate text-[9px] font-bold text-white/85">{person.label}</span>
+          <span className="mt-0.5 max-w-[4.5rem] truncate text-xs font-bold text-white/85">{person.label}</span>
         </span>
       ))}
     </div>

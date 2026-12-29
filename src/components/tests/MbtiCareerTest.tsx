@@ -6,6 +6,7 @@ import ResultNextSteps from '../shared/ResultNextSteps';
 import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer, Tooltip
 } from 'recharts'
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Dim = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'
@@ -2115,7 +2116,7 @@ export default function MbtiCareerTest({ locale: localeProp = 'ko' }: Props) {
         <div className="inline-block rounded-full bg-primary/10 px-5 py-2 text-3xl font-bold text-primary">
           {result.type}
         </div>
-        <h2 className="text-xl font-semibold">{r.name}</h2>
+        <h2 className="text-xl font-semibold"><ScrambleText text={r.name} /></h2>
         <p className="text-muted-foreground text-sm leading-relaxed">{r.careerDescription}</p>
       </div>
 
@@ -2164,17 +2165,17 @@ export default function MbtiCareerTest({ locale: localeProp = 'ko' }: Props) {
           <ul className="space-y-1">
             {r.workStrengths.map((s) => (
               <li key={s} className="text-xs text-muted-foreground flex items-start gap-1">
-                <span className="text-green-500 mt-0.5">+</span>{s}
+                <span className="text-green-700 mt-0.5">+</span>{s}
               </li>
             ))}
           </ul>
         </div>
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-amber-600">{lb.workWeaknesses}</h3>
+          <h3 className="font-semibold text-sm text-amber-700">{lb.workWeaknesses}</h3>
           <ul className="space-y-1">
             {r.workWeaknesses.map((w) => (
               <li key={w} className="text-xs text-muted-foreground flex items-start gap-1">
-                <span className="text-amber-500 mt-0.5">△</span>{w}
+                <span className="text-amber-700 mt-0.5">△</span>{w}
               </li>
             ))}
           </ul>

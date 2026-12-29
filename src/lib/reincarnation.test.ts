@@ -200,10 +200,13 @@ describe("reincarnation weights", () => {
       "share_completed",
       "share_click",
       "share_completed",
+      // 2026-12-15 R3: result → 우리의 지도 / 나의 지도 cards (no result data).
+      "reincarnation_bridge_click",
+      "reincarnation_bridge_click",
     ]);
     expect(lifePayloads.map((p) => p.event)).toEqual(["share_click", "share_completed"]);
 
-    const allowedKeys = new Set(["test_id", "mode", "draws", "roll_type", "share_surface", "share_outcome"]);
+    const allowedKeys = new Set(["test_id", "mode", "draws", "roll_type", "share_surface", "share_outcome", "target", "locale"]);
     for (const payload of [...countryPayloads, ...lifePayloads]) {
       for (const key of payload.keys) {
         expect(allowedKeys.has(key)).toBe(true);

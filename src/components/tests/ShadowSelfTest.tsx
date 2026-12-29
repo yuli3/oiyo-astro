@@ -139,7 +139,7 @@ const LEVEL_DATA: Record<ShadowLevel, Record<SupportedLang, LevelData>> = {
       tips: [
         '계속해서 감정의 그늘을 호기심으로 관찰하세요.',
         '강하게 거슬리는 사람에게서 나의 거울을 찾아보세요.',
-        '통합된 에너지를 창의성과 진정성으로 표현하세요.',
+        '내 약한 면을 글이나 그림, 대화에서 숨기지 말고 그대로 써 보세요.',
       ],
     },
     en: {
@@ -646,7 +646,7 @@ export default function ShadowSelfTest({ locale: lp = 'ko' }: Props) {
         <ul className="space-y-1">
           {ld.tips.map(tip => (
             <li key={tip} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-500">→</span>{tip}
+              <span className="text-green-700">→</span>{tip}
             </li>
           ))}
         </ul>

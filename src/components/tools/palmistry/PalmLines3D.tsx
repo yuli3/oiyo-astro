@@ -77,7 +77,7 @@ export default function PalmLines3D({ locale, lines, active }: PalmLines3DProps)
           </Suspense>
         )}
       </div>
-      <p className="px-3 py-2 text-[11px] font-medium text-violet-200">{copy.hint}</p>
+      <p className="px-3 py-2 text-xs font-medium text-violet-200">{copy.hint}</p>
     </div>
   );
 }

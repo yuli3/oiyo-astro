@@ -83,7 +83,7 @@ function QuestionnaireStep<TValue extends QuestionnaireValue = number>({
   return (
     <section className="space-y-6" aria-labelledby="questionnaire-title">
       <header className="space-y-2 text-center">
-        <Heading id="questionnaire-title" className="text-2xl font-bold">
+        <Heading id="questionnaire-title" className="text-3xl font-bold">
           {title}
         </Heading>
         <p className="text-sm text-muted-foreground">{subtitle}</p>

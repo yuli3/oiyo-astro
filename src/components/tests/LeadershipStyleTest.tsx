@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { ScrambleText } from "@/components/motion/ResultMotion";
 
 type SupportedLocale = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -576,7 +577,7 @@ export default function LeadershipStyleTest({ locale: localeProp }: Props) {
         >
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
-          <h2 className="text-2xl font-bold text-foreground">{rd.title}</h2>
+          <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
           <p className="mt-1 text-sm" style={{ color: r.color }}>{tx.famousLabel}: {r.famous}</p>
           <p className="mt-3 text-gray-600">{rd.description}</p>
         </div>
@@ -587,7 +588,7 @@ export default function LeadershipStyleTest({ locale: localeProp }: Props) {
             <p className="mt-1 text-sm text-gray-600">{rd.strength}</p>
           </div>
           <div>
-            <h3 className="font-semibold text-orange-600">⚠️ {tx.challenge}</h3>
+            <h3 className="font-semibold text-orange-700">⚠️ {tx.challenge}</h3>
             <p className="mt-1 text-sm text-gray-600">{rd.challenge}</p>
           </div>
           <div className="rounded-lg p-4" style={{ background: `${r.color}10` }}>
