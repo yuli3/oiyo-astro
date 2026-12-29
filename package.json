@@ -71,7 +71,7 @@
     "audit:i18n-quality:report": "node scripts/audit-i18n-quality.mjs --markdown",
     "audit:i18n-quality:ts": "node scripts/audit-i18n-quality.mjs --include-ts --check",
     "eval:i18n-ab": "node scripts/compare-i18n-ab.mjs",
-    "test:i18n-quality": "node --test scripts/audit-i18n-quality.test.mjs",
+    "test:i18n-quality": "node --test scripts/audit-i18n-quality.node-test.mjs",
     "archive:ontology-platform": "node scripts/archive-ontology-platform.mjs",
     "audit:ontology-platform-archive": "node scripts/audit-ontology-platform-archive.mjs",
     "submit:indexing": "python3 ../docs/search-submit-all.py --site oiyo --new-only",
