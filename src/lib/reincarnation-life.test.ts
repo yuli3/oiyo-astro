@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { REINCARNATION_COUNTRIES } from "./reincarnation";
 import {
   LIFE_MAP_YEARS,
+  TAKE_HOME_TOOLS,
   SAME_SECOND_COUNT,
   lifeMap,
   lifeStatsFor,
@@ -65,5 +66,19 @@ describe("helpers", () => {
 
   it("draws four births for the same second", () => {
     expect(sameSecondBirths(() => 0.5)).toHaveLength(SAME_SECOND_COUNT);
+  });
+});
+
+describe("나라 살림 칸 (2026-12-29)", () => {
+  it("세금·일·생활·영양 칸이 공식 통계로 채워져 있다", () => {
+    const kr = lifeStatsFor("KOR");
+    expect(kr.taxRevenue).toBeGreaterThan(20);
+    expect(kr.sanitation).toBeGreaterThan(95);
+    const ind = lifeStatsFor("IND");
+    expect(ind.vulnerableJobs).toBeGreaterThan(50);
+    expect(ind.calories).toBeGreaterThan(2000);
+  });
+  it("실수령액 계산기 주소는 tools.oiyo.net의 슬래시로 끝나는 주소다", () => {
+    for (const url of Object.values(TAKE_HOME_TOOLS)) expect(url).toMatch(/^https:\/\/tools\.oiyo\.net\/[a-z]{2}\/[a-z0-9-]+\/$/);
   });
 });

@@ -3,6 +3,7 @@ import type { Locale } from "../../i18n";
 import { displayCountryName, type ReincarnationCountry as Country } from "../../lib/reincarnation";
 import {
   LIFE_STATS_META,
+  TAKE_HOME_TOOLS,
   lifeMap,
   lifeStatsFor,
   oneInChildren,
@@ -105,6 +106,53 @@ const COPY = {
     es: "De adulto vivirías con unos ${x} al día, y {k} de cada 10 personas a tu alrededor usan internet.",
   },
   source: { ko: "출처", en: "Source", ja: "出典", zh: "来源", fr: "Source", es: "Fuente" },
+  // 2026-12-29 세운: 그 나라의 세율·복지·직업·소득·생활수준·영양. 값이 있는 칸만 보인다.
+  economy: { ko: "이 나라의 살림살이", en: "How this country lives", ja: "この国の暮らしぶり", zh: "这个国家的生活状况", fr: "La vie dans ce pays", es: "Cómo se vive en este país" },
+  economyNote: {
+    ko: "세금·복지는 나라 전체 숫자, 나머지는 사람들 평균이에요. 집 넓이는 나라끼리 견줄 공식 자료가 없어서 화장실·전기로 대신했어요.",
+    en: "Tax and welfare are country-wide figures; the rest are averages for people. No official data compares home sizes across countries, so sanitation and electricity stand in.",
+    ja: "税金と福祉は国全体の数字、そのほかは人々の平均です。住まいの広さを国どうしで比べる公式データがないため、トイレと電気で代えています。",
+    zh: "税收和福利是全国数字，其余是人均。各国住房面积没有可比的官方数据，所以用卫生厕所和电力代替。",
+    fr: "Impôts et protection sociale sont des chiffres nationaux ; le reste, des moyennes par personne. Aucune donnée officielle ne compare la taille des logements entre pays : l’assainissement et l’électricité en tiennent lieu.",
+    es: "Impuestos y gasto social son cifras del país; lo demás, promedios por persona. No hay datos oficiales que comparen el tamaño de las viviendas entre países, así que usamos saneamiento y electricidad.",
+  },
+  taxRevenue: { ko: "세금 (경제 규모 대비)", en: "Tax (share of GDP)", ja: "税金（GDP比）", zh: "税收（占GDP）", fr: "Impôts (part du PIB)", es: "Impuestos (% del PIB)" },
+  taxSub: { ko: "사회보험료 포함, {y}년", en: "incl. social contributions, {y}", ja: "社会保険料を含む・{y}年", zh: "含社会保险缴费，{y}年", fr: "cotisations sociales comprises, {y}", es: "incluye cotizaciones sociales, {y}" },
+  socialSpending: { ko: "복지 지출 (경제 규모 대비)", en: "Social spending (share of GDP)", ja: "社会保障支出（GDP比）", zh: "社会福利支出（占GDP）", fr: "Dépenses sociales (part du PIB)", es: "Gasto social (% del PIB)" },
+  socialProtection: { ko: "복지 혜택을 받는 사람", en: "People reached by social programs", ja: "社会保障を受ける人", zh: "获得社会保障的人", fr: "Personnes couvertes par une aide sociale", es: "Personas con alguna ayuda social" },
+  vulnerableJobs: { ko: "고용 계약 없이 하는 일", en: "Work without an employment contract", ja: "雇用契約のない仕事", zh: "没有雇佣合同的工作", fr: "Travail sans contrat de travail", es: "Trabajo sin contrato laboral" },
+  vulnerableSub: { ko: "혼자 하는 장사·가족 일 돕기", en: "own-account work or unpaid family work", ja: "自営・家族の仕事の手伝い", zh: "自营或帮家里干活", fr: "à son compte ou aide familiale", es: "por cuenta propia o ayuda familiar" },
+  farmJobs: { ko: "농사짓는 사람", en: "People working in farming", ja: "農業で働く人", zh: "务农的人", fr: "Personnes travaillant dans l’agriculture", es: "Personas que trabajan en el campo" },
+  workers: { ko: "일하는 사람의 {n}%", en: "{n}% of workers", ja: "働く人の{n}%", zh: "劳动者的{n}%", fr: "{n} % des actifs", es: "{n}% de quienes trabajan" },
+  incomePerPerson: { ko: "1인 소득 (1년)", en: "Income per person (a year)", ja: "1人あたり所得（年）", zh: "人均收入（每年）", fr: "Revenu par habitant (par an)", es: "Ingreso por persona (al año)" },
+  incomeSub: { ko: "물가 차이를 맞춘 국제 달러", en: "international $, adjusted for prices", ja: "物価差を調整した国際ドル", zh: "按物价调整的国际元", fr: "dollars internationaux, corrigés des prix", es: "dólares internacionales, ajustados por precios" },
+  perYear: { ko: "${n}", en: "${n}", ja: "${n}", zh: "${n}", fr: "{n} $", es: "${n}" },
+  sanitation: { ko: "깨끗한 화장실", en: "Basic toilets", ja: "衛生的なトイレ", zh: "卫生厕所", fr: "Toilettes salubres", es: "Baño higiénico" },
+  electricity: { ko: "전기", en: "Electricity", ja: "電気", zh: "电力", fr: "Électricité", es: "Electricidad" },
+  calories: { ko: "하루 먹을거리 열량", en: "Food energy per day", ja: "1日の食べ物のカロリー", zh: "每日食物热量", fr: "Calories disponibles par jour", es: "Calorías disponibles al día" },
+  kcal: { ko: "{n}kcal", en: "{n} kcal", ja: "{n}kcal", zh: "{n}千卡", fr: "{n} kcal", es: "{n} kcal" },
+  undernourished: { ko: "끼니가 모자란 사람", en: "Undernourished", ja: "栄養不足の人", zh: "营养不足的人", fr: "Personnes sous-alimentées", es: "Personas subalimentadas" },
+  under25: { ko: "2.5% 미만", en: "under 2.5%", ja: "2.5%未満", zh: "低于2.5%", fr: "moins de 2,5 %", es: "menos del 2,5%" },
+  workHours: { ko: "1년에 일하는 시간", en: "Hours worked a year", ja: "1年に働く時間", zh: "每年工作时间", fr: "Heures travaillées par an", es: "Horas trabajadas al año" },
+  hours: { ko: "{n}시간", en: "{n} hours", ja: "{n}時間", zh: "{n}小时", fr: "{n} heures", es: "{n} horas" },
+  happiness: { ko: "삶 만족 점수", en: "Life satisfaction", ja: "生活満足度", zh: "生活满意度", fr: "Satisfaction de vie", es: "Satisfacción con la vida" },
+  outOf10: { ko: "10점 중 {n}점", en: "{n} out of 10", ja: "10点中{n}点", zh: "10分中的{n}分", fr: "{n} sur 10", es: "{n} de 10" },
+  storyWork: {
+    ko: "일하는 사람 10명 중 {a}명은 농사를 짓고, {b}명은 고용 계약 없이 일해요.",
+    en: "Of every 10 workers, {a} farm and {b} work without an employment contract.",
+    ja: "働く人10人のうち{a}人は農業をし、{b}人は雇用契約なしで働いています。",
+    zh: "每10个劳动者中，{a}个务农，{b}个没有雇佣合同。",
+    fr: "Sur 10 actifs, {a} travaillent dans l’agriculture et {b} sans contrat de travail.",
+    es: "De cada 10 personas que trabajan, {a} están en el campo y {b} trabajan sin contrato.",
+  },
+  takeHome: {
+    ko: "이 나라에서 월급을 받으면 손에 쥐는 돈은? 실수령액 계산기",
+    en: "What would a salary here leave you after tax? Take-home pay calculator",
+    ja: "この国で給料をもらうと手取りはいくら？ 手取り計算機",
+    zh: "在这个国家领工资，到手多少？到手工资计算器",
+    fr: "Combien resterait-il d’un salaire ici ? Calculateur de salaire net",
+    es: "¿Cuánto te quedaría de un sueldo aquí? Calculadora de sueldo neto",
+  },
 } satisfies Record<string, Copy>;
 
 const PHASES: LifePhase[] = ["early", "school", "work", "later", "beyond"];
@@ -127,6 +175,38 @@ function num(n: number, locale: Locale, digits = 1): string {
 }
 
 type StatLine = { key: keyof typeof COPY; value: string | null; sub?: string };
+
+const pct = (n: number, locale: Locale) => fill(COPY.people[locale], { n: num(n, locale, 0) });
+
+// 나라 살림 칸. 값이 없는 칸은 빼서 "자료 없음"이 줄줄이 붙지 않게 한다.
+function economyLines(stats: LifeStats, locale: Locale): StatLine[] {
+  const rows: (StatLine | null)[] = [
+    stats.taxRevenue !== undefined
+      ? { key: "taxRevenue", value: `${num(stats.taxRevenue, locale)}%`, sub: fill(COPY.taxSub[locale], { y: String(stats.taxRevenueYear ?? "") }) }
+      : null,
+    stats.socialSpending !== undefined
+      ? { key: "socialSpending", value: `${num(stats.socialSpending, locale)}%` }
+      : stats.socialProtection !== undefined
+        ? { key: "socialProtection", value: pct(stats.socialProtection, locale) }
+        : null,
+    stats.incomePerPerson !== undefined
+      ? { key: "incomePerPerson", value: fill(COPY.perYear[locale], { n: num(stats.incomePerPerson, locale, 0) }), sub: COPY.incomeSub[locale] }
+      : null,
+    stats.vulnerableJobs !== undefined
+      ? { key: "vulnerableJobs", value: fill(COPY.workers[locale], { n: num(stats.vulnerableJobs, locale, 0) }), sub: COPY.vulnerableSub[locale] }
+      : null,
+    stats.farmJobs !== undefined ? { key: "farmJobs", value: fill(COPY.workers[locale], { n: num(stats.farmJobs, locale, 0) }) } : null,
+    stats.workHours !== undefined ? { key: "workHours", value: fill(COPY.hours[locale], { n: num(stats.workHours, locale, 0) }) } : null,
+    stats.sanitation !== undefined ? { key: "sanitation", value: pct(stats.sanitation, locale) } : null,
+    stats.electricity !== undefined ? { key: "electricity", value: pct(stats.electricity, locale) } : null,
+    stats.calories !== undefined ? { key: "calories", value: fill(COPY.kcal[locale], { n: num(stats.calories, locale, 0) }) } : null,
+    stats.undernourished !== undefined
+      ? { key: "undernourished", value: stats.undernourished <= 2.5 ? COPY.under25[locale] : pct(stats.undernourished, locale) }
+      : null,
+    stats.happiness !== undefined ? { key: "happiness", value: fill(COPY.outOf10[locale], { n: num(stats.happiness, locale) }) } : null,
+  ];
+  return rows.filter((row): row is StatLine => row !== null);
+}
 
 function statLines(stats: LifeStats, locale: Locale): StatLine[] {
   const children = oneInChildren(stats.childMortality);
@@ -166,6 +246,12 @@ function story(stats: LifeStats, homeStats: LifeStats, name: string, homeName: s
     out.push(fill(COPY.storyAdult[locale], {
       x: num(stats.dailyIncome, locale, stats.dailyIncome < 10 ? 1 : 0),
       k: String(Math.round(stats.internet / 10)),
+    }));
+  }
+  if (stats.farmJobs !== undefined && stats.vulnerableJobs !== undefined) {
+    out.push(fill(COPY.storyWork[locale], {
+      a: String(Math.round(stats.farmJobs / 10)),
+      b: String(Math.round(stats.vulnerableJobs / 10)),
     }));
   }
   return out;
@@ -293,6 +379,9 @@ export default function ReincarnationLife({ locale, country, home, sameSecond, o
   const cells = lifeMap(stats);
   const homeCells = lifeMap(homeStats);
   const isHome = country.iso3 === home.iso3;
+  const economy = economyLines(stats, locale);
+  const homeEconomy = new Map(economyLines(homeStats, locale).map((line) => [line.key, line.value]));
+  const takeHome = TAKE_HOME_TOOLS[country.iso2];
 
   async function save() {
     setBusy(true);
@@ -352,6 +441,37 @@ export default function ReincarnationLife({ locale, country, home, sameSecond, o
           {COPY.save[locale]}
         </button>
       </section>
+
+      {economy.length > 0 && (
+        <section className="rounded-2xl border border-border bg-card p-5" aria-labelledby="reincarnation-economy">
+          <h3 id="reincarnation-economy" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            {COPY.economy[locale]}
+          </h3>
+          <dl className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
+            {economy.map((line) => (
+              <div key={line.key} className="rounded-xl bg-surface-subtle p-3">
+                <dt className="text-xs text-muted-foreground">{COPY[line.key][locale]}</dt>
+                <dd className="mt-0.5 text-base font-bold tabular-nums text-foreground sm:text-lg">{line.value}</dd>
+                {line.sub && <dd className="text-xs text-muted-foreground">{line.sub}</dd>}
+                {!isHome && homeEconomy.get(line.key) && (
+                  <dd className="mt-1 text-xs text-muted-foreground">
+                    {fill(COPY.homeValue[locale], { home: homeName, v: homeEconomy.get(line.key) ?? "" })}
+                  </dd>
+                )}
+              </div>
+            ))}
+          </dl>
+          {takeHome && (
+            <a
+              href={`${takeHome}?utm_source=oiyo&utm_medium=reincarnation&utm_campaign=take-home`}
+              className="mt-3 inline-flex min-h-11 items-center rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+            >
+              {COPY.takeHome[locale]} →
+            </a>
+          )}
+          <p className="mt-3 text-xs text-muted-foreground">{COPY.economyNote[locale]}</p>
+        </section>
+      )}
 
       <ReincarnationStages locale={locale} country={country} home={home} />
 

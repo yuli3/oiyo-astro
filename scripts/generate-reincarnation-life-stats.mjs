@@ -6,7 +6,7 @@
 //   https://ourworldindata.org/grapher/<slug>.csv?v=1&csvType=full&useColumnShortNames=true
 // for the slugs in SOURCES below. The raw CSVs are not committed (several MB); this file and
 // the JSON it writes are the record. Cloud sessions cannot reach ourworldindata.org, so the
-// download runs on the Mac.
+// download runs on the Mac (or in a session whose network allows ourworldindata.org and api.worldbank.org).
 //
 //   node scripts/generate-reincarnation-life-stats.mjs <folder-with-csvs>
 //
@@ -36,6 +36,22 @@ const SOURCES = {
     keepYear: true,
   },
   internet: { file: "share-of-individuals-using-the-internet.csv", column: "it_net_user_zs", digits: 1, minYear: 2015 },
+  // 2026-12-29 세운: "그 나라의 세율, 복지, 직업, 소득, 생활수준, 집크기, 영양 상태". The wb-*.csv files are
+  // World Bank WDI API rows (api.worldbank.org/v2/country/all/indicator/<code>?format=json) saved as
+  // entity,code,year,value so the same reader works. No world-wide house-size series exists, so living
+  // standard is basic sanitation and electricity instead.
+  taxRevenue: { file: "tax-revenues-as-a-share-of-gdp-unu-wider.csv", column: "tax_inc_sc", digits: 1, minYear: 2015, keepYear: true },
+  socialSpending: { file: "social-spending-oecd-longrun.csv", column: "share_gdp", digits: 1, minYear: 2015 },
+  socialProtection: { file: "wb-social-protection-coverage.csv", column: "value", digits: 1, minYear: 2015 },
+  vulnerableJobs: { file: "wb-vulnerable-employment.csv", column: "value", digits: 1, minYear: 2015 },
+  farmJobs: { file: "wb-agriculture-employment.csv", column: "value", digits: 1, minYear: 2015 },
+  incomePerPerson: { file: "wb-gni-ppp.csv", column: "value", digits: 0, minYear: 2015 },
+  sanitation: { file: "wb-basic-sanitation.csv", column: "value", digits: 1, minYear: 2015 },
+  electricity: { file: "wb-electricity.csv", column: "value", digits: 1, minYear: 2015 },
+  calories: { file: "daily-per-capita-caloric-supply.csv", column: "daily_calories", digits: 0, minYear: 2015 },
+  undernourished: { file: "wb-undernourishment.csv", column: "value", digits: 1, minYear: 2015 },
+  workHours: { file: "annual-working-hours-per-worker.csv", column: "working_hours_omm", digits: 0, minYear: 2015 },
+  happiness: { file: "happiness-cantril-ladder.csv", column: "cantril_ladder_score", digits: 1, minYear: 2020 },
 };
 
 const dir = process.argv[2];
@@ -97,7 +113,7 @@ for (const [key, spec] of Object.entries(SOURCES)) {
 const sorted = Object.fromEntries(Object.keys(countries).sort().map((iso3) => [iso3, countries[iso3]]));
 const out = {
   source:
-    "Our World in Data grapher: life expectancy (UN WPP 2024, HMD), under-5 mortality (UN IGME 2025), average years of schooling ages 15–64 (Barro & Lee 2015; Lee & Lee 2016), median daily income or consumption in 2021 PPP $ (World Bank PIP), internet users (ITU via World Bank).",
+    "Our World in Data grapher: life expectancy (UN WPP 2024, HMD), under-5 mortality (UN IGME 2025), average years of schooling ages 15–64 (Barro & Lee 2015; Lee & Lee 2016), median daily income or consumption in 2021 PPP $ (World Bank PIP), internet users (ITU via World Bank), tax revenue incl. social contributions % of GDP (UNU-WIDER GRD), public social spending % of GDP (OECD SOCX), annual working hours per worker (Penn World Table), daily calorie supply (FAO), life satisfaction (World Happiness Report). World Bank WDI: GNI per capita PPP, vulnerable and agricultural employment (ILO modelled), basic sanitation (WHO/UNICEF JMP), electricity access, undernourishment (FAO), social protection coverage (ASPIRE).",
   asOf: `latest year with data, up to ${MAX_YEAR}`,
   years,
   countries: sorted,
