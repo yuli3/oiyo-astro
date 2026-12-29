@@ -309,7 +309,7 @@ export const DAYMASTER_FOUNDATION_CARDS: Record<DayMasterKey, LocalizedFoundatio
     ko: {
       hook: '한낮의 태양처럼 숨김없이 환하고, 주변을 단숨에 깨우는 기질이에요.',
       contexts: {
-        work: '브랜딩, 발표, 추진처럼 에너지를 모아 앞으로 밀어붙이는 무대에 잘 맞아요.',
+        work: '브랜딩, 발표, 프로젝트 출범처럼 사람들의 시선을 모아 앞으로 밀어붙이는 무대에 잘 맞아요.',
         relationship: '솔직하고 뒤끝 없는 태도 덕분에 주변에 밝은 온기가 모여요.',
         rest: '낮에 바깥 빛을 쬐거나 신나게 웃을 수 있는 자리에서 금세 충전돼요.',
       },
