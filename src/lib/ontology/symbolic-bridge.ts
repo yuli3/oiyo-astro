@@ -1,5 +1,5 @@
-import type { Locale } from '../i18n';
-import type { ElementKey } from '../data/foundation-cards/types';
+import type { Locale } from '../../i18n';
+import type { ElementKey } from '../../data/foundation-cards/types';
 import type { WeaveTheme } from './assessment-weave';
 
 export type BridgeRelation = 'aligned' | 'complementary' | 'contrasting';

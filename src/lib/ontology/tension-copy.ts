@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n";
+import type { Locale } from "../../i18n";
 import type { WeaveTensionPair } from "./assessment-weave";
 
 export interface TensionCopyEntry {
