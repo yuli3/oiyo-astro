@@ -22,9 +22,52 @@ export interface LifeStats {
   dailyIncomeYear?: number;
   /** 인터넷 사용자 비율(%). */
   internet?: number;
+  // 2026-12-29 세운: 세율·복지·직업·소득·생활수준·영양. 아래는 "나라 살림" 칸에만 쓰고, 값이 없으면 칸을 숨긴다.
+  /** 사회보험료를 포함한 세금이 GDP에서 차지하는 몫(%). */
+  taxRevenue?: number;
+  /** taxRevenue를 잰 해. 나라마다 다르다. */
+  taxRevenueYear?: number;
+  /** 공공 사회복지 지출 % of GDP(OECD 나라만). */
+  socialSpending?: number;
+  /** 사회보장·노동 프로그램 혜택을 받는 인구 %(세계은행 ASPIRE, 주로 중·저소득국). */
+  socialProtection?: number;
+  /** 자영업·무급 가족 일처럼 고용 계약 없는 일자리 %. */
+  vulnerableJobs?: number;
+  /** 농업에서 일하는 사람 %. */
+  farmJobs?: number;
+  /** 1인당 국민소득(구매력 기준 국제 달러). */
+  incomePerPerson?: number;
+  /** 기본 위생시설(깨끗한 화장실)을 쓰는 인구 %. */
+  sanitation?: number;
+  /** 전기를 쓰는 인구 %. */
+  electricity?: number;
+  /** 하루 1인 열량 공급(kcal). */
+  calories?: number;
+  /** 영양부족 인구 %. 2.5는 "2.5% 미만"을 뜻하는 바닥값. */
+  undernourished?: number;
+  /** 일하는 사람 1명의 1년 노동 시간. */
+  workHours?: number;
+  /** 삶 만족 점수(0~10, 세계행복보고서). */
+  happiness?: number;
 }
 
-export type LifeStatKey = Exclude<keyof LifeStats, "dailyIncomeYear">;
+export type LifeStatKey = Exclude<keyof LifeStats, "dailyIncomeYear" | "taxRevenueYear">;
+
+/** 월급 실수령액·소득세 계산기가 있는 나라(iso2 → tools.oiyo.net 주소). */
+export const TAKE_HOME_TOOLS: Record<string, string> = {
+  KR: "https://tools.oiyo.net/ko/salary-calculator/",
+  US: "https://tools.oiyo.net/en/us-take-home-pay-calculator-2026/",
+  GB: "https://tools.oiyo.net/en/uk-take-home-pay-calculator-2026/",
+  CA: "https://tools.oiyo.net/en/canada-take-home-pay-calculator-2026/",
+  AU: "https://tools.oiyo.net/en/australia-take-home-pay-calculator-2026-27/",
+  SG: "https://tools.oiyo.net/en/singapore-income-tax-calculator/",
+  JP: "https://tools.oiyo.net/ja/japan-salary-calculator/",
+  CN: "https://tools.oiyo.net/zh/china-salary-calculator/",
+  TW: "https://tools.oiyo.net/zh/taiwan-salary-calculator/",
+  FR: "https://tools.oiyo.net/fr/france-salary-calculator/",
+  ES: "https://tools.oiyo.net/es/spain-salary-calculator/",
+  DE: "https://tools.oiyo.net/de/einkommensteuer-rechner-2026/",
+};
 export const LIFE_STAT_KEYS: LifeStatKey[] = ["lifeExpectancy", "childMortality", "schooling", "dailyIncome", "internet"];
 
 type StatsFile = {

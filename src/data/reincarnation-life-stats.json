@@ -1,30 +1,68 @@
 {
- "source": "Our World in Data grapher: life expectancy (UN WPP 2024, HMD), under-5 mortality (UN IGME 2025), average years of schooling ages 15–64 (Barro & Lee 2015; Lee & Lee 2016), median daily income or consumption in 2021 PPP $ (World Bank PIP), internet users (ITU via World Bank).",
+ "source": "Our World in Data grapher: life expectancy (UN WPP 2024, HMD), under-5 mortality (UN IGME 2025), average years of schooling ages 15–64 (Barro & Lee 2015; Lee & Lee 2016), median daily income or consumption in 2021 PPP $ (World Bank PIP), internet users (ITU via World Bank), tax revenue incl. social contributions % of GDP (UNU-WIDER GRD), public social spending % of GDP (OECD SOCX), annual working hours per worker (Penn World Table), daily calorie supply (FAO), life satisfaction (World Happiness Report). World Bank WDI: GNI per capita PPP, vulnerable and agricultural employment (ILO modelled), basic sanitation (WHO/UNICEF JMP), electricity access, undernourishment (FAO), social protection coverage (ASPIRE).",
  "asOf": "latest year with data, up to 2025",
  "years": {
   "lifeExpectancy": "2023–2023",
   "childMortality": "2024–2024",
   "schooling": "2020–2020",
   "dailyIncome": "2010–2025",
-  "internet": "2015–2025"
+  "internet": "2015–2025",
+  "taxRevenue": "2015–2023",
+  "socialSpending": "2021–2024",
+  "socialProtection": "2015–2023",
+  "vulnerableJobs": "2021–2025",
+  "farmJobs": "2021–2025",
+  "incomePerPerson": "2015–2025",
+  "sanitation": "2015–2024",
+  "electricity": "2024–2024",
+  "calories": "2018–2024",
+  "undernourished": "2018–2024",
+  "workHours": "2023–2023",
+  "happiness": "2020–2025"
  },
  "countries": {
   "ABW": {
    "lifeExpectancy": 76.4,
-   "internet": 97.2
+   "internet": 97.2,
+   "taxRevenue": 18.5,
+   "taxRevenueYear": 2022,
+   "incomePerPerson": 52430,
+   "sanitation": 98.8,
+   "electricity": 100
   },
   "AFG": {
    "lifeExpectancy": 66,
    "childMortality": 5.3,
    "schooling": 5.7,
-   "internet": 16.1
+   "internet": 16.1,
+   "taxRevenue": 6.8,
+   "taxRevenueYear": 2020,
+   "vulnerableJobs": 81.8,
+   "farmJobs": 51.6,
+   "incomePerPerson": 2250,
+   "sanitation": 54.5,
+   "electricity": 87.8,
+   "calories": 2310,
+   "undernourished": 27.8,
+   "happiness": 1.4
   },
   "AGO": {
    "lifeExpectancy": 64.6,
    "childMortality": 4.9,
    "dailyIncome": 3.88,
    "dailyIncomeYear": 2018,
-   "internet": 40.7
+   "internet": 40.7,
+   "taxRevenue": 17.2,
+   "taxRevenueYear": 2023,
+   "socialProtection": 10.3,
+   "vulnerableJobs": 66.3,
+   "farmJobs": 51.9,
+   "incomePerPerson": 9840,
+   "sanitation": 50.3,
+   "electricity": 55.5,
+   "calories": 2365,
+   "undernourished": 17.4,
+   "workHours": 2115
   },
   "ALB": {
    "lifeExpectancy": 79.6,
@@ -32,12 +70,27 @@
    "schooling": 10.3,
    "dailyIncome": 12.84,
    "dailyIncomeYear": 2020,
-   "internet": 85.9
+   "internet": 85.9,
+   "taxRevenue": 25.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 48.5,
+   "vulnerableJobs": 46,
+   "farmJobs": 30.8,
+   "incomePerPerson": 28140,
+   "sanitation": 99.3,
+   "electricity": 100,
+   "calories": 3348,
+   "undernourished": 5.6,
+   "workHours": 2152,
+   "happiness": 5.7
   },
   "AND": {
    "lifeExpectancy": 84,
    "childMortality": 0.25,
-   "internet": 94.4
+   "internet": 94.4,
+   "incomePerPerson": 78960,
+   "sanitation": 100,
+   "electricity": 100
   },
   "ARE": {
    "lifeExpectancy": 82.9,
@@ -45,13 +98,36 @@
    "schooling": 9.6,
    "dailyIncome": 76.52,
    "dailyIncomeYear": 2018,
-   "internet": 100
+   "internet": 100,
+   "taxRevenue": 20,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 1.5,
+   "farmJobs": 1.4,
+   "incomePerPerson": 89440,
+   "sanitation": 99.1,
+   "electricity": 100,
+   "calories": 3101,
+   "undernourished": 2.5,
+   "workHours": 2514,
+   "happiness": 6.8
   },
   "ARG": {
    "lifeExpectancy": 77.4,
    "childMortality": 0.95,
    "schooling": 9.9,
-   "internet": 89.7
+   "internet": 89.7,
+   "taxRevenue": 29.6,
+   "taxRevenueYear": 2022,
+   "socialProtection": 56.6,
+   "vulnerableJobs": 22.3,
+   "farmJobs": 7,
+   "incomePerPerson": 31910,
+   "sanitation": 94.8,
+   "electricity": 98.4,
+   "calories": 3381,
+   "undernourished": 2.8,
+   "workHours": 1612,
+   "happiness": 6.4
   },
   "ARM": {
    "lifeExpectancy": 75.7,
@@ -59,15 +135,34 @@
    "schooling": 10.5,
    "dailyIncome": 8.55,
    "dailyIncomeYear": 2024,
-   "internet": 81.3
+   "internet": 81.3,
+   "taxRevenue": 23,
+   "taxRevenueYear": 2023,
+   "socialProtection": 75.3,
+   "vulnerableJobs": 32.8,
+   "farmJobs": 27,
+   "incomePerPerson": 23880,
+   "sanitation": 93.7,
+   "electricity": 100,
+   "calories": 3163,
+   "undernourished": 2.5,
+   "workHours": 1976,
+   "happiness": 5.6
   },
   "ASM": {
-   "lifeExpectancy": 72.9
+   "lifeExpectancy": 72.9,
+   "sanitation": 62.1
   },
   "ATG": {
    "lifeExpectancy": 77.6,
    "childMortality": 0.91,
-   "internet": 72.7
+   "internet": 72.7,
+   "taxRevenue": 18,
+   "taxRevenueYear": 2022,
+   "incomePerPerson": 33710,
+   "sanitation": 99.6,
+   "electricity": 100,
+   "calories": 2503
   },
   "AUS": {
    "lifeExpectancy": 83.9,
@@ -75,7 +170,19 @@
    "schooling": 12.9,
    "dailyIncome": 59.71,
    "dailyIncomeYear": 2020,
-   "internet": 96.1
+   "internet": 96.1,
+   "taxRevenue": 30.4,
+   "taxRevenueYear": 2022,
+   "socialSpending": 17.1,
+   "vulnerableJobs": 9.1,
+   "farmJobs": 2.2,
+   "incomePerPerson": 70190,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3563,
+   "undernourished": 2.5,
+   "workHours": 1611,
+   "happiness": 6.9
   },
   "AUT": {
    "lifeExpectancy": 82,
@@ -83,12 +190,36 @@
    "schooling": 10.4,
    "dailyIncome": 71.44,
    "dailyIncomeYear": 2023,
-   "internet": 91.9
+   "internet": 91.9,
+   "taxRevenue": 42.5,
+   "taxRevenueYear": 2023,
+   "socialSpending": 31.6,
+   "vulnerableJobs": 7.9,
+   "farmJobs": 2.8,
+   "incomePerPerson": 77370,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3751,
+   "undernourished": 2.5,
+   "workHours": 1438,
+   "happiness": 6.8
   },
   "AZE": {
    "lifeExpectancy": 74.4,
    "childMortality": 1.79,
-   "internet": 90.8
+   "internet": 90.8,
+   "taxRevenue": 22.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 64.6,
+   "vulnerableJobs": 53.8,
+   "farmJobs": 34.2,
+   "incomePerPerson": 25490,
+   "sanitation": 99,
+   "electricity": 100,
+   "calories": 3315,
+   "undernourished": 2.5,
+   "workHours": 1791,
+   "happiness": 5
   },
   "BDI": {
    "lifeExpectancy": 63.7,
@@ -96,7 +227,17 @@
    "schooling": 5,
    "dailyIncome": 2.01,
    "dailyIncomeYear": 2020,
-   "internet": 8.6
+   "internet": 8.6,
+   "taxRevenue": 16.1,
+   "taxRevenueYear": 2022,
+   "socialProtection": 9.2,
+   "vulnerableJobs": 83.7,
+   "farmJobs": 85.3,
+   "incomePerPerson": 1250,
+   "sanitation": 44.6,
+   "electricity": 20.1,
+   "calories": 1698,
+   "happiness": 3.8
   },
   "BEL": {
    "lifeExpectancy": 82.1,
@@ -104,7 +245,19 @@
    "schooling": 11.6,
    "dailyIncome": 62.89,
    "dailyIncomeYear": 2023,
-   "internet": 95.8
+   "internet": 95.8,
+   "taxRevenue": 42.6,
+   "taxRevenueYear": 2023,
+   "socialSpending": 28.6,
+   "vulnerableJobs": 11,
+   "farmJobs": 1,
+   "incomePerPerson": 75850,
+   "sanitation": 99.5,
+   "electricity": 100,
+   "calories": 3936,
+   "undernourished": 2.5,
+   "workHours": 1593,
+   "happiness": 6.9
   },
   "BEN": {
    "lifeExpectancy": 60.8,
@@ -112,14 +265,35 @@
    "schooling": 6.3,
    "dailyIncome": 4.2,
    "dailyIncomeYear": 2021,
-   "internet": 34
+   "internet": 34,
+   "socialProtection": 8.7,
+   "vulnerableJobs": 78.5,
+   "farmJobs": 40.2,
+   "incomePerPerson": 5630,
+   "sanitation": 22.2,
+   "electricity": 59,
+   "calories": 2839,
+   "undernourished": 11.1,
+   "happiness": 4.4
   },
   "BFA": {
    "lifeExpectancy": 61.1,
    "childMortality": 7.49,
    "dailyIncome": 3.37,
    "dailyIncomeYear": 2021,
-   "internet": 28.3
+   "internet": 28.3,
+   "taxRevenue": 18.4,
+   "taxRevenueYear": 2023,
+   "socialProtection": 42.9,
+   "vulnerableJobs": 80.6,
+   "farmJobs": 51.8,
+   "incomePerPerson": 2890,
+   "sanitation": 31.8,
+   "electricity": 34,
+   "calories": 2814,
+   "undernourished": 11.7,
+   "workHours": 2356,
+   "happiness": 4.5
   },
   "BGD": {
    "lifeExpectancy": 74.7,
@@ -127,7 +301,19 @@
    "schooling": 7.2,
    "dailyIncome": 6.17,
    "dailyIncomeYear": 2022,
-   "internet": 53.4
+   "internet": 53.4,
+   "taxRevenue": 7.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 55.6,
+   "vulnerableJobs": 57.3,
+   "farmJobs": 44.3,
+   "incomePerPerson": 10710,
+   "sanitation": 67.6,
+   "electricity": 99.5,
+   "calories": 2633,
+   "undernourished": 8.2,
+   "workHours": 2383,
+   "happiness": 4.3
   },
   "BGR": {
    "lifeExpectancy": 75.6,
@@ -135,32 +321,86 @@
    "schooling": 10.8,
    "dailyIncome": 30.18,
    "dailyIncomeYear": 2023,
-   "internet": 82.4
+   "internet": 82.4,
+   "taxRevenue": 30,
+   "taxRevenueYear": 2023,
+   "socialSpending": 20.5,
+   "vulnerableJobs": 6.9,
+   "farmJobs": 4.7,
+   "incomePerPerson": 41860,
+   "sanitation": 86.1,
+   "electricity": 100,
+   "calories": 2967,
+   "undernourished": 2.5,
+   "workHours": 1659,
+   "happiness": 5.7
   },
   "BHR": {
    "lifeExpectancy": 81.3,
    "childMortality": 0.88,
    "schooling": 8.2,
-   "internet": 100
+   "internet": 100,
+   "taxRevenue": 2.8,
+   "taxRevenueYear": 2020,
+   "vulnerableJobs": 0.7,
+   "farmJobs": 0.8,
+   "incomePerPerson": 65380,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3430,
+   "workHours": 2052,
+   "happiness": 6.3
   },
   "BHS": {
    "lifeExpectancy": 74.6,
    "childMortality": 1.24,
-   "internet": 92.5
+   "internet": 92.5,
+   "taxRevenue": 17.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 15.9,
+   "farmJobs": 0.8,
+   "incomePerPerson": 44610,
+   "sanitation": 93.7,
+   "electricity": 100,
+   "calories": 2634
   },
   "BIH": {
    "lifeExpectancy": 77.9,
    "childMortality": 0.69,
    "dailyIncome": 15.79,
    "dailyIncomeYear": 2021,
-   "internet": 86.1
+   "internet": 86.1,
+   "taxRevenue": 37.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 50.3,
+   "vulnerableJobs": 18.1,
+   "farmJobs": 16.7,
+   "incomePerPerson": 26320,
+   "sanitation": 95.4,
+   "electricity": 100,
+   "calories": 3436,
+   "undernourished": 2.5,
+   "workHours": 2122,
+   "happiness": 6.4
   },
   "BLR": {
    "lifeExpectancy": 74.4,
    "childMortality": 0.23,
    "dailyIncome": 18.39,
    "dailyIncomeYear": 2020,
-   "internet": 94.3
+   "internet": 94.3,
+   "taxRevenue": 35.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 71.8,
+   "vulnerableJobs": 6.3,
+   "farmJobs": 9.5,
+   "incomePerPerson": 34430,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "calories": 3401,
+   "undernourished": 2.5,
+   "workHours": 1875,
+   "happiness": 5.8
   },
   "BLZ": {
    "lifeExpectancy": 73.6,
@@ -168,11 +408,24 @@
    "schooling": 10.7,
    "dailyIncome": 14.94,
    "dailyIncomeYear": 2018,
-   "internet": 80
+   "internet": 80,
+   "taxRevenue": 21.7,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 29.8,
+   "farmJobs": 16.1,
+   "incomePerPerson": 14120,
+   "sanitation": 84.3,
+   "electricity": 99.6,
+   "calories": 2838,
+   "undernourished": 4.4,
+   "happiness": 6.7
   },
   "BMU": {
    "lifeExpectancy": 82.3,
-   "internet": 98.4
+   "internet": 98.4,
+   "incomePerPerson": 127360,
+   "sanitation": 99.9,
+   "electricity": 100
   },
   "BOL": {
    "lifeExpectancy": 68.6,
@@ -180,7 +433,19 @@
    "schooling": 9.1,
    "dailyIncome": 16.82,
    "dailyIncomeYear": 2024,
-   "internet": 79.7
+   "internet": 79.7,
+   "taxRevenue": 21.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 96.9,
+   "vulnerableJobs": 62.7,
+   "farmJobs": 24.7,
+   "incomePerPerson": 12530,
+   "sanitation": 71.6,
+   "electricity": 96.6,
+   "calories": 2340,
+   "undernourished": 19.5,
+   "workHours": 1968,
+   "happiness": 5.8
   },
   "BRA": {
    "lifeExpectancy": 75.8,
@@ -188,7 +453,19 @@
    "schooling": 8,
    "dailyIncome": 16.91,
    "dailyIncomeYear": 2024,
-   "internet": 84.5
+   "internet": 84.5,
+   "taxRevenue": 32.7,
+   "taxRevenueYear": 2022,
+   "socialProtection": 52.3,
+   "vulnerableJobs": 26.1,
+   "farmJobs": 7.6,
+   "incomePerPerson": 22710,
+   "sanitation": 92.4,
+   "electricity": 99.8,
+   "calories": 3396,
+   "undernourished": 2.5,
+   "workHours": 1994,
+   "happiness": 6.6
   },
   "BRB": {
    "lifeExpectancy": 76.2,
@@ -196,20 +473,45 @@
    "schooling": 9.7,
    "dailyIncome": 15.49,
    "dailyIncomeYear": 2016,
-   "internet": 70.4
+   "internet": 70.4,
+   "taxRevenue": 26.2,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 18.8,
+   "farmJobs": 1.2,
+   "incomePerPerson": 24950,
+   "sanitation": 98.1,
+   "electricity": 100,
+   "calories": 3101,
+   "undernourished": 5
   },
   "BRN": {
    "lifeExpectancy": 75.3,
    "childMortality": 0.99,
    "schooling": 9.3,
-   "internet": 96.3
+   "internet": 96.3,
+   "taxRevenue": 5.6,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 4.5,
+   "farmJobs": 1.2,
+   "incomePerPerson": 95730,
+   "sanitation": 100,
+   "electricity": 100
   },
   "BTN": {
    "lifeExpectancy": 73,
    "childMortality": 1.72,
    "dailyIncome": 16.49,
    "dailyIncomeYear": 2022,
-   "internet": 91.3
+   "internet": 91.3,
+   "taxRevenue": 12.4,
+   "taxRevenueYear": 2023,
+   "socialProtection": 9,
+   "vulnerableJobs": 69,
+   "farmJobs": 42.4,
+   "incomePerPerson": 18810,
+   "sanitation": 86.8,
+   "electricity": 100,
+   "calories": 3145
   },
   "BWA": {
    "lifeExpectancy": 69.2,
@@ -217,7 +519,19 @@
    "schooling": 10.6,
    "dailyIncome": 5.83,
    "dailyIncomeYear": 2015,
-   "internet": 57.5
+   "internet": 57.5,
+   "taxRevenue": 22.8,
+   "taxRevenueYear": 2023,
+   "socialProtection": 55.4,
+   "vulnerableJobs": 25.6,
+   "farmJobs": 18,
+   "incomePerPerson": 20300,
+   "sanitation": 72.1,
+   "electricity": 80.2,
+   "calories": 2741,
+   "undernourished": 18.2,
+   "workHours": 2258,
+   "happiness": 3.5
   },
   "CAF": {
    "lifeExpectancy": 57.4,
@@ -225,7 +539,16 @@
    "schooling": 4.6,
    "dailyIncome": 1.92,
    "dailyIncomeYear": 2021,
-   "internet": 13.8
+   "internet": 13.8,
+   "taxRevenue": 7.2,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 79.4,
+   "farmJobs": 66.1,
+   "incomePerPerson": 2120,
+   "sanitation": 14,
+   "electricity": 18.2,
+   "calories": 2419,
+   "undernourished": 29.8
   },
   "CAN": {
    "lifeExpectancy": 82.6,
@@ -233,7 +556,19 @@
    "schooling": 12.9,
    "dailyIncome": 64.72,
    "dailyIncomeYear": 2022,
-   "internet": 94.4
+   "internet": 94.4,
+   "taxRevenue": 34.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 19.3,
+   "vulnerableJobs": 9.6,
+   "farmJobs": 1.1,
+   "incomePerPerson": 65930,
+   "sanitation": 98.6,
+   "electricity": 100,
+   "calories": 3652,
+   "undernourished": 2.5,
+   "workHours": 1731,
+   "happiness": 6.7
   },
   "CHE": {
    "lifeExpectancy": 84,
@@ -241,7 +576,24 @@
    "schooling": 13,
    "dailyIncome": 71.81,
    "dailyIncomeYear": 2023,
-   "internet": 97.3
+   "internet": 97.3,
+   "taxRevenue": 26.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 16,
+   "vulnerableJobs": 9.6,
+   "farmJobs": 2.2,
+   "incomePerPerson": 98820,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 3338,
+   "undernourished": 2.5,
+   "workHours": 1529,
+   "happiness": 7
+  },
+  "CHI": {
+   "vulnerableJobs": 4.2,
+   "farmJobs": 2.1,
+   "electricity": 100
   },
   "CHL": {
    "lifeExpectancy": 81.2,
@@ -249,7 +601,20 @@
    "schooling": 10.7,
    "dailyIncome": 24.57,
    "dailyIncomeYear": 2024,
-   "internet": 95.6
+   "internet": 95.6,
+   "taxRevenue": 18.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 12.9,
+   "socialProtection": 85.6,
+   "vulnerableJobs": 20.9,
+   "farmJobs": 6.1,
+   "incomePerPerson": 35730,
+   "sanitation": 100,
+   "electricity": 99,
+   "calories": 3063,
+   "undernourished": 2.5,
+   "workHours": 1950,
+   "happiness": 6.3
   },
   "CHN": {
    "lifeExpectancy": 78,
@@ -257,7 +622,18 @@
    "schooling": 9,
    "dailyIncome": 13.45,
    "dailyIncomeYear": 2022,
-   "internet": 91.6
+   "internet": 91.6,
+   "taxRevenue": 22.1,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 33.4,
+   "farmJobs": 21.7,
+   "incomePerPerson": 29170,
+   "sanitation": 97.3,
+   "electricity": 100,
+   "calories": 3496,
+   "undernourished": 2.5,
+   "workHours": 2328,
+   "happiness": 6.1
   },
   "CIV": {
    "lifeExpectancy": 61.9,
@@ -265,7 +641,19 @@
    "schooling": 6,
    "dailyIncome": 4.76,
    "dailyIncomeYear": 2021,
-   "internet": 41.4
+   "internet": 41.4,
+   "taxRevenue": 13.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 9,
+   "vulnerableJobs": 69.4,
+   "farmJobs": 45.4,
+   "incomePerPerson": 7750,
+   "sanitation": 40.4,
+   "electricity": 72.9,
+   "calories": 2931,
+   "undernourished": 11.4,
+   "workHours": 2103,
+   "happiness": 5.1
   },
   "CMR": {
    "lifeExpectancy": 63.7,
@@ -273,7 +661,19 @@
    "schooling": 7.4,
    "dailyIncome": 4.99,
    "dailyIncomeYear": 2021,
-   "internet": 46.3
+   "internet": 46.3,
+   "taxRevenue": 13,
+   "taxRevenueYear": 2019,
+   "socialProtection": 12.7,
+   "vulnerableJobs": 67.6,
+   "farmJobs": 41.9,
+   "incomePerPerson": 5690,
+   "sanitation": 47.1,
+   "electricity": 72,
+   "calories": 2855,
+   "undernourished": 4.9,
+   "workHours": 2181,
+   "happiness": 5.1
   },
   "COD": {
    "lifeExpectancy": 61.9,
@@ -281,7 +681,18 @@
    "schooling": 4.8,
    "dailyIncome": 1.32,
    "dailyIncomeYear": 2020,
-   "internet": 19.7
+   "internet": 19.7,
+   "taxRevenue": 9.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 81.5,
+   "farmJobs": 58.5,
+   "incomePerPerson": 1850,
+   "sanitation": 16.3,
+   "electricity": 22.5,
+   "calories": 2077,
+   "undernourished": 39.5,
+   "workHours": 1841,
+   "happiness": 3.8
   },
   "COG": {
    "lifeExpectancy": 65.8,
@@ -289,7 +700,18 @@
    "schooling": 6.7,
    "dailyIncome": 3.76,
    "dailyIncomeYear": 2011,
-   "internet": 47.3
+   "internet": 47.3,
+   "taxRevenue": 7.8,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 75.9,
+   "farmJobs": 36.4,
+   "incomePerPerson": 6490,
+   "sanitation": 20.6,
+   "electricity": 53,
+   "calories": 2241,
+   "undernourished": 25,
+   "workHours": 2534,
+   "happiness": 4.5
   },
   "COL": {
    "lifeExpectancy": 77.7,
@@ -297,21 +719,54 @@
    "schooling": 10.2,
    "dailyIncome": 11.28,
    "dailyIncomeYear": 2024,
-   "internet": 79.3
+   "internet": 79.3,
+   "taxRevenue": 25.2,
+   "taxRevenueYear": 2023,
+   "socialSpending": 14.1,
+   "socialProtection": 41,
+   "vulnerableJobs": 43,
+   "farmJobs": 14.2,
+   "incomePerPerson": 22230,
+   "sanitation": 96.6,
+   "electricity": 98.9,
+   "calories": 3096,
+   "undernourished": 4.1,
+   "workHours": 2471,
+   "happiness": 6
   },
   "COM": {
    "lifeExpectancy": 66.8,
    "childMortality": 3.9,
    "dailyIncome": 6.48,
    "dailyIncomeYear": 2024,
-   "internet": 32.5
+   "internet": 32.5,
+   "taxRevenue": 8.2,
+   "taxRevenueYear": 2023,
+   "socialProtection": 7.7,
+   "vulnerableJobs": 56.8,
+   "farmJobs": 33.6,
+   "incomePerPerson": 4210,
+   "sanitation": 57.2,
+   "electricity": 91.7,
+   "calories": 2451,
+   "undernourished": 16.5,
+   "happiness": 3.9
   },
   "CPV": {
    "lifeExpectancy": 76.1,
    "childMortality": 1.11,
    "dailyIncome": 6.18,
    "dailyIncomeYear": 2015,
-   "internet": 74.7
+   "internet": 74.7,
+   "taxRevenue": 18.8,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 34.3,
+   "farmJobs": 9.2,
+   "incomePerPerson": 12010,
+   "sanitation": 83.1,
+   "electricity": 98.4,
+   "calories": 2815,
+   "undernourished": 8.1
   },
   "CRI": {
    "lifeExpectancy": 80.8,
@@ -319,21 +774,48 @@
    "schooling": 9.1,
    "dailyIncome": 23.39,
    "dailyIncomeYear": 2025,
-   "internet": 87.2
+   "internet": 87.2,
+   "taxRevenue": 24.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 12.6,
+   "socialProtection": 70.9,
+   "vulnerableJobs": 23.4,
+   "farmJobs": 11.5,
+   "incomePerPerson": 30760,
+   "sanitation": 98.8,
+   "electricity": 99.8,
+   "calories": 3087,
+   "undernourished": 2.5,
+   "workHours": 2177,
+   "happiness": 7.4
   },
   "CUB": {
    "lifeExpectancy": 78.1,
    "childMortality": 0.86,
    "schooling": 11.6,
-   "internet": 70.5
+   "internet": 70.5,
+   "taxRevenue": 17.7,
+   "taxRevenueYear": 2021,
+   "vulnerableJobs": 19.3,
+   "farmJobs": 15.5,
+   "sanitation": 94.8,
+   "electricity": 100,
+   "calories": 3390,
+   "undernourished": 3.5
   },
   "CUW": {
    "lifeExpectancy": 76.8,
-   "internet": 68.1
+   "internet": 68.1,
+   "incomePerPerson": 33350,
+   "sanitation": 99.2,
+   "electricity": 100
   },
   "CYM": {
    "lifeExpectancy": 80.4,
-   "internet": 81.1
+   "internet": 81.1,
+   "incomePerPerson": 74470,
+   "sanitation": 83.2,
+   "electricity": 100
   },
   "CYP": {
    "lifeExpectancy": 81.6,
@@ -341,7 +823,18 @@
    "schooling": 12.4,
    "dailyIncome": 52.14,
    "dailyIncomeYear": 2023,
-   "internet": 89.6
+   "internet": 89.6,
+   "taxRevenue": 28.2,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 8.4,
+   "farmJobs": 2.2,
+   "incomePerPerson": 58120,
+   "sanitation": 99.5,
+   "electricity": 100,
+   "calories": 2887,
+   "undernourished": 2.5,
+   "workHours": 1840,
+   "happiness": 6.1
   },
   "CZE": {
    "lifeExpectancy": 79.8,
@@ -349,7 +842,19 @@
    "schooling": 12.9,
    "dailyIncome": 39.07,
    "dailyIncomeYear": 2023,
-   "internet": 87.7
+   "internet": 87.7,
+   "taxRevenue": 33.7,
+   "taxRevenueYear": 2023,
+   "socialSpending": 22.1,
+   "vulnerableJobs": 13.5,
+   "farmJobs": 2.7,
+   "incomePerPerson": 58920,
+   "sanitation": 99.1,
+   "electricity": 100,
+   "calories": 3360,
+   "undernourished": 2.5,
+   "workHours": 1774,
+   "happiness": 6.8
   },
   "DEU": {
    "lifeExpectancy": 81.4,
@@ -357,19 +862,47 @@
    "schooling": 13.1,
    "dailyIncome": 64.18,
    "dailyIncomeYear": 2022,
-   "internet": 93.5
+   "internet": 93.5,
+   "taxRevenue": 37.5,
+   "taxRevenueYear": 2023,
+   "socialSpending": 27.9,
+   "vulnerableJobs": 4.3,
+   "farmJobs": 1.1,
+   "incomePerPerson": 78110,
+   "sanitation": 99.2,
+   "electricity": 100,
+   "calories": 3632,
+   "undernourished": 2.5,
+   "workHours": 1335,
+   "happiness": 6.9
   },
   "DJI": {
    "lifeExpectancy": 66,
    "childMortality": 4.89,
    "dailyIncome": 4.7,
    "dailyIncomeYear": 2017,
-   "internet": 65.3
+   "internet": 65.3,
+   "taxRevenue": 11.3,
+   "taxRevenueYear": 2020,
+   "vulnerableJobs": 30.3,
+   "farmJobs": 1.2,
+   "incomePerPerson": 8520,
+   "sanitation": 67,
+   "electricity": 69.2,
+   "calories": 2714,
+   "undernourished": 14.7
   },
   "DMA": {
    "lifeExpectancy": 71.1,
    "childMortality": 3.57,
-   "internet": 82
+   "internet": 82,
+   "taxRevenue": 22.3,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 22290,
+   "sanitation": 80.4,
+   "electricity": 100,
+   "calories": 3138,
+   "undernourished": 3
   },
   "DNK": {
    "lifeExpectancy": 81.9,
@@ -377,7 +910,19 @@
    "schooling": 11.7,
    "dailyIncome": 60.72,
    "dailyIncomeYear": 2023,
-   "internet": 99.8
+   "internet": 99.8,
+   "taxRevenue": 43.4,
+   "taxRevenueYear": 2023,
+   "socialSpending": 26.4,
+   "vulnerableJobs": 5.4,
+   "farmJobs": 1.6,
+   "incomePerPerson": 86870,
+   "sanitation": 99.6,
+   "electricity": 100,
+   "calories": 3661,
+   "undernourished": 2.5,
+   "workHours": 1380,
+   "happiness": 7.5
   },
   "DOM": {
    "lifeExpectancy": 73.7,
@@ -385,7 +930,19 @@
    "schooling": 9,
    "dailyIncome": 17.48,
    "dailyIncomeYear": 2024,
-   "internet": 91
+   "internet": 91,
+   "taxRevenue": 14.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 51.1,
+   "vulnerableJobs": 38,
+   "farmJobs": 7,
+   "incomePerPerson": 26980,
+   "sanitation": 90.1,
+   "electricity": 99.5,
+   "calories": 3417,
+   "undernourished": 2.5,
+   "workHours": 2072,
+   "happiness": 6.1
   },
   "DZA": {
    "lifeExpectancy": 76.3,
@@ -393,7 +950,16 @@
    "schooling": 8.2,
    "dailyIncome": 9.11,
    "dailyIncomeYear": 2011,
-   "internet": 77.4
+   "internet": 77.4,
+   "vulnerableJobs": 25.6,
+   "farmJobs": 9.5,
+   "incomePerPerson": 18240,
+   "sanitation": 85.9,
+   "electricity": 100,
+   "calories": 3405,
+   "undernourished": 2.5,
+   "workHours": 2232,
+   "happiness": 5.7
   },
   "ECU": {
    "lifeExpectancy": 77.4,
@@ -401,7 +967,19 @@
    "schooling": 9.1,
    "dailyIncome": 12.7,
    "dailyIncomeYear": 2025,
-   "internet": 77.2
+   "internet": 77.2,
+   "taxRevenue": 15.1,
+   "taxRevenueYear": 2022,
+   "socialProtection": 41.1,
+   "vulnerableJobs": 50.1,
+   "farmJobs": 32.5,
+   "incomePerPerson": 16290,
+   "sanitation": 91.2,
+   "electricity": 98.5,
+   "calories": 2663,
+   "undernourished": 10.8,
+   "workHours": 1594,
+   "happiness": 6.1
   },
   "EGY": {
    "lifeExpectancy": 71.6,
@@ -409,12 +987,26 @@
    "schooling": 8,
    "dailyIncome": 7.61,
    "dailyIncomeYear": 2021,
-   "internet": 74.6
+   "internet": 74.6,
+   "socialProtection": 87.9,
+   "vulnerableJobs": 23.9,
+   "farmJobs": 17.5,
+   "incomePerPerson": 19330,
+   "sanitation": 97.1,
+   "electricity": 100,
+   "calories": 3194,
+   "undernourished": 8.4,
+   "workHours": 2369,
+   "happiness": 3.9
   },
   "ERI": {
    "lifeExpectancy": 68.6,
    "childMortality": 3.43,
-   "internet": 14.3
+   "internet": 14.3,
+   "vulnerableJobs": 47.9,
+   "farmJobs": 55.5,
+   "sanitation": 11.9,
+   "electricity": 55.3
   },
   "ESP": {
    "lifeExpectancy": 83.7,
@@ -422,7 +1014,19 @@
    "schooling": 11.5,
    "dailyIncome": 47.3,
    "dailyIncomeYear": 2023,
-   "internet": 95.8
+   "internet": 95.8,
+   "taxRevenue": 36.4,
+   "taxRevenueYear": 2023,
+   "socialSpending": 25.9,
+   "vulnerableJobs": 10.1,
+   "farmJobs": 3.4,
+   "incomePerPerson": 60100,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 3394,
+   "undernourished": 2.5,
+   "workHours": 1638,
+   "happiness": 6.5
   },
   "EST": {
    "lifeExpectancy": 79.2,
@@ -430,14 +1034,38 @@
    "schooling": 12.3,
    "dailyIncome": 36.52,
    "dailyIncomeYear": 2023,
-   "internet": 92.2
+   "internet": 92.2,
+   "taxRevenue": 33.5,
+   "taxRevenueYear": 2023,
+   "socialSpending": 17.2,
+   "vulnerableJobs": 7.1,
+   "farmJobs": 3,
+   "incomePerPerson": 51970,
+   "sanitation": 99,
+   "electricity": 100,
+   "calories": 3325,
+   "undernourished": 2.5,
+   "workHours": 1606,
+   "happiness": 6.4
   },
   "ETH": {
    "lifeExpectancy": 67.3,
    "childMortality": 4.45,
    "dailyIncome": 3.49,
    "dailyIncomeYear": 2021,
-   "internet": 21.9
+   "internet": 21.9,
+   "taxRevenue": 6.8,
+   "taxRevenueYear": 2023,
+   "socialProtection": 22.2,
+   "vulnerableJobs": 84.1,
+   "farmJobs": 60.1,
+   "incomePerPerson": 3620,
+   "sanitation": 10.4,
+   "electricity": 56.6,
+   "calories": 2538,
+   "undernourished": 19.9,
+   "workHours": 1599,
+   "happiness": 4
   },
   "FIN": {
    "lifeExpectancy": 81.9,
@@ -445,7 +1073,19 @@
    "schooling": 11.1,
    "dailyIncome": 56.48,
    "dailyIncomeYear": 2023,
-   "internet": 93.7
+   "internet": 93.7,
+   "taxRevenue": 42.7,
+   "taxRevenueYear": 2023,
+   "socialSpending": 31.4,
+   "vulnerableJobs": 9.5,
+   "farmJobs": 3.5,
+   "incomePerPerson": 66570,
+   "sanitation": 99.4,
+   "electricity": 100,
+   "calories": 3324,
+   "undernourished": 2.5,
+   "workHours": 1497,
+   "happiness": 7.8
   },
   "FJI": {
    "lifeExpectancy": 67.3,
@@ -453,7 +1093,16 @@
    "schooling": 11.5,
    "dailyIncome": 7.16,
    "dailyIncomeYear": 2019,
-   "internet": 74.7
+   "internet": 74.7,
+   "taxRevenue": 20.7,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 32.8,
+   "farmJobs": 35.6,
+   "incomePerPerson": 15280,
+   "sanitation": 92.8,
+   "electricity": 95.9,
+   "calories": 3031,
+   "undernourished": 7.2
   },
   "FRA": {
    "lifeExpectancy": 83.3,
@@ -461,18 +1110,39 @@
    "schooling": 11.9,
    "dailyIncome": 57.21,
    "dailyIncomeYear": 2023,
-   "internet": 88.7
+   "internet": 88.7,
+   "taxRevenue": 43.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 30.6,
+   "vulnerableJobs": 8.5,
+   "farmJobs": 2.3,
+   "incomePerPerson": 65080,
+   "sanitation": 98.6,
+   "electricity": 100,
+   "calories": 3421,
+   "undernourished": 2.5,
+   "workHours": 1487,
+   "happiness": 6.6
   },
   "FRO": {
    "lifeExpectancy": 80.2,
-   "internet": 97.6
+   "internet": 97.6,
+   "incomePerPerson": 88280,
+   "sanitation": 90.9,
+   "electricity": 100
   },
   "FSM": {
    "lifeExpectancy": 67.2,
    "childMortality": 2.24,
    "dailyIncome": 4.66,
    "dailyIncomeYear": 2013,
-   "internet": 39.5
+   "internet": 39.5,
+   "taxRevenue": 16.5,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 5150,
+   "sanitation": 90.5,
+   "electricity": 88.9,
+   "calories": 2571
   },
   "GAB": {
    "lifeExpectancy": 68.3,
@@ -480,7 +1150,17 @@
    "schooling": 10.2,
    "dailyIncome": 11.31,
    "dailyIncomeYear": 2017,
-   "internet": 68.7
+   "internet": 68.7,
+   "socialProtection": 49.4,
+   "vulnerableJobs": 29.8,
+   "farmJobs": 28.9,
+   "incomePerPerson": 21880,
+   "sanitation": 57.4,
+   "electricity": 95.1,
+   "calories": 2610,
+   "undernourished": 23.3,
+   "workHours": 2174,
+   "happiness": 5.2
   },
   "GBR": {
    "lifeExpectancy": 81.3,
@@ -488,14 +1168,38 @@
    "schooling": 12.9,
    "dailyIncome": 54.55,
    "dailyIncomeYear": 2021,
-   "internet": 95.5
+   "internet": 95.5,
+   "taxRevenue": 34.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 23,
+   "vulnerableJobs": 11.5,
+   "farmJobs": 0.9,
+   "incomePerPerson": 63940,
+   "sanitation": 99.1,
+   "electricity": 100,
+   "calories": 3466,
+   "undernourished": 2.5,
+   "workHours": 1523,
+   "happiness": 6.7
   },
   "GEO": {
    "lifeExpectancy": 74.5,
    "childMortality": 0.86,
    "dailyIncome": 8.77,
    "dailyIncomeYear": 2024,
-   "internet": 83.8
+   "internet": 83.8,
+   "taxRevenue": 24.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 66,
+   "vulnerableJobs": 42.4,
+   "farmJobs": 34,
+   "incomePerPerson": 27740,
+   "sanitation": 90.7,
+   "electricity": 100,
+   "calories": 3061,
+   "undernourished": 2.5,
+   "workHours": 1932,
+   "happiness": 5.5
   },
   "GHA": {
    "lifeExpectancy": 65.5,
@@ -503,18 +1207,43 @@
    "schooling": 8.4,
    "dailyIncome": 3.72,
    "dailyIncomeYear": 2016,
-   "internet": 72.2
+   "internet": 72.2,
+   "taxRevenue": 13.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 20.2,
+   "vulnerableJobs": 60,
+   "farmJobs": 34.6,
+   "incomePerPerson": 8080,
+   "sanitation": 31.6,
+   "electricity": 91.9,
+   "calories": 3119,
+   "undernourished": 6.4,
+   "workHours": 1656,
+   "happiness": 4.6
   },
   "GIB": {
    "lifeExpectancy": 83.6,
-   "internet": 94.4
+   "internet": 94.4,
+   "sanitation": 100,
+   "electricity": 100
   },
   "GIN": {
    "lifeExpectancy": 60.7,
    "childMortality": 9.21,
    "dailyIncome": 5.65,
    "dailyIncomeYear": 2018,
-   "internet": 33.3
+   "internet": 33.3,
+   "taxRevenue": 11.9,
+   "taxRevenueYear": 2023,
+   "socialProtection": 10.5,
+   "vulnerableJobs": 79.2,
+   "farmJobs": 47.4,
+   "incomePerPerson": 7570,
+   "sanitation": 32.6,
+   "electricity": 53.8,
+   "calories": 3115,
+   "undernourished": 8.7,
+   "happiness": 4.6
   },
   "GMB": {
    "lifeExpectancy": 65.9,
@@ -522,21 +1251,49 @@
    "schooling": 4.9,
    "dailyIncome": 4.86,
    "dailyIncomeYear": 2020,
-   "internet": 49.5
+   "internet": 49.5,
+   "taxRevenue": 9.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 3,
+   "vulnerableJobs": 63.5,
+   "farmJobs": 27.6,
+   "incomePerPerson": 3710,
+   "sanitation": 48.2,
+   "electricity": 69,
+   "calories": 2383,
+   "undernourished": 17.5,
+   "happiness": 4.3
   },
   "GNB": {
    "lifeExpectancy": 64.1,
    "childMortality": 6.73,
    "dailyIncome": 3.45,
    "dailyIncomeYear": 2021,
-   "internet": 29.8
+   "internet": 29.8,
+   "taxRevenue": 9.2,
+   "taxRevenueYear": 2023,
+   "socialProtection": 22,
+   "vulnerableJobs": 74.9,
+   "farmJobs": 61.1,
+   "incomePerPerson": 3310,
+   "sanitation": 28.9,
+   "electricity": 43.7,
+   "calories": 2622,
+   "undernourished": 20
   },
   "GNQ": {
    "lifeExpectancy": 63.7,
    "childMortality": 6.8,
    "dailyIncome": 7.13,
    "dailyIncomeYear": 2022,
-   "internet": 63.3
+   "internet": 63.3,
+   "taxRevenue": 11.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 23.1,
+   "farmJobs": 55.3,
+   "incomePerPerson": 14610,
+   "sanitation": 66.3,
+   "electricity": 65.1
   },
   "GRC": {
    "lifeExpectancy": 81.9,
@@ -544,18 +1301,38 @@
    "schooling": 11.9,
    "dailyIncome": 28.91,
    "dailyIncomeYear": 2023,
-   "internet": 86.3
+   "internet": 86.3,
+   "taxRevenue": 39.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 23.7,
+   "vulnerableJobs": 23.1,
+   "farmJobs": 10.7,
+   "incomePerPerson": 44740,
+   "sanitation": 99,
+   "electricity": 100,
+   "calories": 3397,
+   "undernourished": 2.5,
+   "workHours": 1893,
+   "happiness": 5.7
   },
   "GRD": {
    "lifeExpectancy": 75.2,
    "childMortality": 1.8,
    "dailyIncome": 13.92,
    "dailyIncomeYear": 2018,
-   "internet": 70.2
+   "internet": 70.2,
+   "taxRevenue": 23.7,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 20620,
+   "sanitation": 92.6,
+   "electricity": 95.6,
+   "calories": 2835
   },
   "GRL": {
    "lifeExpectancy": 70.1,
-   "internet": 69.5
+   "internet": 69.5,
+   "sanitation": 62.5,
+   "electricity": 100
   },
   "GTM": {
    "lifeExpectancy": 72.6,
@@ -563,22 +1340,56 @@
    "schooling": 6.3,
    "dailyIncome": 8.73,
    "dailyIncomeYear": 2023,
-   "internet": 60.2
+   "internet": 60.2,
+   "taxRevenue": 12.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 36.2,
+   "farmJobs": 29.1,
+   "incomePerPerson": 15000,
+   "sanitation": 71.2,
+   "electricity": 90.9,
+   "calories": 2859,
+   "undernourished": 12.7,
+   "workHours": 2151,
+   "happiness": 6.5
   },
   "GUM": {
    "lifeExpectancy": 77.2,
-   "internet": 80.5
+   "internet": 80.5,
+   "vulnerableJobs": 11.8,
+   "farmJobs": 1.6,
+   "sanitation": 90.4,
+   "electricity": 100
   },
   "GUY": {
    "lifeExpectancy": 70.2,
    "childMortality": 2.52,
    "schooling": 8.5,
-   "internet": 83
+   "internet": 83,
+   "taxRevenue": 10.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 25.3,
+   "farmJobs": 12.2,
+   "incomePerPerson": 80060,
+   "sanitation": 91.3,
+   "electricity": 93,
+   "calories": 3330,
+   "undernourished": 2.5
   },
   "HKG": {
    "lifeExpectancy": 85.5,
    "schooling": 12.8,
-   "internet": 95.8
+   "internet": 95.8,
+   "taxRevenue": 13.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 5.8,
+   "farmJobs": 0.2,
+   "incomePerPerson": 88610,
+   "sanitation": 94.8,
+   "electricity": 100,
+   "calories": 2844,
+   "workHours": 2240,
+   "happiness": 5.6
   },
   "HND": {
    "lifeExpectancy": 72.9,
@@ -586,7 +1397,18 @@
    "schooling": 7.5,
    "dailyIncome": 8.35,
    "dailyIncomeYear": 2024,
-   "internet": 58.6
+   "internet": 58.6,
+   "taxRevenue": 21.6,
+   "taxRevenueYear": 2022,
+   "socialProtection": 32.2,
+   "vulnerableJobs": 33.9,
+   "farmJobs": 22.4,
+   "incomePerPerson": 7270,
+   "sanitation": 87.7,
+   "electricity": 95.5,
+   "calories": 2620,
+   "undernourished": 14.3,
+   "happiness": 6.1
   },
   "HRV": {
    "lifeExpectancy": 78.6,
@@ -594,7 +1416,19 @@
    "schooling": 12,
    "dailyIncome": 36.73,
    "dailyIncomeYear": 2023,
-   "internet": 83.6
+   "internet": 83.6,
+   "taxRevenue": 38,
+   "taxRevenueYear": 2023,
+   "socialSpending": 22.5,
+   "vulnerableJobs": 6.3,
+   "farmJobs": 4.3,
+   "incomePerPerson": 49660,
+   "sanitation": 95.8,
+   "electricity": 100,
+   "calories": 3653,
+   "undernourished": 2.5,
+   "workHours": 1974,
+   "happiness": 6
   },
   "HTI": {
    "lifeExpectancy": 64.9,
@@ -602,7 +1436,17 @@
    "schooling": 6,
    "dailyIncome": 1.92,
    "dailyIncomeYear": 2012,
-   "internet": 47.9
+   "internet": 47.9,
+   "taxRevenue": 4,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 76,
+   "farmJobs": 46.6,
+   "incomePerPerson": 3140,
+   "sanitation": 29.1,
+   "electricity": 53.9,
+   "calories": 2001,
+   "undernourished": 51.4,
+   "happiness": 3.6
   },
   "HUN": {
    "lifeExpectancy": 77,
@@ -610,7 +1454,19 @@
    "schooling": 12,
    "dailyIncome": 22.14,
    "dailyIncomeYear": 2017,
-   "internet": 93.8
+   "internet": 93.8,
+   "taxRevenue": 34.2,
+   "taxRevenueYear": 2023,
+   "socialSpending": 18,
+   "vulnerableJobs": 7.8,
+   "farmJobs": 4.1,
+   "incomePerPerson": 49030,
+   "sanitation": 98,
+   "electricity": 100,
+   "calories": 3572,
+   "undernourished": 2.5,
+   "workHours": 1668,
+   "happiness": 5.9
   },
   "IDN": {
    "lifeExpectancy": 71.1,
@@ -618,10 +1474,24 @@
    "schooling": 9.1,
    "dailyIncome": 6.77,
    "dailyIncomeYear": 2025,
-   "internet": 72.8
+   "internet": 72.8,
+   "taxRevenue": 10.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 65.1,
+   "vulnerableJobs": 50,
+   "farmJobs": 27.3,
+   "incomePerPerson": 17190,
+   "sanitation": 88.2,
+   "electricity": 99.9,
+   "calories": 2904,
+   "undernourished": 6.3,
+   "workHours": 1958,
+   "happiness": 5.6
   },
   "IMN": {
-   "lifeExpectancy": 81
+   "lifeExpectancy": 81,
+   "sanitation": 100,
+   "electricity": 100
   },
   "IND": {
    "lifeExpectancy": 72,
@@ -629,7 +1499,18 @@
    "schooling": 7.8,
    "dailyIncome": 5.94,
    "dailyIncomeYear": 2023,
-   "internet": 70
+   "internet": 70,
+   "taxRevenue": 17.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 71.6,
+   "farmJobs": 41.6,
+   "incomePerPerson": 11680,
+   "sanitation": 83.4,
+   "electricity": 99.9,
+   "calories": 2717,
+   "undernourished": 9.8,
+   "workHours": 2383,
+   "happiness": 4.5
   },
   "IRL": {
    "lifeExpectancy": 82.4,
@@ -637,7 +1518,19 @@
    "schooling": 13.7,
    "dailyIncome": 50.49,
    "dailyIncomeYear": 2023,
-   "internet": 97.2
+   "internet": 97.2,
+   "taxRevenue": 21.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 14.4,
+   "vulnerableJobs": 9.6,
+   "farmJobs": 3.9,
+   "incomePerPerson": 104590,
+   "sanitation": 89.7,
+   "electricity": 100,
+   "calories": 4011,
+   "undernourished": 2.5,
+   "workHours": 1654,
+   "happiness": 6.9
   },
   "IRN": {
    "lifeExpectancy": 77.7,
@@ -645,7 +1538,19 @@
    "schooling": 9.8,
    "dailyIncome": 10.19,
    "dailyIncomeYear": 2023,
-   "internet": 85.3
+   "internet": 85.3,
+   "taxRevenue": 7,
+   "taxRevenueYear": 2016,
+   "socialProtection": 89.9,
+   "vulnerableJobs": 39.5,
+   "farmJobs": 13.6,
+   "incomePerPerson": 20040,
+   "sanitation": 90.5,
+   "electricity": 100,
+   "calories": 2864,
+   "undernourished": 6.7,
+   "workHours": 2246,
+   "happiness": 5.2
   },
   "IRQ": {
    "lifeExpectancy": 72.3,
@@ -653,7 +1558,16 @@
    "schooling": 8.3,
    "dailyIncome": 10.89,
    "dailyIncomeYear": 2023,
-   "internet": 81.5
+   "internet": 81.5,
+   "vulnerableJobs": 27.1,
+   "farmJobs": 8.2,
+   "incomePerPerson": 12850,
+   "sanitation": 98.5,
+   "electricity": 100,
+   "calories": 2353,
+   "undernourished": 13.4,
+   "workHours": 1583,
+   "happiness": 5.2
   },
   "ISL": {
    "lifeExpectancy": 82.7,
@@ -661,7 +1575,19 @@
    "schooling": 13.5,
    "dailyIncome": 60.63,
    "dailyIncomeYear": 2019,
-   "internet": 98.2
+   "internet": 98.2,
+   "taxRevenue": 35.6,
+   "taxRevenueYear": 2023,
+   "socialSpending": 19.2,
+   "vulnerableJobs": 8.4,
+   "farmJobs": 3.6,
+   "incomePerPerson": 82980,
+   "sanitation": 98.8,
+   "electricity": 100,
+   "calories": 3723,
+   "undernourished": 2.5,
+   "workHours": 1452,
+   "happiness": 7.5
   },
   "ISR": {
    "lifeExpectancy": 82.4,
@@ -669,7 +1595,19 @@
    "schooling": 12,
    "dailyIncome": 37.48,
    "dailyIncomeYear": 2022,
-   "internet": 88.2
+   "internet": 88.2,
+   "taxRevenue": 29.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 16.3,
+   "vulnerableJobs": 7.7,
+   "farmJobs": 0.8,
+   "incomePerPerson": 59510,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 3862,
+   "undernourished": 2.5,
+   "workHours": 1890,
+   "happiness": 7.2
   },
   "ITA": {
    "lifeExpectancy": 83.7,
@@ -677,7 +1615,19 @@
    "schooling": 11.5,
    "dailyIncome": 48.79,
    "dailyIncomeYear": 2023,
-   "internet": 89.2
+   "internet": 89.2,
+   "taxRevenue": 42,
+   "taxRevenueYear": 2023,
+   "socialSpending": 27.6,
+   "vulnerableJobs": 14.3,
+   "farmJobs": 3.3,
+   "incomePerPerson": 62850,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 3816,
+   "undernourished": 2.5,
+   "workHours": 1701,
+   "happiness": 6.6
   },
   "JAM": {
    "lifeExpectancy": 71.5,
@@ -685,7 +1635,19 @@
    "schooling": 10.1,
    "dailyIncome": 14.29,
    "dailyIncomeYear": 2021,
-   "internet": 90.1
+   "internet": 90.1,
+   "taxRevenue": 27.8,
+   "taxRevenueYear": 2023,
+   "socialProtection": 52.8,
+   "vulnerableJobs": 31.6,
+   "farmJobs": 13.9,
+   "incomePerPerson": 13180,
+   "sanitation": 91.6,
+   "electricity": 97.7,
+   "calories": 2907,
+   "undernourished": 8,
+   "workHours": 1963,
+   "happiness": 6.3
   },
   "JOR": {
    "lifeExpectancy": 77.8,
@@ -693,7 +1655,18 @@
    "schooling": 10.8,
    "dailyIncome": 13.71,
    "dailyIncomeYear": 2010,
-   "internet": 95.6
+   "internet": 95.6,
+   "taxRevenue": 17.2,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 7.9,
+   "farmJobs": 3.1,
+   "incomePerPerson": 12440,
+   "sanitation": 96.4,
+   "electricity": 100,
+   "calories": 2698,
+   "undernourished": 12.2,
+   "workHours": 2483,
+   "happiness": 4.5
   },
   "JPN": {
    "lifeExpectancy": 84.7,
@@ -701,7 +1674,19 @@
    "schooling": 12.8,
    "dailyIncome": 42.17,
    "dailyIncomeYear": 2020,
-   "internet": 85.5
+   "internet": 85.5,
+   "taxRevenue": 34.9,
+   "taxRevenueYear": 2022,
+   "socialSpending": 24.7,
+   "vulnerableJobs": 7.5,
+   "farmJobs": 2.8,
+   "incomePerPerson": 59050,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 2933,
+   "undernourished": 2.5,
+   "workHours": 1654,
+   "happiness": 6.1
   },
   "KAZ": {
    "lifeExpectancy": 74.4,
@@ -709,7 +1694,19 @@
    "schooling": 11.8,
    "dailyIncome": 12.24,
    "dailyIncomeYear": 2021,
-   "internet": 93.4
+   "internet": 93.4,
+   "taxRevenue": 20.5,
+   "taxRevenueYear": 2022,
+   "socialProtection": 57.3,
+   "vulnerableJobs": 24.8,
+   "farmJobs": 11.3,
+   "incomePerPerson": 41100,
+   "sanitation": 97.9,
+   "electricity": 100,
+   "calories": 3208,
+   "undernourished": 2.5,
+   "workHours": 1975,
+   "happiness": 6.6
   },
   "KEN": {
    "lifeExpectancy": 63.6,
@@ -717,7 +1714,19 @@
    "schooling": 6.7,
    "dailyIncome": 3.21,
    "dailyIncomeYear": 2022,
-   "internet": 35
+   "internet": 35,
+   "taxRevenue": 16.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 27.4,
+   "vulnerableJobs": 63.8,
+   "farmJobs": 45.8,
+   "incomePerPerson": 6910,
+   "sanitation": 40.9,
+   "electricity": 77,
+   "calories": 2190,
+   "undernourished": 34.9,
+   "workHours": 2035,
+   "happiness": 4.7
   },
   "KGZ": {
    "lifeExpectancy": 71.7,
@@ -725,25 +1734,62 @@
    "schooling": 11.2,
    "dailyIncome": 6.86,
    "dailyIncomeYear": 2024,
-   "internet": 92
+   "internet": 92,
+   "taxRevenue": 25.9,
+   "taxRevenueYear": 2022,
+   "socialProtection": 55.2,
+   "vulnerableJobs": 29,
+   "farmJobs": 15.4,
+   "incomePerPerson": 9180,
+   "sanitation": 98.5,
+   "electricity": 100,
+   "calories": 2760,
+   "undernourished": 4.8,
+   "workHours": 1830,
+   "happiness": 6
   },
   "KHM": {
    "lifeExpectancy": 70.7,
    "childMortality": 1.84,
    "schooling": 5.8,
-   "internet": 68.5
+   "internet": 68.5,
+   "taxRevenue": 12,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 52.3,
+   "farmJobs": 33.4,
+   "incomePerPerson": 8390,
+   "sanitation": 83.3,
+   "electricity": 99.2,
+   "calories": 2672,
+   "undernourished": 4.7,
+   "workHours": 2389,
+   "happiness": 4.5
   },
   "KIR": {
    "lifeExpectancy": 66.5,
    "childMortality": 5.31,
    "dailyIncome": 8.05,
    "dailyIncomeYear": 2023,
-   "internet": 89.4
+   "internet": 89.4,
+   "taxRevenue": 18.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 51.7,
+   "incomePerPerson": 5890,
+   "sanitation": 45.2,
+   "electricity": 97.7,
+   "calories": 3122,
+   "undernourished": 3.8
   },
   "KNA": {
    "lifeExpectancy": 72.1,
    "childMortality": 1.59,
-   "internet": 76.9
+   "internet": 76.9,
+   "taxRevenue": 19.3,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 36230,
+   "sanitation": 95,
+   "electricity": 100,
+   "calories": 2879
   },
   "KOR": {
    "lifeExpectancy": 84.3,
@@ -751,13 +1797,36 @@
    "schooling": 13.7,
    "dailyIncome": 54.25,
    "dailyIncomeYear": 2021,
-   "internet": 97.9
+   "internet": 97.9,
+   "taxRevenue": 26.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 15.3,
+   "vulnerableJobs": 17.7,
+   "farmJobs": 5.1,
+   "incomePerPerson": 64400,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "calories": 3425,
+   "undernourished": 2.5,
+   "workHours": 1910,
+   "happiness": 6
   },
   "KWT": {
    "lifeExpectancy": 80.4,
    "childMortality": 0.81,
    "schooling": 6.6,
-   "internet": 100
+   "internet": 100,
+   "taxRevenue": 1.2,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 2.4,
+   "farmJobs": 1.9,
+   "incomePerPerson": 64040,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3267,
+   "undernourished": 2.5,
+   "workHours": 2318,
+   "happiness": 6.5
   },
   "LAO": {
    "lifeExpectancy": 69,
@@ -765,14 +1834,36 @@
    "schooling": 6,
    "dailyIncome": 6.17,
    "dailyIncomeYear": 2024,
-   "internet": 65.6
+   "internet": 65.6,
+   "taxRevenue": 10.6,
+   "taxRevenueYear": 2022,
+   "socialProtection": 2.2,
+   "vulnerableJobs": 76.4,
+   "farmJobs": 68.6,
+   "incomePerPerson": 9830,
+   "sanitation": 88.7,
+   "electricity": 96.5,
+   "calories": 2588,
+   "undernourished": 10,
+   "happiness": 5.5
   },
   "LBN": {
    "lifeExpectancy": 77.8,
    "childMortality": 1.76,
    "dailyIncome": 8.19,
    "dailyIncomeYear": 2022,
-   "internet": 80.6
+   "internet": 80.6,
+   "taxRevenue": 5.8,
+   "taxRevenueYear": 2021,
+   "vulnerableJobs": 19.4,
+   "farmJobs": 3.5,
+   "incomePerPerson": 11880,
+   "sanitation": 99.2,
+   "electricity": 100,
+   "calories": 2751,
+   "undernourished": 11.1,
+   "workHours": 2412,
+   "happiness": 3.7
   },
   "LBR": {
    "lifeExpectancy": 62.2,
@@ -780,24 +1871,55 @@
    "schooling": 5.8,
    "dailyIncome": 3.87,
    "dailyIncomeYear": 2016,
-   "internet": 32.2
+   "internet": 32.2,
+   "taxRevenue": 11.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 14.3,
+   "vulnerableJobs": 76.9,
+   "farmJobs": 41.1,
+   "incomePerPerson": 1840,
+   "sanitation": 23.3,
+   "electricity": 34.9,
+   "calories": 2100,
+   "undernourished": 37.3,
+   "happiness": 4.3
   },
   "LBY": {
    "lifeExpectancy": 69.3,
    "childMortality": 0.98,
    "schooling": 9.6,
-   "internet": 82
+   "internet": 82,
+   "vulnerableJobs": 21.6,
+   "farmJobs": 10,
+   "incomePerPerson": 17950,
+   "sanitation": 88.5,
+   "electricity": 77.4,
+   "calories": 2752,
+   "undernourished": 18.7,
+   "happiness": 5.7
   },
   "LCA": {
    "lifeExpectancy": 72.7,
    "childMortality": 1.72,
    "dailyIncome": 16.99,
    "dailyIncomeYear": 2015,
-   "internet": 68.2
+   "internet": 68.2,
+   "taxRevenue": 19.4,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 22,
+   "farmJobs": 7.5,
+   "incomePerPerson": 26180,
+   "sanitation": 83.4,
+   "electricity": 100,
+   "calories": 2581
   },
   "LIE": {
    "lifeExpectancy": 83.6,
-   "internet": 98.3
+   "internet": 98.3,
+   "taxRevenue": 28.1,
+   "taxRevenueYear": 2020,
+   "sanitation": 100,
+   "electricity": 100
   },
   "LKA": {
    "lifeExpectancy": 77.5,
@@ -805,7 +1927,19 @@
    "schooling": 10.3,
    "dailyIncome": 7.91,
    "dailyIncomeYear": 2019,
-   "internet": 54.6
+   "internet": 54.6,
+   "taxRevenue": 9.8,
+   "taxRevenueYear": 2023,
+   "socialProtection": 37.5,
+   "vulnerableJobs": 39.2,
+   "farmJobs": 25.9,
+   "incomePerPerson": 16750,
+   "sanitation": 95.4,
+   "electricity": 100,
+   "calories": 2751,
+   "undernourished": 4.9,
+   "workHours": 2053,
+   "happiness": 4
   },
   "LSO": {
    "lifeExpectancy": 57.4,
@@ -813,7 +1947,17 @@
    "schooling": 6.9,
    "dailyIncome": 3.58,
    "dailyIncomeYear": 2017,
-   "internet": 51.8
+   "internet": 51.8,
+   "taxRevenue": 30.4,
+   "taxRevenueYear": 2022,
+   "socialProtection": 74.8,
+   "vulnerableJobs": 32.6,
+   "farmJobs": 30.9,
+   "incomePerPerson": 3990,
+   "sanitation": 47.9,
+   "electricity": 60.6,
+   "calories": 1979,
+   "happiness": 4.4
   },
   "LTU": {
    "lifeExpectancy": 76,
@@ -821,7 +1965,19 @@
    "schooling": 12.5,
    "dailyIncome": 37.6,
    "dailyIncomeYear": 2023,
-   "internet": 89.2
+   "internet": 89.2,
+   "taxRevenue": 32.6,
+   "taxRevenueYear": 2023,
+   "socialSpending": 16.9,
+   "vulnerableJobs": 10.4,
+   "farmJobs": 4.7,
+   "incomePerPerson": 55530,
+   "sanitation": 96.4,
+   "electricity": 100,
+   "calories": 3356,
+   "undernourished": 2.5,
+   "workHours": 1640,
+   "happiness": 6.7
   },
   "LUX": {
    "lifeExpectancy": 82.2,
@@ -829,7 +1985,19 @@
    "schooling": 11.5,
    "dailyIncome": 89.49,
    "dailyIncomeYear": 2023,
-   "internet": 99.1
+   "internet": 99.1,
+   "taxRevenue": 40.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 24,
+   "vulnerableJobs": 6.9,
+   "farmJobs": 0.9,
+   "incomePerPerson": 106020,
+   "sanitation": 97.6,
+   "electricity": 100,
+   "calories": 3519,
+   "undernourished": 2.5,
+   "workHours": 1452,
+   "happiness": 7.1
   },
   "LVA": {
    "lifeExpectancy": 76.2,
@@ -837,15 +2005,37 @@
    "schooling": 12,
    "dailyIncome": 32.95,
    "dailyIncomeYear": 2023,
-   "internet": 92.7
+   "internet": 92.7,
+   "taxRevenue": 31.9,
+   "taxRevenueYear": 2023,
+   "socialSpending": 19.7,
+   "vulnerableJobs": 8.6,
+   "farmJobs": 6.7,
+   "incomePerPerson": 46240,
+   "sanitation": 92.5,
+   "electricity": 100,
+   "calories": 3379,
+   "undernourished": 2.5,
+   "workHours": 1625,
+   "happiness": 6.4
   },
   "MAC": {
    "lifeExpectancy": 83.1,
    "schooling": 11,
-   "internet": 89.8
+   "internet": 89.8,
+   "taxRevenue": 21.3,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 3.3,
+   "farmJobs": 0.4,
+   "incomePerPerson": 137030,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3036
   },
   "MAF": {
-   "lifeExpectancy": 80.2
+   "lifeExpectancy": 80.2,
+   "sanitation": 100,
+   "electricity": 100
   },
   "MAR": {
    "lifeExpectancy": 75.3,
@@ -853,12 +2043,25 @@
    "schooling": 6.8,
    "dailyIncome": 8.43,
    "dailyIncomeYear": 2013,
-   "internet": 91.2
+   "internet": 91.2,
+   "taxRevenue": 21,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 35.5,
+   "farmJobs": 27.9,
+   "incomePerPerson": 11050,
+   "sanitation": 87.8,
+   "electricity": 100,
+   "calories": 3321,
+   "undernourished": 6.5,
+   "workHours": 2174,
+   "happiness": 4.6
   },
   "MCO": {
    "lifeExpectancy": 86.4,
    "childMortality": 0.27,
-   "internet": 99
+   "internet": 99,
+   "sanitation": 100,
+   "electricity": 100
   },
   "MDA": {
    "lifeExpectancy": 71.2,
@@ -866,14 +2069,37 @@
    "schooling": 10.8,
    "dailyIncome": 11.64,
    "dailyIncomeYear": 2024,
-   "internet": 77.4
+   "internet": 77.4,
+   "taxRevenue": 30.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 60.2,
+   "vulnerableJobs": 58.6,
+   "farmJobs": 50.5,
+   "incomePerPerson": 19870,
+   "sanitation": 86.9,
+   "electricity": 100,
+   "calories": 2440,
+   "undernourished": 2.5,
+   "workHours": 1989,
+   "happiness": 5.9
   },
   "MDG": {
    "lifeExpectancy": 63.6,
    "childMortality": 6.24,
    "dailyIncome": 2.24,
    "dailyIncomeYear": 2021,
-   "internet": 18.7
+   "internet": 18.7,
+   "taxRevenue": 10.4,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 84.4,
+   "farmJobs": 69.2,
+   "incomePerPerson": 1910,
+   "sanitation": 15.4,
+   "electricity": 42.5,
+   "calories": 1952,
+   "undernourished": 41.8,
+   "workHours": 1799,
+   "happiness": 4.2
   },
   "MDV": {
    "lifeExpectancy": 81,
@@ -881,7 +2107,17 @@
    "schooling": 8.1,
    "dailyIncome": 15.01,
    "dailyIncomeYear": 2019,
-   "internet": 85.2
+   "internet": 85.2,
+   "taxRevenue": 23.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 28.6,
+   "vulnerableJobs": 16.9,
+   "farmJobs": 11.3,
+   "incomePerPerson": 25780,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "calories": 2688,
+   "happiness": 5.2
   },
   "MEX": {
    "lifeExpectancy": 75.1,
@@ -889,21 +2125,50 @@
    "schooling": 10.2,
    "dailyIncome": 14.29,
    "dailyIncomeYear": 2024,
-   "internet": 83.1
+   "internet": 83.1,
+   "taxRevenue": 14.3,
+   "taxRevenueYear": 2023,
+   "socialSpending": 10,
+   "socialProtection": 48.2,
+   "vulnerableJobs": 25.3,
+   "farmJobs": 11.4,
+   "incomePerPerson": 25050,
+   "sanitation": 93,
+   "electricity": 99.8,
+   "calories": 3309,
+   "undernourished": 3.1,
+   "workHours": 1629,
+   "happiness": 7
   },
   "MHL": {
    "lifeExpectancy": 66.9,
    "childMortality": 2.67,
    "dailyIncome": 10.16,
    "dailyIncomeYear": 2019,
-   "internet": 65.9
+   "internet": 65.9,
+   "socialProtection": 62.7,
+   "incomePerPerson": 10890,
+   "sanitation": 79,
+   "electricity": 97.2,
+   "calories": 3323
   },
   "MKD": {
    "lifeExpectancy": 77.4,
    "childMortality": 0.28,
    "dailyIncome": 15.52,
    "dailyIncomeYear": 2019,
-   "internet": 93.1
+   "internet": 93.1,
+   "taxRevenue": 29.5,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 12.3,
+   "farmJobs": 8.5,
+   "incomePerPerson": 28500,
+   "sanitation": 99,
+   "electricity": 100,
+   "calories": 3579,
+   "undernourished": 2.5,
+   "workHours": 1949,
+   "happiness": 5.7
   },
   "MLI": {
    "lifeExpectancy": 60.4,
@@ -911,7 +2176,19 @@
    "schooling": 3.5,
    "dailyIncome": 3.67,
    "dailyIncomeYear": 2021,
-   "internet": 36.8
+   "internet": 36.8,
+   "taxRevenue": 15.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 35.3,
+   "vulnerableJobs": 75.8,
+   "farmJobs": 63,
+   "incomePerPerson": 3400,
+   "sanitation": 47.8,
+   "electricity": 49.5,
+   "calories": 2801,
+   "undernourished": 12.1,
+   "workHours": 2243,
+   "happiness": 4.6
   },
   "MLT": {
    "lifeExpectancy": 83.3,
@@ -919,7 +2196,16 @@
    "schooling": 12.1,
    "dailyIncome": 56.03,
    "dailyIncomeYear": 2023,
-   "internet": 93.9
+   "internet": 93.9,
+   "vulnerableJobs": 10.1,
+   "farmJobs": 0.9,
+   "incomePerPerson": 63750,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3398,
+   "undernourished": 2.5,
+   "workHours": 1848,
+   "happiness": 6.4
   },
   "MMR": {
    "lifeExpectancy": 66.9,
@@ -927,14 +2213,36 @@
    "schooling": 6.5,
    "dailyIncome": 5.44,
    "dailyIncomeYear": 2017,
-   "internet": 45.4
+   "internet": 45.4,
+   "taxRevenue": 6.4,
+   "taxRevenueYear": 2019,
+   "socialProtection": 14,
+   "vulnerableJobs": 62.9,
+   "farmJobs": 45,
+   "incomePerPerson": 5890,
+   "sanitation": 74.2,
+   "electricity": 80.4,
+   "calories": 2864,
+   "undernourished": 4.6,
+   "workHours": 2197,
+   "happiness": 4.3
   },
   "MNE": {
    "lifeExpectancy": 77.1,
    "childMortality": 0.24,
    "dailyIncome": 17.78,
    "dailyIncomeYear": 2021,
-   "internet": 88.9
+   "internet": 88.9,
+   "taxRevenue": 36.8,
+   "taxRevenueYear": 2021,
+   "vulnerableJobs": 14.3,
+   "farmJobs": 4.2,
+   "incomePerPerson": 36120,
+   "sanitation": 97.8,
+   "electricity": 100,
+   "calories": 3637,
+   "undernourished": 2.5,
+   "happiness": 6.1
   },
   "MNG": {
    "lifeExpectancy": 71.7,
@@ -942,10 +2250,23 @@
    "schooling": 10,
    "dailyIncome": 12.03,
    "dailyIncomeYear": 2022,
-   "internet": 85.1
+   "internet": 85.1,
+   "taxRevenue": 31.3,
+   "taxRevenueYear": 2022,
+   "socialProtection": 92.6,
+   "vulnerableJobs": 38.4,
+   "farmJobs": 27,
+   "incomePerPerson": 18730,
+   "sanitation": 74.3,
+   "electricity": 99.1,
+   "calories": 2892,
+   "undernourished": 2.5,
+   "happiness": 5.9
   },
   "MNP": {
-   "lifeExpectancy": 78.8
+   "lifeExpectancy": 78.8,
+   "sanitation": 99.8,
+   "electricity": 100
   },
   "MOZ": {
    "lifeExpectancy": 63.6,
@@ -953,7 +2274,19 @@
    "schooling": 4.2,
    "dailyIncome": 1.48,
    "dailyIncomeYear": 2022,
-   "internet": 20.5
+   "internet": 20.5,
+   "taxRevenue": 20.9,
+   "taxRevenueYear": 2023,
+   "socialProtection": 5.9,
+   "vulnerableJobs": 83.7,
+   "farmJobs": 73,
+   "incomePerPerson": 1560,
+   "sanitation": 38.6,
+   "electricity": 36.9,
+   "calories": 2217,
+   "undernourished": 22.3,
+   "workHours": 1507,
+   "happiness": 5.3
   },
   "MRT": {
    "lifeExpectancy": 68.5,
@@ -961,7 +2294,17 @@
    "schooling": 5.5,
    "dailyIncome": 6.06,
    "dailyIncomeYear": 2019,
-   "internet": 45.8
+   "internet": 45.8,
+   "taxRevenue": 12.6,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 53.3,
+   "farmJobs": 32.1,
+   "incomePerPerson": 7550,
+   "sanitation": 58.7,
+   "electricity": 52.2,
+   "calories": 3017,
+   "undernourished": 11,
+   "happiness": 4.5
   },
   "MUS": {
    "lifeExpectancy": 74.9,
@@ -969,7 +2312,19 @@
    "schooling": 10.4,
    "dailyIncome": 13.51,
    "dailyIncomeYear": 2017,
-   "internet": 73.3
+   "internet": 73.3,
+   "taxRevenue": 21.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 51.5,
+   "vulnerableJobs": 14.9,
+   "farmJobs": 4.7,
+   "incomePerPerson": 39210,
+   "sanitation": 97.4,
+   "electricity": 100,
+   "calories": 3283,
+   "undernourished": 4.9,
+   "workHours": 1990,
+   "happiness": 5.9
   },
   "MWI": {
    "lifeExpectancy": 67.4,
@@ -977,7 +2332,19 @@
    "schooling": 5.4,
    "dailyIncome": 1.92,
    "dailyIncomeYear": 2019,
-   "internet": 19
+   "internet": 19,
+   "taxRevenue": 15.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 38.3,
+   "vulnerableJobs": 59.9,
+   "farmJobs": 65,
+   "incomePerPerson": 1880,
+   "sanitation": 49.2,
+   "electricity": 15.6,
+   "calories": 2487,
+   "undernourished": 24.5,
+   "workHours": 1596,
+   "happiness": 3.3
   },
   "MYS": {
    "lifeExpectancy": 76.7,
@@ -985,7 +2352,19 @@
    "schooling": 12,
    "dailyIncome": 29.55,
    "dailyIncomeYear": 2021,
-   "internet": 98
+   "internet": 98,
+   "taxRevenue": 12.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 76.7,
+   "vulnerableJobs": 21.9,
+   "farmJobs": 9.2,
+   "incomePerPerson": 40150,
+   "sanitation": 96,
+   "electricity": 100,
+   "calories": 2983,
+   "undernourished": 2.5,
+   "workHours": 2308,
+   "happiness": 6
   },
   "NAM": {
    "lifeExpectancy": 67.4,
@@ -993,11 +2372,29 @@
    "schooling": 6.9,
    "dailyIncome": 6.21,
    "dailyIncomeYear": 2015,
-   "internet": 64.9
+   "internet": 64.9,
+   "taxRevenue": 27,
+   "taxRevenueYear": 2022,
+   "socialProtection": 43.7,
+   "vulnerableJobs": 29.9,
+   "farmJobs": 22.3,
+   "incomePerPerson": 11260,
+   "sanitation": 38.7,
+   "electricity": 59.3,
+   "calories": 2500,
+   "undernourished": 20.1,
+   "workHours": 2184,
+   "happiness": 4.8
   },
   "NCL": {
    "lifeExpectancy": 78.8,
-   "internet": 82
+   "internet": 82,
+   "vulnerableJobs": 14.2,
+   "farmJobs": 1.8,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 2973,
+   "undernourished": 4.1
   },
   "NER": {
    "lifeExpectancy": 61.2,
@@ -1005,14 +2402,36 @@
    "schooling": 3,
    "dailyIncome": 2.66,
    "dailyIncomeYear": 2021,
-   "internet": 15.6
+   "internet": 15.6,
+   "taxRevenue": 8.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 23.3,
+   "vulnerableJobs": 83.7,
+   "farmJobs": 73,
+   "incomePerPerson": 2140,
+   "sanitation": 16.3,
+   "electricity": 21.3,
+   "calories": 2697,
+   "undernourished": 12.9,
+   "workHours": 2069,
+   "happiness": 4.9
   },
   "NGA": {
    "lifeExpectancy": 54.5,
    "childMortality": 11.56,
    "dailyIncome": 3.39,
    "dailyIncomeYear": 2022,
-   "internet": 41.2
+   "internet": 41.2,
+   "socialProtection": 20.7,
+   "vulnerableJobs": 66.5,
+   "farmJobs": 33.5,
+   "incomePerPerson": 9230,
+   "sanitation": 47.9,
+   "electricity": 62.5,
+   "calories": 2443,
+   "undernourished": 22.2,
+   "workHours": 2062,
+   "happiness": 4.8
   },
   "NIC": {
    "lifeExpectancy": 74.9,
@@ -1020,7 +2439,16 @@
    "schooling": 7.8,
    "dailyIncome": 8.9,
    "dailyIncomeYear": 2014,
-   "internet": 61.4
+   "internet": 61.4,
+   "taxRevenue": 27.8,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 38.9,
+   "farmJobs": 30.5,
+   "incomePerPerson": 8780,
+   "electricity": 88.7,
+   "calories": 2799,
+   "undernourished": 17.3,
+   "happiness": 6.3
   },
   "NLD": {
    "lifeExpectancy": 82.2,
@@ -1028,7 +2456,19 @@
    "schooling": 11.8,
    "dailyIncome": 69.09,
    "dailyIncomeYear": 2021,
-   "internet": 97
+   "internet": 97,
+   "taxRevenue": 38.5,
+   "taxRevenueYear": 2023,
+   "socialSpending": 18.9,
+   "vulnerableJobs": 13.4,
+   "farmJobs": 1.7,
+   "incomePerPerson": 85270,
+   "sanitation": 97.7,
+   "electricity": 100,
+   "calories": 3490,
+   "undernourished": 2.5,
+   "workHours": 1439,
+   "happiness": 7.2
   },
   "NOR": {
    "lifeExpectancy": 83.3,
@@ -1036,7 +2476,19 @@
    "schooling": 12.1,
    "dailyIncome": 77.76,
    "dailyIncomeYear": 2023,
-   "internet": 99
+   "internet": 99,
+   "taxRevenue": 41.4,
+   "taxRevenueYear": 2023,
+   "socialSpending": 24.1,
+   "vulnerableJobs": 4.2,
+   "farmJobs": 2.5,
+   "incomePerPerson": 107670,
+   "sanitation": 98,
+   "electricity": 100,
+   "calories": 3460,
+   "undernourished": 2.5,
+   "workHours": 1412,
+   "happiness": 7.2
   },
   "NPL": {
    "lifeExpectancy": 70.4,
@@ -1044,25 +2496,64 @@
    "schooling": 6.2,
    "dailyIncome": 8.03,
    "dailyIncomeYear": 2022,
-   "internet": 46.3
+   "internet": 46.3,
+   "taxRevenue": 17.7,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 77,
+   "farmJobs": 22.9,
+   "incomePerPerson": 6250,
+   "sanitation": 86,
+   "electricity": 97.9,
+   "calories": 2927,
+   "undernourished": 5.2,
+   "happiness": 5.1
   },
   "NRU": {
    "lifeExpectancy": 62.1,
    "childMortality": 0.83,
    "dailyIncome": 6.27,
    "dailyIncomeYear": 2012,
-   "internet": 83
+   "internet": 83,
+   "taxRevenue": 20.3,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 20200,
+   "sanitation": 71.3,
+   "electricity": 100,
+   "calories": 2998
   },
   "NZL": {
    "lifeExpectancy": 82.1,
    "childMortality": 0.47,
    "schooling": 10.8,
-   "internet": 93.5
+   "internet": 93.5,
+   "taxRevenue": 34.7,
+   "taxRevenueYear": 2023,
+   "socialSpending": 24.6,
+   "vulnerableJobs": 12.6,
+   "farmJobs": 5.4,
+   "incomePerPerson": 55780,
+   "sanitation": 100,
+   "electricity": 100,
+   "calories": 3111,
+   "undernourished": 2.5,
+   "workHours": 1708,
+   "happiness": 7
   },
   "OMN": {
    "lifeExpectancy": 80,
    "childMortality": 1.03,
-   "internet": 95.3
+   "internet": 95.3,
+   "taxRevenue": 4.4,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 3.8,
+   "farmJobs": 5.9,
+   "incomePerPerson": 40440,
+   "sanitation": 99.3,
+   "electricity": 100,
+   "calories": 3142,
+   "undernourished": 7.1,
+   "workHours": 2266,
+   "happiness": 6.2
   },
   "PAK": {
    "lifeExpectancy": 67.6,
@@ -1070,7 +2561,19 @@
    "schooling": 6.4,
    "dailyIncome": 4.32,
    "dailyIncomeYear": 2024,
-   "internet": 57.3
+   "internet": 57.3,
+   "taxRevenue": 12.4,
+   "taxRevenueYear": 2023,
+   "socialProtection": 22.1,
+   "vulnerableJobs": 55.5,
+   "farmJobs": 36.2,
+   "incomePerPerson": 6440,
+   "sanitation": 71.9,
+   "electricity": 95.7,
+   "calories": 2517,
+   "undernourished": 16.1,
+   "workHours": 2471,
+   "happiness": 4.9
   },
   "PAN": {
    "lifeExpectancy": 79.6,
@@ -1078,7 +2581,18 @@
    "schooling": 10.4,
    "dailyIncome": 18.58,
    "dailyIncomeYear": 2024,
-   "internet": 72.8
+   "internet": 72.8,
+   "taxRevenue": 12.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 76.8,
+   "vulnerableJobs": 37.9,
+   "farmJobs": 16,
+   "incomePerPerson": 41660,
+   "sanitation": 89.1,
+   "electricity": 96,
+   "calories": 3065,
+   "undernourished": 4.7,
+   "happiness": 6.5
   },
   "PER": {
    "lifeExpectancy": 77.7,
@@ -1086,7 +2600,20 @@
    "schooling": 10,
    "dailyIncome": 10.67,
    "dailyIncomeYear": 2024,
-   "internet": 82
+   "internet": 82,
+   "taxRevenue": 16.9,
+   "taxRevenueYear": 2022,
+   "socialSpending": 7.5,
+   "socialProtection": 83.4,
+   "vulnerableJobs": 47.5,
+   "farmJobs": 23.1,
+   "incomePerPerson": 17530,
+   "sanitation": 78.8,
+   "electricity": 96.5,
+   "calories": 2876,
+   "undernourished": 5.7,
+   "workHours": 2143,
+   "happiness": 6
   },
   "PHL": {
    "lifeExpectancy": 69.8,
@@ -1094,18 +2621,44 @@
    "schooling": 9.4,
    "dailyIncome": 5.67,
    "dailyIncomeYear": 2023,
-   "internet": 67.3
+   "internet": 67.3,
+   "taxRevenue": 14.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 43,
+   "vulnerableJobs": 33.6,
+   "farmJobs": 20.5,
+   "incomePerPerson": 14460,
+   "sanitation": 87.2,
+   "electricity": 94.8,
+   "calories": 2965,
+   "undernourished": 3.4,
+   "workHours": 2096,
+   "happiness": 6.2
   },
   "PLW": {
    "lifeExpectancy": 69.3,
    "childMortality": 2.14,
-   "internet": 83.9
+   "internet": 83.9,
+   "taxRevenue": 18.1,
+   "taxRevenueYear": 2020,
+   "incomePerPerson": 23580,
+   "sanitation": 99,
+   "electricity": 100
   },
   "PNG": {
    "lifeExpectancy": 66.1,
    "childMortality": 3.94,
    "schooling": 4.8,
-   "internet": 18.8
+   "internet": 18.8,
+   "taxRevenue": 15.8,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 71.2,
+   "farmJobs": 36.9,
+   "incomePerPerson": 5020,
+   "sanitation": 23.6,
+   "electricity": 43.3,
+   "calories": 2163,
+   "undernourished": 30.5
   },
   "POL": {
    "lifeExpectancy": 78.6,
@@ -1113,15 +2666,39 @@
    "schooling": 12,
    "dailyIncome": 38.84,
    "dailyIncomeYear": 2023,
-   "internet": 88.6
+   "internet": 88.6,
+   "taxRevenue": 35.1,
+   "taxRevenueYear": 2023,
+   "socialSpending": 23.1,
+   "socialProtection": 79.2,
+   "vulnerableJobs": 15,
+   "farmJobs": 6.2,
+   "incomePerPerson": 52590,
+   "sanitation": 99,
+   "electricity": 100,
+   "calories": 3711,
+   "undernourished": 2.5,
+   "workHours": 1807,
+   "happiness": 6.8
   },
   "PRI": {
    "lifeExpectancy": 81.7,
-   "internet": 87.3
+   "internet": 87.3,
+   "vulnerableJobs": 10.3,
+   "farmJobs": 1.1,
+   "incomePerPerson": 35330,
+   "sanitation": 100,
+   "electricity": 100
   },
   "PRK": {
    "lifeExpectancy": 73.6,
-   "childMortality": 1.67
+   "childMortality": 1.67,
+   "vulnerableJobs": 56.8,
+   "farmJobs": 54.1,
+   "sanitation": 84.8,
+   "electricity": 61.4,
+   "calories": 1981,
+   "undernourished": 47
   },
   "PRT": {
    "lifeExpectancy": 82.4,
@@ -1129,7 +2706,19 @@
    "schooling": 9.6,
    "dailyIncome": 33.68,
    "dailyIncomeYear": 2023,
-   "internet": 88.5
+   "internet": 88.5,
+   "taxRevenue": 35.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 24.1,
+   "vulnerableJobs": 9.7,
+   "farmJobs": 2.8,
+   "incomePerPerson": 49480,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "calories": 3603,
+   "undernourished": 2.5,
+   "workHours": 1735,
+   "happiness": 6
   },
   "PRY": {
    "lifeExpectancy": 73.8,
@@ -1137,18 +2726,45 @@
    "schooling": 8.8,
    "dailyIncome": 14.92,
    "dailyIncomeYear": 2024,
-   "internet": 81.6
+   "internet": 81.6,
+   "taxRevenue": 11.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 54.4,
+   "vulnerableJobs": 36.1,
+   "farmJobs": 16,
+   "incomePerPerson": 19390,
+   "sanitation": 95.9,
+   "electricity": 99.8,
+   "calories": 3091,
+   "undernourished": 4.1,
+   "workHours": 2123,
+   "happiness": 6.2
   },
   "PSE": {
    "lifeExpectancy": 65.2,
    "childMortality": 3.79,
    "dailyIncome": 12.05,
    "dailyIncomeYear": 2023,
-   "internet": 86.6
+   "internet": 86.6,
+   "taxRevenue": 6.6,
+   "taxRevenueYear": 2021,
+   "socialProtection": 24.4,
+   "vulnerableJobs": 18.4,
+   "farmJobs": 6.3,
+   "incomePerPerson": 5310,
+   "sanitation": 99.4,
+   "electricity": 100,
+   "happiness": 4.7
   },
   "PYF": {
    "lifeExpectancy": 84.1,
-   "internet": 72.7
+   "internet": 72.7,
+   "vulnerableJobs": 14.8,
+   "farmJobs": 1.9,
+   "sanitation": 97.5,
+   "electricity": 100,
+   "calories": 3034,
+   "undernourished": 2.6
   },
   "QAT": {
    "lifeExpectancy": 82.4,
@@ -1156,7 +2772,14 @@
    "schooling": 8.5,
    "dailyIncome": 73.36,
    "dailyIncomeYear": 2017,
-   "internet": 98.1
+   "internet": 98.1,
+   "vulnerableJobs": 0.5,
+   "farmJobs": 1.6,
+   "incomePerPerson": 130700,
+   "sanitation": 99.9,
+   "electricity": 100,
+   "calories": 3246,
+   "workHours": 2435
   },
   "ROU": {
    "lifeExpectancy": 75.9,
@@ -1164,7 +2787,20 @@
    "schooling": 11.3,
    "dailyIncome": 29.85,
    "dailyIncomeYear": 2023,
-   "internet": 91.3
+   "internet": 91.3,
+   "taxRevenue": 27.5,
+   "taxRevenueYear": 2022,
+   "socialSpending": 17.6,
+   "socialProtection": 79.8,
+   "vulnerableJobs": 13,
+   "farmJobs": 10.9,
+   "incomePerPerson": 49850,
+   "sanitation": 90.5,
+   "electricity": 100,
+   "calories": 3601,
+   "undernourished": 2.5,
+   "workHours": 1826,
+   "happiness": 6.6
   },
   "RUS": {
    "lifeExpectancy": 73.2,
@@ -1172,7 +2808,19 @@
    "schooling": 11.6,
    "dailyIncome": 20.29,
    "dailyIncomeYear": 2020,
-   "internet": 94.4
+   "internet": 94.4,
+   "taxRevenue": 30.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 77.5,
+   "vulnerableJobs": 4.9,
+   "farmJobs": 5.1,
+   "incomePerPerson": 49220,
+   "sanitation": 92.2,
+   "electricity": 100,
+   "calories": 3530,
+   "undernourished": 2.5,
+   "workHours": 2087,
+   "happiness": 5.8
   },
   "RWA": {
    "lifeExpectancy": 67.8,
@@ -1180,13 +2828,35 @@
    "schooling": 5.2,
    "dailyIncome": 3.51,
    "dailyIncomeYear": 2023,
-   "internet": 31.7
+   "internet": 31.7,
+   "taxRevenue": 14,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 39.4,
+   "farmJobs": 35.1,
+   "incomePerPerson": 4070,
+   "sanitation": 81.3,
+   "electricity": 72,
+   "calories": 2420,
+   "undernourished": 22.6,
+   "workHours": 1584,
+   "happiness": 3.3
   },
   "SAU": {
    "lifeExpectancy": 78.7,
    "childMortality": 0.6,
    "schooling": 9.9,
-   "internet": 100
+   "internet": 100,
+   "taxRevenue": 8,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 1.7,
+   "farmJobs": 2.5,
+   "incomePerPerson": 74470,
+   "sanitation": 97.6,
+   "electricity": 100,
+   "calories": 3619,
+   "undernourished": 2.5,
+   "workHours": 2125,
+   "happiness": 6.8
   },
   "SDN": {
    "lifeExpectancy": 66.3,
@@ -1194,7 +2864,17 @@
    "schooling": 4.4,
    "dailyIncome": 5.92,
    "dailyIncomeYear": 2014,
-   "internet": 18.6
+   "internet": 18.6,
+   "taxRevenue": 3.1,
+   "taxRevenueYear": 2020,
+   "vulnerableJobs": 39.7,
+   "farmJobs": 39.8,
+   "incomePerPerson": 2140,
+   "sanitation": 65.7,
+   "electricity": 66,
+   "calories": 2321,
+   "undernourished": 10.9,
+   "workHours": 2658
   },
   "SEN": {
    "lifeExpectancy": 68.7,
@@ -1202,20 +2882,50 @@
    "schooling": 4.4,
    "dailyIncome": 5.04,
    "dailyIncomeYear": 2021,
-   "internet": 60.1
+   "internet": 60.1,
+   "taxRevenue": 19.4,
+   "taxRevenueYear": 2023,
+   "socialProtection": 33.9,
+   "vulnerableJobs": 63,
+   "farmJobs": 29.6,
+   "incomePerPerson": 5770,
+   "sanitation": 62.5,
+   "electricity": 82.9,
+   "calories": 2871,
+   "undernourished": 5.3,
+   "workHours": 2335,
+   "happiness": 4.8
   },
   "SGP": {
    "lifeExpectancy": 83.7,
    "childMortality": 0.27,
    "schooling": 13.1,
-   "internet": 94.4
+   "internet": 94.4,
+   "taxRevenue": 14,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 9.3,
+   "farmJobs": 0.1,
+   "incomePerPerson": 135750,
+   "sanitation": 100,
+   "electricity": 100,
+   "workHours": 2283,
+   "happiness": 6.6
   },
   "SLB": {
    "lifeExpectancy": 70.5,
    "childMortality": 2,
    "dailyIncome": 3.43,
    "dailyIncomeYear": 2012,
-   "internet": 29
+   "internet": 29,
+   "taxRevenue": 21.6,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 68.7,
+   "farmJobs": 42.5,
+   "incomePerPerson": 2790,
+   "sanitation": 34.6,
+   "electricity": 81.5,
+   "calories": 2169,
+   "undernourished": 27
   },
   "SLE": {
    "lifeExpectancy": 61.8,
@@ -1223,7 +2933,18 @@
    "schooling": 5,
    "dailyIncome": 3.36,
    "dailyIncomeYear": 2018,
-   "internet": 25.1
+   "internet": 25.1,
+   "taxRevenue": 6.3,
+   "taxRevenueYear": 2023,
+   "socialProtection": 18.1,
+   "vulnerableJobs": 86,
+   "farmJobs": 44.5,
+   "incomePerPerson": 3690,
+   "sanitation": 24.9,
+   "electricity": 39.2,
+   "calories": 2405,
+   "undernourished": 25.3,
+   "happiness": 3.3
   },
   "SLV": {
    "lifeExpectancy": 72.1,
@@ -1231,17 +2952,44 @@
    "schooling": 8.1,
    "dailyIncome": 11.88,
    "dailyIncomeYear": 2023,
-   "internet": 66.5
+   "internet": 66.5,
+   "taxRevenue": 20.6,
+   "taxRevenueYear": 2023,
+   "socialProtection": 88.8,
+   "vulnerableJobs": 30.8,
+   "farmJobs": 13.9,
+   "incomePerPerson": 13140,
+   "sanitation": 88,
+   "electricity": 98.7,
+   "calories": 2897,
+   "undernourished": 5.3,
+   "happiness": 6.6
   },
   "SMR": {
    "lifeExpectancy": 85.7,
    "childMortality": 0.13,
-   "internet": 97.4
+   "internet": 97.4,
+   "taxRevenue": 17.3,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 71920,
+   "sanitation": 100,
+   "electricity": 100
   },
   "SOM": {
    "lifeExpectancy": 58.8,
    "childMortality": 10.11,
-   "internet": 27.9
+   "internet": 27.9,
+   "taxRevenue": 2.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 8.2,
+   "vulnerableJobs": 46,
+   "farmJobs": 30,
+   "incomePerPerson": 1690,
+   "sanitation": 44.5,
+   "electricity": 54.4,
+   "calories": 1812,
+   "undernourished": 56.5,
+   "happiness": 4.5
   },
   "SRB": {
    "lifeExpectancy": 76.8,
@@ -1249,28 +2997,66 @@
    "schooling": 11.7,
    "dailyIncome": 21.06,
    "dailyIncomeYear": 2023,
-   "internet": 87.7
+   "internet": 87.7,
+   "taxRevenue": 38.4,
+   "taxRevenueYear": 2022,
+   "socialProtection": 62.5,
+   "vulnerableJobs": 23.9,
+   "farmJobs": 18,
+   "incomePerPerson": 32350,
+   "sanitation": 97.9,
+   "electricity": 100,
+   "calories": 3823,
+   "undernourished": 2.5,
+   "workHours": 1995,
+   "happiness": 6.7
   },
   "SSD": {
    "lifeExpectancy": 57.6,
    "childMortality": 9.67,
    "dailyIncome": 1.65,
    "dailyIncomeYear": 2016,
-   "internet": 6.7
+   "internet": 6.7,
+   "vulnerableJobs": 80.3,
+   "farmJobs": 63.8,
+   "incomePerPerson": 1010,
+   "sanitation": 14.4,
+   "electricity": 5.4,
+   "calories": 2391,
+   "undernourished": 19.1
   },
   "STP": {
    "lifeExpectancy": 69.7,
    "childMortality": 1.36,
    "dailyIncome": 5.97,
    "dailyIncomeYear": 2017,
-   "internet": 59.1
+   "internet": 59.1,
+   "taxRevenue": 11.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 16.1,
+   "vulnerableJobs": 35,
+   "farmJobs": 12.1,
+   "incomePerPerson": 6920,
+   "sanitation": 48.7,
+   "electricity": 77.7,
+   "calories": 2332,
+   "undernourished": 23
   },
   "SUR": {
    "lifeExpectancy": 73.6,
    "childMortality": 1.58,
    "dailyIncome": 14.44,
    "dailyIncomeYear": 2022,
-   "internet": 87.4
+   "internet": 87.4,
+   "taxRevenue": 18.6,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 18.4,
+   "farmJobs": 7,
+   "incomePerPerson": 21390,
+   "sanitation": 90,
+   "electricity": 99,
+   "calories": 2508,
+   "undernourished": 12.7
   },
   "SVK": {
    "lifeExpectancy": 78.3,
@@ -1278,7 +3064,18 @@
    "schooling": 13.1,
    "dailyIncome": 24.46,
    "dailyIncomeYear": 2023,
-   "internet": 89.8
+   "internet": 89.8,
+   "taxRevenue": 35.5,
+   "taxRevenueYear": 2023,
+   "socialSpending": 19.3,
+   "vulnerableJobs": 11.8,
+   "farmJobs": 2.2,
+   "incomePerPerson": 48400,
+   "sanitation": 97.5,
+   "electricity": 100,
+   "calories": 3091,
+   "workHours": 1621,
+   "happiness": 6.3
   },
   "SVN": {
    "lifeExpectancy": 81.6,
@@ -1286,7 +3083,19 @@
    "schooling": 12.1,
    "dailyIncome": 49.24,
    "dailyIncomeYear": 2023,
-   "internet": 90.8
+   "internet": 90.8,
+   "taxRevenue": 36.4,
+   "taxRevenueYear": 2023,
+   "socialSpending": 23,
+   "vulnerableJobs": 10.6,
+   "farmJobs": 3.7,
+   "incomePerPerson": 58980,
+   "sanitation": 98.3,
+   "electricity": 100,
+   "calories": 3252,
+   "undernourished": 2.5,
+   "workHours": 1588,
+   "happiness": 6.9
   },
   "SWE": {
    "lifeExpectancy": 83.3,
@@ -1294,7 +3103,19 @@
    "schooling": 11.9,
    "dailyIncome": 55.6,
    "dailyIncomeYear": 2023,
-   "internet": 95.8
+   "internet": 95.8,
+   "taxRevenue": 41.4,
+   "taxRevenueYear": 2023,
+   "socialSpending": 26.1,
+   "vulnerableJobs": 6.9,
+   "farmJobs": 1.8,
+   "incomePerPerson": 77030,
+   "sanitation": 98.7,
+   "electricity": 100,
+   "calories": 3444,
+   "undernourished": 2.5,
+   "workHours": 1432,
+   "happiness": 7.3
   },
   "SWZ": {
    "lifeExpectancy": 64.1,
@@ -1302,17 +3123,37 @@
    "schooling": 6.5,
    "dailyIncome": 3.38,
    "dailyIncomeYear": 2016,
-   "internet": 63.4
+   "internet": 63.4,
+   "taxRevenue": 27.7,
+   "taxRevenueYear": 2023,
+   "socialProtection": 81.2,
+   "vulnerableJobs": 28.4,
+   "farmJobs": 14.5,
+   "incomePerPerson": 11630,
+   "sanitation": 64.5,
+   "electricity": 89.3,
+   "calories": 2660,
+   "undernourished": 15.1,
+   "happiness": 3.9
   },
   "SXM": {
-   "lifeExpectancy": 76.4
+   "lifeExpectancy": 76.4,
+   "incomePerPerson": 54560,
+   "sanitation": 98.8,
+   "electricity": 100
   },
   "SYC": {
    "lifeExpectancy": 72.9,
    "childMortality": 1.4,
    "dailyIncome": 21,
    "dailyIncomeYear": 2018,
-   "internet": 87.8
+   "internet": 87.8,
+   "taxRevenue": 27.2,
+   "taxRevenueYear": 2023,
+   "incomePerPerson": 34930,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "undernourished": 2.5
   },
   "SYR": {
    "lifeExpectancy": 72.1,
@@ -1320,18 +3161,41 @@
    "schooling": 7.9,
    "dailyIncome": 4.61,
    "dailyIncomeYear": 2022,
-   "internet": 33.8
+   "internet": 33.8,
+   "vulnerableJobs": 38.9,
+   "farmJobs": 16.3,
+   "incomePerPerson": 4910,
+   "sanitation": 95.6,
+   "electricity": 89.3,
+   "calories": 2213,
+   "undernourished": 40.8,
+   "workHours": 1621
   },
   "TCA": {
    "lifeExpectancy": 78,
-   "childMortality": 0.47
+   "childMortality": 0.47,
+   "incomePerPerson": 39870,
+   "sanitation": 93.2,
+   "electricity": 100
   },
   "TCD": {
    "lifeExpectancy": 55.1,
    "childMortality": 9.73,
    "dailyIncome": 3.66,
    "dailyIncomeYear": 2022,
-   "internet": 12.6
+   "internet": 12.6,
+   "taxRevenue": 5.7,
+   "taxRevenueYear": 2018,
+   "socialProtection": 11.3,
+   "vulnerableJobs": 90.2,
+   "farmJobs": 71.7,
+   "incomePerPerson": 2800,
+   "sanitation": 13.1,
+   "electricity": 13.4,
+   "calories": 2101,
+   "undernourished": 33.6,
+   "workHours": 1585,
+   "happiness": 4.4
   },
   "TGO": {
    "lifeExpectancy": 62.7,
@@ -1339,7 +3203,18 @@
    "schooling": 7.7,
    "dailyIncome": 3.85,
    "dailyIncomeYear": 2021,
-   "internet": 39.5
+   "internet": 39.5,
+   "taxRevenue": 14.9,
+   "taxRevenueYear": 2023,
+   "socialProtection": 18.2,
+   "vulnerableJobs": 75,
+   "farmJobs": 37.6,
+   "incomePerPerson": 4090,
+   "sanitation": 25.2,
+   "electricity": 61.1,
+   "calories": 2603,
+   "undernourished": 10.2,
+   "happiness": 4.3
   },
   "THA": {
    "lifeExpectancy": 76.4,
@@ -1347,7 +3222,19 @@
    "schooling": 9.3,
    "dailyIncome": 15.72,
    "dailyIncomeYear": 2024,
-   "internet": 90.9
+   "internet": 90.9,
+   "taxRevenue": 17,
+   "taxRevenueYear": 2023,
+   "socialProtection": 87.2,
+   "vulnerableJobs": 48,
+   "farmJobs": 28.6,
+   "incomePerPerson": 25530,
+   "sanitation": 99.4,
+   "electricity": 100,
+   "calories": 2806,
+   "undernourished": 5.4,
+   "workHours": 2177,
+   "happiness": 6.3
   },
   "TJK": {
    "lifeExpectancy": 71.8,
@@ -1355,19 +3242,48 @@
    "schooling": 10.1,
    "dailyIncome": 7.61,
    "dailyIncomeYear": 2024,
-   "internet": 55.8
+   "internet": 55.8,
+   "taxRevenue": 19.7,
+   "taxRevenueYear": 2022,
+   "vulnerableJobs": 28,
+   "farmJobs": 43.3,
+   "incomePerPerson": 8240,
+   "sanitation": 96,
+   "electricity": 99.9,
+   "calories": 2775,
+   "undernourished": 8,
+   "workHours": 2134,
+   "happiness": 5.6
   },
   "TKM": {
    "lifeExpectancy": 70.1,
    "childMortality": 3.9,
-   "internet": 18
+   "internet": 18,
+   "vulnerableJobs": 28.3,
+   "farmJobs": 21.9,
+   "incomePerPerson": 22830,
+   "sanitation": 99.7,
+   "electricity": 100,
+   "calories": 2772,
+   "undernourished": 4.1,
+   "workHours": 2179,
+   "happiness": 5.5
   },
   "TLS": {
    "lifeExpectancy": 67.7,
    "childMortality": 4.76,
    "dailyIncome": 3.21,
    "dailyIncomeYear": 2014,
-   "internet": 35
+   "internet": 35,
+   "taxRevenue": 8.7,
+   "taxRevenueYear": 2016,
+   "vulnerableJobs": 58.6,
+   "farmJobs": 46,
+   "incomePerPerson": 5480,
+   "sanitation": 72.9,
+   "electricity": 94.3,
+   "calories": 2449,
+   "undernourished": 16.9
   },
   "TON": {
    "lifeExpectancy": 72.9,
@@ -1375,13 +3291,32 @@
    "schooling": 11.4,
    "dailyIncome": 11,
    "dailyIncomeYear": 2021,
-   "internet": 67.4
+   "internet": 67.4,
+   "taxRevenue": 22.2,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 33.7,
+   "farmJobs": 23.6,
+   "incomePerPerson": 9660,
+   "sanitation": 93.9,
+   "electricity": 100,
+   "calories": 3055
   },
   "TTO": {
    "lifeExpectancy": 73.5,
    "childMortality": 1.88,
    "schooling": 11.3,
-   "internet": 82.2
+   "internet": 82.2,
+   "taxRevenue": 19.9,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 21.2,
+   "farmJobs": 4.5,
+   "incomePerPerson": 36290,
+   "sanitation": 94.2,
+   "electricity": 100,
+   "calories": 2869,
+   "undernourished": 10.4,
+   "workHours": 1610,
+   "happiness": 5.9
   },
   "TUN": {
    "lifeExpectancy": 76.5,
@@ -1389,7 +3324,19 @@
    "schooling": 9.3,
    "dailyIncome": 13.04,
    "dailyIncomeYear": 2021,
-   "internet": 76.5
+   "internet": 76.5,
+   "taxRevenue": 34.8,
+   "taxRevenueYear": 2022,
+   "socialProtection": 11.7,
+   "vulnerableJobs": 17.9,
+   "farmJobs": 12.5,
+   "incomePerPerson": 14840,
+   "sanitation": 98.5,
+   "electricity": 100,
+   "calories": 3476,
+   "undernourished": 2.8,
+   "workHours": 2288,
+   "happiness": 4.8
   },
   "TUR": {
    "lifeExpectancy": 77.2,
@@ -1397,14 +3344,33 @@
    "schooling": 8.5,
    "dailyIncome": 27.75,
    "dailyIncomeYear": 2023,
-   "internet": 89.8
+   "internet": 89.8,
+   "taxRevenue": 23.2,
+   "taxRevenueYear": 2023,
+   "socialSpending": 10.4,
+   "socialProtection": 49.3,
+   "vulnerableJobs": 23.9,
+   "farmJobs": 14.2,
+   "incomePerPerson": 44780,
+   "sanitation": 99.3,
+   "electricity": 100,
+   "calories": 3872,
+   "undernourished": 2.5,
+   "workHours": 1747,
+   "happiness": 5.3
   },
   "TUV": {
    "lifeExpectancy": 67.1,
    "childMortality": 1.92,
    "dailyIncome": 6.94,
    "dailyIncomeYear": 2010,
-   "internet": 35.2
+   "internet": 35.2,
+   "taxRevenue": 13.3,
+   "taxRevenueYear": 2022,
+   "incomePerPerson": 9650,
+   "sanitation": 89.7,
+   "electricity": 100,
+   "calories": 3265
   },
   "TZA": {
    "lifeExpectancy": 67,
@@ -1412,7 +3378,18 @@
    "schooling": 6.9,
    "dailyIncome": 2.96,
    "dailyIncomeYear": 2018,
-   "internet": 31.2
+   "internet": 31.2,
+   "taxRevenue": 11.5,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 83.7,
+   "farmJobs": 64.6,
+   "incomePerPerson": 4370,
+   "sanitation": 37.2,
+   "electricity": 52.4,
+   "calories": 2533,
+   "undernourished": 19.1,
+   "workHours": 2129,
+   "happiness": 3.9
   },
   "UGA": {
    "lifeExpectancy": 68.3,
@@ -1420,7 +3397,19 @@
    "schooling": 6.7,
    "dailyIncome": 2.8,
    "dailyIncomeYear": 2023,
-   "internet": 8.9
+   "internet": 8.9,
+   "taxRevenue": 12.5,
+   "taxRevenueYear": 2023,
+   "socialProtection": 1.5,
+   "vulnerableJobs": 74.4,
+   "farmJobs": 64.9,
+   "incomePerPerson": 3410,
+   "sanitation": 23.9,
+   "electricity": 55.3,
+   "calories": 2442,
+   "undernourished": 20.9,
+   "workHours": 2128,
+   "happiness": 4.5
   },
   "UKR": {
    "lifeExpectancy": 73.4,
@@ -1428,7 +3417,19 @@
    "schooling": 10.8,
    "dailyIncome": 13.7,
    "dailyIncomeYear": 2020,
-   "internet": 82.5
+   "internet": 82.5,
+   "taxRevenue": 31.4,
+   "taxRevenueYear": 2023,
+   "socialProtection": 61.8,
+   "vulnerableJobs": 19,
+   "farmJobs": 14.1,
+   "incomePerPerson": 18810,
+   "sanitation": 97.7,
+   "electricity": 100,
+   "calories": 2715,
+   "undernourished": 10.8,
+   "workHours": 2045,
+   "happiness": 4.7
   },
   "URY": {
    "lifeExpectancy": 78.1,
@@ -1436,7 +3437,19 @@
    "schooling": 8.8,
    "dailyIncome": 26.84,
    "dailyIncomeYear": 2024,
-   "internet": 92
+   "internet": 92,
+   "taxRevenue": 25.9,
+   "taxRevenueYear": 2021,
+   "socialProtection": 71.7,
+   "vulnerableJobs": 24.4,
+   "farmJobs": 8.1,
+   "incomePerPerson": 36090,
+   "sanitation": 99.2,
+   "electricity": 100,
+   "calories": 3261,
+   "undernourished": 2.5,
+   "workHours": 1481,
+   "happiness": 6.6
   },
   "USA": {
    "lifeExpectancy": 79.3,
@@ -1444,34 +3457,82 @@
    "schooling": 13.3,
    "dailyIncome": 72.07,
    "dailyIncomeYear": 2024,
-   "internet": 94.7
+   "internet": 94.7,
+   "taxRevenue": 24.8,
+   "taxRevenueYear": 2023,
+   "socialSpending": 19.8,
+   "vulnerableJobs": 3.8,
+   "farmJobs": 1.5,
+   "incomePerPerson": 89890,
+   "sanitation": 99.6,
+   "electricity": 100,
+   "calories": 3950,
+   "undernourished": 2.5,
+   "workHours": 1789,
+   "happiness": 6.8
   },
   "UZB": {
    "lifeExpectancy": 72.4,
    "childMortality": 1.34,
    "dailyIncome": 16.54,
    "dailyIncomeYear": 2025,
-   "internet": 89.5
+   "internet": 89.5,
+   "taxRevenue": 18.8,
+   "taxRevenueYear": 2023,
+   "socialProtection": 25.5,
+   "vulnerableJobs": 33.3,
+   "farmJobs": 25.2,
+   "incomePerPerson": 15640,
+   "sanitation": 96.5,
+   "electricity": 100,
+   "calories": 3383,
+   "undernourished": 2.5,
+   "workHours": 2099,
+   "happiness": 6.3
   },
   "VCT": {
    "lifeExpectancy": 71.2,
    "childMortality": 1.13,
-   "internet": 76.2
+   "internet": 76.2,
+   "taxRevenue": 26.2,
+   "taxRevenueYear": 2021,
+   "vulnerableJobs": 22,
+   "farmJobs": 9.1,
+   "incomePerPerson": 22160,
+   "sanitation": 89.7,
+   "electricity": 100,
+   "calories": 3003,
+   "undernourished": 4
   },
   "VEN": {
    "lifeExpectancy": 72.5,
    "childMortality": 2.42,
    "schooling": 9.3,
-   "internet": 76.7
+   "internet": 76.7,
+   "taxRevenue": 20.2,
+   "taxRevenueYear": 2015,
+   "vulnerableJobs": 37.3,
+   "farmJobs": 8.9,
+   "sanitation": 98.4,
+   "electricity": 100,
+   "calories": 2799,
+   "undernourished": 5.3,
+   "happiness": 5.8
   },
   "VGB": {
    "lifeExpectancy": 77.3,
    "childMortality": 1.24,
-   "internet": 77.7
+   "internet": 77.7,
+   "sanitation": 96.9,
+   "electricity": 100
   },
   "VIR": {
    "lifeExpectancy": 75.5,
-   "internet": 64.4
+   "internet": 64.4,
+   "vulnerableJobs": 5.5,
+   "farmJobs": 1.6,
+   "sanitation": 99.3,
+   "electricity": 100
   },
   "VNM": {
    "lifeExpectancy": 74.6,
@@ -1479,20 +3540,53 @@
    "schooling": 8.3,
    "dailyIncome": 13.32,
    "dailyIncomeYear": 2022,
-   "internet": 84.2
+   "internet": 84.2,
+   "socialProtection": 89.4,
+   "vulnerableJobs": 51.4,
+   "farmJobs": 25,
+   "incomePerPerson": 17580,
+   "sanitation": 95.4,
+   "electricity": 100,
+   "calories": 3021,
+   "undernourished": 6.1,
+   "workHours": 2160,
+   "happiness": 6.4
   },
   "VUT": {
    "lifeExpectancy": 71.5,
    "childMortality": 1.71,
    "dailyIncome": 5.17,
    "dailyIncomeYear": 2019,
-   "internet": 22.4
+   "internet": 22.4,
+   "taxRevenue": 18.1,
+   "taxRevenueYear": 2023,
+   "socialProtection": 30.4,
+   "vulnerableJobs": 58,
+   "farmJobs": 44.5,
+   "incomePerPerson": 4990,
+   "sanitation": 47.8,
+   "electricity": 65.5,
+   "calories": 2830,
+   "undernourished": 5.8
   },
   "WSM": {
    "lifeExpectancy": 71.7,
    "childMortality": 1.49,
    "dailyIncome": 8.38,
-   "dailyIncomeYear": 2013
+   "dailyIncomeYear": 2013,
+   "taxRevenue": 26.4,
+   "taxRevenueYear": 2023,
+   "vulnerableJobs": 41.6,
+   "farmJobs": 26.9,
+   "incomePerPerson": 9300,
+   "sanitation": 97.1,
+   "electricity": 100,
+   "calories": 3161,
+   "undernourished": 3.4
+  },
+  "XKX": {
+   "socialProtection": 42.8,
+   "incomePerPerson": 19620
   },
   "YEM": {
    "lifeExpectancy": 69.3,
@@ -1500,7 +3594,14 @@
    "schooling": 5.6,
    "dailyIncome": 3.8,
    "dailyIncomeYear": 2014,
-   "internet": 17.5
+   "internet": 17.5,
+   "vulnerableJobs": 45.6,
+   "farmJobs": 31.6,
+   "sanitation": 63.1,
+   "electricity": 86.3,
+   "calories": 1701,
+   "workHours": 1382,
+   "happiness": 3.5
   },
   "ZAF": {
    "lifeExpectancy": 66.1,
@@ -1508,7 +3609,19 @@
    "schooling": 10.5,
    "dailyIncome": 6.56,
    "dailyIncomeYear": 2022,
-   "internet": 78.4
+   "internet": 78.4,
+   "taxRevenue": 28.1,
+   "taxRevenueYear": 2022,
+   "socialProtection": 78.4,
+   "vulnerableJobs": 11.7,
+   "farmJobs": 5.4,
+   "incomePerPerson": 16240,
+   "sanitation": 77.4,
+   "electricity": 90.2,
+   "calories": 2650,
+   "undernourished": 11.2,
+   "workHours": 2181,
+   "happiness": 5
   },
   "ZMB": {
    "lifeExpectancy": 66.3,
@@ -1516,7 +3629,19 @@
    "schooling": 8.4,
    "dailyIncome": 1.68,
    "dailyIncomeYear": 2022,
-   "internet": 17.1
+   "internet": 17.1,
+   "taxRevenue": 16.2,
+   "taxRevenueYear": 2023,
+   "socialProtection": 2.3,
+   "vulnerableJobs": 70.2,
+   "farmJobs": 54.5,
+   "incomePerPerson": 4020,
+   "sanitation": 37.5,
+   "electricity": 53.6,
+   "calories": 1985,
+   "undernourished": 41,
+   "workHours": 2200,
+   "happiness": 4.1
   },
   "ZWE": {
    "lifeExpectancy": 62.8,
@@ -1524,7 +3649,19 @@
    "schooling": 8.3,
    "dailyIncome": 3.05,
    "dailyIncomeYear": 2019,
-   "internet": 41.6
+   "internet": 41.6,
+   "taxRevenue": 14.9,
+   "taxRevenueYear": 2021,
+   "socialProtection": 36.7,
+   "vulnerableJobs": 68.2,
+   "farmJobs": 54.3,
+   "incomePerPerson": 6420,
+   "sanitation": 34.6,
+   "electricity": 62,
+   "calories": 2414,
+   "undernourished": 18.4,
+   "workHours": 2311,
+   "happiness": 3.3
   }
  }
 }
