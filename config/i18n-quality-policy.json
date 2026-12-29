@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-28",
+  "locales": ["ko", "en", "ja", "zh", "es", "fr"],
+  "pivotLocale": "en",
+  "koreanRegister": {
+    "preferred": "haeyoche",
+    "exemptFiles": ["legal.json", "contact.json", "support.json", "faq.json"]
+  },
+  "scoring": {
+    "quantitativeWeight": 0.6,
+    "qualitativeWeight": 0.4,
+    "passThreshold": 85,
+    "gradeBands": {
+      "A+": 95,
+      "A": 90,
+      "B": 80,
+      "C": 70,
+      "F": 0
+    }
+  },
+  "allowedHangulProperNouns": [
+    "OIYO 경제 속보"
+  ],
+  "allowedEnglishTerms": [
+    "OIYO",
+    "Ko-fi",
+    "PayPal",
+    "MBTI",
+    "BIG5",
+    "DISC",
+    "HEXACO",
+    "RIASEC",
+    "ENFP",
+    "INTJ",
+    "JSON",
+    "CSV",
+    "PDF",
+    "API",
+    "Saju",
+    "Zi Wei",
+    "Zi Wei Dou Shu",
+    "Reflector",
+    "Aries",
+    "Art",
+    "w{wing}"
+  ],
+  "allowedExactIdenticalKeys": [
+    "nav.koFi",
+    "nav.payPal",
+    "dashboard.labels.wingLabel",
+    "elements.wood.careers[2]",
+    "elements.metal.name",
+    "catalog.dialogs.saju.label",
+    "catalog.systems.ziwei",
+    "catalog.tests.hexaco.title",
+    "dashboard.systems.ziwei",
+    "dashboard.humanDesign.types.Reflector",
+    "legal.terms.sections[7].heading",
+    "legal.privacy.sections[6].heading",
+    "ontology.dashboard.labels.typeLabel",
+    "recommendations.cards.sources.big5",
+    "saju-daymaster.GAP.name",
+    "saju-daymaster.EUL.name",
+    "saju-daymaster.BYEONG.name",
+    "saju-daymaster.JEONG.name",
+    "saju-daymaster.MU.name",
+    "saju-daymaster.GI.name",
+    "saju-daymaster.GYEONG.name",
+    "saju-daymaster.SIN.name",
+    "saju-daymaster.IM.name",
+    "saju-daymaster.GYE.name"
+  ],
+  "blocklist": {
+    "ko": [
+      { "term": "목재", "files": ["saju.json"], "suggested": "목(木)", "reason": "오행 Wood를 자재(timber)로 오역" },
+      { "term": "지구", "files": ["saju.json"], "suggested": "토(土)", "reason": "오행 Earth를 행성(planet Earth)으로 오역" },
+      { "term": "금속", "files": ["saju.json"], "suggested": "금(金)", "reason": "오행 Metal을 광물/금속으로 오역" },
+      { "term": "세대", "files": ["saju.json"], "suggested": "상생(相生)", "reason": "Generation을 동음이의어(세대)로 오역" },
+      { "term": "잔액 조언", "files": ["saju.json"], "suggested": "오행 균형 조언", "reason": "Balance를 금융 잔액으로 오역" },
+      { "term": "잔액 프로필", "files": ["saju.json"], "suggested": "오행 균형 분석", "reason": "Balance를 금융 잔액으로 오역" },
+      { "term": "천상의 줄기", "files": ["saju.json"], "suggested": "천간(天干)", "reason": "Heavenly Stem 직역" },
+      { "term": "지상의 가지", "files": ["saju.json"], "suggested": "지지(地支)", "reason": "Earthly Branch 직역" },
+      { "term": "왁싱", "files": ["dashboard.json", "ontology.json"], "suggested": "차오르는 달/초승달/상현망간달", "reason": "Waxing을 미용 왁싱으로 오역" },
+      { "term": "1분기", "files": ["dashboard.json", "ontology.json"], "suggested": "상현달", "reason": "First Quarter를 회계 분기로 오역" },
+      { "term": "지난 분기", "files": ["dashboard.json", "ontology.json"], "suggested": "하현달", "reason": "Last Quarter를 회계 분기로 오역" },
+      { "term": "쇠퇴하는 기버스", "files": ["dashboard.json", "ontology.json"], "suggested": "하현망간달", "reason": "Waning Gibbous 직역" },
+      { "term": "발전기", "files": ["dashboard.json", "ontology.json"], "suggested": "제너레이터", "reason": "Human Design Generator를 전력 기기로 오역" },
+      { "term": "매니페스트 생성기", "files": ["dashboard.json", "ontology.json"], "suggested": "매니페스팅 제너레이터", "reason": "Human Design 용어를 소프트웨어 매니페스트로 오역" },
+      { "term": "영사기", "files": ["dashboard.json", "ontology.json"], "suggested": "프로젝터", "reason": "Human Design Projector를 영화 영사기로 오역" },
+      { "term": "반사기", "files": ["dashboard.json", "ontology.json"], "suggested": "리플렉터", "reason": "Human Design Reflector를 거울 반사기로 오역" }
+    ],
+    "en": [
+      { "term": "Chosun", "files": ["*"], "suggested": "Joseon", "reason": "개정 로마자 표기(Joseon) 통일" },
+      { "term": "The Celestial Formula", "files": ["universal.json"], "suggested": "Four Pillars (Saju)", "reason": "사주에 대한 과도한 신비주의/구버전 문구" }
+    ],
+    "ja": [
+      { "term": "ワックスがけ", "files": ["dashboard.json", "ontology.json"], "suggested": "上弦へ向かう月", "reason": "Waxing을 바닥/차량 왁스칠로 오역" },
+      { "term": "タイトル", "files": ["ontology.json"], "suggested": "自己理解フレーム", "reason": "미번역 자리표시자 방치" },
+      { "term": "Four Pillars", "files": ["saju.json"], "suggested": "四柱推命", "reason": "일본어 표기에 불필요한 영문 괄호 병기" },
+      { "term": "The Celestial Formula", "files": ["universal.json"], "suggested": "四柱推命", "reason": "미번역 영어 잔존" }
+    ],
+    "zh": [
+      { "term": "打蜡", "files": ["dashboard.json", "ontology.json"], "suggested": "渐盈", "reason": "Waxing을 차량 왁싱으로 오역" },
+      { "term": "Four Pillars", "files": ["saju.json"], "suggested": "四柱命理", "reason": "중국어 표기에 불필요한 영문 괄호 병기" },
+      { "term": "The Celestial Formula", "files": ["universal.json"], "suggested": "四柱命理", "reason": "미번역 영어 잔존" }
+    ],
+    "es": [
+      { "term": "Depilación", "files": ["dashboard.json", "ontology.json"], "suggested": "Creciente", "reason": "Waxing을 제모로 오역" },
+      { "term": "Escriba {", "files": ["ontology.json"], "suggested": "Tipo {type}", "reason": "Type 명사를 동사(쓰다)로 오역" },
+      { "term": "Chosun", "files": ["*"], "suggested": "Joseon", "reason": "개정 로마자 표기(Joseon) 통일" },
+      { "term": "The Celestial Formula", "files": ["universal.json"], "suggested": "Cuatro Pilares (Saju)", "reason": "미번역 영어 잔존" }
+    ],
+    "fr": [
+      { "term": "Fartage", "files": ["dashboard.json", "ontology.json"], "suggested": "Croissante", "reason": "Waxing을 스키 왁싱으로 오역" },
+      { "term": "Tapez {", "files": ["ontology.json"], "suggested": "Type {type}", "reason": "Type 명사를 동사(타이핑하다)로 오역" },
+      { "term": "Chosun", "files": ["*"], "suggested": "Joseon", "reason": "개정 로마자 표기(Joseon) 통일" },
+      { "term": "The Celestial Formula", "files": ["universal.json"], "suggested": "Quatre Piliers (Saju)", "reason": "미번역 영어 잔존" }
+    ]
+  },
+  "rubric": {
+    "description": "모든 런타임(Claude·Codex·Gemini·로컬·사람)이 동일한 기준으로 다국어 문구와 해석, 그리고 방문 가치를 채점하는 7영역 100점 표준 채점표.",
+    "channels": {
+      "site": {
+        "label": "웹 사이트 (oiyo.net / wiki / news)",
+        "mustVisitChecklist": [
+          "포털 요약·일반 블로그 대신 이 페이지에 와야만 얻는 고유 해석/구조가 있는가?",
+          "첫 화면에서 '나에게 무엇이 달라지는지' 3초 안에 이해되는가?",
+          "근거·출처·다음 행동(관련 도구/글/비교)이 자연스럽게 이어지는가?",
+          "북마크하거나 지인에게 보내고 싶은 한 문장/카드가 있는가?"
+        ]
+      },
+      "social": {
+        "label": "소셜 콘텐츠 (YouTube Shorts / Reels / X / 카드뉴스)",
+        "mustVisitChecklist": [
+          "첫 2초 훅에서 '내 얘기 같다'는 공감이나 궁금증이 즉시 생기는가?",
+          "스크롤을 멈추게 하는 구체적 반전·숫자·비유가 있는가?",
+          "단순 정보 복붙이 아니라 저장·공유·댓글을 부르는 관점이 있는가?",
+          "원본 사이트/도구로 넘어올 명확한 다음 이유가 있는가?"
+        ]
+      },
+      "game": {
+        "label": "웹 게임 (game.oiyo.net)",
+        "mustVisitChecklist": [
+          "설명을 길게 읽지 않아도 5초 안에 규칙과 재미가 느껴지는가?",
+          "다른 캐주얼 게임에 없는 OIYO만의 테마·감각·리듬이 있는가?",
+          "한 판 끝나고 '한 번 더'와 결과 공유를 부르는 장치가 있는가?",
+          "모바일·데스크톱 어디서든 쾌적하고 공정한 피드백을 주는가?"
+        ]
+      },
+      "tool": {
+        "label": "도구·계산기 (tools.oiyo.net / self-understanding tools)",
+        "mustVisitChecklist": [
+          "검색 스니펫·엑셀·LLM 일반 답변보다 빠르고 정확한가?",
+          "입력 직후 '내 상황에 맞는 결론과 근거'가 바로 보이는가?",
+          "주의할 함정·기한·비교 옵션(예: 3-Way 비교)까지 한 번에 짚어주는가?",
+          "결과를 바로 복사·공유·저장해서 실제로 쓸 수 있는가?"
+        ]
+      }
+    },
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "label": "의미 정확도 · 도메인 용어",
+        "weight": 20,
+        "anchors": {
+          "0": "핵심 의미 왜곡 또는 치명적 오역(예: 잔액 조언, Depilación, 발전기)",
+          "50": "뜻은 통하나 도메인 표준 용어가 어긋나거나 직역 오류 있음",
+          "75": "의미와 도메인 용어가 대체로 정확하고 일관됨",
+          "100": "원본 의도와 도메인 표준 용어(천간·상생·달 위상 등)를 완벽히 반영"
+        }
+      },
+      {
+        "id": "naturalness",
+        "label": "현지어 자연스러움 (Readability)",
+        "weight": 20,
+        "anchors": {
+          "0": "번역투·비문·어색한 외래어·타 언어 혼입으로 읽기 불편함",
+          "50": "이해 가능하나 영어/한국어 어순이 느껴짐",
+          "75": "현지인이 별 이질감 없이 읽을 수 있음",
+          "100": "모국어 에디터가 직접 쓴 것처럼 매끄럽고 간결함"
+        }
+      },
+      {
+        "id": "tone_register",
+        "label": "어조 · 존댓말 · 일관성",
+        "weight": 10,
+        "anchors": {
+          "0": "한 파일 내 해요체/합니다체/명사형 혼재 또는 불친절한 어투",
+          "50": "대체로 일관되나 일부 버튼·설명에서 톤이 튐",
+          "75": "해당 파일 전체의 어조가 일관됨",
+          "100": "OIYO 브랜드 보이스(한국어 해요체, 6개 언어 따뜻한 존댓말)와 완벽 일치"
+        }
+      },
+      {
+        "id": "cultural_transcreation",
+        "label": "문화적 현지화 (Transcreation)",
+        "weight": 10,
+        "anchors": {
+          "0": "문화적 맥락 없이 직역하거나 불필요한 영문 괄호·구표기 방치",
+          "50": "직역을 피하려 했으나 비유가 어색하거나 국가별 컨셉이 다름",
+          "75": "문화권에 무리 없는 표현과 표기 규칙 준수",
+          "100": "언어권 독자에게 직관적인 비유·표준 표기로 재창작됨"
+        }
+      },
+      {
+        "id": "interpretive_depth",
+        "label": "해석의 풍부함 (실생활 연결)",
+        "weight": 15,
+        "anchors": {
+          "0": "형용사 키워드 2~3개 나열에 그침",
+          "50": "한 줄 설명은 있으나 일상 장면·균형 포인트가 없음",
+          "75": "핵심 비유 + 장점/주의점이 균형 있게 담김",
+          "100": "4단 해석 카드(핵심 비유·일상 장면·균형/그림자·Micro-Action) 충족"
+        }
+      },
+      {
+        "id": "epistemic_safety",
+        "label": "근거 분리 · 비단정 안전성",
+        "weight": 10,
+        "anchors": {
+          "0": "건강·투자·운명을 단정하거나 공포심을 자극함",
+          "50": "단정은 아니나 전통 해석과 현대 심리가 뒤섞여 보임",
+          "75": "비단정 표현을 사용하고 과장된 예언을 피함",
+          "100": "전통 상징/현대 관점이 명확히 분리되고 행동 제안형으로 마무리됨"
+        }
+      },
+      {
+        "id": "must_visit_value",
+        "label": "방문·재방문해야만 하는 이유 (Must-Visit Value)",
+        "weight": 15,
+        "anchors": {
+          "0": "어디서나 볼 수 있는 일반론·복붙 수준이라 이곳에 올 이유가 없음",
+          "50": "무난하게 쓸 만하지만 경쟁 서비스·검색 요약과 뚜렷한 차별점이 약함",
+          "75": "이 사이트/소셜/게임/도구만의 관점·재미·실용성이 분명히 보임",
+          "100": "저장·북마크·재방문·지인 공유까지 부르는 대체 불가한 고유 경험과 이유가 명확함"
+        }
+      }
+    ]
+  }
+}

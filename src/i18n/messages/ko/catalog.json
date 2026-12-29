@@ -8,12 +8,12 @@
     "tci": {
       "title": "성격과 기질",
       "subtitle": "타고난 본질",
-      "description": "성격의 심층적인 생물학적 및 후천적 질감을 추적합니다."
+      "description": "타고난 기질과 살면서 다져진 성격을 함께 살펴봐요."
     },
     "enneagram": {
       "title": "핵심 동기",
       "subtitle": "아홉 개의 시선",
-      "description": "당신의 선택과 두려움을 이끄는 신성한 동인을 공개합니다."
+      "description": "선택과 두려움 뒤에 숨은 핵심 동기를 찾아봐요."
     },
     "hexaco": {
       "title": "6차원",
@@ -23,7 +23,7 @@
     "perfectionism": {
       "title": "높은 기준",
       "subtitle": "이상주의자의 길",
-      "description": "탁월함과 우아함 사이의 미묘한 균형을 이해합니다."
+      "description": "완성도를 높이는 힘과 지치지 않는 여유 사이의 균형을 짚어봐요."
     },
     "country-preference": {
       "title": "문화적 공명",
@@ -43,7 +43,7 @@
     "decision-making": {
       "title": "전략적 선택",
       "subtitle": "결정 패턴",
-      "description": "인생에서 가장 결정적인 전환 뒤에 숨겨진 조용한 논리를 분석합니다."
+      "description": "중요한 갈림길에서 내가 어떤 기준으로 결정하는지 살펴봐요."
     },
     "consumption-style": {
       "title": "가치교환",
@@ -53,7 +53,7 @@
     "cognitive-bias": {
       "title": "인식 필터",
       "subtitle": "인지 편향",
-      "description": "현실을 해석하는 미묘한 렌즈를 인식하게 됩니다."
+      "description": "현실을 해석할 때 무의식중에 쓰는 나만의 생각 습관을 알아봐요."
     },
     "vitality": {
       "title": "에너지 및 생활",
@@ -68,7 +68,7 @@
     "abundance": {
       "title": "부의식",
       "subtitle": "번영의 사고방식",
-      "description": "삶의 많은 선물에 대한 깊은 흐름 감각과 수용력을 배양합니다."
+      "description": "일상에서 여유와 기회를 받아들이는 내 감각을 살펴봐요."
     },
     "riasec": {
       "title": "직업 경로",
@@ -78,17 +78,17 @@
     "hsp": {
       "title": "감각 처리",
       "subtitle": "민감도 프로필",
-      "description": "매우 수용적인 정신의 심오한 깊이를 포용합니다."
+      "description": "작은 자극도 섬세하게 느끼는 감각의 장단점을 이해해 봐요."
     },
     "bigfive": {
       "title": "5요소 모델",
       "subtitle": "성격 기초",
-      "description": "귀하의 고유한 존재감을 정의하는 차원에 대한 포괄적인 지도입니다."
+      "description": "성격을 이루는 다섯 가지 핵심 축을 한눈에 정리해 드려요."
     },
     "big5": {
       "title": "5요소 모델",
       "subtitle": "성격 기초",
-      "description": "귀하의 고유한 존재감을 정의하는 차원에 대한 포괄적인 지도입니다."
+      "description": "성격을 이루는 다섯 가지 핵심 축을 한눈에 정리해 드려요."
     },
     "saju": {
       "title": "네 개의 기둥",
@@ -108,9 +108,6 @@
   },
   "title": "영혼의 지도 제작",
   "description": "당신 존재의 조용한 위도를 매핑합니다. 엄선된 평가를 통해 내면의 풍경을 평온하게 탐색해 보세요.",
-  "@/components/ontology/FactionCard": "@/components/ontology/FactionCard",
-  "@/components/ontology/GenericFactionCard": "@/components/ontology/GenericFactionCard",
-  "": "",
   "labels": {
     "undiscovered": "아직 기록 없음",
     "meaning": "의미",
@@ -213,9 +210,7 @@
       "synergy": "시너지"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "지 웨이"
-  },
-  "_": "_"
+  }
 }

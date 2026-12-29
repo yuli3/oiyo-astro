@@ -2,9 +2,6 @@
   "title": "네 기둥(사주)",
   "systemName": "운명의 네 기둥",
   "narrative": "사주명리",
-  "@/components/ontology/FactionCard": "@/components/ontology/FactionCard",
-  "@/components/ontology/GenericFactionCard": "@/components/ontology/GenericFactionCard",
-  "": "",
   "labels": {
     "undiscovered": "아직 기록 없음",
     "meaning": "의미",
@@ -107,64 +104,62 @@
       "synergy": "시너지"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "지 웨이"
   },
-  "_": "_",
   "elements": {
     "wood": {
-      "name": "목재",
-      "short": "여"
+      "name": "목(木)",
+      "short": "목"
     },
     "fire": {
-      "name": "불",
-      "short": "에프"
+      "name": "화(火)",
+      "short": "화"
     },
     "earth": {
-      "name": "지구",
-      "short": "이자형"
+      "name": "토(土)",
+      "short": "토"
     },
     "metal": {
-      "name": "금속",
-      "short": "중"
+      "name": "금(金)",
+      "short": "금"
     },
     "water": {
-      "name": "물",
-      "short": "의"
+      "name": "수(水)",
+      "short": "수"
     },
     "viewModes": {
       "chart": "차트",
       "balance": "균형",
-      "cycle": "주기"
+      "cycle": "상생·상극"
     },
-    "chartLabel": "원소 차트",
+    "chartLabel": "오행 차트",
     "influence": "영향력 수준",
     "cycle": {
-      "title": "원소주기",
-      "description": "요소가 상호 작용하는 방식.",
-      "generation": "세대",
-      "destruction": "제어"
+      "title": "오행 순환",
+      "description": "다섯 기운이 서로 돕고 제어하는 흐름이에요.",
+      "generation": "상생(相生)",
+      "destruction": "상극(相剋)"
     },
     "interpretation": {
       "title": "해석",
-      "dominant": "주요 요소",
-      "balanceAdvice": "잔액 조언",
-      "balanceDescription": "자세한 잔액 프로필"
+      "dominant": "강한 기운",
+      "balanceAdvice": "오행 균형 조언",
+      "balanceDescription": "상세 오행 균형 분석"
     }
   },
   "pillars": {
     "viewModes": {
-      "traditional": "전통적인 관점",
-      "modern": "현대적인 전망"
+      "traditional": "전통적 해석",
+      "modern": "현대적 해석"
     },
-    "traditionalDescription": "기둥에 대한 고전적인 해석.",
+    "traditionalDescription": "네 기둥(사주)의 고전적 해석이에요.",
     "meaning": "의미",
-    "represents": "나타냅니다",
+    "represents": "상징하는 것",
     "composition": "구성",
-    "heavenlyStem": "천상의 줄기",
-    "earthlyBranch": "지상의 가지",
-    "modernMeaning": "현대적 적응"
+    "heavenlyStem": "천간(天干)",
+    "earthlyBranch": "지지(地支)",
+    "modernMeaning": "현대적 해석"
   },
   "result": {
     "pillars": {

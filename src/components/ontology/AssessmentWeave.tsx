@@ -1,5 +1,7 @@
 import type { OntologySignal } from "@/assessments";
-import { weaveAssessmentSignals, type CareerValue, type WeaveEvidence, type WeaveLayer, type WeaveTheme } from "@/lib/ontology/assessment-weave";
+import { pickCycled } from "@/lib/fortune/rotation";
+import { weaveAssessmentSignals, weaveAssessmentTensions, type CareerValue, type WeaveEvidence, type WeaveLayer, type WeaveTheme } from "@/lib/ontology/assessment-weave";
+import { TENSION_COPY } from "@/lib/ontology/tension-copy";
 
 type Lang = "ko" | "en" | "ja" | "zh" | "fr" | "es";
 
@@ -159,7 +161,30 @@ export function AssessmentWeave({ signals, lang }: { signals: OntologySignal[]; 
   // 셋이 다 모인 방향이 있으면 그것만, 없으면 두 층이 겹친 방향 하나만 말한다 — 문단이 목록이 되지 않게.
   const readings = weaveAssessmentSignals(signals);
   const shown = readings[0]?.layers.length === 3 ? readings.filter((row) => row.layers.length === 3).slice(0, 2) : readings.slice(0, 1);
-  if (shown.length === 0) return null;
+
+  if (shown.length === 0) {
+    const tension = weaveAssessmentTensions(signals)[0];
+    if (!tension) return null;
+    const copy = TENSION_COPY[tension.pair][lang];
+    const dayStep = Math.floor(Date.now() / 86400000);
+    const question = pickCycled(copy.coachingQuestions, `weave-tension:${tension.pair}:${lang}`, dayStep);
+    return (
+      <div className="mt-4 rounded-2xl border border-border bg-card p-4" data-testid="assessment-weave-tension">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t.heading}</p>
+        <p className="mt-2 text-sm font-bold leading-6 text-foreground">{copy.title}</p>
+        <p className="mt-1 text-sm leading-6 text-foreground">{copy.summary}</p>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">{copy.balanceTip}</p>
+        <p className="mt-2 text-xs font-medium leading-5 text-foreground">{question}</p>
+        <ul className="mt-2 space-y-1">
+          {tension.evidence.map((row, index) => (
+            <li key={index} className="text-xs font-medium text-muted-foreground">· {evidenceLine(row, t)}</li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">{t.caveat}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4 rounded-2xl border border-border bg-card p-4" data-testid="assessment-weave">
       <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.heading}</p>

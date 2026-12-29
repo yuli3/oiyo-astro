@@ -2,9 +2,6 @@
   "title": "Saju (Cuatro Pilares)",
   "systemName": "Saju",
   "narrative": "Tu cuadro Saju",
-  "@/components/ontology/FactionCard": "Tarjeta de Facción",
-  "@/components/ontology/GenericFactionCard": "Tarjeta de Facción Genérica",
-  "": "",
   "labels": {
     "undiscovered": "Sin Descubrir",
     "meaning": "Significado",
@@ -107,11 +104,9 @@
       "synergy": "Sinergia"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "Zi Wei"
   },
-  "_": "",
   "elements": {
     "wood": {
       "name": "Madera",

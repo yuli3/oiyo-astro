@@ -2,9 +2,6 @@
   "title": "Saju (Quatre Piliers)",
   "systemName": "Saju",
   "narrative": "Votre charte Saju",
-  "@/components/ontology/FactionCard": "Carte de Faction",
-  "@/components/ontology/GenericFactionCard": "Carte de Faction Générique",
-  "": "",
   "labels": {
     "undiscovered": "Non Découvert",
     "meaning": "Signification",
@@ -107,11 +104,9 @@
       "synergy": "Synergie"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "Zi Wei"
   },
-  "_": "",
   "elements": {
     "wood": {
       "name": "Bois",

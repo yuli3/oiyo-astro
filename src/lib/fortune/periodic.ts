@@ -1,6 +1,9 @@
 // 주기형 운세 엔진 — AI 없이, 방대한 코퍼스 + 결정론적 시드로 생성.
 // period(오늘/이번주/이번달) × system(오행·12지신·별자리) × 사용자 기준(생년/사인)을
 // 해싱해 코퍼스에서 안정적으로 선택. 같은 주에는 같은 결과(재방문 신선도), 주가 바뀌면 갱신.
+import { guaranteedGap, pickCycled, seedHash } from './rotation';
+export { guaranteedGap, pickCycled, seedHash };
+
 export type Locale = 'ko' | 'en' | 'ja' | 'zh' | 'fr' | 'es';
 export type Period = 'today' | 'weekly' | 'monthly' | 'yearly';
 
@@ -46,18 +49,6 @@ export function periodKey(p: Period, d = civilDay()): string {
   return `${y}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
 }
 
-// FNV-1a + murmur3 fmix32 마무리. fmix32 없이 FNV 만 쓰면 마지막 글자만
-// 다른 문자열("…#12941" vs "…#12942")의 해시 상위 비트가 거의 같아진다.
-// 그 결과 날짜를 하나씩 밀어 만든 시드가 사실상 같은 값이 되어, 며칠 동안
-// 같은 운세·같은 점수가 나온다. (2026-09-09 발견)
-export function seedHash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  h ^= h >>> 16; h = Math.imul(h, 2246822507);
-  h ^= h >>> 13; h = Math.imul(h, 3266489909);
-  h ^= h >>> 16;
-  return h >>> 0;
-}
 const hash = seedHash;
 
 /** 주기 순번(오늘=일수, 주간=주차, 월간=월수, 연간=연수). 순환 추첨의 x축이다. */
@@ -68,84 +59,6 @@ export function stepIndex(p: Period, d = civilDay()): number {
   if (p === 'monthly') return d.getUTCFullYear() * 12 + d.getUTCMonth();
   return d.getUTCFullYear();
 }
-
-// ── 순환 추첨 ──
-// 독립 해시 추첨은 같은 문장을 며칠 만에 다시 낸다(생일 문제). 실측으로 말띠
-// 오프닝은 90일 동안 10개만 돌았고 한 문장은 15번 나왔다 — "어디서 많이 봤는데"의
-// 정체다. 그래서 매 회차마다 풀 전체를 섞은 순열을 만들고 순번대로 하나씩 꺼낸다.
-// 풀 크기가 n 이면 **n 주기 동안 같은 문장이 두 번 나오지 않는 것이 보장된다.**
-// 회차가 넘어갈 때만 경계가 생기므로, 새 순열의 첫 항이 직전 순열의 끝 항과
-// 같으면 한 칸 돌려 붙어 나오는 것도 막는다.
-
-/** 시드에서 뽑은 mulberry32 PRNG. 순열을 만들 때만 쓴다. */
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** (시드, 회차)로 결정되는 0..n-1 순열. */
-function permutation(n: number, seed: string, cycle: number): number[] {
-  const next = rng(seedHash(`${seed}#c${cycle}`));
-  const out = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
-    const j = Math.floor(next() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-/**
- * 순환 추첨. 같은 시드로 t 를 하나씩 올리면 풀을 한 바퀴 다 돈 뒤에야 반복한다.
- * t 가 음수여도(과거 날짜 흐름 계산) 올바른 회차로 떨어지게 floor 나눗셈을 쓴다.
- */
-/**
- * 한 회차의 순열을 직전 회차의 꼬리와 겹치지 않게 손본다.
- *
- * 회차 안에서는 중복이 없지만 경계는 다른 문제다. 어떤 항목이 이전 회차의
- * 끝자락에 나오고 다음 회차의 첫머리에 다시 나오면 **며칠 만에 재등장한다.**
- * 실측으로 풀이 96인데도 30일 안에 같은 문장이 세 번 나왔다.
- *
- * 그래서 새 순열의 **앞 K개**가 이전 순열의 **뒤 K개**와 겹치지 않게 교환한다.
- * 그러면 재등장 간격이 항상 K 를 넘는다 — 이전 꼬리에 있던 항목은 새 회차에서
- * K 이후에만 나오고, 꼬리 밖 항목은 이미 K 이상 떨어져 있다.
- *
- * 교환 상대는 **[K, n-K) 안에서만** 고른다. 꼬리(뒤 K개)를 건드리지 않아야
- * 손본 순열의 꼬리가 날 순열의 꼬리와 같아지고, 그래야 다음 회차가 날 순열만
- * 보고도 같은 판단을 할 수 있다. 이 조건이 없으면 c 의 꼬리를 알기 위해 c-1 을,
- * 다시 c-2 를 계산해야 해서 재귀가 끝나지 않는다.
- * 후보가 늘 남으려면 n - 2K > K, 즉 K < n/3 이어야 한다.
- */
-function noRepeatWindow(n: number): number { return Math.max(0, Math.floor((n - 1) / 3)); }
-
-function adjustedPermutation(n: number, seed: string, cycle: number): number[] {
-  const perm = permutation(n, seed, cycle).slice();
-  const k = noRepeatWindow(n);
-  if (k < 1) return perm;
-  const prevTail = new Set(permutation(n, seed, cycle - 1).slice(n - k));
-  for (let i = 0; i < k; i++) {
-    if (!prevTail.has(perm[i])) continue;
-    for (let j = k; j < n - k; j++) {
-      if (!prevTail.has(perm[j])) { [perm[i], perm[j]] = [perm[j], perm[i]]; break; }
-    }
-  }
-  return perm;
-}
-
-export function pickCycled<T>(arr: T[], seed: string, t: number): T {
-  const n = arr.length;
-  if (n <= 1) return arr[0];
-  const cycle = Math.floor(t / n);
-  const pos = t - cycle * n;
-  return arr[adjustedPermutation(n, seed, cycle)[pos]];
-}
-
-/** 풀 크기 n 에서 같은 항목이 다시 나오기까지 보장되는 최소 주기 수. */
-export function guaranteedGap(n: number): number { return n <= 1 ? 0 : noRepeatWindow(n); }
 
 // ── 12지신 / 별자리 산출 ──
 const ZODIAC_ANIMAL = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'] as const;

@@ -25,8 +25,8 @@
     "flower": "花卉",
     "takeTest": "开始测试",
     "viewFormula": "查看测算原理",
-    "sajuTitle": "The Celestial Formula",
-    "sajuSubtitle": "The Eight Pillars & Elemental Resonance"
+    "sajuTitle": "四柱命理",
+    "sajuSubtitle": "出生时刻的八个字与五行的流动。"
   },
   "explanation": {
     "wolf": "晚间能量达到巅峰，具有创造力且强烈的特质。",
@@ -51,7 +51,7 @@
   },
   "social": {
     "beneficial": {
-      "description": "Compatible with your rhythm."
+      "description": "与{element}能量较强的人更容易彼此互补。"
     },
     "compatible": {
       "description": "符合你的节奏。"
@@ -84,6 +84,5 @@
     "title": "生物",
     "chronotype": "时间型",
     "constitution": "体质"
-  },
-  " ": ""
+  }
 }

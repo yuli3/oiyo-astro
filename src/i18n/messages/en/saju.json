@@ -2,9 +2,6 @@
   "title": "Four Pillars (Saju)",
   "systemName": "Four Pillars of Destiny",
   "narrative": "Saju Myeongli",
-  "@/components/ontology/FactionCard": "Faction Card",
-  "@/components/ontology/GenericFactionCard": "Generic Faction Card",
-  "": "",
   "labels": {
     "undiscovered": "Undiscovered",
     "meaning": "Meaning",
@@ -107,11 +104,9 @@
       "synergy": "Synergy"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "Zi Wei"
   },
-  "_": "",
   "elements": {
     "wood": {
       "name": "Wood",

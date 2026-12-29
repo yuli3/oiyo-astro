@@ -80,6 +80,11 @@ jobs:
       - name: Audit assessment release gates
         run: npm run audit:assessment-release-gates
 
+      # 2026-12-28: key parity alone missed severe MT errors (잔액 조언, Depilación,
+      # Fartage), broken placeholders, and Hangul leakage inside Japanese copy.
+      - name: Audit i18n quality and test A/B evaluator
+        run: npm run test:i18n-quality && npm run audit:i18n-quality
+
       - name: Audit page structure
         run: npm run audit:page-structure
 

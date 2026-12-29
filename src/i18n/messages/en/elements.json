@@ -15,42 +15,107 @@
   },
   "water": {
     "name": "Water (水)",
-    "description": "Wise, flexible, and possesses deep intuitive insight.",
-    "keywords": ["Wisdom", "Flexibility", "Insight", "Vitality"],
-    "strengths": ["Insight", "Adaptability", "Learning"],
-    "careers": ["Researcher", "Philosopher", "Trade", "Psychology"],
+    "description": "The quiet force that flows and stores depth. It moves toward insight, recovery, and flexible adaptation.",
+    "keywords": [
+      "Wisdom",
+      "Flexibility",
+      "Insight"
+    ],
+    "strengths": [
+      "Insight",
+      "Adaptability",
+      "Learning"
+    ],
+    "careers": [
+      "Researcher",
+      "Philosopher",
+      "Trade",
+      "Psychology"
+    ],
     "short": "Water"
   },
   "wood": {
     "name": "Wood (木)",
-    "description": "Growth-oriented, creative, and possesses flexible thinking.",
-    "keywords": ["Growth", "Beginning", "Momentum"],
-    "strengths": ["Drive", "Planning", "Compassion"],
-    "careers": ["Planner", "Educator", "Art", "Design"],
+    "description": "The force that grows and expands. It moves toward new beginnings and wider horizons.",
+    "keywords": [
+      "Growth",
+      "Beginning",
+      "Momentum"
+    ],
+    "strengths": [
+      "Drive",
+      "Planning",
+      "Compassion"
+    ],
+    "careers": [
+      "Planner",
+      "Educator",
+      "Art",
+      "Design"
+    ],
     "short": "Wood"
   },
   "fire": {
     "name": "Fire (火)",
-    "description": "Passionate, bright, and possesses a strong power of self-expression.",
-    "keywords": ["Passion", "Expression", "Energy", "Radiance"],
-    "strengths": ["Sociability", "Leadership", "Creativity"],
-    "careers": ["Entertainer", "Sales", "Design", "IT"],
+    "description": "The bright, warm force that radiates outward. It moves toward expression and energizing a room.",
+    "keywords": [
+      "Passion",
+      "Expression",
+      "Energy"
+    ],
+    "strengths": [
+      "Sociability",
+      "Leadership",
+      "Creativity"
+    ],
+    "careers": [
+      "Entertainer",
+      "Sales",
+      "Design",
+      "IT"
+    ],
     "short": "Fire"
   },
   "earth": {
     "name": "Earth (土)",
-    "description": "Stable, inclusive, and prioritizes trust and reliability.",
-    "keywords": ["Inclusion", "Mediation", "Trust", "Stability"],
-    "strengths": ["Reliability", "Persistence", "Trustworthiness"],
-    "careers": ["Real Estate", "Agriculture", "Architecture", "Politics"],
+    "description": "The grounding force that holds and connects. It moves toward stability, mediation, and lasting foundations.",
+    "keywords": [
+      "Inclusion",
+      "Mediation",
+      "Trust"
+    ],
+    "strengths": [
+      "Reliability",
+      "Persistence",
+      "Trustworthiness"
+    ],
+    "careers": [
+      "Real Estate",
+      "Agriculture",
+      "Architecture",
+      "Politics"
+    ],
     "short": "Earth"
   },
   "metal": {
     "name": "Metal (金)",
-    "description": "Decisive, principle-oriented, and possesses delicate senses.",
-    "keywords": ["Principle", "Justice", "Decision", "Precision"],
-    "strengths": ["Decisiveness", "Accuracy", "Integrity"],
-    "careers": ["Military", "Legal", "Finance", "Engineering"],
+    "description": "The force that refines and defines boundaries. It moves toward clarity, structure, and decisive choices.",
+    "keywords": [
+      "Principle",
+      "Justice",
+      "Decision"
+    ],
+    "strengths": [
+      "Decisiveness",
+      "Accuracy",
+      "Integrity"
+    ],
+    "careers": [
+      "Military",
+      "Legal",
+      "Finance",
+      "Engineering"
+    ],
     "short": "Metal"
   },
   "cycle": {

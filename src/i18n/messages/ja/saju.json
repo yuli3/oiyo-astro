@@ -1,10 +1,7 @@
 {
-  "title": "四柱推命 (Four Pillars)",
+  "title": "四柱推命",
   "systemName": "四柱推命",
   "narrative": "あなたの四柱推命の原局",
-  "@/components/ontology/FactionCard": "派閥カード",
-  "@/components/ontology/GenericFactionCard": "汎用派閥カード",
-  "": "",
   "labels": {
     "undiscovered": "未発見",
     "meaning": "意味",
@@ -107,11 +104,9 @@
       "synergy": "シナジー"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "紫微斗数"
   },
-  "_": "",
   "elements": {
     "wood": {
       "name": "木",

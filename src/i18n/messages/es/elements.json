@@ -16,41 +16,106 @@
   "water": {
     "name": "Agua (水)",
     "description": "La fuerza que se filtra y fluye. Piensa a fondo, observa y espera su momento.",
-    "keywords": ["Sabiduría", "Flexibilidad", "Intuición"],
-    "strengths": ["Conocimiento", "Adaptabilidad", "Aprendiendo"],
-    "careers": ["Investigadora", "Filósofa", "Comercio", "Psicología"],
+    "keywords": [
+      "Sabiduría",
+      "Flexibilidad",
+      "Intuición"
+    ],
+    "strengths": [
+      "Conocimiento",
+      "Adaptabilidad",
+      "Aprendiendo"
+    ],
+    "careers": [
+      "Investigadora",
+      "Filósofa",
+      "Comercio",
+      "Psicología"
+    ],
     "short": "Agua"
   },
   "wood": {
     "name": "Madera (木)",
     "description": "La fuerza que crece y se extiende. Tiende a empezar y a ampliar.",
-    "keywords": ["Crecimiento", "Comienzo", "Impulso"],
-    "strengths": ["Conducir", "Planificación", "Compasión"],
-    "careers": ["Planificadora", "Educadora", "Art", "Diseño"],
+    "keywords": [
+      "Crecimiento",
+      "Comienzo",
+      "Impulso"
+    ],
+    "strengths": [
+      "Conducir",
+      "Planificación",
+      "Compasión"
+    ],
+    "careers": [
+      "Planificadora",
+      "Educadora",
+      "Arte",
+      "Diseño"
+    ],
     "short": "Madera"
   },
   "fire": {
     "name": "Fuego (火)",
     "description": "La fuerza viva que se muestra. Tiende a expresar y a animar el ambiente.",
-    "keywords": ["Pasión", "Expresión", "Vitalidad"],
-    "strengths": ["Sociabilidad", "Liderazgo", "Creatividad"],
-    "careers": ["Artista", "Ventas", "Diseño", "IT"],
+    "keywords": [
+      "Pasión",
+      "Expresión",
+      "Vitalidad"
+    ],
+    "strengths": [
+      "Sociabilidad",
+      "Liderazgo",
+      "Creatividad"
+    ],
+    "careers": [
+      "Artista",
+      "Ventas",
+      "Diseño",
+      "IT"
+    ],
     "short": "Fuego"
   },
   "earth": {
     "name": "Tierra (土)",
     "description": "La fuerza que sostiene desde el centro. Acoge, resiste y une.",
-    "keywords": ["Acogida", "Mediación", "Confianza"],
-    "strengths": ["Fiabilidad", "Persistencia", "Integridad"],
-    "careers": ["Bienes raíces", "Agricultura", "Arquitectura", "Política"],
+    "keywords": [
+      "Acogida",
+      "Mediación",
+      "Confianza"
+    ],
+    "strengths": [
+      "Fiabilidad",
+      "Persistencia",
+      "Integridad"
+    ],
+    "careers": [
+      "Bienes raíces",
+      "Agricultura",
+      "Arquitectura",
+      "Política"
+    ],
     "short": "Tierra"
   },
   "metal": {
     "name": "Metal (金)",
     "description": "La fuerza que corta y concluye. Fija principios, ordena y decide.",
-    "keywords": ["Principio", "Justicia", "Decisión"],
-    "strengths": ["Decisión", "Exactitud", "Integridad"],
-    "careers": ["Militar", "Legal", "Finanzas", "Ingeniería"],
+    "keywords": [
+      "Principio",
+      "Justicia",
+      "Decisión"
+    ],
+    "strengths": [
+      "Decisión",
+      "Exactitud",
+      "Integridad"
+    ],
+    "careers": [
+      "Militar",
+      "Derecho",
+      "Finanzas",
+      "Ingeniería"
+    ],
     "short": "Metal"
   },
   "cycle": {

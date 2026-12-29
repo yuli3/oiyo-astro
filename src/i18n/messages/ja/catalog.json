@@ -108,9 +108,6 @@
   },
   "title": "魂の地図学 (Soul's Cartography)",
   "description": "あなたの存在が描く静かな緯度を地図に記します。洗練された深層診断を通じて、内なる風景を穏やかに探索してください。",
-  "@/components/ontology/FactionCard": "派閥カード",
-  "@/components/ontology/GenericFactionCard": "汎用派閥カード",
-  "": "",
   "labels": {
     "undiscovered": "未発見",
     "meaning": "意味",
@@ -213,9 +210,7 @@
       "synergy": "シナジー"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "紫微斗数"
-  },
-  "_": ""
+  }
 }

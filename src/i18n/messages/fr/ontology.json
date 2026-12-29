@@ -38,8 +38,8 @@
     "perfectMatch": "Haute synergie atteinte avec {name} !"
   },
   "akashic": {
-    "title": "Archives Akashiques",
-    "subtitle": "LA BIBLIOTHÈQUE ÉTERNELLE",
+    "title": "Archives Intégrées",
+    "subtitle": "Votre bibliothèque de notes et d’interprétations",
     "description": "Les Archives Akashiques sont un compendium de tous les événements humains, pensées, mots, émotions et intentions qui ont jamais eu lieu dans le passé, le présent ou le futur.",
     "close": "Fermer l'Enregistrement",
     "tabs": {
@@ -96,8 +96,8 @@
       "syncingData": "Synchronisation des données cosmiques...",
       "returnToHome": "Retour au sanctuaire",
       "contactSupport": "Renseignez-vous auprès des Oracles",
-      "typeLabel": "Tapez {type}",
-      "wingLabel": "w{aile}",
+      "typeLabel": "Type {type}",
+      "wingLabel": "w{wing}",
       "alignment": "Alignement"
     },
     "beginJourney": "Commencer le Voyage",
@@ -623,7 +623,7 @@
     }
   },
   "chosun": {
-    "title": "Analyse des factions historiques (Chosun)",
+    "title": "Analyse des factions historiques (Joseon)",
     "subtitle": "Fusion des valeurs traditionnelles et des tendances sociales",
     "description": "Analysez votre nature innée et vos tendances comportementales dans un contexte historique.",
     "labels": {

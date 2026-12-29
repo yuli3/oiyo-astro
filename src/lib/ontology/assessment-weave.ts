@@ -29,6 +29,21 @@ export interface WeaveReading {
   evidence: WeaveEvidence[];
 }
 
+export type WeaveTensionPair =
+  | "drive-connection"
+  | "drive-curiosity"
+  | "drive-structure"
+  | "connection-curiosity"
+  | "connection-structure"
+  | "curiosity-structure";
+
+export interface WeaveTension {
+  pair: WeaveTensionPair;
+  themes: [WeaveTheme, WeaveTheme];
+  layers: WeaveLayer[];
+  evidence: WeaveEvidence[];
+}
+
 const THEMES: WeaveTheme[] = ["drive", "connection", "curiosity", "structure"];
 const LAYERS: WeaveLayer[] = ["personality", "interest", "values"];
 
@@ -65,7 +80,7 @@ function top<K extends string>(signals: readonly OntologySignal[], prefix: strin
   return sorted[0].value > sorted[1].value ? sorted[0] : null;
 }
 
-export function weaveAssessmentSignals(signals: readonly OntologySignal[]): WeaveReading[] {
+function collectEvidenceByTheme(signals: readonly OntologySignal[]): Map<WeaveTheme, WeaveEvidence[]> {
   const byTheme = new Map<WeaveTheme, WeaveEvidence[]>(THEMES.map((theme) => [theme, []]));
 
   for (const dimension of ["O", "C", "E", "A"] as const) {
@@ -91,7 +106,11 @@ export function weaveAssessmentSignals(signals: readonly OntologySignal[]): Weav
   if (best >= VALUE_TOP_MIN && leaders.length > 0 && leaders.every((row) => VALUE_THEME[row.key] === VALUE_THEME[leaders[0].key])) {
     byTheme.get(VALUE_THEME[leaders[0].key])!.push({ layer: "values", source: "careerValues", value: leaders[0].key, score: best });
   }
+  return byTheme;
+}
 
+export function weaveAssessmentSignals(signals: readonly OntologySignal[]): WeaveReading[] {
+  const byTheme = collectEvidenceByTheme(signals);
   const readings: WeaveReading[] = [];
   for (const theme of THEMES) {
     const evidence = byTheme.get(theme)!;
@@ -100,4 +119,38 @@ export function weaveAssessmentSignals(signals: readonly OntologySignal[]): Weav
     if (layers.length >= 2) readings.push({ theme, layers, evidence });
   }
   return readings.sort((a, b) => b.layers.length - a.layers.length || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
+}
+
+/**
+ * 서로 다른 검사 층(성격·흥미·가치)이 서로 다른 테마를 가리킬 때의 "긴장 패턴"을 관찰한다.
+ *
+ * 왜 있나 (2026-12-28): 기존 동조(convergent) 해석만으로는 성격은 추진력인데 가치는 안정인
+ * 사용자가 빈 배열([])을 받아 합성해석을 보지 못했다. 동일한 임계값과 Big Five↔MBTI
+ * 단일 층 규칙을 그대로 재사용해 거짓 양성을 막는다.
+ */
+export function weaveAssessmentTensions(signals: readonly OntologySignal[]): WeaveTension[] {
+  const byTheme = collectEvidenceByTheme(signals);
+  const tensions: WeaveTension[] = [];
+
+  for (let i = 0; i < THEMES.length; i++) {
+    for (let j = i + 1; j < THEMES.length; j++) {
+      const a = THEMES[i];
+      const b = THEMES[j];
+      const evA = byTheme.get(a)!;
+      const evB = byTheme.get(b)!;
+      if (evA.length === 0 || evB.length === 0) continue;
+
+      const layersA = new Set(evA.map((row) => row.layer));
+      const layersB = new Set(evB.map((row) => row.layer));
+      // 서로 다른 층이 각각 다른 테마를 가리킬 때만 긴장 쌍으로 인정한다.
+      const hasDistinctLayerPair = [...layersA].some((la) => [...layersB].some((lb) => la !== lb));
+      if (!hasDistinctLayerPair) continue;
+
+      const pair = `${a}-${b}` as WeaveTensionPair;
+      const evidence = [...evA, ...evB];
+      const layers = LAYERS.filter((layer) => evidence.some((row) => row.layer === layer));
+      tensions.push({ pair, themes: [a, b], layers, evidence });
+    }
+  }
+  return tensions.sort((a, b) => b.evidence.length - a.evidence.length || a.pair.localeCompare(b.pair));
 }

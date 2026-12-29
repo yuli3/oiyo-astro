@@ -108,9 +108,6 @@
   },
   "title": "Cartographie de l'Âme (Soul's Cartography)",
   "description": "Tracer les latitudes silencieuses de votre être. Vivez une exploration tranquille de votre paysage intérieur à travers nos évaluations soigneusement choisies.",
-  "@/components/ontology/FactionCard": "Carte de Faction",
-  "@/components/ontology/GenericFactionCard": "Carte de Faction Générique",
-  "": "",
   "labels": {
     "undiscovered": "Non Découvert",
     "meaning": "Signification",
@@ -213,9 +210,7 @@
       "synergy": "Synergie"
     }
   },
-  " ": "",
   "systems": {
     "ziwei": "Zi Wei"
-  },
-  "_": ""
+  }
 }

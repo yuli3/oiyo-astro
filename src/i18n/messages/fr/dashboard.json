@@ -340,8 +340,8 @@
   "moonPhase": {
     "Full": "Pleine lune",
     "New": "Nouvelle lune",
-    "Waxing": "Fartage",
-    "Waning": "Déclin",
+    "Waxing": "Croissante",
+    "Waning": "Décroissante",
     "New Moon": "Nouvelle lune",
     "Waxing Crescent": "Croissant montant",
     "First Quarter": "Premier quartier",

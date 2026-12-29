@@ -513,8 +513,8 @@
     }
   },
   "akashic": {
-    "title": "Integrated Life Archive",
-    "subtitle": "DATA LIBRARY",
+    "title": "Integrated Archive",
+    "subtitle": "Your Records & Readings Library",
     "description": "A systematic management for personal lifecycle data and tendency information.",
     "close": "Close Archive",
     "tabs": {
@@ -623,7 +623,7 @@
     "perfectMatch": "High synergy reached with {name}!"
   },
   "chosun": {
-    "title": "Historical Faction Analysis (Chosun)",
+    "title": "Historical Faction Analysis (Joseon)",
     "subtitle": "Fusion of Traditional Values and Social Tendencies",
     "description": "Analyze your innate nature and behavioral tendencies in a historical context.",
     "labels": {
