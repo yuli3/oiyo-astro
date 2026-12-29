@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import TossFortuneAppLink from '../../../components/shared/TossFortuneAppLink.astro';
 import RelatedTools from '../../../components/shared/RelatedTools.astro';
 import NewYearBanner from '../../../components/tools/NewYearBanner.astro';
 import { LOCALES } from '../../../i18n';
@@ -133,6 +134,7 @@ const jsonLd = [
       </div>
     </section>
 
+    {locale === 'ko' && <TossFortuneAppLink />}
     <NewYearBanner locale={locale} />
     <RelatedTools locale={locale} tools={['saju', 'natal', 'zodiac', 'fortunePeriodic']} current="chineseZodiac" />
   </div>
