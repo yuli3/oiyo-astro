@@ -12,7 +12,7 @@ const url=(l:Locale)=>new URL(`/${l}/labs/sanctuary/`,Astro.site).href;
 const ogImage=new URL('/images/sanctuary/rest/sky-sunset.webp',Astro.site).href;
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={BCP47[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
