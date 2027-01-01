@@ -1,6 +1,6 @@
 # OIYO 작업 규칙
 
-시작·안전·승인 계약은 `/Users/seuncho/coding/AGENTS.md`, 현재 작업은 `/Users/seuncho/coding/company-brain/NOW.md`를 따른다.
+시작·안전·승인 계약은 `/Users/seuncho/coding/AGENTS.md`, 현재 업무·인계는 `/Users/seuncho/coding/company-brain/projects/company-brain/ai-start.md`의 Sheets·Calendar 계약을 따른다.
 
 ## 실행면
 
