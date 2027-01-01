@@ -1,0 +1,85 @@
+{
+  "schema": "oiyo.public-channel-directory/v1",
+  "source": {
+    "path": "projects/ops-dashboard/registry/social-channels.json",
+    "revision": 2,
+    "sha256": "66b1469e96aa941f4737ef6d18d2170d2097640108e4600117f78e19372b2035"
+  },
+  "channels": [
+    {
+      "name": "OIYO",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UCPce2JW_e3dJlsPinikQB8Q"
+    },
+    {
+      "name": "OIYO 테크픽",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UCz77aCh3DXiF0vFjHo6kwMw"
+    },
+    {
+      "name": "OIYO 경제 속보",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UCjaNOdol7qDNX_Hpxm5TaWg"
+    },
+    {
+      "name": "오늘의 기운",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@oneul_giun"
+    },
+    {
+      "name": "집사 공감툰",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UCjhM7iAyQ1EZLyl4_gze_cw"
+    },
+    {
+      "name": "하찮은 극장",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@hachan_theater"
+    },
+    {
+      "name": "호기심 정거장",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@hogisim_station"
+    },
+    {
+      "name": "사연먼저읽을게요",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UC0GqHzrm12Bt0oUjQ4sflMQ"
+    },
+    {
+      "name": "소문난썰방",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/channel/UC6ffqCoruSt5USTQFtDCwyQ"
+    },
+    {
+      "name": "oiyo_net",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/oiyo_net/"
+    },
+    {
+      "name": "오늘의 기운",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/oneul.giun/"
+    },
+    {
+      "name": "꼭 챙기세요",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/checkfirst.82/"
+    },
+    {
+      "name": "집사 공감툰",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/jipsa_toon/"
+    },
+    {
+      "name": "OIYO",
+      "platform": "X",
+      "url": "https://x.com/oiyo_net"
+    },
+    {
+      "name": "OIYO",
+      "platform": "GitHub",
+      "url": "https://github.com/yuli3"
+    }
+  ]
+}
