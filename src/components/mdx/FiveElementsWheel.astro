@@ -44,13 +44,13 @@ const cycleNames = [...cycle.names, cycle.names[0]];
     {
       items.map((item) => {
         const score = Math.max(0, Math.min(100, item.score ?? 50));
-        const color = item.color ?? "#334155";
+        const color = item.color ?? "var(--muted-foreground)";
         return (
           <article class="five-elements__card" style={`--el:${color}; --score:${score}%;`}>
             <div class="five-elements__head">
               <span class="five-elements__name">{item.name}</span>
               {item.label && <strong>{item.label}</strong>}
-              <span>{score}</span>
+              <span class="five-elements__score">{score}</span>
             </div>
             <div class="five-elements__bar" aria-hidden="true"><span /></div>
             {item.note && <p set:html={inlineMd(item.note)} />}
@@ -65,16 +65,18 @@ const cycleNames = [...cycle.names, cycle.names[0]];
 </section>
 
 <style>
+  /* Layer 1 Brand Chrome uses CSS tokens; Layer 2 Five Elements (--el) keeps semantic hues. */
   .five-elements {
     margin: 2.25rem 0;
     padding: 1.25rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.875rem;
-    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--background);
+    word-break: keep-all;
   }
   .five-elements h3 {
     margin: 0 0 1rem;
-    color: #0f172a;
+    color: var(--foreground);
     font-size: 1.05rem;
   }
   .five-elements__grid {
@@ -85,18 +87,21 @@ const cycleNames = [...cycle.names, cycle.names[0]];
   .five-elements__card {
     min-width: 0;
     padding: 0.85rem;
-    border: 1px solid color-mix(in srgb, var(--el), white 74%);
+    border: 1px solid color-mix(in srgb, var(--el), var(--background) 74%);
     border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--el), white 94%);
+    background: color-mix(in srgb, var(--el), var(--background) 94%);
   }
   .five-elements__head {
     display: flex;
     align-items: center;
     gap: 0.35rem;
     justify-content: space-between;
-    color: #334155;
+    color: var(--foreground);
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
+  }
+  .five-elements__score {
+    font-variant-numeric: tabular-nums;
   }
   .five-elements__name {
     display: grid;
@@ -105,13 +110,13 @@ const cycleNames = [...cycle.names, cycle.names[0]];
     height: 1.8rem;
     border-radius: 999px;
     background: var(--el);
-    color: #fff;
+    color: var(--primary-foreground);
   }
   .five-elements__bar {
     height: 0.5rem;
     margin: 0.75rem 0;
     border-radius: 999px;
-    background: #e2e8f0;
+    background: var(--surface-alt);
     overflow: hidden;
   }
   .five-elements__bar span {
@@ -123,7 +128,7 @@ const cycleNames = [...cycle.names, cycle.names[0]];
   }
   .five-elements p {
     margin: 0;
-    color: #475569;
+    color: var(--muted-foreground);
     font-size: 0.78rem;
     line-height: 1.55;
   }
@@ -133,18 +138,19 @@ const cycleNames = [...cycle.names, cycle.names[0]];
     gap: 0.45rem;
     align-items: center;
     margin-top: 1rem;
-    color: #475569;
+    color: var(--muted-foreground);
     font-size: 0.82rem;
   }
   .five-elements__cycle span {
     padding: 0.25rem 0.55rem;
     border-radius: 999px;
-    background: #f1f5f9;
-    font-weight: 800;
+    background: var(--card);
+    color: var(--foreground);
+    font-weight: 700;
   }
   .five-elements__cycle b {
-    color: #94a3b8;
-    font-size: 0.72rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
   }
   @media (max-width: 760px) {
     .five-elements__grid {

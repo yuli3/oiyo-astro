@@ -16,7 +16,7 @@ const defaultPeriods: Period[] = [
   { label: "20대", theme: "방향 탐색", note: "전공, 직업, 관계 실험", color: "#16a34a" },
   { label: "30대", theme: "구조화", note: "책임, 자산, 커리어 축적", color: "#ca8a04" },
   { label: "40대", theme: "재배치", note: "역할 전환과 장기 전략", color: "#dc2626" },
-  { label: "50대+", theme: "정리와 확장", note: "후반부 의미와 전승", color: "#7c3aed" },
+  { label: "50대+", theme: "정리와 확장", note: "후반부 의미와 전승", color: "#5243d2" },
 ];
 
 const { title = "대운 타임라인 예시", periods = defaultPeriods } = Astro.props;
@@ -27,7 +27,7 @@ const { title = "대운 타임라인 예시", periods = defaultPeriods } = Astro
   <div class="luck-timeline__track">
     {
       periods.map((period) => (
-        <article class="luck-timeline__period" style={`--period:${period.color ?? "#334155"};`}>
+        <article class="luck-timeline__period" style={`--period:${period.color ?? "var(--muted-foreground)"};`}>
           <span>{period.label}</span>
           <strong>{period.theme}</strong>
           {period.note && <p>{period.note}</p>}
@@ -38,14 +38,16 @@ const { title = "대운 타임라인 예시", periods = defaultPeriods } = Astro
 </section>
 
 <style>
+  /* Layer 1 Brand Chrome uses tokens; Layer 2 period hues remain semantic. */
   .luck-timeline {
     margin: 2.25rem 0;
+    word-break: keep-all;
   }
   .luck-timeline h3 {
     margin: 0 0 1rem;
-    color: #0f172a;
+    color: var(--foreground);
     font-size: 1.05rem;
-    font-weight: 850;
+    font-weight: 700;
   }
   .luck-timeline__track {
     display: grid;
@@ -56,25 +58,26 @@ const { title = "대운 타임라인 예시", periods = defaultPeriods } = Astro
   .luck-timeline__period {
     min-width: 0;
     padding: 1rem;
-    border: 1px solid color-mix(in srgb, var(--period), white 72%);
+    border: 1px solid color-mix(in srgb, var(--period), var(--background) 72%);
     border-top: 4px solid var(--period);
-    border-radius: 0.875rem;
-    background: #fff;
+    border-radius: 1rem;
+    background: var(--background);
   }
   .luck-timeline__period span {
     color: var(--period);
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   .luck-timeline__period strong {
     display: block;
     margin-top: 0.35rem;
-    color: #0f172a;
+    color: var(--foreground);
     font-size: 0.94rem;
   }
   .luck-timeline__period p {
     margin: 0.45rem 0 0;
-    color: #64748b;
+    color: var(--muted-foreground);
     font-size: 0.78rem;
     line-height: 1.45;
   }

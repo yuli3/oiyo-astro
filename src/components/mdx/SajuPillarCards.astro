@@ -28,7 +28,7 @@ const { title = "사주 네 기둥 카드 예시", pillars = defaultPillars } = 
   <div class="saju-pillars__grid">
     {
       pillars.map((pillar) => (
-        <article class="saju-pillars__card" style={`--pillar:${pillar.color ?? "#334155"};`}>
+        <article class="saju-pillars__card" style={`--pillar:${pillar.color ?? "var(--muted-foreground)"};`}>
           <div class="saju-pillars__label">{pillar.name}</div>
           <div class="saju-pillars__chars">
             <strong>{pillar.stem}</strong>
@@ -43,14 +43,16 @@ const { title = "사주 네 기둥 카드 예시", pillars = defaultPillars } = 
 </section>
 
 <style>
+  /* Layer 1 Brand Chrome uses tokens; Layer 2 pillar element hues remain semantic. */
   .saju-pillars {
     margin: 2.25rem 0;
+    word-break: keep-all;
   }
   .saju-pillars h3 {
     margin: 0 0 1rem;
-    color: #0f172a;
+    color: var(--foreground);
     font-size: 1.05rem;
-    font-weight: 850;
+    font-weight: 700;
   }
   .saju-pillars__grid {
     display: grid;
@@ -60,15 +62,15 @@ const { title = "사주 네 기둥 카드 예시", pillars = defaultPillars } = 
   .saju-pillars__card {
     min-width: 0;
     padding: 1rem;
-    border: 1px solid color-mix(in srgb, var(--pillar), white 72%);
-    border-radius: 0.875rem;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--pillar), white 92%), #fff);
+    border: 1px solid color-mix(in srgb, var(--pillar), var(--background) 72%);
+    border-radius: 1rem;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--pillar), var(--background) 92%), var(--background));
     text-align: center;
   }
   .saju-pillars__label {
     color: var(--pillar);
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 700;
   }
   .saju-pillars__chars {
     display: grid;
@@ -81,23 +83,23 @@ const { title = "사주 네 기둥 카드 예시", pillars = defaultPillars } = 
     place-items: center;
     min-height: 3.3rem;
     border-radius: 0.75rem;
-    background: #fff;
-    border: 1px solid color-mix(in srgb, var(--pillar), white 70%);
-    color: #0f172a;
+    background: var(--background);
+    border: 1px solid color-mix(in srgb, var(--pillar), var(--background) 70%);
+    color: var(--foreground);
     font-size: 1.65rem;
   }
   .saju-pillars__element {
     display: inline-flex;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--pillar), white 85%);
-    color: #334155;
-    font-size: 0.74rem;
-    font-weight: 800;
+    background: color-mix(in srgb, var(--pillar), var(--background) 85%);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    font-weight: 700;
   }
   .saju-pillars p {
     margin: 0.75rem 0 0;
-    color: #475569;
+    color: var(--muted-foreground);
     font-size: 0.78rem;
     line-height: 1.5;
   }
