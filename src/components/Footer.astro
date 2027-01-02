@@ -1,4 +1,5 @@
 ---
+import publicBrand from "../config/public-brand.json";
 import OiyoPublicLinks from "./OiyoPublicLinks.astro";
 import "../styles/public-brand.css";
 import { FAMILY_SITES, familySiteHref, familySiteTag } from '../config/navigation';
@@ -57,7 +58,7 @@ const copy = {
         <a href={`https://blog.oiyo.net/${locale}/license/`} class="hover:text-primary">{copy.license}</a>
         <a href={localePath(locale, '/contact')} class="hover:text-primary">{t('nav.contact')}</a>
         <a id="oiyo-support" href="https://paypal.me/chosean" target="_blank" rel="noopener noreferrer" class="hover:text-primary">{copy.support}</a>
-        <a href="https://ko-fi.com/tqqq3" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Ko-fi</a>
+        <a href={publicBrand.payments.kofi.current} target="_blank" rel="noopener noreferrer" class="hover:text-primary">Ko-fi</a>
       </nav>
     </section>
     <section>
