@@ -739,7 +739,7 @@ export default function CircleGathering({ locale }: { locale: string }) {
     {people.length === 2 && (
       <a
         href={`/${locale}/circle/pair/?a=${encodeURIComponent(people[0].id)}&b=${encodeURIComponent(people[1].id)}`}
-        className="mt-6 flex items-center justify-between gap-3 rounded-[2rem] bg-[#141c16] px-5 py-5 text-white transition-transform hover:-translate-y-0.5"
+        className="mt-6 flex items-center justify-between gap-3 rounded-[2rem] bg-[#1d1d1f] px-5 py-5 text-white transition-transform hover:-translate-y-0.5"
       >
         <span>
           <span className="block text-xs font-bold uppercase tracking-wide text-white/60">{PAIR_COPY_FULL[lang].pageTitle}</span>

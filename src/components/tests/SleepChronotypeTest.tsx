@@ -1203,7 +1203,7 @@ const RESULTS: Record<Chronotype, Record<SupportedLang, ResultData>> = {
 const TYPE_COLORS: Record<Chronotype, string> = {
   lion: '#f59e0b',
   bear: '#84cc16',
-  wolf: '#5B915F',
+  wolf: '#8F84EA',
   dolphin: '#06b6d4',
 }
 

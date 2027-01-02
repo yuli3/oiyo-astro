@@ -82,7 +82,7 @@ export const PALM_LINES: PalmLine[] = [
   },
   {
     id: 'fate',
-    color: '#A1A578',
+    color: '#A79FF0',
     path: 'M 162 312 C 160 268, 156 220, 152 186',
     name: { ko: '운명선', en: 'Fate Line', ja: '運命線', zh: '命运线', fr: 'Ligne de destin', es: 'Línea del destino' },
     meaning: {

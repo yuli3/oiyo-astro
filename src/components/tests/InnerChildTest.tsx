@@ -572,7 +572,7 @@ export default function InnerChildTest({ locale: lp = 'ko' }: Props) {
     nurtured: '#10b981',
     aware: '#14b8a6',
     wounded: '#f59e0b',
-    frozen: '#435D31',
+    frozen: '#5243D2',
   }
   const color = levelColors[level]
 

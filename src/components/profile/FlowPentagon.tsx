@@ -157,7 +157,7 @@ export default function FlowPentagon({
   });
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#141c16]" role="img" aria-label={ariaLabel}>
+    <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#1d1d1f]" role="img" aria-label={ariaLabel}>
       <div ref={host} className="absolute inset-0" />
       {GROUP_ELEMENT_ORDER.map((element, index) => {
         const v = vertexOf(index);

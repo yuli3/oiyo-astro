@@ -1091,7 +1091,7 @@ const RESULTS: Record<SpendingType, Record<SupportedLang, ResultData>> = {
 const TYPE_COLORS: Record<SpendingType, string> = {
   planner: '#22c55e',
   impulsive: '#ef4444',
-  experiential: '#607329',
+  experiential: '#6A5DDC',
   value: '#3b82f6',
 }
 

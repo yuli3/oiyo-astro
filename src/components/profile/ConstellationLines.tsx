@@ -180,7 +180,7 @@ export default function ConstellationLines({
 
   return (
     <div>
-      <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#141c16]">
+      <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#1d1d1f]">
         {/* 그림만 img 로 둔다. 바깥에 두면 안의 이름 단추가 화면 읽기에서 사라진다. */}
         <div ref={host} className="absolute inset-0" role="img" aria-label={ariaLabel} />
         {/* 별 위의 이름은 누를 수 있는 단추다 — 그 사람의 선만 남긴다. */}

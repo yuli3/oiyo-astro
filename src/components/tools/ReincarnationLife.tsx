@@ -163,7 +163,7 @@ const PHASE_HEX: Record<LifePhase, string> = {
   school: "#3f87a3",
   work: "#5e9a6a",
   later: "#c4853f",
-  beyond: "#e4e9da",
+  beyond: "#D2D2D7",
 };
 
 function fill(template: string, values: Record<string, string>): string {
@@ -306,25 +306,25 @@ async function shareCard(locale: Locale, name: string, lines: StatLine[], cells:
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  ctx.fillStyle = "#f7f8f2";
+  ctx.fillStyle = "#F5F5F7";
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = "#ffffff";
   roundRect(ctx, 60, 60, W - 120, H - 120, 40);
   ctx.fill();
 
-  ctx.fillStyle = "#6b7a5c";
+  ctx.fillStyle = "#66666B";
   ctx.font = "600 34px sans-serif";
   ctx.fillText(COPY.card[locale], 120, 150);
-  ctx.fillStyle = "#1f2a1a";
+  ctx.fillStyle = "#1D1D1F";
   ctx.font = "800 84px sans-serif";
   ctx.fillText(name.length > 16 ? `${name.slice(0, 15)}…` : name, 120, 250);
 
   let y = 340;
   for (const line of lines) {
-    ctx.fillStyle = "#6b7a5c";
+    ctx.fillStyle = "#66666B";
     ctx.font = "500 30px sans-serif";
     ctx.fillText(COPY[line.key][locale], 120, y);
-    ctx.fillStyle = "#1f2a1a";
+    ctx.fillStyle = "#1D1D1F";
     ctx.font = "700 40px sans-serif";
     ctx.fillText(line.value ?? COPY.noData[locale], 120, y + 48);
     y += 110;
@@ -340,14 +340,14 @@ async function shareCard(locale: Locale, name: string, lines: StatLine[], cells:
     roundRect(ctx, gx + (i % 10) * (size + gap), gy + Math.floor(i / 10) * (size + gap), size, size, 6);
     ctx.fill();
   });
-  ctx.fillStyle = "#6b7a5c";
+  ctx.fillStyle = "#66666B";
   ctx.font = "500 26px sans-serif";
   ctx.fillText(COPY.map[locale], gx, gy + 10 * (size + gap) + 30);
 
-  ctx.fillStyle = "#4d7a2a";
+  ctx.fillStyle = "#5243D2";
   ctx.font = "800 44px sans-serif";
   ctx.fillText("OIYO", 120, H - 130);
-  ctx.fillStyle = "#8a9680";
+  ctx.fillStyle = "#86868B";
   ctx.font = "500 28px sans-serif";
   ctx.fillText("oiyo.net", 250, H - 130);
 

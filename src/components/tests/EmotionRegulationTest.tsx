@@ -322,7 +322,7 @@ const results: Record<RegStrategy, {
   },
   problem_solving: {
     emoji: "🔧",
-    color: "#435D31",
+    color: "#5243D2",
     effectiveness: "높음 (통제 가능 시)",
     ko: {
       title: "문제 해결형",

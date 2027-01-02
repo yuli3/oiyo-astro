@@ -31,7 +31,7 @@ const LEGEND: Record<string, string> = {
 export function CardOrbitDemo() {
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: 24 }}>
-      <h1 style={{ color: "#e6e8dc", fontSize: 18, fontWeight: 900, marginBottom: 12 }}>Card Orbit — labs preview</h1>
+      <h1 style={{ color: "#F5F5F7", fontSize: 18, fontWeight: 900, marginBottom: 12 }}>Card Orbit — labs preview</h1>
       <CardOrbit cards={SAMPLE_CARDS} legend={LEGEND} />
     </div>
   );

@@ -572,7 +572,7 @@ export default function ShadowSelfTest({ locale: lp = 'ko' }: Props) {
     integrated: '#10b981',
     aware: '#14b8a6',
     projecting: '#B66854',
-    submerged: '#435D31',
+    submerged: '#5243D2',
   }
   const color = levelColors[level]
 

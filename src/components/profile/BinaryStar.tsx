@@ -150,7 +150,7 @@ export default function BinaryStar({
   }, [key]);
 
   return (
-    <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem] bg-[#141c16]">
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem] bg-[#1d1d1f]">
       <div ref={host} className="absolute inset-0" aria-hidden="true" />
       <p className="pointer-events-none absolute inset-x-0 bottom-3 px-4 text-center text-xs font-bold text-white/80">{caption}</p>
     </div>

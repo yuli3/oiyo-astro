@@ -179,7 +179,7 @@ export function CityField({
                 </g>
                 <path d={`M90 36L${marker?.x ?? 90} ${marker?.y ?? 36}`} stroke="rgba(134,239,172,0.65)" strokeDasharray="2 2" strokeWidth="0.8" />
                 <circle cx={marker?.x ?? 90} cy={marker?.y ?? 36} r="4.5" fill="rgba(74,222,128,0.2)" />
-                <circle cx={marker?.x ?? 90} cy={marker?.y ?? 36} r="2" fill="#86efac" stroke="#052e16" strokeWidth="0.8" />
+                <circle cx={marker?.x ?? 90} cy={marker?.y ?? 36} r="2" fill="#9BA0FF" stroke="#1D1D1F" strokeWidth="0.8" />
               </svg>
             </div>
             <div className="grid content-center gap-2 text-xs">

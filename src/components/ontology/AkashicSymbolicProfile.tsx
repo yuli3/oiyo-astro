@@ -104,8 +104,8 @@ export function AkashicSymbolicProfile({ locale: rawLocale }: { locale: string }
       )}
       <style>{`
         .akashic-trunk { height: 22px; overflow: hidden; position: relative; }
-        .akashic-trunk::before { background: #bef264; content: ''; height: 2px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: min(72%, 320px); }
-        .akashic-trunk span { background: #bef264; display: block; height: 22px; margin: 0 auto; width: 2px; }
+        .akashic-trunk::before { background: var(--oiyo-primary); content: ''; height: 2px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: min(72%, 320px); }
+        .akashic-trunk span { background: var(--oiyo-primary); display: block; height: 22px; margin: 0 auto; width: 2px; }
         .akashic-reveal .akashic-trunk::before { animation: akashic-spread 620ms cubic-bezier(.16,1,.3,1) both; transform-origin: center; }
         .akashic-reveal .akashic-trunk span { animation: akashic-grow 420ms cubic-bezier(.16,1,.3,1) both; transform-origin: top; }
         .akashic-branch { animation: akashic-leaf 460ms cubic-bezier(.16,1,.3,1) both; animation-delay: calc(120ms + var(--branch-index) * 55ms); }

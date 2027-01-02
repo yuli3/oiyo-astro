@@ -979,8 +979,8 @@ const ENNEAGRAM_TYPE_GUIDE: Record<EnneaType, string> = {
 }
 
 const ENNEAGRAM_COLORS: Record<EnneaType, string> = {
-  '1': '#435D31', '2': '#ec4899', '3': '#f59e0b',
-  '4': '#A1A578', '5': '#3b82f6', '6': '#14b8a6',
+  '1': '#5243D2', '2': '#ec4899', '3': '#f59e0b',
+  '4': '#A79FF0', '5': '#3b82f6', '6': '#14b8a6',
   '7': '#f97316', '8': '#ef4444', '9': '#22c55e',
 }
 

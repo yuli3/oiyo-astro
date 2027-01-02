@@ -1257,8 +1257,8 @@ const TYPE_COLORS: Record<FearType, string> = {
   rejection: '#f43f5e',
   failure: '#f59e0b',
   loss: '#06b6d4',
-  unknown: '#5B915F',
-  judgment: '#607329',
+  unknown: '#8F84EA',
+  judgment: '#6A5DDC',
 }
 
 interface Props { locale?: string }

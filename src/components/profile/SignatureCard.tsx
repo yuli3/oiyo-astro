@@ -86,7 +86,7 @@ export default function SignatureCard({
         el.height = size * dpr;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#141c16";
+      ctx.fillStyle = "#1d1d1f";
       ctx.fillRect(0, 0, size, size);
       const progress = reduce ? 1 : Math.min(1, (performance.now() - start) / 1000 / DRAW_SECONDS);
       drawPattern(ctx, people, size / 2, size / 2 - size * 0.03, size * 0.44, progress, 1);
@@ -104,7 +104,7 @@ export default function SignatureCard({
     out.width = W;
     out.height = H;
     const ctx = out.getContext("2d")!;
-    ctx.fillStyle = "#141c16";
+    ctx.fillStyle = "#1d1d1f";
     ctx.fillRect(0, 0, W, H);
     drawPattern(ctx, people, W / 2, 560, 470, 1, 2.2);
     ctx.fillStyle = "#ffffff";
@@ -143,7 +143,7 @@ export default function SignatureCard({
     <section className="mt-6 rounded-[2rem] border border-border bg-card p-4 sm:p-7">
       <h2 className="text-lg font-black text-foreground">{copy.heading}</h2>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{copy.lead}</p>
-      <div className="relative mx-auto mt-4 aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#141c16]">
+      <div className="relative mx-auto mt-4 aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-[#1d1d1f]">
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         <p className="pointer-events-none absolute inset-x-0 bottom-3 px-4 text-center text-sm font-black text-white">{title}</p>
       </div>

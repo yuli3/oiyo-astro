@@ -67,7 +67,7 @@ export default function CelticWheel({ locale, total, myIndex }: CelticWheelProps
   }, []);
 
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-primary bg-[#0f1a08]">
+    <div className="mt-3 overflow-hidden rounded-2xl border border-primary bg-[#1d1d1f]">
       <div ref={containerRef} className="h-56 w-full sm:h-64">
         {inView && (
           <Suspense fallback={null}>
