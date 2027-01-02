@@ -277,7 +277,7 @@ export default function InnerStrengthTest({ locale: lp = 'ko' }: Props) {
                   <div className="text-2xl font-black text-slate-700">{score}<span className="text-sm font-normal text-slate-600">/10</span></div>
                 </div>
                 <div className="w-full bg-slate-200 rounded-full h-2 mb-3">
-                  <div className={`h-2 rounded-full transition-all ${isStrength ? 'bg-green-500' : isGrowth ? 'bg-orange-400' : 'bg-green-500'}`} style={{ width: `${score * 10}%` }} />
+                  <div className={`h-2 rounded-full transition-all ${isStrength ? 'bg-success' : isGrowth ? 'bg-orange-400' : 'bg-success'}`} style={{ width: `${score * 10}%` }} />
                 </div>
                 <p className="text-xs text-slate-600">{score >= 7 ? dim.highAdvice[L] : dim.lowAdvice[L]}</p>
               </div>

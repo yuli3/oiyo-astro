@@ -24,9 +24,9 @@ export default function YongsinSection({
   const attrs = YONGSIN_ATTRS[yongsin.yongsin];
 
   const Chip = ({ e, role, label, tone }: { e: FiveElement; role: "fav" | "bad"; label: string; tone?: string }) => (
-    <div className={`rounded-xl border p-3 ${role === "fav" ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50"}`}>
+    <div className={`rounded-xl border p-3 ${role === "fav" ? "border-success-line bg-success-soft" : "border-rose-200 bg-rose-50"}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className={`text-xs font-semibold ${role === "fav" ? "text-emerald-700" : "text-rose-700"}`}>{label}</span>
+        <span className={`text-xs font-semibold ${role === "fav" ? "text-success" : "text-rose-700"}`}>{label}</span>
         <span className="text-lg font-bold text-foreground">{el(e)}</span>
       </div>
       {tone && <p className="mt-1 text-xs leading-relaxed text-gray-600">{tone}</p>}

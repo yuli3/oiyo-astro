@@ -89,7 +89,7 @@ const tabBase = 'inline-flex min-h-11 shrink-0 items-center rounded-full border 
                     <span class="mt-1 flex items-center gap-2 text-xs font-bold">
                       <span class="tabular-nums" style={`color:${GRADE_COLORS[c.grade]}`}>{c.rank}{UI.rank} · {g[c.grade]}</span>
                       {c.delta !== 0 && (
-                        <span class={c.delta > 0 ? 'text-emerald-700' : 'text-rose-700'}>
+                        <span class={c.delta > 0 ? 'text-success' : 'text-rose-700'}>
                           {c.delta > 0 ? '▲' : '▼'}{Math.abs(c.delta)}
                         </span>
                       )}

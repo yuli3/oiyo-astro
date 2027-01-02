@@ -233,7 +233,7 @@ export default function AdventurerGuild({ locale }: Props) {
   const questRow = (q: Quest) => {
     const done = isDone(q);
     return (
-      <div key={q.id} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${done ? 'border-green-300 bg-surface-subtle' : 'border-border bg-card'}`}>
+      <div key={q.id} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${done ? 'border-success-line bg-surface-subtle' : 'border-border bg-card'}`}>
         <div className="min-w-0">
           <div className={`font-semibold ${done ? 'text-primary line-through' : 'text-foreground'}`}>{q.emoji} {q.label}</div>
           <div className="text-xs text-primary">+{q.xp} XP</div>
@@ -241,7 +241,7 @@ export default function AdventurerGuild({ locale }: Props) {
         <div className="flex shrink-0 items-center gap-1">
           <a href={withTrailingSlash(`/${locale}${q.href}`)} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-primary hover:border-primary">{t.open}</a>
           <button type="button" onClick={() => complete(q)} disabled={done}
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${done ? 'bg-green-200 text-green-800' : 'bg-primary text-primary-foreground hover:opacity-90'}`}>
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${done ? 'bg-success-soft text-success' : 'bg-primary text-primary-foreground hover:opacity-90'}`}>
             {done ? '✓ ' + t.done : t.do}
           </button>
         </div>

@@ -169,7 +169,7 @@ export function PersonalProfileHistoryPreview({ locale }: { locale: Lang }) {
             <div key={entry.historyId} className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-xl border border-border px-3 py-2 text-xs">
               <span>
                 <strong>{entry.assessmentId}</strong> · {t.measured} {entry.measuredAt.slice(0, 10)} · {entry.instrumentVersion}
-                <span className={`ml-2 inline-flex rounded-full px-2 py-1 font-bold ${personalProfileHistoryFreshness(entry.measuredAt, observedAt).state === "stale" ? "bg-amber-100 text-amber-900" : "bg-green-100 text-green-800"}`}>
+                <span className={`ml-2 inline-flex rounded-full px-2 py-1 font-bold ${personalProfileHistoryFreshness(entry.measuredAt, observedAt).state === "stale" ? "bg-amber-100 text-amber-900" : "bg-success-soft text-success"}`}>
                   {personalProfileHistoryFreshness(entry.measuredAt, observedAt).state === "stale" ? freshnessCopy.stale : freshnessCopy.current}
                 </span>
               </span>

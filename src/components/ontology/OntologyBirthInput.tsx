@@ -169,13 +169,13 @@ export function OntologyBirthInput({
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-time">{c.time} <span className="font-medium text-slate-600 normal-case">· {c.timeHint}</span></label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-primary" htmlFor="ob-time">{c.time} <span className="font-medium text-slate-600 normal-case">· {c.timeHint}</span></label>
             <input id="ob-time" type="time" value={time}
               onInput={(e) => setTime(e.currentTarget.value)} onChange={(e) => setTime(e.target.value)}
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-name">{c.name} <span className="font-medium text-slate-600 normal-case">· {c.nameHint}</span></label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-primary" htmlFor="ob-name">{c.name} <span className="font-medium text-slate-600 normal-case">· {c.nameHint}</span></label>
             <input id="ob-name" type="text" maxLength={40} autoComplete="off"
               value={name} onChange={(e) => setName(e.target.value)}
               className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />

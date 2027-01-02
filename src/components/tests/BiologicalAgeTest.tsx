@@ -114,7 +114,7 @@ export default function BiologicalAgeTest({ locale }: Props) {
             </div>
             <div className={`rounded-xl border p-4 text-center ${diff > 0 ? 'bg-red-50 border-red-200' : 'bg-surface-subtle border-border'}`}>
               <p className="text-xs text-muted-foreground mb-1">{l.bioAge}</p>
-              <p className={`text-3xl font-black ${diff > 0 ? 'text-red-600' : 'text-green-600'}`}>{bioAge}</p>
+              <p className={`text-3xl font-black ${diff > 0 ? 'text-red-600' : 'text-success'}`}>{bioAge}</p>
             </div>
           </div>
           <div className={`rounded-2xl p-4 text-center ${diff > 0 ? 'bg-red-50 border border-red-200' : diff < 0 ? 'bg-surface-subtle border border-border' : 'bg-secondary border'}`}>
@@ -135,7 +135,7 @@ export default function BiologicalAgeTest({ locale }: Props) {
               return (
                 <div key={f.key} className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">{l.categories[f.key]}</span>
-                  <span className={`font-medium ${delta < 0 ? 'text-green-600' : delta > 0 ? 'text-red-600' : 'text-muted-foreground'}`}>
+                  <span className={`font-medium ${delta < 0 ? 'text-success' : delta > 0 ? 'text-red-600' : 'text-muted-foreground'}`}>
                     {delta > 0 ? `+${delta}` : delta < 0 ? `${delta}` : '±0'}
                   </span>
                 </div>

@@ -41,7 +41,7 @@ export default function CelticReading({ locale = "ko" }: { locale?: string }) {
     <div className="rounded-2xl bg-card p-5">
       <div className="flex items-center gap-3">
         <ResultSymbol id="celtic-inspired" alt="" className="h-16 w-16 shrink-0" />
-        <p className="text-sm font-black text-emerald-950">{t.tree} · {result.name}</p>
+        <p className="text-sm font-black text-foreground">{t.tree} · {result.name}</p>
       </div>
       <p className="mt-2 text-sm text-foreground">{result.ogham} · {result.celticName}</p>
       <CelticWheel

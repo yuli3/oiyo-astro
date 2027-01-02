@@ -269,7 +269,7 @@ export default function PairReadingView({ locale }: { locale: string }) {
         </span></> : null}
       </>;
     }
-    const dot = tone === "bond" ? "bg-emerald-600" : tone === "friction" ? "bg-orange-600" : tone === "mixed" ? "bg-amber-500" : "bg-border";
+    const dot = tone === "bond" ? "bg-success" : tone === "friction" ? "bg-orange-600" : tone === "mixed" ? "bg-amber-500" : "bg-border";
     return (
       <li key={`${e.kind}-${i}`} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-border py-2.5 text-sm last:border-b-0 sm:grid-cols-[9rem_1fr]">
         <span className="font-bold text-muted-foreground">{label}</span>

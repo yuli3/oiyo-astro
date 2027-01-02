@@ -352,13 +352,13 @@ export default function PoliticalCompassTest({ locale }: Props) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           {axes.map((ax, i) => (
-            <div key={i} className={`rounded-xl border-2 p-4 ${ax.side === 'left' ? 'border-amber-300 bg-amber-50' : ax.side === 'right' ? 'border-green-300 bg-surface-subtle' : 'border-border bg-card'}`}>
+            <div key={i} className={`rounded-xl border-2 p-4 ${ax.side === 'left' ? 'border-amber-300 bg-amber-50' : ax.side === 'right' ? 'border-success-line bg-surface-subtle' : 'border-border bg-card'}`}>
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{ax.name}</p>
-              <p className={`mt-1 text-xl font-black ${ax.side === 'left' ? 'text-amber-800' : ax.side === 'right' ? 'text-green-800' : 'text-muted-foreground'}`}>{ax.label}</p>
+              <p className={`mt-1 text-xl font-black ${ax.side === 'left' ? 'text-amber-800' : ax.side === 'right' ? 'text-success' : 'text-muted-foreground'}`}>{ax.label}</p>
               <div className="mt-2 flex items-center gap-1">
                 <span className="text-xs text-slate-600">{ax.left}</span>
                 <div className="relative mx-1 h-2 flex-1 rounded-full bg-slate-200">
-                  <div className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-white shadow ${ax.side === 'left' ? 'left-[20%] bg-amber-500' : ax.side === 'right' ? 'left-[80%] bg-green-500' : 'left-[50%] bg-slate-400'}`} />
+                  <div className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-white shadow ${ax.side === 'left' ? 'left-[20%] bg-amber-500' : ax.side === 'right' ? 'left-[80%] bg-success' : 'left-[50%] bg-slate-400'}`} />
                 </div>
                 <span className="text-xs text-slate-600">{ax.right}</span>
               </div>
@@ -465,7 +465,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
                       className={`rounded-lg border-2 py-2 text-sm font-semibold transition ${
                         isSelected
                           ? vi === 0 ? 'border-amber-500 bg-amber-500 text-white'
-                            : vi === 2 ? 'border-green-500 bg-green-500 text-white'
+                            : vi === 2 ? 'border-success-line bg-success text-white'
                             : 'border-slate-500 bg-slate-500 text-white'
                           : 'border-border bg-card text-slate-600 hover:border-slate-400'
                       }`}
