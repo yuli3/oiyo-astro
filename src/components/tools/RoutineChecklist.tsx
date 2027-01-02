@@ -176,11 +176,11 @@ export default function RoutineChecklist({ locale }: Props) {
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => addTemplate(t.morningItems)}
-          className="rounded-full border-2 border-green-300 bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
+          className="rounded-full border-2 border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
           {t.templates.morning}
         </button>
         <button type="button" onClick={() => addTemplate(t.eveningItems)}
-          className="rounded-full border-2 border-green-300 bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
+          className="rounded-full border-2 border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
           {t.templates.evening}
         </button>
       </div>
@@ -195,7 +195,7 @@ export default function RoutineChecklist({ locale }: Props) {
               <li key={i.id} className="flex items-center gap-3">
                 <button type="button" onClick={() => toggle(i.id)} aria-pressed={isDone} aria-label={i.label}
                   className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border-2 text-xs font-bold transition-colors ${
-                    isDone ? 'border-green-500 bg-green-500 text-white' : 'border-slate-300 bg-card text-transparent hover:border-green-500'
+                    isDone ? 'border-primary bg-primary text-white' : 'border-slate-300 bg-card text-transparent hover:border-primary'
                   }`}>
                   ✓
                 </button>
@@ -227,7 +227,7 @@ export default function RoutineChecklist({ locale }: Props) {
           onChange={(e) => setInput(e.target.value)}
           placeholder={t.placeholder}
           maxLength={60}
-          className="min-w-0 flex-1 rounded-xl border-2 border-border px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+          className="min-w-0 flex-1 rounded-xl border-2 border-border px-3 py-2 text-sm focus:border-primary focus:outline-none"
         />
         <button type="submit" className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-primary-strong">
           {t.add}

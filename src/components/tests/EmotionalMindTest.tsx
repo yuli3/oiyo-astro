@@ -326,11 +326,11 @@ export default function EmotionalMindTest({ locale: localeProp }: Props) {
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-green-50 to-green-50 border border-border p-6 text-center">
-          <p className="text-sm font-medium text-green-600 mb-1">{tx.resultTitle}</p>
+        <div className="rounded-2xl bg-gradient-to-br from-card to-card border border-border p-6 text-center">
+          <p className="text-sm font-medium text-muted-foreground mb-1">{tx.resultTitle}</p>
           <div className="text-5xl mb-2">🧠</div>
           <h2 className="text-2xl font-bold text-foreground">{overallLevel.label}</h2>
-          <p className="text-3xl font-bold text-green-600 mt-1">{percentage}%</p>
+          <p className="text-3xl font-bold text-primary mt-1">{percentage}%</p>
           <p className="mt-3 text-sm text-gray-600">{overallLevel.description}</p>
         </div>
 

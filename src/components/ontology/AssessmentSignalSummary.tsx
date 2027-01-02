@@ -181,13 +181,13 @@ export function AssessmentSignalSummary({ locale }: { locale: string }) {
   ).slice(0, 3).join("");
 
   return (
-    <section className="mt-8 rounded-[28px] border border-border bg-green-50/40 p-4 shadow-sm">
+    <section className="mt-8 rounded-[28px] border border-border bg-card/40 p-4 shadow-sm">
       <h2 className="text-lg font-black text-foreground">🧩 {t.title}</h2>
       <p className="mt-1 text-xs leading-5 text-primary">{t.subtitle}</p>
       <AssessmentWeave signals={signals} lang={lang} />
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {groups.big5.length === BIG5.length && <article className="border-t border-border pt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.big5Role}</p>
+          <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.big5Role}</p>
           <h3 className="mt-0.5 text-lg font-black text-foreground">{t.big5}</h3>
           <div className="mt-3 space-y-2">{BIG5.map((dimension) => <Bar key={dimension} label={dimension} value={valueOf(byConstruct(groups.big5, `psychology.big5.${dimension}`)) ?? 0} />)}</div>
           <AssessmentMeta signals={groups.big5} lang={lang} t={t} />
@@ -196,7 +196,7 @@ export function AssessmentSignalSummary({ locale }: { locale: string }) {
         </article>}
 
         {groups.mbti.length === Object.keys(MBTI).length && <article className="border-t border-border pt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.mbtiRole}</p>
+          <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.mbtiRole}</p>
           <h3 className="mt-0.5 text-lg font-black text-foreground">{t.mbti} <span className="ml-1 rounded-full bg-surface-subtle px-2 py-0.5 text-sm">{mbtiType}</span></h3>
           <div className="mt-3 space-y-2">{Object.entries(MBTI).map(([axis, poles]) => {
             const value = valueOf(byConstruct(groups.mbti, `personality.mbti.preference.${axis}`)) ?? 50;
@@ -209,8 +209,8 @@ export function AssessmentSignalSummary({ locale }: { locale: string }) {
         </article>}
 
         {groups.riasec.length === RIASEC.length && <article className="border-t border-border pt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.riasecRole}</p>
-          <h3 className="mt-0.5 text-lg font-black text-foreground">{t.riasec} <span className="ml-1 rounded-full bg-surface-subtle px-2 py-0.5 text-sm text-green-800">{riasecCode}</span></h3>
+          <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.riasecRole}</p>
+          <h3 className="mt-0.5 text-lg font-black text-foreground">{t.riasec} <span className="ml-1 rounded-full bg-surface-subtle px-2 py-0.5 text-sm text-foreground">{riasecCode}</span></h3>
           <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">{RIASEC.map((dimension) => <Bar key={dimension} label={dimension} value={valueOf(byConstruct(groups.riasec, `vocation.riasec.${dimension}`)) ?? 0} />)}</div>
           <AssessmentMeta signals={groups.riasec} lang={lang} t={t} />
           <p className="mt-3 text-xs leading-5 text-muted-foreground">{t.riasecCaveat}</p>
@@ -218,7 +218,7 @@ export function AssessmentSignalSummary({ locale }: { locale: string }) {
         </article>}
 
         {groups.attachment.length === ATTACHMENT.length && <article className="border-t border-border pt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.attachmentRole}</p>
+          <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.attachmentRole}</p>
           <h3 className="mt-0.5 text-lg font-black text-foreground">{t.attachment}</h3>
           <div className="mt-3 space-y-3">
             <AttachmentBar label={t.attachmentAnxiety} value={valueOf(byConstruct(groups.attachment, "relationship.attachment.anxiety")) ?? 0} />
@@ -230,7 +230,7 @@ export function AssessmentSignalSummary({ locale }: { locale: string }) {
         </article>}
 
         {groups.careerValues.length > 0 && careerScores && <article className="border-t border-border pt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.careerValuesRole}</p>
+          <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.careerValuesRole}</p>
           <h3 className="mt-0.5 text-lg font-black text-foreground">{t.careerValues}</h3>
           <div className="mt-3 space-y-2">{CAREER_VALUES.map((dimension) => <Bar key={dimension} label={CAREER_VALUE_LABELS[lang][dimension]} value={careerScores[dimension]} />)}</div>
           <AssessmentMeta signals={groups.careerValues} lang={lang} t={t} />

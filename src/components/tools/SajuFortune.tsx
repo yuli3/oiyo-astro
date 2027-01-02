@@ -47,7 +47,7 @@ const ELEM_COLORS: Record<Element, { bg: string; text: string; border: string; s
   Fire:  { bg: "bg-red-50",    text: "text-red-700",    border: "border-red-200",    star: "text-red-600" },
   Earth: { bg: "bg-amber-50",  text: "text-amber-700",  border: "border-amber-200",  star: "text-amber-700" },
   Metal: { bg: "bg-card",   text: "text-gray-700",   border: "border-gray-300",   star: "text-muted-foreground" },
-  Water: { bg: "bg-surface-subtle",   text: "text-primary",   border: "border-border",   star: "text-green-700" },
+  Water: { bg: "bg-surface-subtle",   text: "text-primary",   border: "border-border",   star: "text-primary" },
 };
 
 const TIER_STARS: Record<Tier, string> = {
@@ -468,7 +468,7 @@ export default function SajuFortune({ locale }: Props) {
           <select
             value={year ?? ""}
             onChange={(e) => setYear(Number(e.target.value))}
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-300"
+            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
             <option value="">—</option>
             {yearOptions.map((y) => <option key={y} value={y}>{y}</option>)}

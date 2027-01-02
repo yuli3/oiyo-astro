@@ -118,14 +118,14 @@ function QuestionnaireStep<TValue extends QuestionnaireValue = number>({
                 onClick={() => select(option.value)}
                 className={cn(
                   "flex min-h-12 w-full items-center gap-3 rounded-lg border bg-background px-4 py-3 text-left text-sm outline-none transition-colors motion-reduce:transition-none",
-                  "hover:border-green-500 hover:bg-surface-subtle focus-visible:border-green-600 focus-visible:ring-2 focus-visible:ring-green-600/30",
-                  selected && "border-green-600 bg-surface-subtle text-foreground",
+                  "hover:border-primary hover:bg-surface-subtle focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
+                  selected && "border-primary bg-surface-subtle text-foreground",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex size-6 flex-none items-center justify-center rounded-full border-2 border-green-600 text-xs font-bold text-primary",
+                    "flex size-6 flex-none items-center justify-center rounded-full border-2 border-primary text-xs font-bold text-primary",
                     selected && "bg-primary text-primary-foreground",
                   )}
                 >

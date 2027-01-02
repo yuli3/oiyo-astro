@@ -275,10 +275,10 @@ export default function LoveProfileTest({ locale }: Props) {
 
         {/* Attach */}
         <div className="bg-surface-subtle border border-border rounded-2xl p-4">
-          <p className="text-xs font-semibold text-green-600 mb-1">🔐 {ui.attachLabel}</p>
-          <p className="font-bold text-green-800 text-lg">{ATTACH_EMOJI[result.attach]} {ad.name}</p>
+          <p className="text-xs font-semibold text-muted-foreground mb-1">🔐 {ui.attachLabel}</p>
+          <p className="font-bold text-foreground text-lg">{ATTACH_EMOJI[result.attach]} {ad.name}</p>
           <p className="text-sm text-primary mt-1">{ad.desc}</p>
-          <p className="text-xs text-green-600 mt-2 italic">💡 {ad.tip}</p>
+          <p className="text-xs text-muted-foreground mt-2 italic">💡 {ad.tip}</p>
         </div>
 
         {/* Love Language */}

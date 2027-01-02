@@ -145,18 +145,18 @@ export function CityField({
 
   return (
     <div className="relative" ref={boxRef}>
-      <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor={id}>
+      <label className="mb-1 block text-xs font-black uppercase tracking-wider text-muted-foreground" htmlFor={id}>
         {c.label}
       </label>
 
       {chosen && !open ? (
-        <div className="overflow-hidden rounded-2xl border border-green-300 bg-surface-subtle">
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface-subtle">
           <div className="flex min-h-12 w-full items-center gap-2 px-4">
-            <MapPin className="h-4 w-4 shrink-0 text-green-600" aria-hidden="true" />
+            <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <button
               type="button"
               onClick={() => { setOpen(true); setQuery(""); }}
-              className="min-w-0 flex-1 truncate text-left text-base font-black text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+              className="min-w-0 flex-1 truncate text-left text-base font-black text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {chosen.label[lang] || chosen.label.en}
             </button>
@@ -164,13 +164,13 @@ export function CityField({
               type="button"
               aria-label={c.clear}
               onClick={() => { onChange("", null); setQuery(""); }}
-              className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-card hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+              className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-card hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <div className="grid gap-3 border-t border-border/80 bg-green-950 px-3 py-3 text-green-50 sm:grid-cols-[9rem_1fr]">
-            <div className="relative overflow-hidden rounded-xl bg-green-900" aria-hidden="true">
+          <div className="grid gap-3 border-t border-border/80 bg-foreground px-3 py-3 text-primary-foreground sm:grid-cols-[9rem_1fr]">
+            <div className="relative overflow-hidden rounded-xl bg-primary-strong" aria-hidden="true">
               <svg viewBox="0 0 180 72" className="h-20 w-full" role="img">
                 <title>{c.verified}</title>
                 <g fill="none" stroke="rgba(187,247,208,0.22)" strokeWidth="0.6">
@@ -184,17 +184,17 @@ export function CityField({
             </div>
             <div className="grid content-center gap-2 text-xs">
               <p className="flex items-center gap-2">
-                <Navigation className="h-4 w-4 text-green-300" aria-hidden="true" />
-                <span className="text-green-200">{c.coordinates}</span>
+                <Navigation className="h-4 w-4 text-primary-foreground/80" aria-hidden="true" />
+                <span className="text-primary-foreground/80">{c.coordinates}</span>
                 <span className="ml-auto font-bold tabular-nums">{chosen.lat.toFixed(2)}°, {chosen.lon.toFixed(2)}°</span>
               </p>
               <p className="flex items-center gap-2">
-                <Clock3 className="h-4 w-4 text-green-300" aria-hidden="true" />
-                <span className="text-green-200">{c.timeZone}</span>
+                <Clock3 className="h-4 w-4 text-primary-foreground/80" aria-hidden="true" />
+                <span className="text-primary-foreground/80">{c.timeZone}</span>
                 <span className="ml-auto truncate font-bold">{chosen.zoneId}</span>
               </p>
-              <p className="flex items-center gap-2 text-green-200">
-                <Globe2 className="h-4 w-4 text-green-300" aria-hidden="true" />
+              <p className="flex items-center gap-2 text-primary-foreground/80">
+                <Globe2 className="h-4 w-4 text-primary-foreground/80" aria-hidden="true" />
                 {c.verified}
               </p>
             </div>
@@ -218,7 +218,7 @@ export function CityField({
             onFocus={() => setOpen(true)}
             onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
             onKeyDown={onKeyDown}
-            className="h-12 w-full rounded-2xl border border-border bg-card pl-11 pr-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10"
+            className="h-12 w-full rounded-2xl border border-border bg-card pl-11 pr-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10"
           />
         </div>
       )}
@@ -232,13 +232,13 @@ export function CityField({
           className="absolute z-30 mt-1 max-h-64 w-full overflow-y-auto rounded-2xl border border-border bg-card shadow-lg"
         >
           {query.trim().length < 2 && (
-            <p className="px-3 pt-2 text-xs font-bold uppercase tracking-wider text-green-600">{c.popular}</p>
+            <p className="px-3 pt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{c.popular}</p>
           )}
-          {busy && <p className="px-3 py-2 text-xs text-green-700">…</p>}
+          {busy && <p className="px-3 py-2 text-xs text-muted-foreground">…</p>}
           {!busy && options.length === 0 && (
             <p className="px-3 py-3 text-xs leading-5 text-muted-foreground">{c.empty}</p>
           )}
-          <ul className="divide-y divide-green-50">
+          <ul className="divide-y divide-border">
             {options.map((o, i) => {
               const primary = o.city.label[lang] || o.city.label.en;
               return (
@@ -256,7 +256,7 @@ export function CityField({
                     {o.latin && o.latin !== primary && (
                       <span className="shrink-0 text-xs text-slate-600">{o.latin}</span>
                     )}
-                    {o.countryCode && <span className="shrink-0 text-xs font-bold text-green-700">{o.countryCode}</span>}
+                    {o.countryCode && <span className="shrink-0 text-xs font-bold text-primary">{o.countryCode}</span>}
                   </button>
                 </li>
               );

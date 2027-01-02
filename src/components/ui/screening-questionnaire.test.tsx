@@ -40,7 +40,7 @@ describe("ScreeningQuestionnaire", () => {
       />,
     );
 
-    expect(html).not.toContain("border-green-200");
+    expect(html).not.toContain("border-border");
     expect(html).toContain("Seek professional support when symptoms are severe.");
   });
 });

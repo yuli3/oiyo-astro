@@ -358,7 +358,7 @@ export default function SensoryProcessingTest({ locale: lp = 'ko' }: Props) {
         </div>
 
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.strengths}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.strengths}</h3>
           <ul className="space-y-1">
             {lb.levelStrengths[result.level].map(s => (
               <li key={s} className="text-sm text-muted-foreground flex gap-2">

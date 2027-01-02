@@ -445,7 +445,7 @@ export default function ReincarnationCountry({ locale }: Props) {
           type="button"
           onClick={roll}
           disabled={!revealed}
-          className="rounded-full bg-gradient-to-r from-violet-600 to-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-violet-500/20 hover:from-violet-700 hover:to-emerald-700 disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-violet-600 to-primary px-5 py-2 text-sm font-bold text-white shadow-lg shadow-violet-500/20 hover:from-violet-700 hover:to-primary-strong disabled:opacity-60"
         >
           {results.length ? COPY.again[locale] : COPY.roll[locale]}
         </button>
@@ -756,7 +756,7 @@ export default function ReincarnationCountry({ locale }: Props) {
       </section>
 
       <p className="text-sm">
-        <a className="font-semibold text-emerald-700 hover:underline" href={`/${locale}/country/match/`}>
+        <a className="font-semibold text-primary hover:underline" href={`/${locale}/country/match/`}>
           {COPY.compare[locale]}
         </a>
       </p>

@@ -342,7 +342,7 @@ export default function AngerStyleTest({ locale: localeProp }: Props) {
             <p className="text-sm text-orange-700">{d.impact[locale]}</p>
           </div>
           <div className="bg-surface-subtle rounded-lg p-3">
-            <h3 className="font-semibold text-green-800 text-sm mb-1">🌱 {t.growth}</h3>
+            <h3 className="font-semibold text-foreground text-sm mb-1">🌱 {t.growth}</h3>
             <p className="text-sm text-primary">{d.growth[locale]}</p>
           </div>
           <div className="text-center py-3 rounded-lg" style={{ backgroundColor: d.color + "18" }}>

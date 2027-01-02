@@ -50,14 +50,14 @@ export default function YongsinSection({
             {Math.round(strength.ratio * 100)}% {({ ko: "신강도", en: "self-strength", ja: "身強度", zh: "身强度", fr: "force du moi", es: "fuerza del yo" } as Record<string, string>)[locale] ?? "self-strength"}
           </span>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-green-900">
+        <p className="mt-2 text-sm leading-relaxed text-foreground">
           {tt(C.strengthDesc[strength.category], locale)}
         </p>
       </div>
 
       {/* Favorable */}
       <div>
-        <p className="text-sm font-bold text-emerald-700 mb-2">✓ {tt(C.favorableHeading, locale)}</p>
+        <p className="text-sm font-bold text-foreground mb-2">✓ {tt(C.favorableHeading, locale)}</p>
         <div className="grid grid-cols-2 gap-2">
           <Chip e={yongsin.yongsin} role="fav" label={tt(C.yongsinLabel, locale)} tone={tt(C.elementFavorable[yongsin.yongsin], locale)} />
           <Chip e={yongsin.huisin} role="fav" label={tt(C.huisinLabel, locale)} />

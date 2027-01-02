@@ -24,7 +24,7 @@ import { useUserStore } from "@/lib/user/store/user-store";
  */
 
 const FIELD_CLASS =
-  "h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none transition focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-400";
+  "h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none transition focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-400";
 
 interface BirthDateFieldProps {
   id: string;
@@ -53,7 +53,7 @@ function BirthDateInput({ id, label, value, onChange, min, max, className }: Bir
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-muted-foreground">
           {label}
         </label>
       )}
@@ -95,19 +95,19 @@ export function BirthDateField(props: BirthDateFieldProps) {
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-primary">{label}</span>
       )}
       {profileDate ? (
         <div className="flex items-center justify-between gap-3 border-t border-border py-3">
-          <span className="min-w-0 text-sm font-black text-green-900">
-            <span className="text-green-600">{c.using}</span>
-            <span className="mx-2 text-green-300">·</span>
+          <span className="min-w-0 text-sm font-black text-foreground">
+            <span className="text-primary">{c.using}</span>
+            <span className="mx-2 text-muted-foreground">·</span>
             {profileDate}
           </span>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-green-800 transition hover:border-green-300"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition hover:border-primary"
           >
             <Pencil className="h-3.5 w-3.5" />
             {c.edit}
@@ -123,7 +123,7 @@ export function BirthDateField(props: BirthDateFieldProps) {
           >
             {c.enter}
           </button>
-          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-green-800 underline underline-offset-4">
+          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-foreground underline underline-offset-4">
             {COPY[lang].page}
           </a>
         </div>
@@ -175,19 +175,19 @@ export function ProfileNameField({ className, label, locale, onChange, value, wa
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-primary">{label}</span>
       )}
       {name ? (
         <div className="flex items-center justify-between gap-3 border-t border-border py-3">
-          <span className="min-w-0 truncate text-sm font-black text-green-900">
-            <span className="text-green-600">{c.using}</span>
-            <span className="mx-2 text-green-300">·</span>
+          <span className="min-w-0 truncate text-sm font-black text-foreground">
+            <span className="text-primary">{c.using}</span>
+            <span className="mx-2 text-muted-foreground">·</span>
             {name}
           </span>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-green-800 transition hover:border-green-300"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition hover:border-primary"
           >
             <Pencil className="h-3.5 w-3.5" />
             {c.edit}
@@ -203,7 +203,7 @@ export function ProfileNameField({ className, label, locale, onChange, value, wa
           >
             {c.enter}
           </button>
-          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-green-800 underline underline-offset-4">
+          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-foreground underline underline-offset-4">
             {COPY[lang].page}
           </a>
         </div>
@@ -229,7 +229,7 @@ export function BirthTimeField({ id, label, value, onChange, hint, disabled }: B
   return (
     <div>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">
+        <label htmlFor={id} className="mb-1 block text-xs font-black uppercase tracking-wider text-muted-foreground">
           {label}
           {hint && <span className="font-medium text-slate-600 normal-case"> · {hint}</span>}
         </label>
@@ -271,19 +271,19 @@ function ProfileChip({
   return (
     <div className={className}>
       {label && (
-        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{label}</span>
+        <span className="mb-1 block text-xs font-black uppercase tracking-wider text-primary">{label}</span>
       )}
       {present ? (
         <div className="flex items-center justify-between gap-3 border-t border-border py-3">
-          <span className="min-w-0 truncate text-sm font-black text-green-900">
-            <span className="text-green-600">{c.using}</span>
-            <span className="mx-2 text-green-300">·</span>
+          <span className="min-w-0 truncate text-sm font-black text-foreground">
+            <span className="text-primary">{c.using}</span>
+            <span className="mx-2 text-muted-foreground">·</span>
             {display}
           </span>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-green-800 transition hover:border-green-300"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition hover:border-primary"
           >
             <Pencil className="h-3.5 w-3.5" />
             {c.edit}
@@ -300,7 +300,7 @@ function ProfileChip({
           >
             {c.enter}
           </button>
-          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-green-800 underline underline-offset-4">
+          <a href={`/${lang}/ontology/`} className="mt-2 inline-block text-xs font-bold text-foreground underline underline-offset-4">
             {c.page}
           </a>
         </div>

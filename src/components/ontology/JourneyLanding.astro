@@ -35,7 +35,7 @@ const faqJsonLd = JSON.stringify({
   <nav class="mt-6 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm" aria-label={navigation.zoneLabel}>
     <a
       href={navigation.mapHref}
-      class="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-semibold text-green-800 underline decoration-green-300 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
+      class="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="m12.5 4.5-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -46,12 +46,12 @@ const faqJsonLd = JSON.stringify({
   </nav>
 
   <!-- Hero -->
-  <header class="relative mt-3 overflow-hidden rounded-3xl bg-gradient-to-b from-green-50/80 to-white px-6 pt-12 pb-8 text-center">
+  <header class="relative mt-3 overflow-hidden rounded-3xl bg-gradient-to-b from-card/80 to-white px-6 pt-12 pb-8 text-center">
     <div class="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
-      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[420px] h-[240px] bg-green-300 rounded-full blur-3xl"></div>
+      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[420px] h-[240px] bg-primary/40 rounded-full blur-3xl"></div>
     </div>
     <div class="relative z-10">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-primary text-xs font-bold mb-4">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted text-primary text-xs font-bold mb-4">
         {c.badge}
       </span>
       <h1 class="text-3xl md:text-4xl font-serif font-black text-foreground mb-3 tracking-tight">
@@ -72,8 +72,8 @@ const faqJsonLd = JSON.stringify({
     <h2 class="text-xl font-black text-foreground mb-4">{c.concepts.heading}</h2>
     <div class="grid gap-4 sm:grid-cols-2">
       {c.concepts.items.map((it) => (
-        <div class="rounded-2xl border border-border bg-green-50/40 p-5">
-          <h3 class="font-bold text-green-900 mb-1.5">{it.title}</h3>
+        <div class="rounded-2xl border border-border bg-card/40 p-5">
+          <h3 class="font-bold text-foreground mb-1.5">{it.title}</h3>
           <p class="text-sm text-gray-600 leading-relaxed">{it.body}</p>
         </div>
       ))}
@@ -88,7 +88,7 @@ const faqJsonLd = JSON.stringify({
       {c.tools.items.map((t) => (
         <a
           href={t.href}
-          class="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:border-green-400 hover:shadow-md"
+          class="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary hover:shadow-md"
         >
           <span class="text-2xl" aria-hidden="true">{t.emoji}</span>
           <span>
@@ -109,7 +109,7 @@ const faqJsonLd = JSON.stringify({
         <li class="flex gap-3">
           <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
           <div>
-            <h3 class="font-bold text-green-900">{s.title}</h3>
+            <h3 class="font-bold text-foreground">{s.title}</h3>
             <p class="text-sm text-gray-600 leading-relaxed mt-0.5">{s.body}</p>
           </div>
         </li>
@@ -124,7 +124,7 @@ const faqJsonLd = JSON.stringify({
       {c.tests.items.map((t) => (
         <a
           href={t.href}
-          class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-sm font-medium text-green-900 transition-colors hover:border-green-500 hover:text-primary"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
         >
           {t.emoji && <span aria-hidden="true">{t.emoji}</span>}
           {t.label}
@@ -147,12 +147,12 @@ const faqJsonLd = JSON.stringify({
         ))}
       </ul>
     </div>
-    <div class="rounded-2xl border border-border bg-green-50/50 p-5">
-      <h2 class="text-base font-black text-green-900 mb-3">{c.wiki.heading}</h2>
+    <div class="rounded-2xl border border-border bg-card/50 p-5">
+      <h2 class="text-base font-black text-foreground mb-3">{c.wiki.heading}</h2>
       <ul class="space-y-2">
         {c.wiki.items.map((w) => (
           <li>
-            <a href={w.href} rel="noopener" class="text-sm text-green-900 underline decoration-green-300 underline-offset-2 hover:text-primary">
+            <a href={w.href} rel="noopener" class="text-sm text-foreground underline decoration-primary/40 underline-offset-2 hover:text-primary">
               {w.label}
             </a>
           </li>
@@ -169,7 +169,7 @@ const faqJsonLd = JSON.stringify({
         <details class="group rounded-2xl border border-border bg-card p-4">
           <summary class="cursor-pointer font-bold text-foreground list-none flex items-center justify-between gap-2">
             {f.q}
-            <span class="text-green-400 transition-transform group-open:rotate-45" aria-hidden="true">＋</span>
+            <span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">＋</span>
           </summary>
           <p class="mt-3 text-sm text-gray-600 leading-relaxed">{f.a}</p>
         </details>
@@ -178,13 +178,13 @@ const faqJsonLd = JSON.stringify({
   </section>
 
   <!-- Next journeys -->
-  <nav class="mt-12 rounded-2xl bg-green-950 p-6 text-center" aria-label={c.next.heading}>
-    <h2 class="text-sm font-black uppercase tracking-widest text-green-300 mb-4">{c.next.heading}</h2>
+  <nav class="mt-12 rounded-2xl bg-foreground p-6 text-center" aria-label={c.next.heading}>
+    <h2 class="text-sm font-black uppercase tracking-widest text-primary-foreground/80 mb-4">{c.next.heading}</h2>
     <div class="flex flex-wrap justify-center gap-2">
       {c.next.items.map((n) => (
         <a
           href={n.href}
-          class="inline-flex items-center gap-1.5 rounded-xl bg-green-900/60 border border-green-700 px-4 py-2 text-sm font-medium text-green-100 transition-colors hover:bg-primary-strong hover:text-white"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-primary-strong/60 border border-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-strong hover:text-white"
         >
           {n.emoji && <span aria-hidden="true">{n.emoji}</span>}
           {n.label}

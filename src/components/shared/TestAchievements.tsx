@@ -154,7 +154,7 @@ export default function TestAchievements({ locale }: { locale: string }) {
         {rows.map((row) => {
           const copy = t.names[row.id as keyof typeof t.names];
           return (
-            <li key={row.id} className={`rounded-2xl border p-4 ${row.unlocked ? "bg-lime-50" : "bg-card"}`}>
+            <li key={row.id} className={`rounded-2xl border p-4 ${row.unlocked ? "bg-card" : "bg-card"}`}>
               <p className="font-black">
                 {row.icon} {copy?.title ?? row.id}
               </p>
@@ -162,7 +162,7 @@ export default function TestAchievements({ locale }: { locale: string }) {
               <div className="mt-2 flex items-center gap-2">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
                   <div
-                    className={`h-full rounded-full ${row.unlocked ? "bg-lime-500" : "bg-green-400"}`}
+                    className={`h-full rounded-full ${row.unlocked ? "bg-primary" : "bg-primary/60"}`}
                     style={{ width: `${(row.progress / row.target) * 100}%` }}
                   />
                 </div>

@@ -177,11 +177,11 @@ const QUESTIONS: Record<Locale, Question[]> = {
 }
 
 const SCHOOL_COLORS: Record<School, string> = {
-  keynesian: 'bg-surface-subtle border-green-300 text-green-800',
+  keynesian: 'bg-surface-subtle border-border text-foreground',
   classical: 'bg-amber-50 border-amber-300 text-amber-800',
-  behavioral: 'bg-surface-subtle border-green-300 text-green-800',
+  behavioral: 'bg-surface-subtle border-border text-foreground',
   austrian: 'bg-orange-50 border-orange-300 text-orange-800',
-  institutional: 'bg-surface-subtle border-green-300 text-green-800',
+  institutional: 'bg-surface-subtle border-border text-foreground',
 }
 
 interface Props { locale: Locale }

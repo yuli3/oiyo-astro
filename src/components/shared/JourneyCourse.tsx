@@ -54,13 +54,13 @@ export default function JourneyCourse({ locale, journey, steps }: Props) {
   const pct = steps.length ? Math.round((count / steps.length) * 100) : 0;
 
   return (
-    <div className="mt-6 rounded-2xl border border-border bg-green-50/50 p-5">
+    <div className="mt-6 rounded-2xl border border-border bg-card/50 p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-black uppercase tracking-widest text-primary">{t.heading}</p>
-        <span className="text-xs font-bold text-green-700">{t.progress(count, steps.length)}</span>
+        <span className="text-xs font-bold text-primary">{t.progress(count, steps.length)}</span>
       </div>
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-green-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-2 rounded-full bg-green-500 transition-all" style={{ width: `${pct}%` }} />
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-2 rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
       </div>
       <ul className="mt-4 space-y-2">
         {steps.map((s, i) => {
@@ -73,14 +73,14 @@ export default function JourneyCourse({ locale, journey, steps }: Props) {
                 aria-pressed={checked}
                 aria-label={`${s.label} — ${t.done}`}
                 className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors ${
-                  checked ? 'border-green-500 bg-green-500 text-white' : 'border-green-300 bg-card text-green-300 hover:border-green-500'
+                  checked ? 'border-primary bg-primary text-white' : 'border-border bg-card text-border hover:border-primary'
                 }`}
               >
                 {checked ? '✓' : i + 1}
               </button>
               <a
                 href={s.href}
-                className={`text-sm font-medium transition-colors ${checked ? 'text-green-700 line-through' : 'text-green-900 hover:text-green-600'}`}
+                className={`text-sm font-medium transition-colors ${checked ? 'text-primary line-through' : 'text-foreground hover:text-primary'}`}
               >
                 {s.label}
               </a>
@@ -95,7 +95,7 @@ export default function JourneyCourse({ locale, journey, steps }: Props) {
         <button
           type="button"
           onClick={() => persist([])}
-          className="mt-3 text-xs text-green-700 underline underline-offset-2 hover:text-green-600"
+          className="mt-3 text-xs text-primary underline underline-offset-2 hover:text-primary"
         >
           {t.reset}
         </button>

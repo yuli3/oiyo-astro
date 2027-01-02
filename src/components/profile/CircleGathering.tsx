@@ -688,7 +688,7 @@ export default function CircleGathering({ locale }: { locale: string }) {
         <button type="button" onClick={addByDate} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary-strong text-sm font-black text-white"><Plus className="h-4 w-4" />{copy.add}</button>
       )}
       <label className={`flex items-start gap-2 text-xs leading-5 ${myTastes.length ? "text-foreground" : "text-muted-foreground"}`}>
-        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-green-700" checked={sendTastes && myTastes.length > 0} disabled={!myTastes.length} onChange={(event) => setSendTastes(event.target.checked)} />
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-primary" checked={sendTastes && myTastes.length > 0} disabled={!myTastes.length} onChange={(event) => setSendTastes(event.target.checked)} />
         <span>{myTastes.length ? TASTE_SHARE_UI[lang].send(myTastes.length) : TASTE_SHARE_UI[lang].none}</span>
       </label>
       {joining ? (

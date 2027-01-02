@@ -229,11 +229,11 @@ export default function MotivationTypeTest({ locale: localeProp }: Props) {
           <p className="text-gray-700 leading-relaxed">{d.description[locale]}</p>
           <div className="grid gap-3">
             <div className="bg-surface-subtle rounded-lg p-3">
-              <h3 className="font-semibold text-green-800 text-sm mb-1">✓ Strengths</h3>
+              <h3 className="font-semibold text-foreground text-sm mb-1">✓ Strengths</h3>
               <ul>{d.strengths[locale].map((s, i) => <li key={i} className="text-sm text-primary">• {s}</li>)}</ul>
             </div>
             <div className="bg-surface-subtle rounded-lg p-3">
-              <h3 className="font-semibold text-green-800 text-sm mb-1">💼 {t.fit}</h3>
+              <h3 className="font-semibold text-foreground text-sm mb-1">💼 {t.fit}</h3>
               <p className="text-sm text-primary">{d.fit[locale]}</p>
             </div>
             <div className="bg-orange-50 rounded-lg p-3">

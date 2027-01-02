@@ -146,12 +146,12 @@ export function OntologyBirthInput({
   const showForm = !has || editing;
   const pill = (active: boolean) =>
     "rounded-xl border px-3 py-2 text-sm font-bold transition " +
-    (active ? "border-green-600 bg-primary text-primary-foreground" : "border-border bg-card text-slate-700 hover:border-green-400");
+    (active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-slate-700 hover:border-primary");
 
   return (
     <section className="mx-auto w-full max-w-md rounded-[28px] border border-border bg-card p-4 shadow-sm sm:p-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-subtle text-green-800">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-subtle text-foreground">
           <Calendar className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -163,22 +163,22 @@ export function OntologyBirthInput({
       {showForm ? (
         <div className="mt-4 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-date">{c.date}</label>
+            <label className="mb-1 block text-xs font-black uppercase tracking-wider text-muted-foreground" htmlFor="ob-date">{c.date}</label>
             <input id="ob-date" type="date" max={new Date().toISOString().slice(0, 10)}
               value={date || birthRecord?.civilDate || ""} onInput={(e) => setDate(e.currentTarget.value)} onChange={(e) => setDate(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
+              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />
           </div>
           <div>
             <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-time">{c.time} <span className="font-medium text-slate-600 normal-case">· {c.timeHint}</span></label>
             <input id="ob-time" type="time" value={time}
               onInput={(e) => setTime(e.currentTarget.value)} onChange={(e) => setTime(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
+              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />
           </div>
           <div>
             <label className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600" htmlFor="ob-name">{c.name} <span className="font-medium text-slate-600 normal-case">· {c.nameHint}</span></label>
             <input id="ob-name" type="text" maxLength={40} autoComplete="off"
               value={name} onChange={(e) => setName(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-green-500 focus:bg-card focus:ring-4 focus:ring-green-500/10" />
+              className="h-12 w-full rounded-2xl border border-border bg-card px-4 text-base font-black text-foreground outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10" />
           </div>
           <CityField
             id="ob-city"
@@ -189,14 +189,14 @@ export function OntologyBirthInput({
             copy={{ label: c.place }}
           />
           <div>
-            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{c.gender}</span>
+            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-primary">{c.gender}</span>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setGender(gender === "male" ? "" : "male")} className={pill(gender === "male")}>{c.male}</button>
               <button type="button" onClick={() => setGender(gender === "female" ? "" : "female")} className={pill(gender === "female")}>{c.female}</button>
             </div>
           </div>
           <div>
-            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-green-600">{c.blood}</span>
+            <span className="mb-1 block text-xs font-black uppercase tracking-wider text-primary">{c.blood}</span>
             <div className="grid grid-cols-4 gap-2">
               {BLOODS.map((b) => (
                 <button key={b} type="button" onClick={() => setBlood(blood === b ? "" : b)} className={pill(blood === b)}>{b}</button>
@@ -216,7 +216,7 @@ export function OntologyBirthInput({
         </div>
       ) : (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-surface-subtle px-3 py-3">
-          <p className="flex min-w-0 flex-col gap-0.5 text-xs leading-5 text-green-800">
+          <p className="flex min-w-0 flex-col gap-0.5 text-xs leading-5 text-foreground">
             <span className="flex items-center gap-1.5 font-black"><Check className="h-4 w-4 shrink-0" />{c.saved}</span>
             <span className="text-primary">
               {profile.name ? `${profile.name} · ` : ""}
@@ -229,7 +229,7 @@ export function OntologyBirthInput({
             {birthRecord?.needsConfirmation && <span className="text-amber-700">{c.precision}</span>}
           </p>
           <button onClick={() => { seed(); setEditing(true); }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-green-800 hover:border-green-300">
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-foreground hover:border-primary">
             <Pencil className="h-3.5 w-3.5" />{c.edit}
           </button>
         </div>

@@ -47,7 +47,7 @@ const labels = note.caution === 'performance' ? performanceLabels[locale] : copy
     </div>
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-muted-foreground">
       <span>{copy.updated}: {note.updated ?? '2026-06-13'}</span>
-      <a href={localePath(locale, '/methodology')} class="font-semibold text-primary hover:text-green-900">{copy.methodology}</a>
+      <a href={localePath(locale, '/methodology')} class="font-semibold text-primary hover:text-primary-strong">{copy.methodology}</a>
     </div>
   </div>
 </section>

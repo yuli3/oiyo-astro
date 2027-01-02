@@ -211,7 +211,7 @@ const UI: Record<
 // ─── Element colors ───────────────────────────────────────────────────────────
 
 const ELEMENT_COLORS: Record<Element, { bg: string; text: string; badge: string; border: string }> = {
-  wood:  { bg: "bg-surface-subtle",  text: "text-green-800",  badge: "bg-green-100 text-primary",  border: "border-green-300" },
+  wood:  { bg: "bg-surface-subtle",  text: "text-green-800",  badge: "bg-green-100 text-green-800",  border: "border-green-300" },
   fire:  { bg: "bg-red-50",    text: "text-red-800",    badge: "bg-red-100 text-red-700",      border: "border-red-300" },
   earth: { bg: "bg-yellow-50", text: "text-yellow-800", badge: "bg-yellow-100 text-yellow-700",border: "border-yellow-300" },
   metal: { bg: "bg-card",   text: "text-gray-800",   badge: "bg-surface-subtle text-gray-700",    border: "border-gray-300" },
@@ -1039,7 +1039,7 @@ export default function ChineseZodiac({ locale }: Props) {
             onChange={(e) => { setYearInput(e.target.value); setError(""); setSplitNote(null); }}
             onKeyDown={(e) => e.key === "Enter" && handleFind()}
             placeholder={t.yearPlaceholder}
-            className="flex-1 border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-300"
+            className="flex-1 border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
             min={1900}
             max={2100}
           />
@@ -1099,7 +1099,7 @@ export default function ChineseZodiac({ locale }: Props) {
                   {data.yin ? "☯ Yin" : "☯ Yang"}
                 </span>
                 {yearElement && (
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold bg-green-100 text-primary`}>
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold bg-muted text-primary`}>
                     {t.elementLabel}: {t.elements[yearElement]}
                   </span>
                 )}
@@ -1134,7 +1134,7 @@ export default function ChineseZodiac({ locale }: Props) {
           {/* Strengths / Weaknesses */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-card bg-opacity-60 rounded-xl p-3">
-              <p className="text-xs font-semibold text-emerald-600 mb-2">✅ {t.strengthsLabel}</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">✅ {t.strengthsLabel}</p>
               <ul className="space-y-1">
                 {data.strengths[locale].map((s) => (
                   <li key={s} className="text-xs text-gray-700">• {s}</li>
@@ -1154,7 +1154,7 @@ export default function ChineseZodiac({ locale }: Props) {
           {/* Compatibility */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-card bg-opacity-60 rounded-xl p-3">
-              <p className="text-xs font-semibold text-emerald-600 mb-2">💚 {t.bestMatchLabel}</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">💚 {t.bestMatchLabel}</p>
               <div className="flex flex-wrap gap-1.5">
                 {data.bestMatch.map((m) => {
                   const z = ZODIACS[m];
@@ -1162,7 +1162,7 @@ export default function ChineseZodiac({ locale }: Props) {
                     <button
                       key={m}
                       onClick={() => handleSelect(m)}
-                      className="flex items-center gap-1 text-xs bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 hover:bg-emerald-100 transition-colors"
+                      className="flex items-center gap-1 text-xs bg-card border border-border rounded-full px-2 py-0.5 hover:bg-muted transition-colors"
                     >
                       <ResultSymbol id="chinese-zodiac" variant={z.animal} fallback={z.emoji} className="mr-1 inline-block h-5 w-5 align-[-4px]" /> {z.name[locale]}
                     </button>

@@ -22,7 +22,7 @@ const faqs = ['1', '2', '3', '4', '5'].map((n) => ({
   description={t('faq.subtitle') || 'Frequently asked questions'}
   locale={locale}
 >
-  <section class="relative bg-gradient-to-b from-green-50/50 to-white pt-16 pb-8 px-4 text-center">
+  <section class="relative bg-gradient-to-b from-card/50 to-white pt-16 pb-8 px-4 text-center">
     <div class="max-w-2xl mx-auto animate-fadeInUp">
       <h1 class="text-4xl font-serif font-black text-foreground mb-3">FAQ</h1>
       <p class="text-primary">{t('faq.subtitle')}</p>
@@ -33,19 +33,19 @@ const faqs = ['1', '2', '3', '4', '5'].map((n) => ({
     {faqs.length > 0 ? (
       <div class="space-y-3">
         {faqs.map((faq, i) => (
-          <details class="group bg-card rounded-2xl border border-green-50 overflow-hidden">
+          <details class="group bg-card rounded-2xl border border-border overflow-hidden">
             <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-semibold text-foreground hover:text-primary transition-colors list-none">
               <span>{faq.q}</span>
-              <span class="text-green-400 text-lg group-open:rotate-45 transition-transform shrink-0">+</span>
+              <span class="text-muted-foreground text-lg group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
-            <div class="px-5 pb-5 text-primary text-sm leading-relaxed border-t border-green-50 pt-4">
+            <div class="px-5 pb-5 text-primary text-sm leading-relaxed border-t border-border pt-4">
               {faq.a}
             </div>
           </details>
         ))}
       </div>
     ) : (
-      <div class="text-center text-green-700 py-12">
+      <div class="text-center text-primary py-12">
         <p class="text-4xl mb-3">🌿</p>
         <p>{t('faq.moreQuestions')}</p>
       </div>
@@ -53,7 +53,7 @@ const faqs = ['1', '2', '3', '4', '5'].map((n) => ({
 
     <div class="mt-10 text-center bg-surface-subtle rounded-2xl p-8">
       <p class="font-semibold text-foreground mb-1">{t('faq.stillHaveQuestions')}</p>
-      <p class="text-sm text-green-600 mb-4">{t('faq.supportText')}</p>
+      <p class="text-sm text-muted-foreground mb-4">{t('faq.supportText')}</p>
       <a
         href={localePath(locale, '/contact')}
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-strong transition-colors"

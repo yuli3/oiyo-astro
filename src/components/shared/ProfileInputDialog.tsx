@@ -51,7 +51,7 @@ export function ProfileInputDialog({
         <div className="px-4 pb-4 sm:px-5">
           <a
             href={`/${asLang(locale)}/ontology/`}
-            className="mb-2 flex h-11 w-full items-center justify-center rounded-2xl text-sm font-bold text-green-800 underline underline-offset-4"
+            className="mb-2 flex h-11 w-full items-center justify-center rounded-2xl text-sm font-bold text-foreground underline underline-offset-4"
           >
             {c.page}
           </a>

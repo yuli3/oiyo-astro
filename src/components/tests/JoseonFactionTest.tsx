@@ -183,7 +183,7 @@ const COLORS: Record<string, string> = {
   amber: 'bg-amber-100 border-amber-300 text-amber-800',
   green: 'bg-green-100 border-green-300 text-green-800',
   red: 'bg-red-100 border-red-300 text-red-800',
-  purple: 'bg-green-100 border-green-300 text-green-800',
+  purple: 'bg-muted border-border text-foreground',
   teal: 'bg-teal-100 border-teal-300 text-teal-800',
 }
 

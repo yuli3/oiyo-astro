@@ -293,10 +293,10 @@ function RingNodes({
               onPointerLeave={() => onHover(false)}
               onFocus={() => onHover(true)}
               onBlur={() => onHover(false)}
-              className="flex w-20 flex-col items-center gap-0.5 rounded-xl bg-white/90 px-1.5 py-1 text-center shadow-sm ring-1 ring-green-100 backdrop-blur transition hover:ring-green-400 focus-visible:outline-2 focus-visible:outline-green-700"
+              className="flex w-20 flex-col items-center gap-0.5 rounded-xl bg-white/90 px-1.5 py-1 text-center shadow-sm ring-1 ring-primary/20 backdrop-blur transition hover:ring-primary focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span className="text-base leading-none">{node.icon}</span>
-              <span className="line-clamp-2 text-xs font-bold leading-tight text-green-800">{node.label}</span>
+              <span className="line-clamp-2 text-xs font-bold leading-tight text-foreground">{node.label}</span>
             </button>
           </Html>
         </group>
@@ -318,7 +318,7 @@ export default function OntologyOrbitScene({ focusKey, centerIcon, centerLabel, 
   );
 
   return (
-    <div className="relative h-80 w-full overflow-hidden rounded-2xl bg-gradient-to-b from-green-50/60 to-card">
+    <div className="relative h-80 w-full overflow-hidden rounded-2xl bg-gradient-to-b from-card/60 to-card">
       <Canvas camera={{ position: [0, 1.9, 4.3], fov: 42 }} dpr={[1, 1.75]} gl={{ alpha: true, antialias: true }}>
         <ambientLight intensity={0.9} />
         <directionalLight position={[2, 4, 3]} intensity={1.1} />
@@ -332,7 +332,7 @@ export default function OntologyOrbitScene({ focusKey, centerIcon, centerLabel, 
             <span className="text-2xl leading-none drop-shadow">{centerIcon}</span>
           </Html>
           <Html center position={[0, -0.52, 0]} zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
-            <span className="whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-black text-green-900 shadow-sm ring-1 ring-green-100">
+            <span className="whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-black text-foreground shadow-sm ring-1 ring-primary/20">
               {centerLabel}
             </span>
           </Html>

@@ -611,7 +611,7 @@ export default function EgogramTest({ locale: localeProp }: Props) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="bg-surface-subtle rounded-lg p-4">
-              <h3 className="font-semibold text-green-800 mb-2">✓ {t.strengths}</h3>
+              <h3 className="font-semibold text-foreground mb-2">✓ {t.strengths}</h3>
               <ul className="space-y-1">
                 {p.strengths[locale].map((s, i) => (
                   <li key={i} className="text-sm text-primary">• {s}</li>
@@ -634,8 +634,8 @@ export default function EgogramTest({ locale: localeProp }: Props) {
           </div>
 
           <div className="bg-surface-subtle rounded-lg p-4 text-center">
-            <p className="text-sm text-green-600 italic">"{p.affirmation[locale]}"</p>
-            <p className="text-xs text-green-700 mt-1">{t.affirmation}</p>
+            <p className="text-sm text-muted-foreground italic">"{p.affirmation[locale]}"</p>
+            <p className="text-xs text-muted-foreground mt-1">{t.affirmation}</p>
           </div>
         </div>
 

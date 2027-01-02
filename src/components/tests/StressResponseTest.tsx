@@ -734,7 +734,7 @@ export default function StressResponseTest({ locale: lp = 'ko' }: Props) {
         </div>
 
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.tips}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.tips}</h3>
           <ul className="space-y-1">
             {t.tips.map(tip => (
               <li key={tip} className="text-sm text-muted-foreground flex gap-2">

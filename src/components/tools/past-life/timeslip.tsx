@@ -264,7 +264,7 @@ export function renderCard(spec: CardSpec, paper?: HTMLImageElement, artImage?: 
   canvas.height = 960;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
-  const serif = "'Gowun Batang', 'Noto Serif KR', Georgia, serif";
+  const serif = "'Gowun Batang', 'Noto Serif KR', Georgia, serif"; // oiyo-theme-ok: 옛 문서 카드 글씨
   // 2026-11-06: fixed parchment colours keep exported results independent of theme.
   ctx.fillStyle = "#efe4cc";
   ctx.fillRect(0, 0, 720, 960);

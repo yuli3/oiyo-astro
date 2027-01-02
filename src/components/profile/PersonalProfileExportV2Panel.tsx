@@ -97,26 +97,26 @@ export default function PersonalProfileExportV2Panel({ locale }: { locale: strin
   }
 
   return (
-    <section className="mx-auto mt-8 max-w-6xl rounded-2xl border border-border bg-green-50/40 p-4 sm:p-6" aria-labelledby="profile-export-v2-title">
+    <section className="mx-auto mt-8 max-w-6xl rounded-2xl border border-border bg-card/40 p-4 sm:p-6" aria-labelledby="profile-export-v2-title">
       <div className="flex items-start gap-3">
         <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
         <div>
           <h2 id="profile-export-v2-title" className="text-xl font-black text-foreground">{t.title}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-700">{t.description}</p>
-          <p className="mt-1 text-xs leading-5 text-green-800">{t.boundary}</p>
+          <p className="mt-1 text-xs leading-5 text-foreground">{t.boundary}</p>
         </div>
       </div>
       <p className="mt-4 text-sm font-bold text-slate-800" aria-live="polite">{evidenceCount ? t.ready(evidenceCount) : t.empty}</p>
       <div className="mt-4 flex flex-wrap gap-2" aria-label={t.title}>
         {FORMATS.map((item) => (
           <button key={item} type="button" onClick={() => setFormat(item)} aria-pressed={format === item}
-            className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold ${format === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-green-800"}`}>
+            className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold ${format === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-foreground"}`}>
             {item === "obsidian" ? "Obsidian" : item.toUpperCase()}
           </button>
         ))}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={() => deliver(false)} disabled={!data} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-green-300 bg-card px-4 py-2 text-sm font-bold text-green-800 disabled:opacity-50"><Copy className="h-4 w-4" aria-hidden="true" />{t.copy}</button>
+        <button type="button" onClick={() => deliver(false)} disabled={!data} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-bold text-foreground disabled:opacity-50"><Copy className="h-4 w-4" aria-hidden="true" />{t.copy}</button>
         <button type="button" onClick={() => deliver(true)} disabled={!data} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-50"><Download className="h-4 w-4" aria-hidden="true" />{t.save}</button>
       </div>
       {message && <p className="mt-3 text-sm font-semibold text-slate-700" role="status">{message}</p>}

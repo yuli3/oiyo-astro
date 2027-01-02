@@ -27,7 +27,7 @@ export function ScreeningQuestionnaire({
     <section className="space-y-4" aria-label={title}>
       {supportMessage ? (
         <div className="rounded-xl border border-border bg-surface-subtle p-3 text-center">
-          <p className="text-xs leading-relaxed text-green-900">{supportMessage}</p>
+          <p className="text-xs leading-relaxed text-foreground">{supportMessage}</p>
         </div>
       ) : null}
       <Questionnaire

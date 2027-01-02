@@ -35,10 +35,10 @@ const L: Partial<Record<Locale, UiLabels>> = {
 };
 
 const PHASE_COLOR: Record<Phase, string> = {
-  idle: 'bg-surface-subtle text-green-800',
+  idle: 'bg-surface-subtle text-foreground',
   prep: 'bg-amber-100 text-amber-900',
   work: 'bg-primary text-primary-foreground',
-  rest: 'bg-green-100 text-green-900',
+  rest: 'bg-muted text-foreground',
   done: 'bg-green-100 text-green-900',
 };
 
@@ -100,10 +100,10 @@ export default function IntervalTimer({ locale }: Props) {
 
   const numField = (label: string, val: number, set: (n: number) => void, min = 1) => (
     <label className="block">
-      <span className="text-xs font-bold uppercase tracking-wider text-green-800">{label}</span>
+      <span className="text-xs font-bold uppercase tracking-wider text-foreground">{label}</span>
       <input type="number" min={min} value={val} disabled={st.phase !== 'idle'}
         onChange={(e) => set(Math.max(min, parseInt(e.target.value, 10) || min))}
-        className="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-green-900 disabled:opacity-50 focus:outline-2 focus:outline-green-500" />
+        className="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-foreground disabled:opacity-50 focus:outline-2 focus:outline-primary" />
     </label>
   );
 
@@ -127,14 +127,14 @@ export default function IntervalTimer({ locale }: Props) {
         ) : (
           <button type="button" onClick={() => setRunning((v) => !v)} className="flex-1 rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground hover:opacity-90">{running ? t.pause : t.resume}</button>
         )}
-        <button type="button" onClick={reset} className="rounded-full border border-border bg-card px-5 py-3 font-semibold text-green-800 hover:border-green-400">{t.reset}</button>
+        <button type="button" onClick={reset} className="rounded-full border border-border bg-card px-5 py-3 font-semibold text-foreground hover:border-primary">{t.reset}</button>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={st.phase !== 'idle'} onClick={() => { setPrep(10); setWork(20); setRest(10); setRounds(8); }}
-          className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-green-800 hover:border-green-400 disabled:opacity-50">{t.presetTabata}</button>
+          className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary disabled:opacity-50">{t.presetTabata}</button>
         <button type="button" disabled={st.phase !== 'idle'} onClick={() => { setPrep(10); setWork(40); setRest(20); setRounds(5); }}
-          className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-green-800 hover:border-green-400 disabled:opacity-50">{t.presetCustom}</button>
+          className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary disabled:opacity-50">{t.presetCustom}</button>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">

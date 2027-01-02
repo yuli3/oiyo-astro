@@ -459,15 +459,15 @@ export default function LonelinessTest({ locale: lp = 'ko' }: Props) {
         <ul className="space-y-1">
           {r.tips.map((tip, i) => (
             <li key={i} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700 flex-none">→</span>{tip}
+              <span className="text-primary flex-none">→</span>{tip}
             </li>
           ))}
         </ul>
       </div>
 
       <div className="rounded-2xl border border-border bg-surface-subtle p-4 space-y-1">
-        <h3 className="font-bold text-sm text-green-800">{lb.affirmation}</h3>
-        <p className="text-sm text-green-900 leading-relaxed">"{r.affirmation}"</p>
+        <h3 className="font-bold text-sm text-foreground">{lb.affirmation}</h3>
+        <p className="text-sm text-foreground leading-relaxed">"{r.affirmation}"</p>
       </div>
 
       <p className="text-center text-xs text-muted-foreground">{lb.note}</p>
@@ -476,14 +476,14 @@ export default function LonelinessTest({ locale: lp = 'ko' }: Props) {
         <button
           onClick={restart}
           aria-label={lb.restart}
-          className="flex-1 rounded-xl border bg-card px-4 py-2 text-sm font-bold hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+          className="flex-1 rounded-xl border bg-card px-4 py-2 text-sm font-bold hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {lb.restart}
         </button>
         <button
           onClick={share}
           aria-label={lb.share}
-          className="flex-1 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm font-bold hover:bg-primary-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+          className="flex-1 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm font-bold hover:bg-primary-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {lb.share}
         </button>

@@ -129,7 +129,7 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground shadow-sm transition-all duration-300">
             {centerIcon}
           </span>
-          <span className="max-w-[92px] text-xs font-black leading-tight text-green-900 transition-all duration-300">
+          <span className="max-w-[92px] text-xs font-black leading-tight text-foreground transition-all duration-300">
             {centerLabel}
           </span>
         </div>
@@ -147,10 +147,10 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
               className="absolute flex w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 text-center transition-all duration-300"
               style={{ left: x, top: y }}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-lg shadow-sm transition hover:border-green-400 hover:shadow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-lg shadow-sm transition hover:border-primary hover:shadow">
                 {node?.icon ?? "✨"}
               </span>
-              <span className="line-clamp-2 text-xs font-bold leading-tight text-green-800">
+              <span className="line-clamp-2 text-xs font-bold leading-tight text-foreground">
                 {labels[id] ?? id}
               </span>
             </button>
@@ -175,9 +175,9 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
         flatStage
       )}
 
-      {showEmpty ? <p className="mt-2 text-center text-xs font-bold text-green-700">{t.empty}</p> : null}
+      {showEmpty ? <p className="mt-2 text-center text-xs font-bold text-muted-foreground">{t.empty}</p> : null}
 
-      <nav aria-label="breadcrumb" className="mt-4 flex flex-wrap items-center justify-center gap-1 text-xs font-bold text-green-600">
+      <nav aria-label="breadcrumb" className="mt-4 flex flex-wrap items-center justify-center gap-1 text-xs font-bold text-primary">
         {breadcrumb.map((id, i) => {
           const isLast = i === breadcrumb.length - 1;
           const label = id === null ? t.center : (labels[id] ?? id);
@@ -188,7 +188,7 @@ export function OntologyRelationOrbit({ locale }: { locale: string }) {
                 type="button"
                 onClick={() => goToBreadcrumb(i)}
                 disabled={isLast}
-                className={isLast ? "text-green-900" : "hover:text-green-900 hover:underline"}
+                className={isLast ? "text-foreground" : "hover:text-primary-strong hover:underline"}
               >
                 {label}
               </button>

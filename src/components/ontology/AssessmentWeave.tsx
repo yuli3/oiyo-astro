@@ -187,7 +187,7 @@ export function AssessmentWeave({ signals, lang }: { signals: OntologySignal[]; 
 
   return (
     <div className="mt-4 rounded-2xl border border-border bg-card p-4" data-testid="assessment-weave">
-      <p className="text-xs font-black uppercase tracking-wider text-green-600">{t.heading}</p>
+      <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{t.heading}</p>
       {shown.map((reading) => {
         const theme = t.theme[reading.theme];
         const sentence = (reading.layers.length === 3 ? t.three : t.two)
@@ -199,7 +199,7 @@ export function AssessmentWeave({ signals, lang }: { signals: OntologySignal[]; 
             <p className="text-sm font-bold leading-6 text-foreground">{sentence}</p>
             <ul className="mt-2 space-y-1">
               {reading.evidence.map((row, index) => (
-                <li key={index} className="text-xs font-bold text-green-800">· {evidenceLine(row, t)}</li>
+                <li key={index} className="text-xs font-bold text-foreground">· {evidenceLine(row, t)}</li>
               ))}
             </ul>
           </div>

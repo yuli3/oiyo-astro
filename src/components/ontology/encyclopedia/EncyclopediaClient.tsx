@@ -150,7 +150,7 @@ export function EncyclopediaClient() {
       <div className="max-w-4xl mx-auto text-center space-y-4">
         <m.div
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100/50 text-green-800 text-xs font-bold uppercase tracking-widest border border-border/50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 text-foreground text-xs font-bold uppercase tracking-widest border border-border/50"
           initial={{ opacity: 0, y: 20 }}
         >
           <BookOpen className="w-4 h-4" />
@@ -166,7 +166,7 @@ export function EncyclopediaClient() {
         </m.h2>
         <m.p
           animate={{ opacity: 1, y: 0 }}
-          className="text-green-800/80 max-w-lg mx-auto"
+          className="text-foreground/80 max-w-lg mx-auto"
           initial={{ opacity: 0, y: 20 }}
           transition={{ delay: 0.2 }}
         >
@@ -201,7 +201,7 @@ export function EncyclopediaClient() {
               <ItemCard
                 content={
                   <div className="space-y-4 pt-4">
-                    <p className="text-sm text-green-900/80">
+                    <p className="text-sm text-foreground/80">
                       {data.lifePurpose}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -237,12 +237,12 @@ export function EncyclopediaClient() {
                   <div className="space-y-4 pt-4">
                     <div className="flex items-center justify-between text-xs text-primary border-b border-border pb-2">
                       <span>{t.time}</span>
-                      <span className="font-mono font-medium text-green-900">
+                      <span className="font-mono font-medium text-foreground">
                         {data.time}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-green-700">
+                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
                         {t.essence}
                       </span>
                       <span className="font-serif italic text-lg text-[#064e3b]">
@@ -253,22 +253,22 @@ export function EncyclopediaClient() {
                 }
                 detailContent={
                   <div className="p-6 space-y-6">
-                    <h3 className="text-2xl font-black text-green-900">
+                    <h3 className="text-2xl font-black text-foreground">
                       {data.name} ({data.animal})
                     </h3>
-                    <div className="grid gap-4 text-green-800">
+                    <div className="grid gap-4 text-foreground">
                       <div className="p-4 bg-surface-subtle rounded-xl">
-                        <p className="font-bold text-green-900 mb-1">
+                        <p className="font-bold text-foreground mb-1">
                           {t.timeOfDay}
                         </p>
                         <p>{data.time}</p>
                       </div>
                       <div className="p-4 bg-surface-subtle rounded-xl">
-                        <p className="font-bold text-green-900 mb-1">{t.season}</p>
+                        <p className="font-bold text-foreground mb-1">{t.season}</p>
                         <p>{data.season}</p>
                       </div>
                       <div className="p-4 bg-surface-subtle rounded-xl">
-                        <p className="font-bold text-green-900 mb-1">
+                        <p className="font-bold text-foreground mb-1">
                           {t.element}
                         </p>
                         <p className="text-xl font-serif italic">
@@ -296,20 +296,20 @@ function ItemCard({ content, detailContent, index, subtitle, title }: any) {
       <DialogTrigger asChild>
         <m.div
           animate={{ opacity: 1, y: 0 }}
-          className="group relative bg-white/60 backdrop-blur-md border border-white/60 p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-green-900/5 transition-all cursor-pointer overflow-hidden"
+          className="group relative bg-white/60 backdrop-blur-md border border-white/60 p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all cursor-pointer overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           transition={{ delay: index * 0.05 }}
           whileHover={{ y: -5 }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="absolute inset-0 bg-gradient-to-br from-card/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="relative z-10">
             <div className="flex justify-between items-start mb-2">
               <h3 className="text-2xl font-black text-[#064e3b] font-serif">
                 {title}
               </h3>
-              <Flower className="w-5 h-5 text-green-200 group-hover:text-green-500 transition-colors" />
+              <Flower className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
-            <p className="text-xs font-bold text-green-600 uppercase tracking-wider mb-4">
+            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">
               {subtitle}
             </p>
             {content}
@@ -327,26 +327,26 @@ function StemDetail({ copy, data }: { copy: (typeof COPY)[Lang]; data: any }) {
   return (
     <div className="max-w-3xl mx-auto p-8 lg:p-12 space-y-10">
       <div className="text-center space-y-4">
-        <Badge className="bg-green-100 text-primary border-border pointer-events-none">
+        <Badge className="bg-muted text-primary border-border pointer-events-none">
           {copy.stemBadge}
         </Badge>
         <h2 className="text-5xl font-black text-[#064e3b] font-serif">
           {data.name}
         </h2>
-        <p className="text-xl text-green-800 italic font-medium">
+        <p className="text-xl text-foreground italic font-medium">
           {data.nature}
         </p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <div className="bg-green-50/50 p-6 rounded-3xl border border-border">
+        <div className="bg-card/50 p-6 rounded-3xl border border-border">
           <h3 className="text-lg font-bold text-[#064e3b] mb-4 flex items-center gap-2">
             <Sparkles className="w-4 h-4" /> {copy.traits}
           </h3>
           <ul className="space-y-3">
             {data.traits?.map((trait: string, i: number) => (
               <li
-                className="text-sm text-green-800 leading-relaxed pl-4 border-l-2 border-border"
+                className="text-sm text-foreground leading-relaxed pl-4 border-l-2 border-border"
                 key={i}
               >
                 {trait}
@@ -357,7 +357,7 @@ function StemDetail({ copy, data }: { copy: (typeof COPY)[Lang]; data: any }) {
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-sm font-bold text-green-900 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">
               {copy.strengths}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -372,7 +372,7 @@ function StemDetail({ copy, data }: { copy: (typeof COPY)[Lang]; data: any }) {
             </div>
           </div>
           <div>
-            <h3 className="text-sm font-bold text-green-900 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">
               {copy.weaknesses}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -390,9 +390,9 @@ function StemDetail({ copy, data }: { copy: (typeof COPY)[Lang]; data: any }) {
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-[#064e3b] to-green-900 p-8 rounded-3xl text-white text-center shadow-xl shadow-green-900/20 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#064e3b] to-primary-strong p-8 rounded-3xl text-white text-center shadow-xl shadow-primary/20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />
-        <h3 className="text-sm font-bold text-green-300 uppercase tracking-widest mb-4 relative z-10">
+        <h3 className="text-sm font-bold text-primary-foreground/80 uppercase tracking-widest mb-4 relative z-10">
           {copy.lifePurpose}
         </h3>
         <p className="text-xl md:text-2xl font-serif leading-relaxed relative z-10">
@@ -409,13 +409,13 @@ function TabButton({ active, icon: Icon, label, onClick }: any) {
       className={cn(
         "flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all duration-300 border shadow-sm",
         active
-          ? "bg-[#064e3b] text-white border-[#064e3b] shadow-green-900/20 shadow-lg scale-105"
-          : "bg-card text-green-900 border-white hover:bg-surface-subtle hover:border-border",
+          ? "bg-[#064e3b] text-white border-[#064e3b] shadow-primary/20 shadow-lg scale-105"
+          : "bg-card text-foreground border-white hover:bg-surface-subtle hover:border-border",
       )}
       onClick={onClick}
     >
       <Icon
-        className={cn("w-4 h-4", active ? "text-green-300" : "text-green-600")}
+        className={cn("w-4 h-4", active ? "text-primary-foreground/80" : "text-primary")}
       />
       {label}
     </button>

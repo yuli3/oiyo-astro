@@ -710,8 +710,8 @@ export default function BloodTypeCompatibility({ locale }: Props) {
                     onClick={() => setType2(t)}
                     className={`py-2 rounded-lg text-sm font-bold border transition-all ${
                       type2 === t
-                        ? "bg-green-500 text-white border-green-500"
-                        : "bg-card text-gray-700 border-border hover:border-green-300"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-card text-gray-700 border-border hover:border-primary"
                     }`}
                   >
                     {ui.types[t]}
@@ -728,7 +728,7 @@ export default function BloodTypeCompatibility({ locale }: Props) {
                 {type1 ? ui.types[type1] : "?"}
               </span>
               <span className="text-gray-600 text-xl">❤️</span>
-              <span className={`text-2xl font-black ${type2 ? "text-green-700" : "text-gray-300"}`}>
+              <span className={`text-2xl font-black ${type2 ? "text-primary" : "text-gray-300"}`}>
                 {type2 ? ui.types[type2] : "?"}
               </span>
             </div>
@@ -737,7 +737,7 @@ export default function BloodTypeCompatibility({ locale }: Props) {
           <button
             onClick={calculate}
             disabled={!type1 || !type2}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-red-500 to-green-500 text-white font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-red-500 to-primary text-white font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
           >
             {ui.calcBtn}
           </button>
@@ -749,7 +749,7 @@ export default function BloodTypeCompatibility({ locale }: Props) {
             <div className="flex items-center justify-center gap-4 mb-4">
               <span className="text-3xl font-black text-red-600">{ui.types[type1 as BloodType]}</span>
               <span className="text-2xl">❤️</span>
-              <span className="text-3xl font-black text-green-700">{ui.types[type2 as BloodType]}</span>
+              <span className="text-3xl font-black text-primary">{ui.types[type2 as BloodType]}</span>
             </div>
             <div className={`text-6xl font-black mb-2 ${getScoreColor(result.score)}`}>
               {result.score}
@@ -790,7 +790,7 @@ export default function BloodTypeCompatibility({ locale }: Props) {
               <h3 className="font-bold text-primary text-sm mb-2">{ui.strengthsLabel}</h3>
               <ul className="space-y-1">
                 {result.strengths[locale]?.map((s, i) => (
-                  <li key={i} className="text-xs text-green-600 flex gap-1">
+                  <li key={i} className="text-xs text-muted-foreground flex gap-1">
                     <span>✦</span><span>{s}</span>
                   </li>
                 ))}

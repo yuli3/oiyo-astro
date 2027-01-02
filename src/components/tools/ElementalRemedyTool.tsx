@@ -346,7 +346,7 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
           </div>
 
           <div className="border-t-2 border-primary bg-muted/40 px-4 py-5 space-y-4">
-            <h2 className="font-bold text-green-600">{t.prescription}</h2>
+            <h2 className="font-bold text-foreground">{t.prescription}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-xl border p-3 text-center">
                 <p className="text-xs text-muted-foreground mb-1">{t.colorLabel}</p>
@@ -382,7 +382,7 @@ export default function ElementalRemedyTool({ locale: lp = 'ko' }: Props) {
               <p className="text-xs text-muted-foreground mb-2">{t.itemsLabel}</p>
               <ul className="space-y-1">
                 {r.items.map((it) => (
-                  <li key={it} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-700">→</span>{it}</li>
+                  <li key={it} className="text-sm text-muted-foreground flex gap-2"><span className="text-muted-foreground">→</span>{it}</li>
                 ))}
               </ul>
             </div>

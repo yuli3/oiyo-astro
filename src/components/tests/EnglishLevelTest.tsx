@@ -515,7 +515,7 @@ export default function EnglishLevelTest({ locale }: Props) {
         </div>
         <button
           onClick={handleStart}
-          className="w-full rounded-xl bg-gradient-to-r from-green-600 to-green-600 py-3 font-semibold text-white shadow-md hover:from-green-700 hover:to-green-700 transition-all"
+          className="w-full rounded-xl bg-gradient-to-r from-primary to-primary py-3 font-semibold text-white shadow-md hover:from-primary-strong hover:to-primary-strong transition-all"
         >
           {t.startBtn}
         </button>
@@ -535,7 +535,7 @@ export default function EnglishLevelTest({ locale }: Props) {
         </div>
         <div className="h-2 rounded-full bg-gray-200">
           <div
-            className="h-2 rounded-full bg-gradient-to-r from-green-500 to-green-500 transition-all duration-300"
+            className="h-2 rounded-full bg-gradient-to-r from-primary to-primary transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -546,7 +546,7 @@ export default function EnglishLevelTest({ locale }: Props) {
             {currentQ.options.map((opt, i) => {
               let cls = "w-full text-left rounded-xl border px-4 py-3 text-sm transition-all ";
               if (selected === null) {
-                cls += "border-border bg-card hover:border-green-400 hover:bg-surface-subtle text-gray-800";
+                cls += "border-border bg-card hover:border-primary hover:bg-surface-subtle text-gray-800";
               } else if (i === currentQ.answer) {
                 cls += "border-green-500 bg-surface-subtle text-green-800 font-medium";
               } else if (i === selected) {
@@ -573,7 +573,7 @@ export default function EnglishLevelTest({ locale }: Props) {
         <button
           onClick={handleNext}
           disabled={selected === null}
-          className="w-full rounded-xl bg-gradient-to-r from-green-600 to-green-600 py-3 font-semibold text-white shadow-md hover:from-green-700 hover:to-green-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          className="w-full rounded-xl bg-gradient-to-r from-primary to-primary py-3 font-semibold text-white shadow-md hover:from-primary-strong hover:to-primary-strong disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         >
           {isLast ? t.submitBtn : t.nextBtn}
         </button>
@@ -596,7 +596,7 @@ export default function EnglishLevelTest({ locale }: Props) {
         </p>
         <div className="h-3 rounded-full bg-gray-200 mx-4">
           <div
-            className="h-3 rounded-full bg-gradient-to-r from-green-500 to-green-500 transition-all"
+            className="h-3 rounded-full bg-gradient-to-r from-primary to-primary transition-all"
             style={{ width: `${(score / totalQ) * 100}%` }}
           />
         </div>
@@ -640,7 +640,7 @@ export default function EnglishLevelTest({ locale }: Props) {
 
       <button
         onClick={handleStart}
-        className="w-full rounded-xl bg-gradient-to-r from-green-600 to-green-600 py-3 font-semibold text-white shadow-md hover:from-green-700 hover:to-green-700 transition-all"
+        className="w-full rounded-xl bg-gradient-to-r from-primary to-primary py-3 font-semibold text-white shadow-md hover:from-primary-strong hover:to-primary-strong transition-all"
       >
         {t.retakeBtn}
       </button>

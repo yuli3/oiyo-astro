@@ -261,7 +261,7 @@ const faqJsonLd = {
 
     <section class="mt-10 border-t border-border pt-8">
       <h2 class="text-2xl font-bold text-foreground">{c.introTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{c.intro}</p>
+      <p class="mt-4 leading-8 text-foreground">{c.intro}</p>
     </section>
 
     <section class="mt-10">
@@ -280,14 +280,14 @@ const faqJsonLd = {
       <h2 class="text-xl font-bold text-foreground">{c.funFactTitle}</h2>
       <ul class="mt-4 space-y-3">
         {c.funFacts.map((fact) => (
-          <li class="rounded-xl bg-surface-subtle px-4 py-3 text-sm leading-6 text-green-800">{fact}</li>
+          <li class="rounded-xl bg-surface-subtle px-4 py-3 text-sm leading-6 text-foreground">{fact}</li>
         ))}
       </ul>
     </section>
 
     <section class="mt-10">
       <h2 class="text-xl font-bold text-foreground">{c.faqTitle}</h2>
-      <div class="mt-4 divide-y divide-green-100 rounded-xl border border-border bg-card">
+      <div class="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
         {c.faqs.map((faq) => (
           <details class="group p-4">
             <summary class="cursor-pointer list-none font-semibold text-foreground">
@@ -303,7 +303,7 @@ const faqJsonLd = {
       <h2 class="text-xl font-bold text-foreground">{c.relatedTitle}</h2>
       <div class="mt-4 grid gap-3 md:grid-cols-3">
         {localizedRelated.map((item) => (
-          <a class="rounded-xl border border-border bg-card p-4 transition-colors hover:border-green-300 hover:bg-surface-subtle" href={item.href}>
+          <a class="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-surface-subtle" href={item.href}>
             <span class="font-semibold text-foreground">{item.label}</span>
             <span class="mt-2 block text-sm leading-6 text-primary">{item.desc}</span>
           </a>

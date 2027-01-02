@@ -219,7 +219,7 @@ export default function StrengthSageTest({ locale: localeProp }: Props) {
     const r = t.results[topStrength];
     return (
       <div className="not-prose my-10 p-8 bg-card border border-border rounded-3xl shadow-xl max-w-2xl mx-auto text-center space-y-6">
-        <p className="text-xs font-bold text-green-700 uppercase tracking-widest">{t.resultLabel}</p>
+        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{t.resultLabel}</p>
         <div className="text-6xl">{r.emoji}</div>
         <h3 className="text-3xl font-black text-foreground">{r.title}</h3>
         <div className="p-6 bg-surface-subtle rounded-2xl border border-border">

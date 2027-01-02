@@ -108,7 +108,7 @@ export default function SpatialIQTest({ locale }: Props) {
         </div>
         <p className="font-semibold text-lg">{l.results(score)}</p>
         <div className="flex gap-1.5 justify-center flex-wrap">
-          {history.map((h, i) => <span key={i} className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${h ? 'bg-green-100 text-primary' : 'bg-red-100 text-red-700'}`}>{i + 1}</span>)}
+          {history.map((h, i) => <span key={i} className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${h ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}`}>{i + 1}</span>)}
         </div>
         <button onClick={start} className="px-8 py-3 border rounded-full text-sm font-medium hover:bg-accent transition-colors">{l.restart}</button>
       </div>

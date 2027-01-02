@@ -149,7 +149,7 @@ export default function JournalingTool({ locale }: Props) {
           <button
             type="button"
             onClick={() => setPromptIdx((i) => (i + 1) % prompts.length)}
-            className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-green-800 hover:border-green-400"
+            className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary"
           >
             {t.shuffle}
           </button>
@@ -162,7 +162,7 @@ export default function JournalingTool({ locale }: Props) {
         onChange={(e) => setText(e.target.value)}
         placeholder={t.placeholder}
         rows={6}
-        className="mt-4 w-full rounded-xl border border-border bg-card p-3 text-green-900 focus:outline-2 focus:outline-offset-2 focus:outline-green-500"
+        className="mt-4 w-full rounded-xl border border-border bg-card p-3 text-foreground focus:outline-2 focus:outline-offset-2 focus:outline-primary"
       />
 
       <div className="mt-3 flex items-center gap-3">
@@ -177,25 +177,25 @@ export default function JournalingTool({ locale }: Props) {
       </div>
 
       <div className="mt-7 border-t border-border pt-5">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-green-800">{t.past}</h2>
+        <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">{t.past}</h2>
         {entries.length === 0 ? (
-          <p className="mt-3 text-sm text-green-600">{t.empty}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{t.empty}</p>
         ) : (
           <ul className="mt-3 space-y-3">
             {entries.map((e, i) => (
-              <li key={`${e.date}-${i}`} className="rounded-xl border border-border bg-green-50/50 p-4">
+              <li key={`${e.date}-${i}`} className="rounded-xl border border-border bg-card/50 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-primary">{e.date}</span>
                   <button
                     type="button"
                     onClick={() => remove(i)}
-                    className="text-xs text-green-700 hover:text-red-500"
+                    className="text-xs text-primary hover:text-red-500"
                   >
                     {t.delete}
                   </button>
                 </div>
-                <p className="mt-1 text-xs italic text-green-600">{e.prompt}</p>
-                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-green-900">{e.text}</p>
+                <p className="mt-1 text-xs italic text-muted-foreground">{e.prompt}</p>
+                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-foreground">{e.text}</p>
               </li>
             ))}
           </ul>

@@ -30,7 +30,7 @@ export default function EncyclopediaIsland({ locale, messages }: Props) {
         <Suspense
           fallback={
             <div className="min-h-[50vh] flex items-center justify-center">
-              <Spinner className="size-8 text-green-400 motion-reduce:animate-none" />
+              <Spinner className="size-8 text-muted-foreground motion-reduce:animate-none" />
             </div>
           }
         >

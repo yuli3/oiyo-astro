@@ -212,9 +212,9 @@ export default function LazyPerfectionistTest({ locale: rawLocale = 'ko' }: Prop
           <p className="text-sm text-muted-foreground leading-relaxed">{data.description}</p>
         </div>
         <div className="rounded-xl border border-border bg-surface-subtle p-5">
-          <h2 className="text-sm font-bold text-green-800 mb-3">{labels.actions}</h2>
+          <h2 className="text-sm font-bold text-foreground mb-3">{labels.actions}</h2>
           <ul className="space-y-2">
-            {data.actions.map((action) => <li className="text-sm text-green-900" key={action}>- {action}</li>)}
+            {data.actions.map((action) => <li className="text-sm text-foreground" key={action}>- {action}</li>)}
           </ul>
         </div>
         <ShareResultButton

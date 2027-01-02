@@ -296,7 +296,7 @@ export function OntologyExportPopover({ locale }: { locale: string }) {
             <Skeleton key={f} className="h-7 w-16 bg-surface-subtle" />
           ))}
         </div>
-        <Skeleton className="mt-3 h-9 w-32 rounded-lg bg-green-100" />
+        <Skeleton className="mt-3 h-9 w-32 rounded-lg bg-muted" />
       </div>
     );
   }
@@ -308,24 +308,24 @@ export function OntologyExportPopover({ locale }: { locale: string }) {
       {/* PNG capture target — a compact visual summary, deliberately separate
           from the controls/raw-text preview below so the exported image
           isn't cluttered with buttons. */}
-      <div id="ontology-export-summary-card" className="mt-3 rounded-2xl border border-border bg-gradient-to-b from-green-50 to-white p-4">
-        <p className="text-xs font-black uppercase tracking-wider text-green-700">OIYO · {data.exportedAt.slice(0, 10)}</p>
+      <div id="ontology-export-summary-card" className="mt-3 rounded-2xl border border-border bg-gradient-to-b from-card to-white p-4">
+        <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">OIYO · {data.exportedAt.slice(0, 10)}</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {data.signals.mbti && <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-black text-primary-foreground">{data.signals.mbti.type}</span>}
           {data.signals.riasec && <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-black text-primary-foreground">{data.signals.riasec.code}</span>}
           {data.signals.enneagram && <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-black text-primary-foreground">Ennea {data.signals.enneagram}</span>}
-          {data.signals.zodiac && <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-black text-green-800">{data.signals.zodiac}</span>}
-          {data.signals.saju && <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-black text-green-800">{data.signals.saju.element}</span>}
+          {data.signals.zodiac && <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-black text-foreground">{data.signals.zodiac}</span>}
+          {data.signals.saju && <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-black text-foreground">{data.signals.saju.element}</span>}
           {!data.signals.mbti && !data.signals.riasec && !data.signals.enneagram && !data.signals.zodiac && !data.signals.saju && (
-            <span className="text-xs text-green-700">—</span>
+            <span className="text-xs text-primary">—</span>
           )}
         </div>
         {topRecommendations.length > 0 && (
           <ul className="mt-2.5 space-y-1">
             {topRecommendations.map((rec) => (
-              <li key={rec.id} className="flex items-center justify-between text-xs text-green-800">
+              <li key={rec.id} className="flex items-center justify-between text-xs text-foreground">
                 <span className="truncate">{summaryLine(rec.title)}</span>
-                <span className="ml-2 shrink-0 font-black text-green-600">{rec.matchScore}</span>
+                <span className="ml-2 shrink-0 font-black text-primary">{rec.matchScore}</span>
               </li>
             ))}
           </ul>
@@ -333,22 +333,22 @@ export function OntologyExportPopover({ locale }: { locale: string }) {
       </div>
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <button type="button" onClick={handlePdf} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-green-800 hover:bg-surface-subtle"><Printer className="h-4 w-4" /> {t.pdf}</button>
-        <button type="button" onClick={handleDownloadPng} disabled={pngState === "busy"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-green-800 hover:bg-surface-subtle disabled:opacity-50"><ImageIcon className="h-4 w-4" /> {pngState === "busy" ? t.pngBusy : t.png}</button>
+        <button type="button" onClick={handlePdf} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-subtle"><Printer className="h-4 w-4" /> {t.pdf}</button>
+        <button type="button" onClick={handleDownloadPng} disabled={pngState === "busy"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-subtle disabled:opacity-50"><ImageIcon className="h-4 w-4" /> {pngState === "busy" ? t.pngBusy : t.png}</button>
         <div className="flex min-h-12 items-center rounded-xl border border-border p-1">
-          <button type="button" onClick={handleDownload} className="inline-flex flex-1 items-center justify-center gap-1.5 px-2 text-xs font-bold text-green-800"><FileText className="h-4 w-4" /> {t.text}</button>
-          <select aria-label={t.text} value={format} onChange={(event) => setFormat(event.target.value as Format)} className="rounded-lg bg-surface-subtle px-2 py-2 text-xs font-black text-green-800 outline-none">
+          <button type="button" onClick={handleDownload} className="inline-flex flex-1 items-center justify-center gap-1.5 px-2 text-xs font-bold text-foreground"><FileText className="h-4 w-4" /> {t.text}</button>
+          <select aria-label={t.text} value={format} onChange={(event) => setFormat(event.target.value as Format)} className="rounded-lg bg-surface-subtle px-2 py-2 text-xs font-black text-foreground outline-none">
             {FORMATS.map((f) => <option key={f} value={f}>{t.formats[f]}</option>)}
           </select>
         </div>
-        <button type="button" onClick={handleCopy} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold text-green-800 hover:bg-surface-subtle">
+        <button type="button" onClick={handleCopy} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-subtle">
           <Copy className="h-3.5 w-3.5" /> {copied ? t.copied : t.copy}
         </button>
-        <button type="button" onClick={handleShare} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold text-green-800 hover:bg-surface-subtle">
+        <button type="button" onClick={handleShare} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-subtle">
           <Share2 className="h-3.5 w-3.5" /> {shareState === "copied" ? t.shareCopied : t.share}
         </button>
       </div>
-      <p className="mt-2 text-xs text-green-700">{t.localOnly}</p>
+      <p className="mt-2 text-xs text-muted-foreground">{t.localOnly}</p>
 
       {shareState === "unavailable" && <p className="mt-2 text-xs text-amber-700">{t.shareUnavailable}</p>}
       {pngState === "failed" && <p className="mt-2 text-xs text-amber-700">{t.pngUnavailable}</p>}

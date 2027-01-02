@@ -548,7 +548,7 @@ export default function HumorStyleTest({ locale: lp = 'ko' }: Props) {
         })}
       </div>
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-semibold text-sm text-green-600">{lb.strengthLabel}</h3>
+        <h3 className="font-semibold text-sm text-foreground">{lb.strengthLabel}</h3>
         <p className="text-sm text-muted-foreground">{domResult.strength}</p>
       </div>
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-1">

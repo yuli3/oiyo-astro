@@ -82,20 +82,20 @@ const ABOUT_LABEL: Record<Locale, string> = {
     </header>
 
     <!-- Primary CTA + completion (sticky spirit) -->
-    <section class="mt-5 rounded-[28px] border border-border bg-gradient-to-b from-green-50 to-white p-4 shadow-sm">
+    <section class="mt-5 rounded-[28px] border border-border bg-gradient-to-b from-card to-white p-4 shadow-sm">
       <a href="#profile-builder" class="flex items-center justify-between rounded-2xl bg-primary px-4 py-3 text-primary-foreground transition hover:bg-primary-strong">
         <span>
           <span class="block text-sm font-black">🧭 {u.cta}</span>
-          <span class="block text-xs text-green-100">{u.ctaSub}</span>
+          <span class="block text-xs text-primary-foreground">{u.ctaSub}</span>
         </span>
         <span aria-hidden="true">→</span>
       </a>
       <div class="mt-3">
-        <div class="flex items-center justify-between text-xs font-black text-green-600">
+        <div class="flex items-center justify-between text-xs font-black text-primary">
           <span>{u.progress}</span><span id="ont-pct">0%</span>
         </div>
-        <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-green-100">
-          <div id="ont-bar" class="h-full rounded-full bg-gradient-to-r from-green-400 to-green-700 transition-all duration-700" style="width:0%"></div>
+        <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-muted">
+          <div id="ont-bar" class="h-full rounded-full bg-gradient-to-r from-primary to-primary-strong transition-all duration-700" style="width:0%"></div>
         </div>
         <p id="ont-next" class="mt-2 text-xs font-bold text-primary"></p>
       </div>
@@ -107,7 +107,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
     <!-- 셸 — 세 lane 을 한 그루로 읽게 하는 한 줄. 표식만 있으면 뿌리·줄기·잎이
          서로 무관한 세 단어로 읽힌다. 새 시각화 대신 이름과 표식으로 세운다
          (결정: company-brain AI-Sessions/wiki/decisions/world-tree-shell-replaces-nothing). -->
-    <p class="mt-8 flex items-start gap-2 text-sm leading-relaxed text-green-800">
+    <p class="mt-8 flex items-start gap-2 text-sm leading-relaxed text-foreground">
       <span class="mt-0.5 flex shrink-0 items-center gap-1.5 text-primary">
         <OntologyLayerMark mark="root" />
         <OntologyLayerMark mark="trunk" />
@@ -124,26 +124,26 @@ const ABOUT_LABEL: Record<Locale, string> = {
           <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
             <OntologyLayerMark mark={lm[group.lane].mark} class="shrink-0 text-primary" />
             <span class="text-sm font-bold text-primary">{lm[group.lane].part[locale]}</span>
-            <span aria-hidden="true" class="text-green-300">·</span>
+            <span aria-hidden="true" class="text-muted-foreground">·</span>
             {lm[group.lane].name[locale]}
           </h2>
-          <p class="text-xs text-green-600">{lm[group.lane].sub[locale]}</p>
+          <p class="text-xs text-muted-foreground">{lm[group.lane].sub[locale]}</p>
         </div>
         <!-- Row layout: left = system (name + status), right = chevron.
              2026-09-01: 이 주석이 오래 "right = definition link" 라고 적고 있었으나
              실제로 렌더되는 것은 셰브론뿐이다. 정의 링크는 아래 개념 절에 있다. -->
-        <ul class="divide-y divide-green-50 overflow-hidden rounded-2xl border border-border bg-card">
+        <ul class="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           {group.items.map((s) => (
             <li data-sys={s.id} data-req={s.requires} data-testid={storedTestIdsOf(s).join(' ')}
                 data-planned={s.href ? '' : '1'}
                 data-open={u.open} data-recorded={u.recorded} data-locked={u.locked} data-planned-label={u.planned}
-                class="flex min-h-14 items-center gap-3 px-3 py-2.5 transition-colors hover:bg-green-50/50">
+                class="flex min-h-14 items-center gap-3 px-3 py-2.5 transition-colors hover:bg-muted/50">
               {s.href ? (
                 <a href={s.href(locale)} class="group flex min-h-11 min-w-0 flex-1 items-center gap-3">
                   <span class="text-xl" aria-hidden="true">{s.emoji}</span>
                   <span class="min-w-0">
                     <span data-title class="block truncate text-sm font-black text-foreground group-hover:text-primary">{s.name[locale]}</span>
-                    <span data-status class="block truncate text-xs font-bold text-green-700">{u.open}</span>
+                    <span data-status class="block truncate text-xs font-bold text-primary">{u.open}</span>
                   </span>
                 </a>
               ) : (
@@ -151,11 +151,11 @@ const ABOUT_LABEL: Record<Locale, string> = {
                   <span class="text-xl" aria-hidden="true">{s.emoji}</span>
                   <span class="min-w-0">
                     <span data-title class="block truncate text-sm font-black text-foreground">{s.name[locale]}</span>
-                    <span data-status class="block truncate text-xs font-bold text-green-700">{u.planned}</span>
+                    <span data-status class="block truncate text-xs font-bold text-primary">{u.planned}</span>
                   </span>
                 </span>
               )}
-              <span class="shrink-0 text-green-300" aria-hidden="true">›</span>
+              <span class="shrink-0 text-muted-foreground" aria-hidden="true">›</span>
             </li>
           ))}
         </ul>
@@ -175,10 +175,10 @@ const ABOUT_LABEL: Record<Locale, string> = {
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <OntologyLayerMark mark={lm.chosen.mark} class="shrink-0 text-primary" />
           <span class="text-sm font-bold text-primary">{lm.chosen.part[locale]}</span>
-          <span aria-hidden="true" class="text-green-300">·</span>
+          <span aria-hidden="true" class="text-muted-foreground">·</span>
           {lm.chosen.name[locale]}
         </h2>
-        <p class="text-xs text-green-600">{lm.chosen.sub[locale]}</p>
+        <p class="text-xs text-muted-foreground">{lm.chosen.sub[locale]}</p>
       </div>
       <ProfileMindmap locale={locale} client:visible />
     </section>
@@ -192,7 +192,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
     <section class="mt-8">
       <div class="mb-3">
         <h2 class="text-lg font-black text-foreground">{CONCEPT_SECTION[locale].title}</h2>
-        <p class="text-xs text-green-600">{CONCEPT_SECTION[locale].sub}</p>
+        <p class="text-xs text-muted-foreground">{CONCEPT_SECTION[locale].sub}</p>
       </div>
       <ul class="space-y-3">
         {ONTOLOGY_CONCEPTS.map((c) => (
@@ -200,11 +200,11 @@ const ABOUT_LABEL: Record<Locale, string> = {
             <h3 class="flex items-center gap-2 text-sm font-black text-foreground">
               <span aria-hidden="true">{c.emoji}</span>{c.name[locale]}
             </h3>
-            <p class="mt-2 text-sm leading-6 text-green-900">{c.summary[locale]}</p>
-            <dl class="mt-3 space-y-2 border-t border-green-50 pt-3">
+            <p class="mt-2 text-sm leading-6 text-foreground">{c.summary[locale]}</p>
+            <dl class="mt-3 space-y-2 border-t border-border pt-3">
               {(['historical', 'faith', 'modern'] as const).map((layer) => (
                 <div>
-                  <dt class="text-xs font-black uppercase tracking-wider text-green-700">{LAYER_LABELS[layer][locale]}</dt>
+                  <dt class="text-xs font-black uppercase tracking-wider text-muted-foreground">{LAYER_LABELS[layer][locale]}</dt>
                   <dd class="mt-0.5 text-sm leading-6 text-muted-foreground">{c.layers[layer][locale]}</dd>
                 </div>
               ))}
@@ -232,7 +232,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">🧭</span>{u.orbitTitle}
         </h2>
-        <p class="text-xs text-green-600">{u.orbitSub}</p>
+        <p class="text-xs text-muted-foreground">{u.orbitSub}</p>
       </div>
       <OntologyRelationOrbit locale={locale} client:visible />
     </section>
@@ -243,7 +243,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">✨</span>{u.cardsTitle}
         </h2>
-        <p class="text-xs text-green-600">{u.cardsSub}</p>
+        <p class="text-xs text-muted-foreground">{u.cardsSub}</p>
       </div>
       <RecommendationCards locale={locale} client:visible />
     </section>
@@ -258,7 +258,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
         <h2 class="flex items-center gap-2 text-lg font-black text-foreground">
           <span aria-hidden="true">📤</span>{u.exportTitle}
         </h2>
-        <p class="text-xs text-green-600">{u.exportSub}</p>
+        <p class="text-xs text-muted-foreground">{u.exportSub}</p>
       </div>
       <OntologyExportPopover locale={locale} client:visible />
     </section>
@@ -266,8 +266,8 @@ const ABOUT_LABEL: Record<Locale, string> = {
     <!-- 심화 탐색 아일랜드(레거시 OntologyClient)는 프로덕션에서 제외(사용자 요청 2026-07-04) 후 2026-07-20 아카이브 처리됨(_archive/legacy-code/oiyo-legacy/ontology-client-2026-07-20/). /ontology/template/deep(noindex)은 이제 별개 프로토타입 워크벤치로 계속 사용됨. -->
 
     <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href={`/${locale}`} class="inline-flex items-center gap-1 text-sm font-black text-primary hover:text-green-900">{u.allTools} →</a>
-      <a href={`/${locale}/ontology/encyclopedia/`} class="inline-flex items-center gap-1 text-sm font-black text-primary hover:text-green-900">{encyclopediaLabel[locale]} →</a>
+      <a href={`/${locale}`} class="inline-flex items-center gap-1 text-sm font-black text-primary hover:text-primary-strong">{u.allTools} →</a>
+      <a href={`/${locale}/ontology/encyclopedia/`} class="inline-flex items-center gap-1 text-sm font-black text-primary hover:text-primary-strong">{encyclopediaLabel[locale]} →</a>
     </div>
   </div>
 
@@ -335,7 +335,7 @@ const ABOUT_LABEL: Record<Locale, string> = {
         document.querySelectorAll('[data-lane]').forEach((lane) => {
           const btn = lane.querySelector('[data-lane-more]');
           const rows = Array.from(lane.querySelectorAll('[data-sys]'));
-          const todo = rows.filter((r) => !r.classList.contains('bg-green-50/60'));
+          const todo = rows.filter((r) => !r.classList.contains('bg-card/60'));
           const extra = todo.slice(5);
           const expanded = lane.getAttribute('data-expanded') === '1';
           rows.forEach((r) => { r.hidden = false; });
@@ -346,8 +346,8 @@ const ABOUT_LABEL: Record<Locale, string> = {
           btn.textContent = (btn.getAttribute('data-label') || '').replace('{n}', String(extra.length));
           btn.onclick = () => { lane.setAttribute('data-expanded', '1'); apply(); };
         });
-        cards.forEach((c) => c.classList.remove('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-green-300'));
-        if (firstOpen) firstOpen.classList.add('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-green-300');
+        cards.forEach((c) => c.classList.remove('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-primary/40'));
+        if (firstOpen) firstOpen.classList.add('bg-surface-subtle', 'ring-1', 'ring-inset', 'ring-primary/40');
         // Lane 3 (실제 나의 것): count the mindmap as one recorded coordinate when
         // the user has chosen any keyword — so the builder feeds completion too.
         const profile = read('oiyo:profile:v1');

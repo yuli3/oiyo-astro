@@ -28,7 +28,7 @@ export default function CelticReading({ locale = "ko" }: { locale?: string }) {
 
   if (!parsed) {
     return (
-      <div className="rounded-2xl bg-emerald-50 p-5">
+      <div className="rounded-2xl bg-card p-5">
         <BirthDateField id="celtic-birth-date" locale={locale} label={t.birthDate} value="" onChange={() => {}} className="w-full" />
       </div>
     );
@@ -38,12 +38,12 @@ export default function CelticReading({ locale = "ko" }: { locale?: string }) {
   const result = calculateCelticTree(local);
 
   return (
-    <div className="rounded-2xl bg-emerald-50 p-5">
+    <div className="rounded-2xl bg-card p-5">
       <div className="flex items-center gap-3">
         <ResultSymbol id="celtic-inspired" alt="" className="h-16 w-16 shrink-0" />
         <p className="text-sm font-black text-emerald-950">{t.tree} · {result.name}</p>
       </div>
-      <p className="mt-2 text-sm text-emerald-800">{result.ogham} · {result.celticName}</p>
+      <p className="mt-2 text-sm text-foreground">{result.ogham} · {result.celticName}</p>
       <CelticWheel
         locale={lang}
         total={CELTIC_TREES.length}
