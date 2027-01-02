@@ -56,7 +56,7 @@ function Step({ n, label, value, hint, op, emphasize }: { n: number; label: stri
         </div>
         <span className={`tabular-nums font-extrabold ${emphasize ? "text-primary" : "text-foreground"}`}>{value}</span>
       </div>
-      {op && <p className="mt-1 pl-8 text-[11px] font-medium text-primary/70">{op}</p>}
+      {op && <p className="mt-1 pl-8 text-xs font-medium text-primary tabular-nums">{op}</p>}
       <p className="mt-1 pl-8 text-xs leading-relaxed text-muted-foreground">{hint}</p>
     </li>
   );
@@ -75,7 +75,7 @@ export default function IncomeTaxFlowCalculator({ locale }: { locale: Locale }) 
   );
 
   return (
-    <div className="w-full">
+    <div className="w-full text-cjk">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t(UI.income, locale)} value={income} onChange={setIncome} />
         <Field label={t(UI.deductions, locale)} value={ded} onChange={setDed} />
@@ -97,7 +97,15 @@ export default function IncomeTaxFlowCalculator({ locale }: { locale: Locale }) 
         />
       </ol>
 
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">⚠️ {t(UI.disclaimer, locale)}</p>
+      <details className="mt-4 rounded-xl border border-border bg-card p-3 text-xs leading-relaxed text-muted-foreground">
+        <summary className="cursor-pointer font-medium text-foreground">
+          {locale === "ko" ? "계산 근거 및 안내" : "Calculation basis & notice"}
+        </summary>
+        <p className="mt-2">{t(UI.disclaimer, locale)}</p>
+        <p className="mt-1 font-mono tabular-nums">
+          {`RATE: ${(r.rate * 100).toFixed(0)}% · PROG: ${won(r.prog)} · DETERMINISTIC`}
+        </p>
+      </details>
     </div>
   );
 }

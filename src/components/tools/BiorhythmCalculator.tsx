@@ -17,9 +17,10 @@ const PHYSICAL_PERIOD = 23;
 const EMOTIONAL_PERIOD = 28;
 const INTELLECTUAL_PERIOD = 33;
 
-const COLOR_PHYSICAL = '#00d4ff';
-const COLOR_EMOTIONAL = '#ff006e';
-const COLOR_INTELLECTUAL = '#00ff88';
+// Layer 2 semantic wave colors (approved palette: blue / red / green)
+const COLOR_PHYSICAL = '#2563eb';
+const COLOR_EMOTIONAL = '#dc2626';
+const COLOR_INTELLECTUAL = '#16a34a';
 
 // ─── UI strings ──────────────────────────────────────────────────────────────
 
@@ -741,39 +742,21 @@ export default function BiorhythmCalculator({ locale }: Props) {
   return (
     <>
       <style>{keyframes}</style>
-      <div
-        style={{
-          background: 'linear-gradient(160deg, #020818 0%, #050d2a 40%, #091022 70%, #030c1a 100%)',
-          minHeight: '100vh',
-          paddingTop: '2rem',
-          paddingBottom: '3rem',
-        }}
-      >
-        <div style={{ maxWidth: '480px', margin: '0 auto', padding: '0 1rem' }}>
+      <div className="min-h-screen bg-background pt-8 pb-12 text-cjk">
+        <div className="mx-auto max-w-[480px] px-4">
 
           {/* Title */}
-          <div className="text-center mb-6">
-            <h1
-              className="text-2xl font-bold mb-1"
-              style={{ color: '#e0f7ff', letterSpacing: '0.02em' }}
-            >
+          <div className="mb-6 text-center">
+            <h1 className="mb-1 text-2xl font-bold tracking-tight text-foreground">
               {t('title', locale)}
             </h1>
-            <p className="text-xs font-bold tracking-wide" style={{ color: 'rgba(255,255,255,0.35)' }}>
+            <p className="text-xs font-medium tracking-wide text-muted-foreground">
               {t('subtitle', locale)}
             </p>
           </div>
 
           {/* Input Card */}
-          <div
-            className="rounded-2xl p-5 mb-6"
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(0,212,255,0.15)',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 0 32px rgba(0,212,255,0.06)',
-            }}
-          >
+          <div className="mb-6 rounded-2xl border border-border bg-card p-5">
             <BirthDateField
               id="bio-birth-date"
           locale={locale}
@@ -866,25 +849,11 @@ export default function BiorhythmCalculator({ locale }: Props) {
               </div>
 
               {/* Interpretation */}
-              <div
-                className="rounded-2xl p-5"
-                style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(0,255,136,0.12)',
-                  backdropFilter: 'blur(8px)',
-                  boxShadow: '0 0 24px rgba(0,255,136,0.05)',
-                }}
-              >
-                <h3
-                  className="text-xs font-bold tracking-widest uppercase mb-3"
-                  style={{ color: `${COLOR_INTELLECTUAL}88` }}
-                >
+              <div className="rounded-2xl border border-border bg-card p-5">
+                <h3 className="mb-3 text-xs font-bold tracking-widest uppercase text-primary">
                   {t('analysisTitle', locale)}
                 </h3>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: 'rgba(224,247,255,0.75)' }}
-                >
+                <p className="text-sm leading-relaxed text-foreground">
                   {getInterpretation(
                     todayValues.physical,
                     todayValues.emotional,
@@ -893,6 +862,15 @@ export default function BiorhythmCalculator({ locale }: Props) {
                   )}
                 </p>
               </div>
+
+              <details className="rounded-2xl border border-border bg-card p-4 text-xs text-muted-foreground">
+                <summary className="cursor-pointer font-medium text-foreground">
+                  {locale === 'ko' ? '계산 근거 보기' : 'View calculation basis'}
+                </summary>
+                <p className="mt-2 font-mono tabular-nums">
+                  {`PHYSICAL: ${PHYSICAL_PERIOD}d · EMOTIONAL: ${EMOTIONAL_PERIOD}d · INTELLECTUAL: ${INTELLECTUAL_PERIOD}d`}
+                </p>
+              </details>
             </div>
           )}
         </div>

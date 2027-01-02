@@ -75,26 +75,26 @@ export default function BalanceWheel({ locale = "ko" }: { locale?: Locale }) {
   const q = !done ? BALANCE_QUESTIONS[step] : null;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
-      <h1 className="text-2xl font-bold text-foreground">{u("title")}</h1>
-      {!done && step === 0 && <p className="mt-2 leading-7 text-primary">{u("intro")}</p>}
+    <div className="rounded-2xl border border-border bg-card p-5 text-cjk">
+      <h1 className="text-2xl font-bold tracking-tight text-foreground">{u("title")}</h1>
+      {!done && step === 0 && <p className="mt-2 leading-7 text-muted-foreground">{u("intro")}</p>}
 
       {q && (
         <div className="mt-5">
-          <div className="mb-3 flex items-center gap-3 text-xs text-green-500">
+          <div className="mb-3 flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
             <span>{u("question")} {step + 1} / {total}</span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-green-100">
-              <div className="h-full bg-green-500" style={{ width: `${(step / total) * 100}%` }} />
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-background">
+              <div className="h-full bg-primary" style={{ width: `${(step / total) * 100}%` }} />
             </div>
           </div>
-          <p className="text-xs font-semibold text-green-500">{tt(CAT[q.category], locale)}</p>
+          <p className="text-xs font-semibold text-primary">{tt(CAT[q.category], locale)}</p>
           <p className="mt-1 text-lg font-semibold text-foreground">{loc(q.text as LC, locale)}</p>
           <div className="mt-3 space-y-2">
             {q.options.map((opt) => (
               <button key={opt.id} type="button" onClick={() => pick(q.id, opt.id)}
-                className="flex w-full items-center justify-between rounded-xl border border-border bg-green-50/40 px-4 py-2.5 text-left text-sm text-green-900 transition-colors hover:border-green-300 hover:bg-surface-subtle">
+                className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-border bg-background px-4 py-2.5 text-left text-sm text-foreground transition-colors hover:border-primary hover:bg-accent">
                 <span>{loc(opt.text as LC, locale)}</span>
-                <span className="text-xs text-green-400">{opt.score}</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{opt.score}</span>
               </button>
             ))}
           </div>
@@ -103,24 +103,24 @@ export default function BalanceWheel({ locale = "ko" }: { locale?: Locale }) {
 
       {done && result && (
         <div className="mt-5 space-y-5">
-          <div className="rounded-2xl border border-border bg-surface-subtle p-4 text-center">
-            <p className="text-xs font-semibold text-green-600">{u("overall")}</p>
-            <p className="mt-1 text-4xl font-bold text-primary">{Math.round(result.overallBalance)}</p>
-            <p className="mt-1 text-sm font-semibold text-green-800">{tt(LEVEL[result.balanceLevel], locale)}</p>
+          <div className="rounded-2xl border border-border bg-background p-4 text-center">
+            <p className="text-xs font-semibold text-muted-foreground">{u("overall")}</p>
+            <p className="mt-1 text-4xl font-bold text-primary tabular-nums">{Math.round(result.overallBalance)}</p>
+            <p className="mt-1 text-sm font-semibold text-foreground">{tt(LEVEL[result.balanceLevel], locale)}</p>
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-bold text-green-800">{u("byArea")}</p>
+            <p className="mb-2 text-sm font-bold text-foreground">{u("byArea")}</p>
             <div className="space-y-1.5">
               {CAT_ORDER.map((k) => {
                 const v = Math.round((result.scores as unknown as Record<string, number>)[k] ?? 0);
                 return (
                   <div key={k} className="flex items-center gap-2">
-                    <span className="w-20 shrink-0 text-xs text-primary">{tt(CAT[k], locale)}</span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-green-100">
-                      <div className="h-full bg-green-500" style={{ width: `${v}%` }} />
+                    <span className="w-20 shrink-0 text-xs text-muted-foreground">{tt(CAT[k], locale)}</span>
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-background">
+                      <div className="h-full bg-primary" style={{ width: `${v}%` }} />
                     </div>
-                    <span className="w-7 text-right text-xs text-green-500">{v}</span>
+                    <span className="w-7 text-right text-xs text-foreground tabular-nums">{v}</span>
                   </div>
                 );
               })}
@@ -128,29 +128,32 @@ export default function BalanceWheel({ locale = "ko" }: { locale?: Locale }) {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-green-50/50 p-3">
-              <p className="text-xs font-semibold text-green-600">✓ {u("strongest")}</p>
-              <p className="mt-1 text-sm text-green-900">{result.strongestAreas.map((a) => tt(CAT[a], locale)).join(", ")}</p>
+            <div className="rounded-xl border border-border bg-background p-3">
+              <p className="text-xs font-semibold text-primary">✓ {u("strongest")}</p>
+              <p className="mt-1 text-sm text-foreground">{result.strongestAreas.map((a) => tt(CAT[a], locale)).join(", ")}</p>
             </div>
-            <div className="rounded-xl border border-amber-100 bg-amber-50 p-3">
-              <p className="text-xs font-semibold text-amber-700">△ {u("improve")}</p>
-              <p className="mt-1 text-sm text-amber-900">{result.improvementAreas.map((a) => tt(CAT[a], locale)).join(", ")}</p>
+            <div className="rounded-xl border border-border bg-background p-3">
+              <p className="text-xs font-semibold text-muted-foreground">△ {u("improve")}</p>
+              <p className="mt-1 text-sm text-foreground">{result.improvementAreas.map((a) => tt(CAT[a], locale)).join(", ")}</p>
             </div>
           </div>
 
           {result.recommendations.length > 0 && (
             <div>
-              <p className="mb-2 text-sm font-bold text-green-800">{u("recs")}</p>
+              <p className="mb-2 text-sm font-bold text-foreground">{u("recs")}</p>
               <ul className="space-y-1.5">
                 {result.recommendations.slice(0, 4).map((r, i) => (
-                  <li key={i} className="rounded-lg bg-surface-subtle px-3 py-2 text-sm leading-6 text-green-800">{loc(r as LC, locale)}</li>
+                  <li key={i} className="rounded-lg bg-background px-3 py-2 text-sm leading-6 text-foreground">{loc(r as LC, locale)}</li>
                 ))}
               </ul>
             </div>
           )}
 
-          <button type="button" onClick={restart} className="rounded-full border border-green-300 px-5 py-2 text-sm font-medium text-primary hover:bg-surface-subtle">{u("restart")}</button>
-          <p className="text-[11px] leading-5 text-green-400">{u("disclaimer")}</p>
+          <button type="button" onClick={restart} className="min-h-[44px] rounded-full border border-border bg-background px-5 py-2 text-sm font-medium text-primary hover:border-primary hover:bg-accent">{u("restart")}</button>
+          <details className="border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
+            <summary className="cursor-pointer font-medium text-foreground">{locale === "ko" ? "평가 근거 및 안내" : "Assessment basis & notice"}</summary>
+            <p className="mt-1.5">{u("disclaimer")}</p>
+          </details>
         </div>
       )}
     </div>

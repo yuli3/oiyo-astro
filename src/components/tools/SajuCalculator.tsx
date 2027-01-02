@@ -876,10 +876,10 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
         <div className="text-xs text-muted-foreground mb-1">{STEM_NAMES[locale][stemIdx]}</div>
         <div className="text-2xl font-bold text-foreground mb-0.5">{BRANCHES[branchIdx]}</div>
         <div className="text-xs text-muted-foreground mb-1">{BRANCH_EMOJIS[branchIdx]} {BRANCH_ANIMALS[locale][branchIdx]}</div>
-        <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${c.text} bg-card bg-opacity-60`}>
+        <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${c.text} bg-card bg-opacity-60`}>
           {ELEMENTS[elem][locale]}
         </span>
-        <p className="mt-2 min-h-[2.25rem] text-[11px] leading-relaxed text-gray-600">{role}</p>
+        <p className="mt-2 min-h-[2.25rem] text-xs leading-relaxed text-muted-foreground">{role}</p>
       </div>
     );
   };
@@ -887,7 +887,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
   return (
     <div className="space-y-6">
       {legacyShare && !done && (
-        <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
+        <div role="alert" className="rounded-2xl border border-border bg-card p-4 text-foreground">
           <p className="font-bold">{shareLabels.legacyTitle}</p>
           <p className="mt-1 text-sm leading-6">{shareLabels.legacyBody}</p>
           <Button className="mt-3" variant="outline" onClick={() => { restoreSharedState(legacyShare); setLegacyShare(null); }}>
@@ -987,8 +987,8 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               {reading.quickAnswerBody.replace('%s', ELEMENTS[result.sortedElements[0]][locale])}
             </p>
             {jeolgiBadge && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] leading-5 text-gray-600 sm:text-xs">
-                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-900">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs leading-5 text-muted-foreground">
+                <span className="inline-flex items-center rounded-full border border-border bg-accent px-2.5 py-1 font-semibold text-primary">
                   {reading.jeolgiBadgeLabel}
                   {': '}
                   {jeolgiBadge.status === 'unavailable'
@@ -1037,7 +1037,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             {/* 2026-09-01: 연·월주 산식이 역법 기준에서 절기 기준으로 바뀌었다.
                 월주는 사실상 모든 출생에서 값이 달라지므로, 예전 결과를 저장·공유한
                 사람이 어긋난 값을 보게 된다. 조용히 바꾸지 않는다. */}
-            <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">
+            <p className="mb-3 rounded-lg border border-border bg-card px-3 py-2 text-xs leading-5 text-muted-foreground">
               {t.methodNote}
             </p>
             <div className={`grid gap-3 ${result.pillars.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
@@ -1055,7 +1055,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               <LifeCategoriesSection locale={locale} analysis={analysis} />
             </>
           ) : (
-            <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+            <p className="rounded-2xl border border-border bg-card p-4 text-sm leading-6 text-foreground">
               {locationCopy.timeNeeded}
             </p>
           )}
@@ -1069,7 +1069,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             <div className="grid gap-3 sm:grid-cols-3">
               {reading.readSteps.map((step, index) => (
                 <div key={step} className="rounded-xl border border-gray-100 bg-card p-3">
-                  <p className="mb-1 text-[11px] font-bold text-green-600">0{index + 1}</p>
+                  <p className="mb-1 text-xs font-bold text-primary tabular-nums">0{index + 1}</p>
                   <p className="text-xs leading-relaxed text-gray-700">{step}</p>
                 </div>
               ))}
@@ -1111,15 +1111,15 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-3">
               <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.abundance}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{reading.abundance}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.sortedElements[0]][locale]}</p>
               </div>
               <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.scarcity}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{reading.scarcity}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">{ELEMENTS[result.scarceElements[0]][locale]}</p>
               </div>
               <div className="rounded-xl border border-gray-100 bg-card p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">{reading.missing}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{reading.missing}</p>
                 <p className="mt-1 text-sm font-bold text-gray-800">
                   {result.missingElements.length > 0
                     ? result.missingElements.map(el => ELEMENTS[el][locale]).join(', ')
@@ -1144,7 +1144,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className={`rounded-xl border p-4 ${supportColor.bg} ${supportColor.border}`}>
-                    <p className="text-[11px] font-semibold text-muted-foreground">{reading.generates}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{reading.generates}</p>
                     <div className="mt-2 flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-gray-800">{ELEMENTS[strong][locale]}</span>
                       <span className="text-xs text-gray-400">→</span>
@@ -1152,7 +1152,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                     </div>
                   </div>
                   <div className={`rounded-xl border p-4 ${regulateColor.bg} ${regulateColor.border}`}>
-                    <p className="text-[11px] font-semibold text-muted-foreground">{reading.controls}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{reading.controls}</p>
                     <div className="mt-2 flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-gray-800">{ELEMENTS[strong][locale]}</span>
                       <span className="text-xs text-gray-400">↘</span>
@@ -1227,7 +1227,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                   ].map(item => (
                     <div key={item.label} className="bg-card bg-opacity-60 rounded-lg p-2 text-center">
                       <p className="text-base mb-0.5">{item.icon}</p>
-                      <p className="text-[10px] text-muted-foreground mb-0.5">{item.label}</p>
+                      <p className="text-xs text-muted-foreground mb-0.5">{item.label}</p>
                       <p className="text-xs font-semibold text-gray-800">{item.value}</p>
                     </div>
                   ))}
@@ -1262,10 +1262,18 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
               <p className="text-center text-xs text-amber-700">{shareLabels.privacyNote}</p>
               {shareFailed && <p role="alert" className="text-center text-xs text-red-700">{shareLabels.shareFailed}</p>}
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex flex-col gap-3">
               <Button onClick={() => setDone(false)} variant="secondary" className="w-full">
                 {t.resetBtn}
               </Button>
+              <details className="w-full border-t border-border pt-2 text-xs text-muted-foreground text-cjk">
+                <summary className="cursor-pointer font-medium text-foreground">
+                  {locale === 'ko' ? '만세력 계산 근거 보기' : 'View calculation basis'}
+                </summary>
+                <p className="mt-1 font-mono tabular-nums">
+                  {`ENGINE: STANDARD_MERIDIAN_KST · DETERMINISTIC · NO LLM`}
+                </p>
+              </details>
             </CardFooter>
           </Card>
         </>

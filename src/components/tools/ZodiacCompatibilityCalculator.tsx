@@ -276,26 +276,6 @@ const SIGN_DATES: Record<ZodiacSign, string> = {
   sagittarius:"11.22–12.21",capricorn:"12.22–1.19",aquarius:"1.20–2.18",pisces:"2.19–3.20",
 };
 
-const ELEMENT_COLOR: Record<Element, string> = {
-  fire:"text-orange-500",earth:"text-emerald-600",air:"text-sky-500",water:"text-green-500",
-};
-
-const ELEMENT_BG: Record<Element, string> = {
-  fire:"bg-orange-50 border-orange-200",earth:"bg-emerald-50 border-emerald-200",
-  air:"bg-sky-50 border-sky-200",water:"bg-surface-subtle border-border",
-};
-
-const COMPAT_COLOR: Record<CompatType, string> = {
-  excellent:"text-pink-600",great:"text-green-600",good:"text-blue-600",
-  neutral:"text-muted-foreground",challenging:"text-orange-600",
-};
-
-const COMPAT_BG: Record<CompatType, string> = {
-  excellent:"bg-pink-100 text-pink-700",great:"bg-green-100 text-primary",
-  good:"bg-blue-100 text-blue-700",neutral:"bg-surface-subtle text-gray-600",
-  challenging:"bg-orange-100 text-orange-700",
-};
-
 const UI_TEXT = {
   ko: {
     title:"별자리 궁합 계산기",subtitle:"두 별자리를 선택하면 궁합을 분석해드려요",
@@ -353,18 +333,17 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
   }
 
   function getBarColor(score: number) {
-    if (score >= 85) return "bg-pink-500";
-    if (score >= 75) return "bg-green-500";
-    if (score >= 65) return "bg-blue-500";
-    if (score >= 55) return "bg-gray-400";
-    return "bg-orange-500";
+    if (score >= 85) return "bg-primary";
+    if (score >= 70) return "bg-primary/80";
+    if (score >= 55) return "bg-primary/50";
+    return "bg-muted-foreground";
   }
 
   return (
-    <div className="max-w-xl mx-auto p-4 font-sans">
-      <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-800">{ui.title}</h2>
-        <p className="text-sm text-muted-foreground mt-1">{ui.subtitle}</p>
+    <div className="mx-auto max-w-xl p-4 font-sans text-cjk">
+      <div className="mb-6 text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground">{ui.title}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{ui.subtitle}</p>
       </div>
 
       {!result ? (
@@ -373,28 +352,25 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
           {([["sign1", sign1, setSign1, ui.person1], ["sign2", sign2, setSign2, ui.person2]] as const).map(
             ([id, val, setter, label]) => (
               <div key={id}>
-                <p className="text-sm font-semibold text-gray-700 mb-2">{label}</p>
+                <p className="mb-2 text-sm font-semibold text-foreground">{label}</p>
                 <div className="grid grid-cols-4 gap-2">
                   {SIGNS.map((s) => {
-                    const el = SIGN_ELEMENT[s];
                     const isSelected = val === s;
                     return (
                       <button
                         key={s}
                         onClick={() => setter(s as ZodiacSign)}
-                        className={`flex flex-col items-center py-2 px-1 rounded-xl border-2 transition-all text-xs
+                        className={`flex min-h-[44px] flex-col items-center rounded-xl border px-1 py-2 text-xs transition-colors
                           ${isSelected
-                            ? `${ELEMENT_BG[el]} border-current font-bold scale-105 shadow-sm`
-                            : "bg-card border-gray-100 hover:border-gray-300 hover:bg-card"
+                            ? "border-primary bg-accent font-bold text-primary"
+                            : "border-border bg-card text-foreground hover:border-primary"
                           }`}
                       >
-                        <span className={`text-xl ${isSelected ? ELEMENT_COLOR[el] : "text-gray-600"}`}>
-                          {SIGN_EMOJI[s]}
-                        </span>
-                        <span className={`mt-0.5 leading-tight text-center ${isSelected ? ELEMENT_COLOR[el] : "text-muted-foreground"}`}>
+                        <span className="text-xl">{SIGN_EMOJI[s]}</span>
+                        <span className="mt-0.5 text-center leading-tight">
                           {names[s]}
                         </span>
-                        <span className="text-[9px] text-gray-400">{SIGN_DATES[s]}</span>
+                        <span className="text-xs text-muted-foreground tabular-nums">{SIGN_DATES[s]}</span>
                       </button>
                     );
                   })}
@@ -406,9 +382,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
           <button
             onClick={calculate}
             disabled={!sign1 || !sign2}
-            className="w-full py-3.5 rounded-2xl font-bold text-white text-base transition-all
-              bg-gradient-to-r from-pink-500 to-green-600 hover:from-pink-600 hover:to-green-700
-              disabled:opacity-40 disabled:cursor-not-allowed shadow-md hover:shadow-lg active:scale-95"
+            className="min-h-[44px] w-full rounded-2xl bg-primary py-3.5 text-base font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {ui.calcBtn}
           </button>
@@ -416,72 +390,78 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
       ) : (
         <div className="space-y-4">
           {/* Sign display */}
-          <div className="bg-card rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
-            <div className="flex items-center justify-center gap-6 mb-5">
-              {[sign1, sign2].map((s, i) => {
-                const el = SIGN_ELEMENT[s as ZodiacSign];
-                return (
-                  <div key={i}>
-                    <div className={`text-5xl mb-1 ${ELEMENT_COLOR[el]}`}>{SIGN_EMOJI[s as ZodiacSign]}</div>
-                    <p className={`text-sm font-bold ${ELEMENT_COLOR[el]}`}>{names[s as ZodiacSign]}</p>
-                    <p className="text-[10px] text-gray-400">{SIGN_DATES[s as ZodiacSign]}</p>
-                  </div>
-                );
-              })}
+          <div className="rounded-2xl border border-border bg-card p-6 text-center">
+            <div className="mb-5 flex items-center justify-center gap-6">
+              {[sign1, sign2].map((s, i) => (
+                <div key={i}>
+                  <div className="mb-1 text-5xl">{SIGN_EMOJI[s as ZodiacSign]}</div>
+                  <p className="text-sm font-bold text-foreground">{names[s as ZodiacSign]}</p>
+                  <p className="text-xs text-muted-foreground tabular-nums">{SIGN_DATES[s as ZodiacSign]}</p>
+                </div>
+              ))}
             </div>
 
             {/* Score */}
-            <div className={`text-6xl font-black mb-1 ${COMPAT_COLOR[result.type]}`}>
+            <div className="mb-1 text-6xl font-black tracking-tight text-primary tabular-nums">
               {result.score}
-              <span className="text-2xl text-gray-400">/ 100</span>
+              <span className="text-2xl text-muted-foreground">/ 100</span>
             </div>
-            <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${COMPAT_BG[result.type]}`}>
+            <span className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-semibold text-primary">
               {ui.compatLabel[result.type]}
             </span>
 
             {/* Bar */}
-            <div className="mt-4 w-full bg-surface-subtle rounded-full h-3">
+            <div className="mt-4 h-3 w-full rounded-full bg-background">
               <div
-                className={`h-3 rounded-full transition-all duration-700 ${getBarColor(result.score)}`}
+                className={`h-3 rounded-full transition-[width] duration-700 ${getBarColor(result.score)}`}
                 style={{ width: `${result.score}%` }}
               />
             </div>
           </div>
 
           {/* Aspect */}
-          <div className="bg-gradient-to-r from-pink-50 to-green-50 border border-pink-100 rounded-2xl p-4">
-            <p className="text-xs font-semibold text-muted-foreground mb-1">{ui.aspectLabel}</p>
-            <p className="font-bold text-gray-800">{result.aspect}</p>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="mb-1 text-xs font-semibold text-muted-foreground">{ui.aspectLabel}</p>
+            <p className="font-bold text-foreground">{result.aspect}</p>
           </div>
 
           {/* Strengths */}
-          <div className="bg-surface-subtle border border-border rounded-2xl p-4">
-            <p className="text-xs font-semibold text-primary mb-2">✅ {ui.strengthLabel}</p>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="mb-2 text-xs font-semibold text-primary">✅ {ui.strengthLabel}</p>
             {result.strengths.map((s, i) => (
-              <p key={i} className="text-sm text-green-800">{s}</p>
+              <p key={i} className="text-sm text-foreground">{s}</p>
             ))}
           </div>
 
           {/* Challenges */}
-          <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4">
-            <p className="text-xs font-semibold text-amber-700 mb-2">⚠️ {ui.challengeLabel}</p>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">⚠️ {ui.challengeLabel}</p>
             {result.challenges.map((c, i) => (
-              <p key={i} className="text-sm text-amber-800">{c}</p>
+              <p key={i} className="text-sm text-foreground">{c}</p>
             ))}
           </div>
 
           {/* Advice */}
-          <div className="bg-surface-subtle border border-border rounded-2xl p-4">
-            <p className="text-xs font-semibold text-green-600 mb-1">💡 {ui.adviceLabel}</p>
-            <p className="text-sm text-green-800 italic">"{result.advice}"</p>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="mb-1 text-xs font-semibold text-primary">💡 {ui.adviceLabel}</p>
+            <p className="text-sm italic text-foreground">"{result.advice}"</p>
           </div>
 
           <button
             onClick={reset}
-            className="w-full py-3 rounded-xl border border-border text-gray-600 font-medium hover:bg-card transition-colors"
+            className="min-h-[44px] w-full rounded-xl border border-border py-3 font-medium text-foreground transition-colors hover:bg-card"
           >
             {ui.resetBtn}
           </button>
+
+          <details className="rounded-xl border border-border bg-card p-3 text-xs text-muted-foreground">
+            <summary className="cursor-pointer font-medium text-foreground">
+              {lang === "ko" ? "계산 근거 보기" : lang === "ja" ? "計算根拠を見る" : "View calculation basis"}
+            </summary>
+            <p className="mt-2 font-mono tabular-nums">
+              {`ELEMENT: ${SIGN_ELEMENT[sign1 as ZodiacSign]} × ${SIGN_ELEMENT[sign2 as ZodiacSign]} · SCORE: ${result.score}/100`}
+            </p>
+          </details>
         </div>
       )}
     </div>
