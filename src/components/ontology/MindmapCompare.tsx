@@ -88,7 +88,7 @@ const TEXT: Record<Lang, {
 };
 
 // Same hues as the tree's branches so the groups read as part of the map.
-const COLORS: Record<Group, string> = { match: "#16a34a", own: "#0ea5e9", cross: "#e11d48", wait: "#a3a995" };
+const COLORS: Record<Group, string> = { match: "#16a34a", own: "#0ea5e9", cross: "#e11d48", wait: "#A1A1A6" };
 const ORDER: Group[] = ["cross", "match", "own", "wait"];
 
 export function MindmapCompare({ lang, comparison, sourceLabel, onLight }: {

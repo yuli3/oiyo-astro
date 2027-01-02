@@ -321,7 +321,7 @@ export default function SensoryProcessingTest({ locale: lp = 'ko' }: Props) {
   const finished = current >= QUESTIONS.length
 
   if (finished && result) {
-    const levelColor = result.level === 'high' ? '#607329' : result.level === 'moderate' ? '#22c55e' : '#f97316'
+    const levelColor = result.level === 'high' ? '#6A5DDC' : result.level === 'moderate' ? '#22c55e' : '#f97316'
     const pct = Math.round((result.score / 75) * 100)
 
     return (
@@ -358,7 +358,7 @@ export default function SensoryProcessingTest({ locale: lp = 'ko' }: Props) {
         </div>
 
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.strengths}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.strengths}</h3>
           <ul className="space-y-1">
             {lb.levelStrengths[result.level].map(s => (
               <li key={s} className="text-sm text-muted-foreground flex gap-2">

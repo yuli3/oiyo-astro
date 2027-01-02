@@ -512,7 +512,7 @@ export default function CodependencyTest({ locale: lp = 'ko' }: Props) {
   if (!result) return null
   const r = RESULTS[result.key][l]
   const pct = Math.round((result.score / 60) * 100)
-  const levelColor = result.key === 'strong' ? '#ef4444' : result.key === 'notable' ? '#f59e0b' : result.key === 'some' ? '#435D31' : '#22c55e'
+  const levelColor = result.key === 'strong' ? '#ef4444' : result.key === 'notable' ? '#f59e0b' : result.key === 'some' ? '#5243D2' : '#22c55e'
 
   return (
     <div className="space-y-6">
@@ -543,8 +543,8 @@ export default function CodependencyTest({ locale: lp = 'ko' }: Props) {
         <ul className="space-y-1">{r.patterns.map(p => <li key={p} className="text-sm text-muted-foreground flex gap-2"><span>•</span>{p}</li>)}</ul>
       </div>
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-semibold text-sm text-green-600">{lb.steps}</h3>
-        <ul className="space-y-1">{r.steps.map(s => <li key={s} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-700">→</span>{s}</li>)}</ul>
+        <h3 className="font-semibold text-sm text-foreground">{lb.steps}</h3>
+        <ul className="space-y-1">{r.steps.map(s => <li key={s} className="text-sm text-muted-foreground flex gap-2"><span className="text-primary">→</span>{s}</li>)}</ul>
       </div>
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-1">
         <h3 className="font-semibold text-sm text-amber-700">{lb.warning}</h3>

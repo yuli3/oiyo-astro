@@ -193,7 +193,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
   analyst: {
     ko: {
       name: '분석가', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: '당신은 데이터와 사실에 기반해 의사결정을 내립니다. 시장 조사, 재무 분석, 전략 수립에 탁월하며, 리스크를 최소화하는 방식으로 사업을 운영합니다.',
       strengths: ['데이터 기반 의사결정', '리스크 관리 능력', '전략적 사고', '정확한 시장 분석'],
       challenges: ['결정 지연 (과분석)', '감으로 움직이는 상황에 불안감', '지나치게 보수적 접근'],
@@ -202,7 +202,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
     },
     en: {
       name: 'Analyst', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: 'You make decisions based on data and facts. You excel at market research, financial analysis, and strategy, running businesses in a risk-minimizing way.',
       strengths: ['Data-driven decision making', 'Risk management', 'Strategic thinking', 'Precise market analysis'],
       challenges: ['Decision delays from over-analysis', 'Discomfort in gut-feeling situations', 'Overly conservative approach'],
@@ -211,7 +211,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
     },
     ja: {
       name: 'アナリスト', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: 'あなたはデータと事実に基づいて意思決定を行います。市場調査、財務分析、戦略立案に優れ、リスクを最小化する方法でビジネスを運営します。',
       strengths: ['データ主導の意思決定', 'リスク管理能力', '戦略的思考', '精確な市場分析'],
       challenges: ['過分析による決断の遅れ', '感覚に頼る状況での不安', '過度に保守的なアプローチ'],
@@ -220,7 +220,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
     },
     zh: {
       name: '分析者', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: '你以数据和事实为基础做决策。擅长市场调查、财务分析和制定战略，以把风险降到最低的方式经营事业。',
       strengths: ['以数据为基础的决策', '风险管理能力', '战略思维', '精准的市场分析'],
       challenges: ['决定拖延（过度分析）', '靠直觉行动的情况令你不安', '过度保守'],
@@ -229,7 +229,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
     },
     fr: {
       name: 'Analyste', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: 'Vous décidez à partir des données et des faits. Vous excellez en étude de marché, en analyse financière et en stratégie, et pilotez l’entreprise en minimisant les risques.',
       strengths: ['Décisions fondées sur les données', 'Gestion des risques', 'Pensée stratégique', 'Analyse de marché précise'],
       challenges: ['Décisions retardées (sur-analyse)', 'Malaise quand il faut agir à l’instinct', 'Approche trop prudente'],
@@ -238,7 +238,7 @@ const TYPE_DATA: Record<BizType, Record<Locale, TypeData>> = {
     },
     es: {
       name: 'Analista', keyword: 'Analyst',
-      color: '#607329',
+      color: '#6A5DDC',
       description: 'Decides basándote en datos y hechos. Destacas en estudios de mercado, análisis financiero y estrategia, y diriges el negocio minimizando riesgos.',
       strengths: ['Decisiones basadas en datos', 'Gestión del riesgo', 'Pensamiento estratégico', 'Análisis de mercado preciso'],
       challenges: ['Decisiones aplazadas (exceso de análisis)', 'Inquietud cuando hay que actuar por intuición', 'Enfoque demasiado conservador'],
@@ -683,7 +683,7 @@ export default function BusinessTypeTest({ locale: lp = 'ko' }: Props) {
         </div>
 
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.strengths}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.strengths}</h3>
           <ul className="space-y-1">
             {t.strengths.map(s => (
               <li key={s} className="text-sm text-muted-foreground flex gap-2">

@@ -13,7 +13,7 @@ interface ResultData { title: string; subtitle: string; description: string; str
 
 const COLORS: Record<Style, string> = {
   compete: '#ef4444', collaborate: '#22c55e', compromise: '#3b82f6',
-  avoid: '#435D31', accommodate: '#f59e0b',
+  avoid: '#5243D2', accommodate: '#f59e0b',
 }
 
 const LABELS: Record<Locale, {
@@ -278,8 +278,8 @@ export default function ConflictStyleTest({ locale: lp = 'ko' }: Props) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.strengths}</h3>
-          <ul className="space-y-1">{r.strengths.map(s => <li key={s} className="text-xs text-muted-foreground flex gap-1"><span className="text-green-700">+</span>{s}</li>)}</ul>
+          <h3 className="font-semibold text-sm text-foreground">{lb.strengths}</h3>
+          <ul className="space-y-1">{r.strengths.map(s => <li key={s} className="text-xs text-muted-foreground flex gap-1"><span className="text-primary">+</span>{s}</li>)}</ul>
         </div>
         <div className="rounded-xl border bg-card p-4 space-y-2">
           <h3 className="font-semibold text-sm text-amber-700">{lb.risks}</h3>

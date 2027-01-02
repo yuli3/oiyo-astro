@@ -720,7 +720,7 @@ export default function ZodiacPersonality({ locale }: Props) {
         <div className="rounded-xl border border-border p-4 space-y-3">
           <button
             onClick={() => setShowBirthday((v) => !v)}
-            className="text-sm text-green-600 font-medium hover:underline"
+            className="text-sm text-primary font-medium hover:underline"
           >
             {ui.orEnterBirthday} ▾
           </button>
@@ -808,8 +808,8 @@ export default function ZodiacPersonality({ locale }: Props) {
 
       {/* Strengths / Weaknesses */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-          <h2 className="text-xs font-semibold text-emerald-700 mb-2">✅ {ui.strengthsLabel}</h2>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <h2 className="text-xs font-semibold text-foreground mb-2">✅ {ui.strengthsLabel}</h2>
           <ul className="space-y-1">
             {z.strengths[locale].map((s) => (
               <li key={s} className="text-xs text-gray-700">• {s}</li>

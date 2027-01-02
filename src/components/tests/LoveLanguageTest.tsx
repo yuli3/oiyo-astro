@@ -28,7 +28,7 @@ const LANG_COLORS: Record<Lang, string> = {
   words: '#3b82f6',
   acts: '#22c55e',
   gifts: '#f59e0b',
-  time: '#435D31',
+  time: '#5243D2',
   touch: '#ef4444',
 }
 

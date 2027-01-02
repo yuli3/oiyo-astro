@@ -44,7 +44,7 @@ const questions: Question[] = [
 ];
 
 const dimInfo: Record<Dimension, { name: Record<SupportedLocale, string>; color: string }> = {
-  self_awareness: { name: { ko: "자기인식", en: "Self-Awareness", ja: "自己認識", zh: "自我觉察", fr: "Conscience de soi", es: "Autoconciencia" }, color: "#435D31" },
+  self_awareness: { name: { ko: "자기인식", en: "Self-Awareness", ja: "自己認識", zh: "自我觉察", fr: "Conscience de soi", es: "Autoconciencia" }, color: "#5243D2" },
   self_regulation: { name: { ko: "자기조절", en: "Self-Regulation", ja: "自己調節", zh: "自我调节", fr: "Autorégulation", es: "Autorregulación" }, color: "#10b981" },
   motivation: { name: { ko: "동기부여", en: "Motivation", ja: "動機付け", zh: "动机", fr: "Motivation", es: "Motivación" }, color: "#f59e0b" },
   empathy: { name: { ko: "공감", en: "Empathy", ja: "共感", zh: "共情", fr: "Empathie", es: "Empatía" }, color: "#ec4899" },
@@ -314,7 +314,7 @@ export default function EmotionalIntelligenceTest({ locale: localeProp }: Props)
             <RadarChart data={radarData}>
               <PolarGrid />
               <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11 }} />
-              <Radar dataKey="value" stroke="#435D31" fill="#435D31" fillOpacity={0.4} />
+              <Radar dataKey="value" stroke="#5243D2" fill="#5243D2" fillOpacity={0.4} />
               <Tooltip />
             </RadarChart>
           </ResponsiveContainer>
@@ -331,7 +331,7 @@ export default function EmotionalIntelligenceTest({ locale: localeProp }: Props)
         <div className="bg-card border border-border rounded-xl p-5 space-y-4">
           <p className="text-gray-700 leading-relaxed">{ld.description[locale]}</p>
           <div className="bg-surface-subtle rounded-lg p-4">
-            <h3 className="font-semibold text-green-800 mb-2">🌱 {t.growth}</h3>
+            <h3 className="font-semibold text-foreground mb-2">🌱 {t.growth}</h3>
             <ul className="space-y-1">
               {ld.growth[locale].map((s, i) => <li key={i} className="text-sm text-primary">• {s}</li>)}
             </ul>

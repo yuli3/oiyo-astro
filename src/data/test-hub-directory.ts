@@ -28,7 +28,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '🧭',
-          bg: 'bg-emerald-50',
+          bg: 'bg-card',
           badge: 'Holland',
           title: { ko: 'RIASEC 직업 흥미 검사', en: 'RIASEC Career Interest Test', ja: 'RIASEC 職業興味検査', zh: 'RIASEC职业兴趣测试', fr: 'Test d’Intérêt Professionnel RIASEC', es: 'Test de Interés Profesional RIASEC' },
           desc: { ko: '현실형·탐구형·예술형·사회형·진취형·관습형으로 직업 흥미를 알아보세요', en: 'Discover your career interests across the six Holland types', ja: '現実型・研究型・芸術型・社会型・企業型・慣習型で職業興味を発見', zh: '从现实、研究、艺术、社会、企业、传统六型了解职业兴趣', fr: 'Découvrez vos intérêts professionnels selon les six types de Holland', es: 'Descubre tus intereses profesionales en los seis tipos de Holland' },
@@ -68,7 +68,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '🧗',
-          bg: 'bg-emerald-50',
+          bg: 'bg-card',
           badge: 'GSE',
           title: { ko: '자기효능감 테스트', en: 'Self-Efficacy Test', ja: '自己効力感テスト', zh: '自我效能感测试', fr: 'Test d’Auto-Efficacité', es: 'Test de Autoeficacia' },
           desc: { ko: '나는 나를 얼마나 믿는가 — 도전 대처와 목표 달성 효능감', en: 'How much you believe in yourself — coping and goal efficacy', ja: '挑戦への対処と目標達成の効力感', zh: '你有多相信自己 — 应对与达成效能', fr: 'À quel point croyez-vous en vous — efficacité face aux défis', es: 'Cuánto crees en ti — eficacia ante retos y metas' },
@@ -84,7 +84,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '🗣️',
-          bg: 'bg-lime-50',
+          bg: 'bg-card',
           badge: 'RAS',
           title: { ko: '자기주장성 테스트', en: 'Assertiveness Test', ja: 'アサーティブネステスト', zh: '自我主张测试', fr: 'Test d’Affirmation de Soi', es: 'Test de Asertividad' },
           desc: { ko: '의사 표현과 경계 설정으로 나의 자기주장성을 확인하세요', en: 'Check your assertiveness via expression and boundaries', ja: '意思表現と境界設定で自己主張を確認', zh: '通过表达与界限检测你的果敢度', fr: 'Évaluez votre affirmation: expression et limites', es: 'Mide tu asertividad: expresión y límites' },
@@ -140,7 +140,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '🧭',
-          bg: 'bg-emerald-50',
+          bg: 'bg-card',
           badge: 'SCC',
           title: { ko: '자기개념 명료성 테스트', en: 'Self-Concept Clarity Test', ja: '自己概念明確性テスト', zh: '自我概念清晰度测试', fr: 'Test de Clarté du Concept de Soi', es: 'Test de Claridad del Autoconcepto' },
           desc: { ko: '나는 나를 얼마나 또렷이 아는가 — 일관성·확신', en: 'How clearly you know yourself — consistency & certainty', ja: '自分をどれくらい明確に知るか', zh: '你有多清楚地了解自己', fr: 'À quel point vous vous connaissez clairement', es: 'Cuán claramente te conoces' },
@@ -202,7 +202,7 @@ export function buildTestCategories(locale: Locale) {
       tests: [
         {
           icon: '🌈',
-          bg: 'bg-emerald-50',
+          bg: 'bg-card',
           badge: '五行',
           title: { ko: '나의 보완 기운', en: 'Complementary Energy', ja: '私の補完する気', zh: '我的补充气场', fr: 'Énergie Complémentaire', es: 'Energía Complementaria' },
           desc: { ko: '사주 오행으로 부족한 기운을 채우는 색·방향·사람 처방', en: 'Color, direction & people that fill what your chart lacks', ja: '五行で足りない気を満たす色・方向・人', zh: '用五行填补所缺的颜色·方位·人', fr: 'Couleurs et directions qui comblent vos manques', es: 'Colores y direcciones que llenan lo que te falta' },
@@ -420,7 +420,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '💹',
-          bg: 'bg-emerald-50',
+          bg: 'bg-card',
           badge: '5유형',
           title: { ko: '갈림길 경제 투자 성향', en: 'Crossroads Investor Type', ja: '岐路経済投資傾向', zh: '岔路经济投资风格', fr: 'Type Investisseur', es: 'Tipo Inversor' },
           desc: { ko: '지정학·K자경제·AI·달러 관점으로 보는 나의 투자자 유형', en: 'Your investor type through geopolitical, K-economy, AI & dollar perspectives', ja: '地政学・K字経済・AI・ドル視点で見る投資家タイプ', zh: '从地缘政治、K形经济、AI和美元角度看你的投资风格', fr: 'Votre type d\'investisseur selon la géopolitique, IA et dollar', es: 'Tu tipo de inversor según geopolítica, IA y dólar' },
@@ -436,7 +436,7 @@ export function buildTestCategories(locale: Locale) {
         },
         {
           icon: '🎯',
-          bg: 'bg-lime-50',
+          bg: 'bg-card',
           badge: '8문항',
           title: { ko: '게으른 완벽주의자 테스트', en: 'Lazy Perfectionist Test', ja: '怠けた完璧主義者テスト', zh: '懒惰完美主义者测试', fr: 'Perfectionniste Paresseux', es: 'Perfeccionista Perezoso' },
           desc: { ko: '미루기·계획 과잉·실패 회피 패턴 진단', en: 'Find procrastination, overplanning, and failure-avoidance patterns', ja: '先延ばし・計画過多・失敗回避を確認', zh: '检查拖延、过度计划和失败回避', fr: 'Repérez procrastination, sur-planification et évitement', es: 'Detecta procrastinación, sobreplanificación y evitación' },

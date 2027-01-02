@@ -44,7 +44,7 @@ function CardPanel({
 }) {
   const mesh = useRef<THREE.Mesh>(null);
   const position = useMemo(() => cardPosition(index, count), [index, count]);
-  const color = !card.revealed ? "#4d7c0f" : card.reversed ? "#fb7185" : "#facc15";
+  const color = !card.revealed ? "#5243D2" : card.reversed ? "#fb7185" : "#facc15";
 
   useFrame(({ clock }) => {
     if (!mesh.current) return;
@@ -124,7 +124,7 @@ export default function TarotSpreadScene({ cards, animate: animateProp = true, m
       frameloop={animate ? "always" : "demand"}
       style={{ touchAction: "none" }}
     >
-      <color attach="background" args={["#0f1a08"]} />
+      <color attach="background" args={["#1d1d1f"]} />
       <Scene cards={cards} animate={animate} />
     </Canvas>
   );

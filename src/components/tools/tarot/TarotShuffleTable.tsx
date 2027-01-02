@@ -91,8 +91,8 @@ export default function TarotShuffleTable({ deckSize, chosen, onDone, label }: P
         const draw = (now: number) => {
           ctx.clearRect(0, 0, width, HEIGHT);
           const felt = ctx.createRadialGradient(width / 2, HEIGHT / 2, 20, width / 2, HEIGHT / 2, width * 0.7);
-          felt.addColorStop(0, "#14532d");
-          felt.addColorStop(1, "#052e16");
+          felt.addColorStop(0, "#2F2A5E");
+          felt.addColorStop(1, "#1d1d1f");
           ctx.fillStyle = felt;
           ctx.fillRect(0, 0, width, HEIGHT);
           // 떠오르는 카드를 맨 위에 그린다.
@@ -110,17 +110,17 @@ export default function TarotShuffleTable({ deckSize, chosen, onDone, label }: P
               ctx.shadowBlur = 18 * k + 4;
             }
             const grad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
-            grad.addColorStop(0, "#16a34a");
-            grad.addColorStop(1, "#052e16");
+            grad.addColorStop(0, "#5243D2");
+            grad.addColorStop(1, "#1d1d1f");
             ctx.fillStyle = grad;
-            ctx.strokeStyle = rising ? "#fbbf24" : "#86efac";
+            ctx.strokeStyle = rising ? "#fbbf24" : "#9BA0FF";
             ctx.lineWidth = rising ? 2 : 1;
             ctx.beginPath();
             ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 4);
             ctx.fill();
             ctx.stroke();
             ctx.shadowBlur = 0;
-            ctx.fillStyle = rising ? "#fde68a" : "rgba(187,247,208,0.75)";
+            ctx.fillStyle = rising ? "#fde68a" : "rgba(217,216,255,0.75)";
             ctx.font = `${Math.round(cw * 0.45)}px system-ui, sans-serif`;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";

@@ -116,13 +116,13 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
       {/* Quiz */}
       {q && (
         <div className="mt-5">
-          <div className="mb-3 flex items-center justify-between text-xs text-green-700">
+          <div className="mb-3 flex items-center justify-between text-xs text-primary">
             <span>
               {u("question")} {step + 1} / {total}
             </span>
-            <div className="ml-3 h-1.5 flex-1 overflow-hidden rounded-full bg-green-100">
+            <div className="ml-3 h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full bg-green-500"
+                className="h-full bg-primary"
                 style={{ width: `${(step / total) * 100}%` }}
               />
             </div>
@@ -137,7 +137,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                 key={opt.id}
                 type="button"
                 onClick={() => pick(q.id, opt.id)}
-                className="flex w-full items-center gap-3 rounded-xl border border-border bg-green-50/40 px-4 py-3 text-left text-sm text-green-900 transition-colors hover:border-green-300 hover:bg-surface-subtle"
+                className="flex w-full items-center gap-3 rounded-xl border border-border bg-card/40 px-4 py-3 text-left text-sm text-foreground transition-colors hover:border-primary hover:bg-surface-subtle"
               >
                 <span className="text-lg">{opt.emoji}</span>
                 <span>{loc(opt.text as LC, locale)}</span>
@@ -151,7 +151,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
       {done && result && (
         <div className="mt-5 space-y-5">
           <div className="rounded-2xl border border-border bg-surface-subtle p-4">
-            <p className="text-xs font-semibold text-green-600">
+            <p className="text-xs font-semibold text-muted-foreground">
               {u("yourType")}
             </p>
             <p className="mt-1 text-xl font-bold text-foreground">
@@ -160,7 +160,7 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-bold text-green-800">
+            <p className="mb-2 text-sm font-bold text-foreground">
               {u("topMatches")}
             </p>
             <div className="space-y-3">
@@ -183,10 +183,10 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                   </p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     <div>
-                      <p className="text-xs font-semibold text-green-600">
+                      <p className="text-xs font-semibold text-muted-foreground">
                         ✓ {u("pros")}
                       </p>
-                      <ul className="mt-1 space-y-0.5 text-xs text-green-800">
+                      <ul className="mt-1 space-y-0.5 text-xs text-foreground">
                         {(data.pros as LC[]).slice(0, 3).map((p, i) => (
                           <li key={i}>· {loc(p, locale)}</li>
                         ))}
@@ -196,14 +196,14 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
                       <p className="text-xs font-semibold text-rose-600">
                         △ {u("cons")}
                       </p>
-                      <ul className="mt-1 space-y-0.5 text-xs text-green-800">
+                      <ul className="mt-1 space-y-0.5 text-xs text-foreground">
                         {(data.cons as LC[]).slice(0, 3).map((p, i) => (
                           <li key={i}>· {loc(p, locale)}</li>
                         ))}
                       </ul>
                     </div>
                   </div>
-                  <p className="mt-2 text-xs text-green-700">
+                  <p className="mt-2 text-xs text-muted-foreground">
                     {u("metricsLabel")}: {data.metrics.qualityOfLife} /{" "}
                     {data.metrics.safety} / {data.metrics.healthcare}
                   </p>
@@ -215,11 +215,11 @@ export default function CountryMatch({ locale = "ko" }: { locale?: Locale }) {
           <button
             type="button"
             onClick={restart}
-            className="rounded-full border border-green-300 px-5 py-2 text-sm font-medium text-primary hover:bg-surface-subtle"
+            className="rounded-full border border-border px-5 py-2 text-sm font-medium text-primary hover:bg-surface-subtle"
           >
             {u("restart")}
           </button>
-          <p className="text-xs leading-5 text-green-700">
+          <p className="text-xs leading-5 text-muted-foreground">
             {u("disclaimer")}
           </p>
         </div>

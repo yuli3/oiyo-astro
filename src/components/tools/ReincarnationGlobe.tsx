@@ -219,7 +219,7 @@ function CountryPin({
       ) : null}
       {active && label ? (
         <Html center sprite distanceFactor={2.8} style={{ pointerEvents: "none" }}>
-          <div className="whitespace-nowrap rounded-full bg-emerald-600/95 px-2 py-0.5 text-xs font-bold text-white shadow">
+          <div className="whitespace-nowrap rounded-full bg-primary/95 px-2 py-0.5 text-xs font-bold text-white shadow">
             {label}
           </div>
         </Html>

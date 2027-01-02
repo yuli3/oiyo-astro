@@ -437,7 +437,7 @@ export default function EmpathyTest({ locale: localeProp }: Props) {
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-bold text-foreground">{t.resultTitle}</h1>
           <div className="inline-flex max-w-full justify-center whitespace-normal px-4 py-2 rounded-2xl text-white font-semibold text-lg"
-            style={{ backgroundColor: info?.color ?? "#A1A578" }}>
+            style={{ backgroundColor: info?.color ?? "#A79FF0" }}>
             {resultLabel}
           </div>
         </div>
@@ -478,7 +478,7 @@ export default function EmpathyTest({ locale: localeProp }: Props) {
         {profile?.isClose && (
           <div className="rounded-xl border border-border bg-surface-subtle p-4" role="note">
             <h2 className="font-semibold text-foreground">{rt.mixedTitle}</h2>
-            <p className="mt-1 text-sm leading-6 text-green-800">{rt.mixedBody.replace("{gap}", String(profile.closeGap))}</p>
+            <p className="mt-1 text-sm leading-6 text-foreground">{rt.mixedBody.replace("{gap}", String(profile.closeGap))}</p>
           </div>
         )}
 
@@ -489,7 +489,7 @@ export default function EmpathyTest({ locale: localeProp }: Props) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="bg-surface-subtle rounded-lg p-4">
-              <h3 className="font-semibold text-green-800 mb-2">✓ {rt.strengths}</h3>
+              <h3 className="font-semibold text-foreground mb-2">✓ {rt.strengths}</h3>
               <ul className="space-y-1">
                 {info.strengths[locale].map((s, i) => (
                   <li key={i} className="text-sm text-primary">• {s}</li>

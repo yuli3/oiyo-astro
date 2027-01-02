@@ -530,11 +530,11 @@ export default function MoneyPersonalityTest({ locale: lp = 'ko' }: Props) {
       </div>
 
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-bold text-sm text-green-600">{lb.strengths}</h3>
+        <h3 className="font-bold text-sm text-foreground">{lb.strengths}</h3>
         <ul className="space-y-1">
           {r.strengths.map(s => (
             <li key={s} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700">→</span>
+              <span className="text-primary">→</span>
               {s}
             </li>
           ))}

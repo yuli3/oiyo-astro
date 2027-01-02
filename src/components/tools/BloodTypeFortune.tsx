@@ -777,7 +777,7 @@ function CategoryCard({ emoji, label, score, text }: { emoji: string; label: str
     score >= 4
       ? "from-amber-50 to-yellow-50 border-amber-200"
       : score >= 3
-      ? "from-green-50 to-green-50 border-border"
+      ? "from-card to-card border-border"
       : "from-gray-50 to-slate-50 border-border";
 
   return (

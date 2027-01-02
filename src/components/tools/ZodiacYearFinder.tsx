@@ -288,7 +288,7 @@ export default function ZodiacYearFinder({ locale = "ko" }: { locale?: Locale })
         <>
           <div
             className={`mt-6 rounded-2xl p-5 ${
-              result.agree ? "bg-emerald-50" : "bg-amber-50"
+              result.agree ? "bg-success-soft" : "bg-amber-50"
             }`}
           >
             <h3 className="font-bold text-foreground">

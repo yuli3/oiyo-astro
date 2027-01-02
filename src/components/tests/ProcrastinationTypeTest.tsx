@@ -159,7 +159,7 @@ const results: Record<
 > = {
   perfectionist: {
     emoji: "🎯",
-    color: "#435D31",
+    color: "#5243D2",
     ko: {
       title: "완벽주의형",
       description: "당신의 미루기는 '잘 못할까봐'에서 시작됩니다. 완벽하지 않으면 시작하기 싫고, 시작해도 계속 수정하며 제출을 망설입니다. 높은 기준이 강점이지만, 완벽함을 추구하다 아무것도 완성 못 하는 역설에 빠지기 쉽습니다.",
@@ -553,7 +553,7 @@ export default function ProcrastinationTypeTest({ locale: localeProp }: Props) {
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-green-50 to-orange-50 p-6 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-card to-orange-50 p-6 text-center">
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
           <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
@@ -571,7 +571,7 @@ export default function ProcrastinationTypeTest({ locale: localeProp }: Props) {
           </div>
           <div className="rounded-lg bg-surface-subtle p-4">
             <h3 className="font-semibold text-primary">💡 {tx.tip}</h3>
-            <p className="mt-1 text-sm text-green-800">{rd.tip}</p>
+            <p className="mt-1 text-sm text-foreground">{rd.tip}</p>
           </div>
         </div>
 

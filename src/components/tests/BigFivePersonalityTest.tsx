@@ -42,12 +42,12 @@ interface DimMeta {
 
 const DIM_META: Record<Dim, Record<SupportedLang, DimMeta>> = {
   O: {
-    ko: { label: '개방성', color: '#435D31' },
-    en: { label: 'Openness', color: '#435D31' },
-    ja: { label: '開放性', color: '#435D31' },
-    zh: { label: '开放性', color: '#435D31' },
-    fr: { label: 'Ouverture', color: '#435D31' },
-    es: { label: 'Apertura', color: '#435D31' },
+    ko: { label: '개방성', color: '#5243D2' },
+    en: { label: 'Openness', color: '#5243D2' },
+    ja: { label: '開放性', color: '#5243D2' },
+    zh: { label: '开放性', color: '#5243D2' },
+    fr: { label: 'Ouverture', color: '#5243D2' },
+    es: { label: 'Apertura', color: '#5243D2' },
   },
   C: {
     ko: { label: '성실성', color: '#3b82f6' },

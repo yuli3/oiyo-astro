@@ -375,10 +375,10 @@ const breadcrumbJsonLd = {
       <GenerationCompare client:visible locale={locale} period={period} />
     </section>
 
-    <section class="mt-8 rounded-3xl border border-border bg-green-50/60 p-5">
+    <section class="mt-8 rounded-3xl border border-border bg-card/60 p-5">
       <h2 class="text-xl font-black text-foreground">{c.introTitle}</h2>
-      <p class="mt-3 text-sm leading-7 text-green-900/80">{c.intro}</p>
-      <div class="mt-4 rounded-2xl bg-card p-4 text-sm leading-7 text-green-900 shadow-sm">
+      <p class="mt-3 text-sm leading-7 text-foreground/80">{c.intro}</p>
+      <div class="mt-4 rounded-2xl bg-card p-4 text-sm leading-7 text-foreground shadow-sm">
         <strong>{c.freshnessTitle}</strong>
         <span class="ml-1">{c.freshness}</span>
       </div>
@@ -436,7 +436,7 @@ const breadcrumbJsonLd = {
       <h2 class="text-xl font-black text-foreground">{c.readingTitle}</h2>
       <div class="mt-4 grid gap-3 md:grid-cols-2">
         {c.reading.map((item) => (
-          <a href={item.href} class="rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-green-300 hover:bg-surface-subtle">
+          <a href={item.href} class="rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary hover:bg-surface-subtle">
             <span class="text-sm font-black text-foreground">{item.label}</span>
             <span class="mt-1 block text-sm leading-6 text-slate-700">{item.desc}</span>
           </a>

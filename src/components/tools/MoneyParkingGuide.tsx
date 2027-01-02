@@ -83,25 +83,25 @@ export default function MoneyParkingGuide({ locale }: Props) {
       <p className="mt-2 leading-7 text-primary">{t.subtitle}</p>
 
       <div className="mt-5">
-        <span className="text-sm font-bold uppercase tracking-wider text-green-800">{t.goalQ}</span>
+        <span className="text-sm font-bold uppercase tracking-wider text-foreground">{t.goalQ}</span>
         <div className="mt-2 flex flex-wrap gap-2">
           <button type="button" onClick={() => setGoal('')}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${goal === '' ? 'border-green-600 bg-primary text-primary-foreground' : 'border-border bg-card text-green-800 hover:border-green-400'}`}>{t.all}</button>
+            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${goal === '' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary'}`}>{t.all}</button>
           {t.goals.map((g) => (
             <button key={g.key} type="button" onClick={() => setGoal(g.key)}
-              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${goal === g.key ? 'border-green-600 bg-primary text-primary-foreground' : 'border-border bg-card text-green-800 hover:border-green-400'}`}>{g.label}</button>
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${goal === g.key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary'}`}>{g.label}</button>
           ))}
         </div>
       </div>
 
-      {goal && <p className="mt-4 text-sm font-semibold text-green-800">{t.recFor}:</p>}
+      {goal && <p className="mt-4 text-sm font-semibold text-foreground">{t.recFor}:</p>}
       <div className="mt-3 grid gap-3">
         {shown.map((v) => (
           <div key={v.key} className="rounded-xl border border-border bg-card p-4">
             <div className="font-bold text-foreground">{v.name}</div>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-green-600">
-              <span>{t.liquidity}: <b className="text-green-800">{v.liquidity}</b></span>
-              <span>{t.risk}: <b className="text-green-800">{v.risk}</b></span>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-primary">
+              <span>{t.liquidity}: <b className="text-foreground">{v.liquidity}</b></span>
+              <span>{t.risk}: <b className="text-foreground">{v.risk}</b></span>
             </div>
             <p className="mt-2 text-sm leading-6 text-primary">{v.note}</p>
           </div>

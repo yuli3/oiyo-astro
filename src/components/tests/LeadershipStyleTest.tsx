@@ -167,7 +167,7 @@ const results: Record<
 > = {
   transformational: {
     emoji: "🚀",
-    color: "#435D31",
+    color: "#5243D2",
     famous: "Steve Jobs, Nelson Mandela",
     ko: {
       title: "변혁적 리더",

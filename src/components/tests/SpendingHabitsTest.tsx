@@ -1091,7 +1091,7 @@ const RESULTS: Record<SpendingType, Record<SupportedLang, ResultData>> = {
 const TYPE_COLORS: Record<SpendingType, string> = {
   planner: '#22c55e',
   impulsive: '#ef4444',
-  experiential: '#607329',
+  experiential: '#6A5DDC',
   value: '#3b82f6',
 }
 
@@ -1212,11 +1212,11 @@ export default function SpendingHabitsTest({ locale: lp = 'ko' }: Props) {
       </div>
 
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-semibold text-sm text-green-600">{lb.strengthsLabel}</h3>
+        <h3 className="font-semibold text-sm text-foreground">{lb.strengthsLabel}</h3>
         <ul className="space-y-1">
           {r.strengths.map((s) => (
             <li key={s} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700 flex-none">→</span>
+              <span className="text-primary flex-none">→</span>
               {s}
             </li>
           ))}

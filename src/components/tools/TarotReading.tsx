@@ -454,8 +454,8 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
   const spreadBtnClass = (s: Spread) =>
     `flex-1 py-2 text-sm font-medium rounded-lg border transition-colors ${
       spread === s
-        ? 'bg-primary text-primary-foreground border-green-600'
-        : 'bg-card text-gray-600 border-gray-300 hover:border-green-400'
+        ? 'bg-primary text-primary-foreground border-primary'
+        : 'bg-card text-gray-600 border-gray-300 hover:border-primary'
     }`;
 
   return (
@@ -501,7 +501,7 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
       </button>
 
       {shuffle && (
-        <Suspense fallback={<div className="h-[230px] rounded-2xl bg-green-950" aria-hidden="true" />}>
+        <Suspense fallback={<div className="h-[230px] rounded-2xl bg-foreground" aria-hidden="true" />}>
           <TarotShuffleTable
             key={shuffle.key}
             deckSize={FULL_DECK.length}
@@ -520,7 +520,7 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
             const patternId = `tarot-back-pattern-${i}`;
             return (
               <div key={i} className="flex flex-col gap-2">
-                <p className="text-xs font-semibold text-center text-green-600">{dc.position}</p>
+                <p className="text-xs font-semibold text-center text-muted-foreground">{dc.position}</p>
                 {/* Card face — 3D flip: back-pattern <-> ornamented front */}
                 <button
                   onClick={() => flipCard(i)}
@@ -532,16 +532,16 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
                     style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
                   >
                     {/* Back face */}
-                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl border-2 border-green-900 bg-gradient-to-br from-green-600 to-green-950 [backface-visibility:hidden] group-hover:brightness-110">
+                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl border-2 border-primary bg-gradient-to-br from-primary to-foreground [backface-visibility:hidden] group-hover:brightness-110">
                       <svg className="absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
                         <defs>
                           <pattern id={patternId} width="16" height="16" patternUnits="userSpaceOnUse">
-                            <path d="M8 0 L16 8 L8 16 L0 8 Z" fill="none" stroke="currentColor" strokeWidth="0.75" className="text-green-300" />
+                            <path d="M8 0 L16 8 L8 16 L0 8 Z" fill="none" stroke="currentColor" strokeWidth="0.75" className="text-primary-foreground/80" />
                           </pattern>
                         </defs>
                         <rect width="100%" height="100%" fill={`url(#${patternId})`} />
                       </svg>
-                      <span className="relative text-2xl text-green-200/80">✦</span>
+                      <span className="relative text-2xl text-primary-foreground/80">✦</span>
                     </div>
                     {/* Front face — real Rider-Waite-Smith artwork (1909, public domain).
                         The whole image+caption block rotates together for a
@@ -605,7 +605,7 @@ export default function TarotReading({ locale = 'ko', preset }: { locale?: Local
         <div>
           <button
             onClick={() => void share()}
-            className="w-full py-2.5 rounded-xl border-2 border-green-300 bg-surface-subtle text-sm font-bold text-primary hover:bg-green-100 transition-colors"
+            className="w-full py-2.5 rounded-xl border-2 border-border bg-surface-subtle text-sm font-bold text-primary hover:bg-muted transition-colors"
           >
             {shareCopied ? `✅ ${t.shareCopied}` : `🔗 ${t.shareBtn}`}
           </button>

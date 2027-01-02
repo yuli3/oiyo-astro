@@ -396,7 +396,7 @@ export default function ResilienceTest({ locale: localeProp }: Props) {
           </div>
 
           <div className="bg-surface-subtle rounded-lg p-4">
-            <h3 className="font-semibold text-green-800 mb-2">🌱 {t.strategies}</h3>
+            <h3 className="font-semibold text-foreground mb-2">🌱 {t.strategies}</h3>
             <ul className="space-y-1">
               {d.strategies[locale].map((s, i) => (
                 <li key={i} className="text-sm text-primary">• {s}</li>

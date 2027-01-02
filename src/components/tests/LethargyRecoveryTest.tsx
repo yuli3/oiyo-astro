@@ -198,9 +198,9 @@ export default function LethargyRecoveryTest({ locale: rawLocale = 'ko' }: Props
           <p className="text-sm text-muted-foreground leading-relaxed">{data.description}</p>
         </div>
         <div className="rounded-xl border border-border bg-surface-subtle p-5">
-          <h2 className="text-sm font-bold text-green-800 mb-3">{labels.plan}</h2>
+          <h2 className="text-sm font-bold text-foreground mb-3">{labels.plan}</h2>
           <ul className="space-y-2">
-            {data.plan.map((item) => <li className="text-sm text-green-900" key={item}>- {item}</li>)}
+            {data.plan.map((item) => <li className="text-sm text-foreground" key={item}>- {item}</li>)}
           </ul>
         </div>
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-800">{data.supportNote}</p>

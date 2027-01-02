@@ -1203,7 +1203,7 @@ const RESULTS: Record<Chronotype, Record<SupportedLang, ResultData>> = {
 const TYPE_COLORS: Record<Chronotype, string> = {
   lion: '#f59e0b',
   bear: '#84cc16',
-  wolf: '#5B915F',
+  wolf: '#8F84EA',
   dolphin: '#06b6d4',
 }
 
@@ -1344,11 +1344,11 @@ export default function SleepChronotypeTest({ locale: lp = 'ko', showHeading = t
       </div>
 
       <div className="rounded-2xl border bg-card p-4 space-y-2">
-        <h3 className="font-bold text-sm text-green-600">{lb.tips}</h3>
+        <h3 className="font-bold text-sm text-foreground">{lb.tips}</h3>
         <ul className="space-y-1">
           {r.tips.map(tip => (
             <li key={tip} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700">→</span>{tip}
+              <span className="text-primary">→</span>{tip}
             </li>
           ))}
         </ul>

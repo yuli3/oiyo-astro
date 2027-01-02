@@ -946,7 +946,7 @@ function calcResult(answers: PersonalityType[]): PersonalityType {
 }
 
 const TYPE_COLORS: Record<PersonalityType, string> = {
-  creator: '#435D31',
+  creator: '#5243D2',
   performer: '#f59e0b',
   lurker: '#64748b',
   connector: '#22c55e',

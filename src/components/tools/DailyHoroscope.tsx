@@ -872,9 +872,9 @@ export default function DailyHoroscope({ locale, embedded = false }: Props) {
               <button
                 key={s}
                 onClick={() => handleSelect(s)}
-                className={`flex flex-col items-center rounded-xl border py-3 px-2 transition-all hover:border-green-400 hover:bg-surface-subtle ${
+                className={`flex flex-col items-center rounded-xl border py-3 px-2 transition-all hover:border-primary hover:bg-surface-subtle ${
                   selected === s
-                    ? "border-green-500 bg-surface-subtle"
+                    ? "border-primary bg-surface-subtle"
                     : "border-border bg-card"
                 }`}
               >
@@ -913,15 +913,15 @@ export default function DailyHoroscope({ locale, embedded = false }: Props) {
           </div>
 
           {/* Lucky section */}
-          <div className="rounded-2xl border border-border bg-gradient-to-br from-green-50 to-green-50 p-5">
-            <h3 className="mb-3 text-center font-bold text-green-800">✨ {ui.luckySection}</h3>
+          <div className="rounded-2xl border border-border bg-gradient-to-br from-card to-card p-5">
+            <h3 className="mb-3 text-center font-bold text-foreground">✨ {ui.luckySection}</h3>
             <div className="flex justify-center gap-10">
               <div className="text-center">
-                <p className="text-xs text-green-700 mb-1">{ui.luckyColor}</p>
+                <p className="text-xs text-muted-foreground mb-1">{ui.luckyColor}</p>
                 <p className="text-lg font-semibold text-primary">{result.luckyColor}</p>
               </div>
               <div className="text-center">
-                <p className="text-xs text-green-700 mb-1">{ui.luckyNumber}</p>
+                <p className="text-xs text-muted-foreground mb-1">{ui.luckyNumber}</p>
                 <p className="text-2xl font-bold text-primary">{result.luckyNumber}</p>
               </div>
             </div>

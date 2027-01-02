@@ -192,7 +192,7 @@ const results: Record<
   },
   intuitive: {
     emoji: "✨",
-    color: "#435D31",
+    color: "#5243D2",
     ko: {
       title: "직관적 감지형",
       description: "당신은 축적된 경험과 패턴 인식에서 나오는 직관을 신뢰합니다. 논리적 분석보다 '느낌'이나 '감이 온다'는 신호를 중시하며, 빠르게 결정할 수 있습니다.",
@@ -552,7 +552,7 @@ export default function DecisionMakingTest({ locale: localeProp }: Props) {
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-green-50 to-green-50 p-6 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-card to-card p-6 text-center">
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
           <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
@@ -570,7 +570,7 @@ export default function DecisionMakingTest({ locale: localeProp }: Props) {
           </div>
           <div className="rounded-lg bg-surface-subtle p-4">
             <h3 className="font-semibold text-primary">💡 {tx.tip}</h3>
-            <p className="mt-1 text-sm text-green-800">{rd.tip}</p>
+            <p className="mt-1 text-sm text-foreground">{rd.tip}</p>
           </div>
         </div>
 

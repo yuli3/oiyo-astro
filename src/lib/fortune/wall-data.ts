@@ -97,10 +97,10 @@ export const GRADE_LABELS: Record<Lang, Record<Grade, string>> = {
   es: { great: 'Excelente', good: 'Bueno', normal: 'Regular', careful: 'Precaución' },
 };
 
-// 2026-12-20 OIYO 결 2절 운세 등급 색(대길 #2F5520 · 길 #7AA35C · 평 #9AA096 · 주의 #B45309).
+// 2026-12-20 OIYO 결 2절 운세 등급 색(대길 #2F5520 · 길 #7AA35C · 평 #9AA096 · 주의 #B45309). // oiyo-theme-ok: 운세 등급 뜻색
 // PeriodicFortune 의 GRADE_COLOR 와 같은 값을 유지한다.
 export const GRADE_COLORS: Record<Grade, string> = {
-  great: '#2F5520', good: '#7AA35C', normal: '#9AA096', careful: '#B45309',
+  great: '#2F5520', good: '#7AA35C', normal: '#9AA096', careful: '#B45309', // oiyo-theme-ok: 운세 등급 뜻색
 };
 
 const PERIODS: Period[] = ['today', 'weekly', 'monthly', 'yearly'];

@@ -233,15 +233,15 @@ export default function AdventurerGuild({ locale }: Props) {
   const questRow = (q: Quest) => {
     const done = isDone(q);
     return (
-      <div key={q.id} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${done ? 'border-green-300 bg-surface-subtle' : 'border-border bg-card'}`}>
+      <div key={q.id} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${done ? 'border-success-line bg-surface-subtle' : 'border-border bg-card'}`}>
         <div className="min-w-0">
           <div className={`font-semibold ${done ? 'text-primary line-through' : 'text-foreground'}`}>{q.emoji} {q.label}</div>
-          <div className="text-xs text-green-600">+{q.xp} XP</div>
+          <div className="text-xs text-primary">+{q.xp} XP</div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <a href={withTrailingSlash(`/${locale}${q.href}`)} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-primary hover:border-green-400">{t.open}</a>
+          <a href={withTrailingSlash(`/${locale}${q.href}`)} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-primary hover:border-primary">{t.open}</a>
           <button type="button" onClick={() => complete(q)} disabled={done}
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${done ? 'bg-green-200 text-primary' : 'bg-primary text-primary-foreground hover:opacity-90'}`}>
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${done ? 'bg-success-soft text-success' : 'bg-primary text-primary-foreground hover:opacity-90'}`}>
             {done ? '✓ ' + t.done : t.do}
           </button>
         </div>
@@ -258,31 +258,31 @@ export default function AdventurerGuild({ locale }: Props) {
       <div className="mt-5 rounded-2xl border border-border bg-surface-subtle p-5">
         <input value={s.name} onChange={(e) => persist({ ...s, name: e.target.value })}
           placeholder={t.namePlaceholder}
-          className="w-full bg-transparent text-lg font-bold text-foreground placeholder:text-green-400 focus:outline-none" />
+          className="w-full bg-transparent text-lg font-bold text-foreground placeholder:text-muted-foreground focus:outline-none" />
         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="text-sm font-semibold text-green-800">{tier.title}</span>
-          <span className="text-xs text-green-600">{t.level} {tierIdx + 1} · {s.xp} XP</span>
+          <span className="text-sm font-semibold text-foreground">{tier.title}</span>
+          <span className="text-xs text-primary">{t.level} {tierIdx + 1} · {s.xp} XP</span>
           <span className="text-xs font-semibold text-orange-700">🔥 {s.streak}{t.streakUnit}</span>
         </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-green-200">
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
           <div className="h-full bg-primary" style={{ width: `${pct}%` }}></div>
         </div>
-        {next && <div className="mt-1 text-right text-xs text-green-600">{t.toNext}: {toNext} XP</div>}
+        {next && <div className="mt-1 text-right text-xs text-primary">{t.toNext}: {toNext} XP</div>}
       </div>
 
       {/* Daily */}
-      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-green-800">{t.daily}</p>
-      <p className="text-xs text-green-700">{t.honor}</p>
+      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-foreground">{t.daily}</p>
+      <p className="text-xs text-muted-foreground">{t.honor}</p>
       <div className="mt-2 space-y-2">{quests.filter((q) => q.kind === 'daily').map(questRow)}</div>
 
       {/* Weekly */}
-      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-green-800">{t.weekly}</p>
+      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-foreground">{t.weekly}</p>
       <div className="mt-2 space-y-2">{quests.filter((q) => q.kind === 'weekly').map(questRow)}</div>
 
       {/* Badges */}
-      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-green-800">{t.badgesTitle}</p>
+      <p className="mt-6 text-sm font-bold uppercase tracking-wider text-foreground">{t.badgesTitle}</p>
       {s.badges.length === 0 ? (
-        <p className="mt-2 text-sm text-green-600">{t.noBadges}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t.noBadges}</p>
       ) : (
         <div className="mt-2 flex flex-wrap gap-2">
           {s.badges.map((b) => (
@@ -292,8 +292,8 @@ export default function AdventurerGuild({ locale }: Props) {
       )}
 
       <div className="mt-6 flex items-center justify-between">
-        <span className="text-xs text-green-700">{t.privacy}</span>
-        <button type="button" onClick={reset} className="text-xs text-green-700 hover:text-red-500">{t.reset}</button>
+        <span className="text-xs text-primary">{t.privacy}</span>
+        <button type="button" onClick={reset} className="text-xs text-primary hover:text-red-500">{t.reset}</button>
       </div>
     </div>
   );

@@ -102,7 +102,7 @@ export default function GwansangReader({ locale: lp = 'ko' }: Props) {
                 {a.options.map((o) => (
                   <button key={o.key} onClick={() => setSel((s) => ({ ...s, [a.id]: o.key }))}
                     aria-pressed={sel[a.id] === o.key}
-                    className={`rounded-lg border px-2 py-3 text-center transition-colors ${sel[a.id] === o.key ? 'border-green-500 bg-surface-subtle' : 'hover:bg-accent'}`}>
+                    className={`rounded-lg border px-2 py-3 text-center transition-colors ${sel[a.id] === o.key ? 'border-primary bg-surface-subtle' : 'hover:bg-accent'}`}>
                     <div className="text-2xl mb-1">{o.emoji}</div>
                     <div className="text-xs font-medium">{o.label[l]}</div>
                   </button>
@@ -127,7 +127,7 @@ export default function GwansangReader({ locale: lp = 'ko' }: Props) {
                 <div key={a.id} className="rounded-xl border bg-card p-4 flex gap-3 items-start">
                   <span className="text-2xl flex-none">{o.emoji}</span>
                   <div>
-                    <p className="text-xs font-bold text-green-600">{a.label[l]} · {o.label[l]}</p>
+                    <p className="text-xs font-bold text-muted-foreground">{a.label[l]} · {o.label[l]}</p>
                     <p className="text-sm text-muted-foreground leading-relaxed mt-0.5">{o.reading[l]}</p>
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export default function GwansangReader({ locale: lp = 'ko' }: Props) {
             })}
           </div>
           <div className="rounded-xl bg-surface-subtle border border-border p-4">
-            <p className="text-sm text-green-900 leading-relaxed">{t.summary}</p>
+            <p className="text-sm text-foreground leading-relaxed">{t.summary}</p>
           </div>
           <button onClick={() => { setDone(false); setSel({}) }}
             className="w-full rounded-xl border bg-card px-4 py-2.5 text-sm font-bold hover:bg-accent transition-colors">

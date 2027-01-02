@@ -234,7 +234,7 @@ const breadcrumbJsonLd = {
 
     <section class="mt-2">
       <h2 class="text-xl font-bold text-foreground">{c.worldviewTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{t(data.worldview)}</p>
+      <p class="mt-4 leading-8 text-foreground">{t(data.worldview)}</p>
     </section>
 
     <section class="mt-10">
@@ -258,7 +258,7 @@ const breadcrumbJsonLd = {
       <div class="mt-4 grid gap-3">
         {cognitiveStack.map((f) => (
           <article class="rounded-xl border border-border bg-card p-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-green-600">{f.role}</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-muted-foreground">{f.role}</p>
             <h3 class="mt-1 font-semibold text-foreground">{f.code} — {f.name}</h3>
             <p class="mt-2 text-sm leading-6 text-primary">{f.narrative}</p>
           </article>
@@ -270,8 +270,8 @@ const breadcrumbJsonLd = {
       <h2 class="text-xl font-bold text-foreground">{type === 'ENFJ' ? t({ ko: '직접 시도할 행동', en: 'Actions to try', ja: '試してみる行動', zh: '可以尝试的行动', fr: 'Actions à essayer', es: 'Acciones que probar' }) : hasReviewedReading ? t({ ko: '선호를 확인할 질문', en: 'Questions to explore your preferences', ja: '好みを確かめる質問', zh: '了解偏好的问题', fr: 'Questions pour explorer vos préférences', es: 'Preguntas para explorar tus preferencias' }) : c.strengthsTitle}</h2>
       <ul class="mt-4 space-y-2">
         {data.strengths.map((s) => (
-          <li class="flex gap-2 text-sm leading-6 text-green-800">
-            <span class="text-green-700" aria-hidden="true">✓</span>
+          <li class="flex gap-2 text-sm leading-6 text-foreground">
+            <span class="text-primary" aria-hidden="true">✓</span>
             <span>{t(s)}</span>
           </li>
         ))}
@@ -292,32 +292,32 @@ const breadcrumbJsonLd = {
 
     <section class="mt-10">
       <h2 class="text-xl font-bold text-foreground">{c.growthTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{t(data.growthPath)}</p>
+      <p class="mt-4 leading-8 text-foreground">{t(data.growthPath)}</p>
     </section>
 
     <section class="mt-10">
       <h2 class="text-xl font-bold text-foreground">{c.lifeTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{t(data.lifeImplications)}</p>
+      <p class="mt-4 leading-8 text-foreground">{t(data.lifeImplications)}</p>
     </section>
 
     {lifeKo && (
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">{hasReviewedReading ? '직무와 업무 조건 탐색' : '직업 적성'}</h2>
         <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '탐색 예시' : '대표 직군'}</dt><dd class="text-green-800">{lifeKo.career.keywords}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '확인할 업무 조건' : '살아나는 환경'}</dt><dd class="text-green-800">{lifeKo.career.thrives}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{hasReviewedReading ? '확인할 부담' : '시드는 환경'}</dt><dd class="text-green-800">{lifeKo.career.wilts}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{hasReviewedReading ? '탐색 예시' : '대표 직군'}</dt><dd class="text-foreground">{lifeKo.career.keywords}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{hasReviewedReading ? '확인할 업무 조건' : '살아나는 환경'}</dt><dd class="text-foreground">{lifeKo.career.thrives}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{hasReviewedReading ? '확인할 부담' : '시드는 환경'}</dt><dd class="text-foreground">{lifeKo.career.wilts}</dd></div>
         </dl>
         <h3 class="mt-6 font-semibold text-foreground">{hasReviewedReading ? '탐색할 직무 예시' : '강점이 살아나는 직군'}</h3>
         <ul class="mt-3 space-y-2">
           {lifeKo.career.roles.map((r) => (
-            <li class="text-sm leading-6 text-green-800"><strong class="font-semibold text-foreground">{r.name}</strong> — {r.desc}</li>
+            <li class="text-sm leading-6 text-foreground"><strong class="font-semibold text-foreground">{r.name}</strong> — {r.desc}</li>
           ))}
         </ul>
         <h3 class="mt-6 font-semibold text-foreground">{hasReviewedReading ? '경험으로 확인할 조건' : '피해야 할 환경'}</h3>
-        {lifeKo.career.avoid.map((p) => <p class="mt-3 text-sm leading-7 text-green-800">{p}</p>)}
+        {lifeKo.career.avoid.map((p) => <p class="mt-3 text-sm leading-7 text-foreground">{p}</p>)}
         <h3 class="mt-6 font-semibold text-foreground">커리어 성장 팁</h3>
-        <p class="mt-3 text-sm leading-7 text-green-800">{lifeKo.career.growth}</p>
+        <p class="mt-3 text-sm leading-7 text-foreground">{lifeKo.career.growth}</p>
       </section>
     )}
 
@@ -325,29 +325,29 @@ const breadcrumbJsonLd = {
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">관계와 연애</h2>
         <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '편한 표현' : '사랑의 언어'}</dt><dd class="text-green-800">{lifeKo.relationship.loveLanguage}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '원하는 관심과 시간' : '설레는 순간'}</dt><dd class="text-green-800">{lifeKo.relationship.spark}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '연락·휴식·갈등 후 대화' : '식는 순간'}</dt><dd class="text-green-800">{lifeKo.relationship.cool}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{type === 'ENFJ' ? '편한 표현' : '사랑의 언어'}</dt><dd class="text-foreground">{lifeKo.relationship.loveLanguage}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{type === 'ENFJ' ? '원하는 관심과 시간' : '설레는 순간'}</dt><dd class="text-foreground">{lifeKo.relationship.spark}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{type === 'ENFJ' ? '연락·휴식·갈등 후 대화' : '식는 순간'}</dt><dd class="text-foreground">{lifeKo.relationship.cool}</dd></div>
         </dl>
         <h3 class="mt-6 font-semibold text-foreground">사랑할 때의 모습</h3>
-        {lifeKo.relationship.loveStyle.map((p) => <p class="mt-3 text-sm leading-7 text-green-800">{p}</p>)}
+        {lifeKo.relationship.loveStyle.map((p) => <p class="mt-3 text-sm leading-7 text-foreground">{p}</p>)}
         {lifeKo.relationship.matches.length > 0 && (
           <>
             <h3 class="mt-6 font-semibold text-foreground">편안하다고 자주 언급되는 유형</h3>
             <ul class="mt-3 space-y-2">
               {lifeKo.relationship.matches.map((r) => (
-                <li class="text-sm leading-6 text-green-800"><strong class="font-semibold text-foreground">{r.name}</strong> — {r.desc}</li>
+                <li class="text-sm leading-6 text-foreground"><strong class="font-semibold text-foreground">{r.name}</strong> — {r.desc}</li>
               ))}
             </ul>
           </>
         )}
-        <p class="mt-3 text-xs leading-6 text-green-600">{type === 'ENFJ' ? '유형 조합만으로 관계의 성공을 예측할 수 없어요.' : '고정된 궁합표는 없습니다. 같은 유형끼리도 잘 맞을 수 있고, 목록에 없는 조합도 좋은 관계를 만듭니다.'}</p>
+        <p class="mt-3 text-xs leading-6 text-muted-foreground">{type === 'ENFJ' ? '유형 조합만으로 관계의 성공을 예측할 수 없어요.' : '고정된 궁합표는 없습니다. 같은 유형끼리도 잘 맞을 수 있고, 목록에 없는 조합도 좋은 관계를 만듭니다.'}</p>
         <h3 class="mt-6 font-semibold text-foreground">부딪히기 쉬운 지점</h3>
-        {lifeKo.relationship.friction.map((p) => <p class="mt-3 text-sm leading-7 text-green-800">{p}</p>)}
+        {lifeKo.relationship.friction.map((p) => <p class="mt-3 text-sm leading-7 text-foreground">{p}</p>)}
         <h3 class="mt-6 font-semibold text-foreground">관계를 오래 가게 하는 실천</h3>
         <ul class="mt-3 space-y-2">
           {lifeKo.relationship.tips.map((x) => (
-            <li class="flex gap-2 text-sm leading-6 text-green-800"><span class="text-green-700" aria-hidden="true">·</span><span>{x}</span></li>
+            <li class="flex gap-2 text-sm leading-6 text-foreground"><span class="text-muted-foreground" aria-hidden="true">·</span><span>{x}</span></li>
           ))}
         </ul>
       </section>
@@ -357,22 +357,22 @@ const breadcrumbJsonLd = {
       <section class="mt-10">
         <h2 class="text-xl font-bold text-foreground">공부법</h2>
         <dl class="mt-4 grid gap-2 border-t border-border bg-muted/40 px-4 py-3 text-sm">
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">{type === 'ENFJ' ? '시험해 볼 학습 방식' : '맞는 리듬'}</dt><dd class="text-green-800">{lifeKo.study.rhythm}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">집중을 돕는 것</dt><dd class="text-green-800">{lifeKo.study.helps}</dd></div>
-          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-green-900">피해야 할 방식</dt><dd class="text-green-800">{lifeKo.study.avoid}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">{type === 'ENFJ' ? '시험해 볼 학습 방식' : '맞는 리듬'}</dt><dd class="text-foreground">{lifeKo.study.rhythm}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">집중을 돕는 것</dt><dd class="text-foreground">{lifeKo.study.helps}</dd></div>
+          <div class="flex gap-2"><dt class="shrink-0 font-semibold text-foreground">피해야 할 방식</dt><dd class="text-foreground">{lifeKo.study.avoid}</dd></div>
         </dl>
-        {lifeKo.study.focus.map((p) => <p class="mt-3 text-sm leading-7 text-green-800">{p}</p>)}
+        {lifeKo.study.focus.map((p) => <p class="mt-3 text-sm leading-7 text-foreground">{p}</p>)}
         <h3 class="mt-6 font-semibold text-foreground">{type === 'ENFJ' ? '학습 탐색 예시' : '추천 학습 루틴'}</h3>
         <ol class="mt-3 space-y-2">
           {lifeKo.study.steps.map((x, i) => (
-            <li class="flex gap-3 text-sm leading-6 text-green-800">
+            <li class="flex gap-3 text-sm leading-6 text-foreground">
               <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-strong text-xs font-bold text-white">{i + 1}</span>
               <span><strong class="font-semibold text-foreground">{x.name}</strong> — {x.desc}</span>
             </li>
           ))}
         </ol>
         <h3 class="mt-6 font-semibold text-foreground">피해야 할 학습 함정</h3>
-        {lifeKo.study.traps.map((p) => <p class="mt-3 text-sm leading-7 text-green-800">{p}</p>)}
+        {lifeKo.study.traps.map((p) => <p class="mt-3 text-sm leading-7 text-foreground">{p}</p>)}
       </section>
     )}
 
@@ -381,7 +381,7 @@ const breadcrumbJsonLd = {
     <div class="mt-8 text-center">
       <a
         href={localePath('/mbti/test')}
-        class="inline-flex items-center gap-1 rounded-full bg-primary-strong px-6 py-3 text-sm font-bold text-white hover:bg-green-900"
+        class="inline-flex items-center gap-1 rounded-full bg-primary-strong px-6 py-3 text-sm font-bold text-white hover:bg-primary-strong"
       >
         {c.testCta}
       </a>
@@ -393,7 +393,7 @@ const breadcrumbJsonLd = {
         {otherTypes.map((ot) => (
           <a
             href={localePath(`/mbti/${ot.toLowerCase()}`)}
-            class="rounded-lg border border-border bg-card px-2 py-2 text-center text-xs font-bold text-green-800 hover:border-green-300 hover:bg-surface-subtle"
+            class="rounded-lg border border-border bg-card px-2 py-2 text-center text-xs font-bold text-foreground hover:border-primary hover:bg-surface-subtle"
           >
             {TYPE_PROFILES[ot as keyof typeof TYPE_PROFILES].emoji} {ot}
           </a>

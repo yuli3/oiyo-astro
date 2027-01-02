@@ -140,7 +140,7 @@ export default function FiveStyleTest({ locale, spec, copy, englishNames }: Prop
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-5">
-          <h3 className="text-sm font-bold text-emerald-700">{copy.strengths}</h3>
+          <h3 className="text-sm font-bold text-foreground">{copy.strengths}</h3>
           <ul className="mt-2 space-y-1.5">
             {r.strengths.map((s) => <li key={s} className="text-sm leading-6 text-muted-foreground [word-break:keep-all]">+ {s}</li>)}
           </ul>

@@ -78,7 +78,7 @@ function OrbitRing({ radius }: { radius: number }) {
   }, [radius]);
   return (
     <lineLoop geometry={geometry}>
-      <lineBasicMaterial color="#a3c96a" transparent opacity={0.22} />
+      <lineBasicMaterial color="#9BA0FF" transparent opacity={0.22} />
     </lineLoop>
   );
 }
@@ -117,10 +117,10 @@ function Scene({ cards, animate }: { cards: LaidOutCard[]; animate: boolean }) {
   return (
     <>
       <ambientLight intensity={0.32} />
-      <pointLight position={[0, 0, 0]} intensity={2} distance={20} color="#d9f99d" />
+      <pointLight position={[0, 0, 0]} intensity={2} distance={20} color="#D9D8FF" />
       <mesh ref={core}>
         <icosahedronGeometry args={[0.55, 1]} />
-        <meshStandardMaterial color="#a3c96a" emissive="#a3c96a" emissiveIntensity={1.1} roughness={0.35} wireframe />
+        <meshStandardMaterial color="#9BA0FF" emissive="#9BA0FF" emissiveIntensity={1.1} roughness={0.35} wireframe />
       </mesh>
       <Stars radius={40} depth={20} count={700} factor={3} fade speed={animate ? 0.5 : 0} />
       {rings.map((radius) => (

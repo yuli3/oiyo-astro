@@ -118,7 +118,7 @@ const xDefaultLocale = routeLocales.includes('ko') ? 'ko' : (routeLocales[0] ?? 
 const xDefaultUrl = new URL(`/${xDefaultLocale}${alternateRouteWithoutLocale}`, Astro.site);
 const siteUrl = Astro.site?.toString() ?? 'https://oiyo.net';
 const faviconUrl = new URL('/favicon.svg', Astro.site).toString();
-const themeColor = '#65a30d';
+const themeColor = '#FFFFFF';
 const isHomeRoute = routeWithoutLocale === '/';
 // 2026-11-22: /tests 허브는 검사가 아니라 목록이다. 경로에 "test" 가 들어 있어 검사로
 // 잡히면서 허브 첫 클릭(분류 칩)이 test_started(test_id=tests)로 집계되고, 메타
@@ -140,7 +140,6 @@ const homeLabel = ({ ko: '홈', ja: 'ホーム', zh: '首页', fr: 'Accueil', es
     <meta name="color-scheme" content="light" />
     <!-- 2026-11-22 감사: 본문 서체(191KB)가 CSS를 다 읽은 뒤에야 요청돼, 제목이 대체 서체로 먼저 그려졌다가
          서체가 오면 다시 그려진다. 그 다시 그림이 LCP(모바일 6.8~9.6초)였다. 미리 받아 첫 그림에 맞춘다. -->
-    <link rel="preload" href="/fonts/GowunBatang-ks-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     {isNoindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />

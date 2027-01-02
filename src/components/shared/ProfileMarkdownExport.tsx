@@ -583,7 +583,7 @@ ${listLines(form.nextExperiments)}
         <p className="text-xs font-black uppercase tracking-widest text-primary">Markdown Export</p>
         <h1 className="mt-2 text-3xl font-black text-foreground">{text.title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-700">{text.desc}</p>
-        <p className="mt-3 inline-flex rounded-lg bg-surface-subtle px-3 py-2 text-xs font-semibold text-green-800">
+        <p className="mt-3 inline-flex rounded-lg bg-surface-subtle px-3 py-2 text-xs font-semibold text-foreground">
           {text.saved}
         </p>
         <p className="mt-2 max-w-2xl text-xs leading-6 text-muted-foreground">{text.privacy}</p>
@@ -605,27 +605,27 @@ ${listLines(form.nextExperiments)}
         const filled = items.filter((it) => form[it.key as keyof ProfileForm]).length;
         const pct = Math.round((filled / items.length) * 100);
         return (
-          <div className="mb-6 rounded-xl border border-border bg-green-50/50 p-4">
+          <div className="mb-6 rounded-xl border border-border bg-card/50 p-4">
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 text-sm font-black text-foreground"><Sparkles className="h-4 w-4" /> {m.title}</span>
               <span className="text-xs font-bold text-primary">{filled}/{items.length} · {pct}%</span>
             </div>
-            <div className="mb-3 h-2 overflow-hidden rounded-full bg-green-100">
+            <div className="mb-3 h-2 overflow-hidden rounded-full bg-muted">
               <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
             </div>
             <div className="flex flex-wrap gap-2">
               {items.map((it) => {
                 const has = !!form[it.key as keyof ProfileForm];
-                if (has) return <span key={it.key} className="rounded-md bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">✓ {it.label}</span>;
+                if (has) return <span key={it.key} className="rounded-md bg-muted px-2 py-1 text-xs font-semibold text-foreground">✓ {it.label}</span>;
                 return it.href
-                  ? <a key={it.key} href={it.href} className="rounded-md border border-green-300 bg-card px-2 py-1 text-xs font-semibold text-primary hover:bg-surface-subtle">{it.label} · {m.go} →</a>
+                  ? <a key={it.key} href={it.href} className="rounded-md border border-border bg-card px-2 py-1 text-xs font-semibold text-primary hover:bg-surface-subtle">{it.label} · {m.go} →</a>
                   : <span key={it.key} className="rounded-md bg-surface-subtle px-2 py-1 text-xs font-medium text-slate-600">{it.label}</span>;
               })}
             </div>
             {ontologyItems.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
                 {ontologyItems.map((record) => record && (
-                  <span key={record.id} className="rounded-md bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">
+                  <span key={record.id} className="rounded-md bg-muted px-2 py-1 text-xs font-semibold text-foreground">
                     ✓ {labelsForLocale[record.id] ?? record.id}: {record.resultLabel || 'recorded'}
                   </span>
                 ))}
@@ -650,7 +650,7 @@ ${listLines(form.nextExperiments)}
                     type={type}
                     value={form[key]}
                     onChange={(event) => update(key, event.target.value)}
-                    className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                    className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </label>
               ))}
@@ -666,7 +666,7 @@ ${listLines(form.nextExperiments)}
                   value={form[key]}
                   onChange={(event) => update(key, event.target.value)}
                   rows={rows}
-                  className="mt-1 w-full resize-y rounded-lg border border-border px-3 py-2 text-sm leading-6 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                  className="mt-1 w-full resize-y rounded-lg border border-border px-3 py-2 text-sm leading-6 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </label>
             ))}
@@ -677,7 +677,7 @@ ${listLines(form.nextExperiments)}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-black text-foreground">{text.output}</h2>
             <div className="flex gap-2">
-              <button onClick={copyMarkdown} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-bold text-green-800 hover:bg-surface-subtle">
+              <button onClick={copyMarkdown} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-bold text-foreground hover:bg-surface-subtle">
                 <Copy className="h-4 w-4" /> {copied ? text.copied : text.copy}
               </button>
               <button onClick={downloadMarkdown} className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-bold text-primary-foreground hover:bg-primary-strong">
@@ -692,7 +692,7 @@ ${listLines(form.nextExperiments)}
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
             {([['md', 'Markdown'], ['json', 'JSON'], ['csv', 'CSV']] as const).map(([f, lbl]) => (
               <button key={f} onClick={() => setFormat(f)}
-                className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${format === f ? 'bg-primary text-primary-foreground' : 'border border-border text-green-800 hover:bg-surface-subtle'}`}>
+                className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${format === f ? 'bg-primary text-primary-foreground' : 'border border-border text-foreground hover:bg-surface-subtle'}`}>
                 {lbl}
               </button>
             ))}

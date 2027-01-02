@@ -122,7 +122,7 @@ export default function AstroCartoMap({
 
   return (
     <section className="mt-6 rounded-2xl border border-border bg-card p-4">
-      <h3 className="text-center text-sm font-bold text-green-900">{t.heading}</h3>
+      <h3 className="text-center text-sm font-bold text-foreground">{t.heading}</h3>
       <p className="mt-1 text-center text-xs text-muted-foreground">{t.hint}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-1.5">
         {lines.map((l) => {
@@ -149,7 +149,7 @@ export default function AstroCartoMap({
             type="button"
             onClick={() => setView(v)}
             className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-              view === v ? 'border-green-800 bg-primary-strong text-white' : 'border-border text-slate-600'
+              view === v ? 'border-primary bg-primary-strong text-white' : 'border-border text-slate-600'
             }`}
           >
             {v === 'flat' ? t.mapView : t.globeView}

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./oiyo-theme.css";
 
 /* static: SVG fills read these as var(), which Tailwind cannot see as utility usage. */
 @theme static {
@@ -32,7 +33,7 @@
   --color-hanja-mark-dark: #b45309;
   --color-fr-red: #c0312b;
   /* OIYO 결 2절 운세 등급 색 (2026-12-20). */
-  --color-grade-great: #2F5520;
+  --color-grade-great: #2F5520; /* 운세 등급 뜻색. oiyo-theme-ok */
   --color-grade-good: #7AA35C;
   --color-grade-normal: #9AA096;
   --color-grade-careful: #B45309;
@@ -55,6 +56,10 @@
   --color-card: var(--card);
   --color-surface-subtle: var(--surface-subtle);
   --color-primary-strong: var(--primary-strong);
+  --color-on-dark-accent: var(--on-dark-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -97,82 +102,59 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
-  --color-green-50: oklch(0.971 0.022 118);
-  --color-green-100: oklch(0.941 0.038 118);
-  --color-green-200: oklch(0.884 0.058 119);
-  --color-green-300: oklch(0.806 0.078 119);
-  --color-green-400: oklch(0.706 0.097 120);
-  --color-green-500: oklch(0.606 0.107 121);
-  --color-green-600: oklch(0.523 0.101 122);
-  --color-green-700: oklch(0.443 0.086 123);
-  --color-green-800: oklch(0.372 0.069 124);
-  --color-green-900: oklch(0.311 0.055 125);
-  --color-green-950: oklch(0.221 0.040 126);
-
-  --color-emerald-50: oklch(0.971 0.022 118);
-  --color-emerald-100: oklch(0.941 0.038 118);
-  --color-emerald-200: oklch(0.884 0.058 119);
-  --color-emerald-300: oklch(0.806 0.078 119);
-  --color-emerald-400: oklch(0.706 0.097 120);
-  --color-emerald-500: oklch(0.606 0.107 121);
-  --color-emerald-600: oklch(0.523 0.101 122);
-  --color-emerald-700: oklch(0.443 0.086 123);
-  --color-emerald-800: oklch(0.372 0.069 124);
-  --color-emerald-900: oklch(0.311 0.055 125);
-  --color-emerald-950: oklch(0.221 0.040 126);
 }
 
-/* 한글 본문 서체. 지금까지 body 는 `system-ui` 였고, 그러면 한글은 OS 가
-   고른다 — Mac 은 Apple SD Gothic Neo, Windows 는 맑은 고딕, Android 는 Noto.
-   본문의 대부분이 한글인데 아무도 고르지 않은 얼굴이었다.
-
-   KS X 1001 완성형 2,350자로 자른 191KB 서브셋(원본 8.2MB). 콘텐츠가 늘어도
-   재생성이 필요 없다. 재생성은 `bash scripts/build-korean-subset.sh`.
-
-   이 서체에는 한자·가나 글리프가 없다. oiyo 는 6로케일이고 한자 3,651자를
-   쓰는데 그중 어느 것도 담기지 않는다 — ko 만 개선되고 ja·zh 는 지금과 같다. */
+/* 전생 카드(timeslip)의 옛 문서 글씨에만 쓰는 명조. 화면 제목과 본문은 시스템 글꼴이다. */
 @font-face {
-  font-family: 'Gowun Batang';
-  src: url('/fonts/GowunBatang-ks-400.woff2') format('woff2');
+  font-family: 'Gowun Batang'; /* oiyo-theme-ok */
+  src: url('/fonts/GowunBatang-ks-400.woff2') format('woff2'); /* oiyo-theme-ok */
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
+  /* 2027-01-02 세운: 모든 사이트가 같은 애플 디자인 + 남보라 강조색.
+     값은 ./oiyo-theme.css(company-brain design/apple-design-tokens.json 생성물)에서만 바꾼다. */
+  --background: var(--oiyo-bg);
+  --foreground: var(--oiyo-ink);
+  --card: var(--oiyo-surface);
+  --card-foreground: var(--oiyo-ink);
+  --popover: var(--oiyo-bg);
+  --popover-foreground: var(--oiyo-ink);
+  --primary: var(--oiyo-accent);
+  --primary-strong: var(--oiyo-accent-strong);
+  --primary-foreground: var(--oiyo-on-accent);
+  --secondary: var(--oiyo-surface-strong);
+  --secondary-foreground: var(--oiyo-ink);
+  --muted: var(--oiyo-surface-strong);
+  --muted-foreground: var(--oiyo-muted);
+  --accent: var(--oiyo-surface-strong);
+  --accent-foreground: var(--oiyo-ink);
+  --surface-subtle: var(--oiyo-surface);
+  --border: var(--oiyo-border);
+  --input: var(--oiyo-border);
+  --ring: var(--oiyo-accent);
+  --site: var(--oiyo-accent);
+  --on-dark-accent: var(--oiyo-accent-on-dark);
+  /* 좋음·맞음·완료 뜻색. 강조색(남보라)과 섞지 않는다. */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --success-line: #86efac;
   /* 2026-12-20 OIYO 결 색 토큰(oiyo.net 열, company-brain oiyo-gyeol-design-system.md 2절). */
-  --background: #F4F6EF;
-  --foreground: #1E2A1F;
-  --card: #FAFBF7;
-  --card-foreground: #1E2A1F;
-  --popover: #FAFBF7;
-  --popover-foreground: #1E2A1F;
-  --primary: #2F5520;
   /* primary 의 **강조** 상태 — 호버·눌림·선택·강한 CTA 가 모두 이 색이다.
      상태마다 비슷한 진녹을 따로 두면 어느 것을 써야 할지 알 수 없게 된다. */
-  --primary-strong: #234117;
-  --primary-foreground: #FAFBF7;
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: #E3E9DA;
-  --muted-foreground: #4E5E4A;
-  --accent: #E3E9DA;
-  --surface-subtle: #EDF1E6;
-  --accent-foreground: #1E2A1F;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #D8E0CF;
-  --input: #D8E0CF;
-  --ring: #2F5520;
-  --ad-slot: #EAEDE3;
-  --ad-slot-line: #B9C2AE;
-  --link: #2F5520;
-  --dark: #1E2A1F;
-  --dark-foreground: #DCE5D3;
-  --chart-1: oklch(0.523 0.101 122);
-  --chart-2: oklch(0.606 0.094 146);
+  --ad-slot: var(--oiyo-surface);
+  --ad-slot-line: var(--oiyo-border);
+  --link: var(--oiyo-accent);
+  --dark: var(--oiyo-ink);
+  --dark-foreground: var(--oiyo-surface);
+  --chart-1: var(--oiyo-accent);
+  --chart-2: oklch(0.606 0.120 150);
   --chart-3: oklch(0.664 0.101 96);
-  --chart-4: oklch(0.446 0.075 134);
-  --chart-5: oklch(0.706 0.062 112);
+  --chart-4: oklch(0.540 0.140 350);
+  --chart-5: oklch(0.680 0.090 245);
   /* Extended to nine so the widest categorical set on the site — the
      enneagram's nine types — has one token each. Hues deliberately skip the
      250-320 band: that is where violet and indigo live, and the whole point
@@ -191,10 +173,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* 2026-11-30 가족 글꼴 규칙: 본문·UI 는 고딕, 페이지·구역 제목(h1·h2)만 명조.
-       wiki·blog·tools·game·news 와 같은 스택이라 사이트를 오가도 본문이 같은 얼굴이다.
-       한글은 각 OS 의 기본 고딕(Apple SD Gothic Neo·맑은 고딕·Noto)이 맡는다. */
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;
+    font-family: var(--oiyo-font);
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
   }
@@ -206,9 +185,8 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-medium tracking-tight;
   }
-  /* 페이지·구역 제목(h1·h2)만 명조. 작은 제목(h3 이하)은 본문과 같은 고딕. */
   h1, h2 {
-    font-family: 'Gowun Batang', Georgia, serif;
+    font-weight: 600;
   }
   *:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -414,11 +392,11 @@ main .grid > :has(.google-auto-placed) { min-width: 0; }
 .timeslip-hopae { position: relative; width: 12rem; height: 24rem; flex-shrink: 0; }
 .timeslip-hopae-board { position: absolute; inset: 3rem 0 0; width: 100%; height: 21rem; object-fit: fill; }
 .timeslip-hopae-cord { position: absolute; top: 0; left: 25%; width: 50%; height: 6rem; object-fit: contain; }
-.timeslip-hopae-text { position: absolute; top: 8rem; left: 29%; width: 42%; display: flex; justify-content: space-between; color: var(--color-joseon-ink); font-family: 'Gowun Batang', serif; }
+.timeslip-hopae-text { position: absolute; top: 8rem; left: 29%; width: 42%; display: flex; justify-content: space-between; color: var(--color-joseon-ink); font-family: 'Gowun Batang', serif; } /* oiyo-theme-ok */
 .timeslip-hopae-text > * { writing-mode: vertical-rl; letter-spacing: .18em; font-size: .875rem; }
 .timeslip-hopae-text > strong { font-size: 1.125rem; }
 /* 2026-11-20: Edo 宗門人別改帳 line, read top-to-bottom, right-to-left like the real registers. */
-.timeslip-ninbetsu { display: flex; flex-direction: row-reverse; justify-content: center; gap: 1.1rem; min-height: 15rem; padding: 1.25rem 1rem; color: var(--color-joseon-ink); background: var(--color-joseon-ivory); font-family: 'Gowun Batang', serif; }
+.timeslip-ninbetsu { display: flex; flex-direction: row-reverse; justify-content: center; gap: 1.1rem; min-height: 15rem; padding: 1.25rem 1rem; color: var(--color-joseon-ink); background: var(--color-joseon-ivory); font-family: 'Gowun Batang', serif; } /* oiyo-theme-ok */
 .timeslip-ninbetsu > p { display: flex; flex-direction: column; align-items: center; font-size: 1rem; line-height: 1.25; }
 .timeslip-ninbetsu > p > span { display: block; min-height: 1.25em; }
 .timeslip-ninbetsu > p.seal { color: var(--color-joseon-red); font-weight: 700; }
@@ -434,11 +412,11 @@ main .grid > :has(.google-auto-placed) { min-width: 0; }
 .timeslip-lives-row:last-child::before { display: none; }
 .timeslip-lives-year { position: relative; width: 3.6rem; flex-shrink: 0; padding-top: .3rem; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
 .timeslip-lives-year::after { content: ""; position: absolute; right: -.95rem; top: .55rem; width: .7rem; height: .7rem; border-radius: 9999px; background: var(--color-primary); }
-.timeslip-hopae-year { position: absolute; bottom: 3rem; width: 100%; text-align: center; color: var(--color-joseon-ink); font: .625rem 'Gowun Batang', serif; }
+.timeslip-hopae-year { position: absolute; bottom: 3rem; width: 100%; text-align: center; color: var(--color-joseon-ink); font: .625rem 'Gowun Batang', serif; } /* oiyo-theme-ok */
 .timeslip-card-preview { position: relative; width: 100%; max-width: 24rem; aspect-ratio: 3 / 4; margin-inline: auto; isolation: isolate; background: var(--color-joseon-ivory); color: var(--color-joseon-ink); }
 .timeslip-card-paper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: -1; }
 .timeslip-card-art { position: absolute; top: 9.375%; left: 16.667%; width: 66.667%; height: 39.583%; object-fit: contain; }
-.timeslip-card-copy { position: absolute; inset: 15% 16%; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: .6rem; font-family: 'Gowun Batang', serif; overflow-wrap: anywhere; }
+.timeslip-card-copy { position: absolute; inset: 15% 16%; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: .6rem; font-family: 'Gowun Batang', serif; overflow-wrap: anywhere; } /* oiyo-theme-ok */
 .timeslip-card-copy.has-art { top: 50%; bottom: 6%; justify-content: flex-start; gap: .35rem; }
 .timeslip-card-copy > p { font-size: clamp(.625rem, 2.5vw, .875rem); line-height: 1.4; }
 .timeslip-card-copy > strong { font-size: clamp(1rem, 4vw, 1.5rem); line-height: 1.2; }

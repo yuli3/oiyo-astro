@@ -356,7 +356,7 @@ const COMPAT_COLOR: Record<CompatType, string> = {
 };
 
 const COMPAT_BG: Record<CompatType, string> = {
-  excellent:"bg-pink-100 text-pink-700",great:"bg-green-100 text-primary",
+  excellent:"bg-pink-100 text-pink-700",great:"bg-green-100 text-green-800",
   good:"bg-blue-100 text-blue-700",neutral:"bg-surface-subtle text-gray-600",
   challenging:"bg-orange-100 text-orange-700",
 };
@@ -499,7 +499,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
             onClick={calculate}
             disabled={!sign1 || !sign2}
             className="w-full py-3.5 rounded-2xl font-bold text-white text-base transition-all
-              bg-gradient-to-r from-pink-500 to-green-600 hover:from-pink-600 hover:to-green-700
+              bg-gradient-to-r from-pink-500 to-primary hover:from-pink-600 hover:to-primary-strong
               disabled:opacity-40 disabled:cursor-not-allowed shadow-md hover:shadow-lg active:scale-95"
           >
             {ui.calcBtn}
@@ -541,7 +541,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
           </div>
 
           {/* Aspect */}
-          <div className="bg-gradient-to-r from-pink-50 to-green-50 border border-pink-100 rounded-2xl p-4">
+          <div className="bg-gradient-to-r from-pink-50 to-card border border-pink-100 rounded-2xl p-4">
             <p className="text-xs font-semibold text-muted-foreground mb-1">{ui.aspectLabel}</p>
             <p className="font-bold text-gray-800">{result.aspect}</p>
           </div>
@@ -550,7 +550,7 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
           <div className="bg-surface-subtle border border-border rounded-2xl p-4">
             <p className="text-xs font-semibold text-primary mb-2">✅ {ui.strengthLabel}</p>
             {result.strengths.map((s, i) => (
-              <p key={i} className="text-sm text-green-800">{s}</p>
+              <p key={i} className="text-sm text-foreground">{s}</p>
             ))}
           </div>
 
@@ -564,8 +564,8 @@ export default function ZodiacCompatibilityCalculator({ locale = "ko" }: Props) 
 
           {/* Advice */}
           <div className="bg-surface-subtle border border-border rounded-2xl p-4">
-            <p className="text-xs font-semibold text-green-600 mb-1">💡 {ui.adviceLabel}</p>
-            <p className="text-sm text-green-800 italic">"{result.advice}"</p>
+            <p className="text-xs font-semibold text-muted-foreground mb-1">💡 {ui.adviceLabel}</p>
+            <p className="text-sm text-foreground italic">"{result.advice}"</p>
           </div>
 
           <button

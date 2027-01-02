@@ -134,10 +134,10 @@ const COLOR_MAP: Record<string, { bg: string; border: string; text: string; bar:
   blue: { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700', bar: 'bg-blue-500', badge: 'bg-blue-100 text-blue-700' },
   orange: { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-700', bar: 'bg-orange-500', badge: 'bg-orange-100 text-orange-700' },
   pink: { bg: 'bg-pink-50', border: 'border-pink-200', text: 'text-pink-700', bar: 'bg-pink-500', badge: 'bg-pink-100 text-pink-700' },
-  green: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-green-500', badge: 'bg-green-100 text-primary' },
-  indigo: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-green-500', badge: 'bg-green-100 text-primary' },
+  green: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-green-500', badge: 'bg-green-100 text-green-800' },
+  indigo: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-primary', badge: 'bg-muted text-primary' },
   teal: { bg: 'bg-teal-50', border: 'border-teal-200', text: 'text-teal-700', bar: 'bg-teal-500', badge: 'bg-teal-100 text-teal-700' },
-  violet: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-green-500', badge: 'bg-green-100 text-primary' },
+  violet: { bg: 'bg-surface-subtle', border: 'border-border', text: 'text-primary', bar: 'bg-primary', badge: 'bg-muted text-primary' },
 };
 
 const L: Record<Locale, {
@@ -332,7 +332,7 @@ export default function TciPersonalityTest({ locale = 'ko' }: { locale?: Locale 
         <div className="bg-card rounded-2xl border border-border p-6 text-left space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-surface-subtle rounded-xl p-4">
-              <p className="text-xs font-semibold text-green-600 mb-2">{t.temperament}</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">{t.temperament}</p>
               <div className="space-y-1">
                 {TEMPERAMENT_DIMS.map(d => (
                   <div key={d} className="flex items-center gap-2 text-sm text-gray-700">
@@ -343,7 +343,7 @@ export default function TciPersonalityTest({ locale = 'ko' }: { locale?: Locale 
               </div>
             </div>
             <div className="bg-surface-subtle rounded-xl p-4">
-              <p className="text-xs font-semibold text-green-600 mb-2">{t.character}</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">{t.character}</p>
               <div className="space-y-1">
                 {CHARACTER_DIMS.map(d => (
                   <div key={d} className="flex items-center gap-2 text-sm text-gray-700">
@@ -374,14 +374,14 @@ export default function TciPersonalityTest({ locale = 'ko' }: { locale?: Locale 
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-green-600 mb-3">{t.temperament}</h2>
+          <h2 className="text-sm font-bold text-foreground mb-3">{t.temperament}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {TEMPERAMENT_DIMS.map(d => <DimBar key={d} dimKey={d} />)}
           </div>
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-green-600 mb-3">{t.character}</h2>
+          <h2 className="text-sm font-bold text-foreground mb-3">{t.character}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {CHARACTER_DIMS.map(d => <DimBar key={d} dimKey={d} />)}
           </div>

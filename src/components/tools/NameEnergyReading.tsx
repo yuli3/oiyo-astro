@@ -202,7 +202,7 @@ export default function NameEnergyReading({ copy, locale }: { copy: OnomancyCopy
             <h2 className="text-sm font-black text-foreground">{ui.soundTitle}</h2>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">{ui.soundSub}</p>
 
-            <p className="mt-4 text-xs font-black uppercase tracking-wider text-green-600">{ui.carries}</p>
+            <p className="mt-4 text-xs font-black uppercase tracking-wider text-muted-foreground">{ui.carries}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {present.length > 0 ? present.map(chip) : <span className="text-sm text-slate-600">{ui.none}</span>}
             </div>
@@ -232,24 +232,24 @@ export default function NameEnergyReading({ copy, locale }: { copy: OnomancyCopy
               <p className="mt-4 text-sm leading-6 text-slate-600 [word-break:keep-all]">{ui.fillNothing}</p>
             ) : (
               <>
-                <p className="mt-4 text-xs font-black uppercase tracking-wider text-green-600">{copy.missingForce}</p>
+                <p className="mt-4 text-xs font-black uppercase tracking-wider text-muted-foreground">{copy.missingForce}</p>
                 <div className="mt-2 flex flex-wrap gap-2">{missing.map(chip)}</div>
 
                 <div className="mt-5 flex items-center gap-3">
-                  <span className="text-xs font-black uppercase tracking-wider text-green-600">{ui.scoreLabel}</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-primary">{ui.scoreLabel}</span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-subtle">
                     <div
                       className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
                       style={{ width: `${reading.balanceScore}%` }}
                     />
                   </div>
-                  <span className="text-sm font-black text-green-800">{reading.balanceScore}%</span>
+                  <span className="text-sm font-black text-foreground">{reading.balanceScore}%</span>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {filled.length}/{missing.length}
                 </p>
 
-                <p className="mt-5 rounded-2xl bg-surface-subtle px-4 py-3 text-sm font-bold leading-6 text-green-900 [word-break:keep-all]">
+                <p className="mt-5 rounded-2xl bg-surface-subtle px-4 py-3 text-sm font-bold leading-6 text-foreground [word-break:keep-all]">
                   {copy.verdicts[verdictKey(reading.balanceScore)]}
                 </p>
               </>

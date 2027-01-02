@@ -57,23 +57,23 @@ export function AkashicSymbolicProfile({ locale: rawLocale }: { locale: string }
   }, [storedProfile]);
 
   return (
-    <div className="akashic-workbench rounded-2xl bg-green-950 p-4 text-white shadow-[0_14px_36px_-22px_rgba(20,83,45,0.85)] md:p-5">
+    <div className="akashic-workbench rounded-2xl bg-foreground p-4 text-white shadow-[0_14px_36px_-22px_rgba(20,83,45,0.85)] md:p-5">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime-200 text-green-950"><GitBranch size={20} aria-hidden="true" /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground"><GitBranch size={20} aria-hidden="true" /></span>
         <div>
           <h2 className="text-lg font-black tracking-[-0.02em]">{t.title}</h2>
-          <p className="mt-1 text-sm leading-6 text-green-100">{t.sub}</p>
+          <p className="mt-1 text-sm leading-6 text-primary-foreground">{t.sub}</p>
         </div>
       </div>
 
       {!woven ? (
-        <button type="button" onClick={weave} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-lime-200 px-4 py-3 text-sm font-black text-green-950 transition-colors hover:bg-lime-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200">
+        <button type="button" onClick={weave} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-muted px-4 py-3 text-sm font-black text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <Sparkles size={18} aria-hidden="true" />{t.weave}
         </button>
       ) : profile.sourceCount === 0 ? (
         <div className="mt-5 rounded-xl bg-white/8 p-4" role="status">
-          <p className="font-black">{t.empty}</p><p className="mt-1 text-sm leading-6 text-green-100">{t.emptySub}</p>
-          <button type="button" onClick={weave} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-card px-4 py-2 text-sm font-black text-green-950"><RefreshCw size={16} aria-hidden="true" />{t.refresh}</button>
+          <p className="font-black">{t.empty}</p><p className="mt-1 text-sm leading-6 text-primary-foreground">{t.emptySub}</p>
+          <button type="button" onClick={weave} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-card px-4 py-2 text-sm font-black text-foreground"><RefreshCw size={16} aria-hidden="true" />{t.refresh}</button>
         </div>
       ) : (
         <div className="akashic-reveal mt-5" aria-live="polite">
@@ -81,31 +81,31 @@ export function AkashicSymbolicProfile({ locale: rawLocale }: { locale: string }
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {profile.branches.map((branch, index) => (
               <li key={branch.id} className="akashic-branch rounded-xl bg-white/9 p-3" style={{ '--branch-index': index } as React.CSSProperties}>
-                <p className="text-xs font-black uppercase tracking-[0.12em] text-lime-200">{systems[locale][branch.id]}</p>
+                <p className="text-xs font-black uppercase tracking-[0.12em] text-primary-foreground/80">{systems[locale][branch.id]}</p>
                 <p className="mt-1 break-words text-sm font-black tabular-nums text-white">{branch.value}</p>
-                {branch.motifs.length > 0 && <p className="mt-2 text-xs leading-5 text-green-100">{branch.motifs.map((motif) => motifLabels[locale][motif]).join(' · ')}</p>}
+                {branch.motifs.length > 0 && <p className="mt-2 text-xs leading-5 text-primary-foreground">{branch.motifs.map((motif) => motifLabels[locale][motif]).join(' · ')}</p>}
               </li>
             ))}
           </ul>
 
           <div className="mt-5 space-y-4 border-t border-white/12 pt-4">
             <section>
-              <h3 className="flex items-center gap-2 text-sm font-black"><Sparkles size={16} className="text-lime-200" aria-hidden="true" />{t.repeated}</h3>
-              {profile.resonances.length ? <ul className="mt-2 space-y-2">{profile.resonances.map((item) => <li key={item.motif} className="rounded-xl bg-lime-200 px-3 py-2 text-sm text-green-950"><strong>{motifLabels[locale][item.motif]}</strong><span className="mt-0.5 block text-xs text-green-800">{t.sources}: {item.sources.map((id) => systems[locale][id]).join(' · ')}</span></li>)}</ul> : <p className="mt-2 text-sm text-green-100">{t.noRepeated}</p>}
+              <h3 className="flex items-center gap-2 text-sm font-black"><Sparkles size={16} className="text-primary-foreground/80" aria-hidden="true" />{t.repeated}</h3>
+              {profile.resonances.length ? <ul className="mt-2 space-y-2">{profile.resonances.map((item) => <li key={item.motif} className="rounded-xl bg-muted px-3 py-2 text-sm text-foreground"><strong>{motifLabels[locale][item.motif]}</strong><span className="mt-0.5 block text-xs text-foreground">{t.sources}: {item.sources.map((id) => systems[locale][id]).join(' · ')}</span></li>)}</ul> : <p className="mt-2 text-sm text-primary-foreground">{t.noRepeated}</p>}
             </section>
             <section>
-              <h3 className="flex items-center gap-2 text-sm font-black"><GitBranch size={16} className="text-lime-200" aria-hidden="true" />{t.tensions}</h3>
-              {profile.tensions.length ? <ul className="mt-2 space-y-2">{profile.tensions.map((item) => <li key={`${item.left}-${item.right}`} className="rounded-xl bg-white/9 px-3 py-2 text-sm"><strong>{motifLabels[locale][item.left]} ↔ {motifLabels[locale][item.right]}</strong><span className="mt-0.5 block text-xs text-green-100">{item.leftSources.map((id) => systems[locale][id]).join(' · ')} ↔ {item.rightSources.map((id) => systems[locale][id]).join(' · ')}</span></li>)}</ul> : <p className="mt-2 text-sm text-green-100">{t.noTensions}</p>}
+              <h3 className="flex items-center gap-2 text-sm font-black"><GitBranch size={16} className="text-primary-foreground/80" aria-hidden="true" />{t.tensions}</h3>
+              {profile.tensions.length ? <ul className="mt-2 space-y-2">{profile.tensions.map((item) => <li key={`${item.left}-${item.right}`} className="rounded-xl bg-white/9 px-3 py-2 text-sm"><strong>{motifLabels[locale][item.left]} ↔ {motifLabels[locale][item.right]}</strong><span className="mt-0.5 block text-xs text-primary-foreground">{item.leftSources.map((id) => systems[locale][id]).join(' · ')} ↔ {item.rightSources.map((id) => systems[locale][id]).join(' · ')}</span></li>)}</ul> : <p className="mt-2 text-sm text-primary-foreground">{t.noTensions}</p>}
             </section>
           </div>
           <p className="mt-4 flex gap-2 rounded-xl bg-amber-100 p-3 text-xs leading-5 text-amber-950"><BookOpenText size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{t.method}</p>
-          <button type="button" onClick={weave} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-green-700 px-4 py-2 text-sm font-black text-green-50 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200"><RefreshCw size={16} aria-hidden="true" />{t.refresh}</button>
+          <button type="button" onClick={weave} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary px-4 py-2 text-sm font-black text-primary-foreground hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><RefreshCw size={16} aria-hidden="true" />{t.refresh}</button>
         </div>
       )}
       <style>{`
         .akashic-trunk { height: 22px; overflow: hidden; position: relative; }
-        .akashic-trunk::before { background: #bef264; content: ''; height: 2px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: min(72%, 320px); }
-        .akashic-trunk span { background: #bef264; display: block; height: 22px; margin: 0 auto; width: 2px; }
+        .akashic-trunk::before { background: var(--oiyo-primary); content: ''; height: 2px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: min(72%, 320px); }
+        .akashic-trunk span { background: var(--oiyo-primary); display: block; height: 22px; margin: 0 auto; width: 2px; }
         .akashic-reveal .akashic-trunk::before { animation: akashic-spread 620ms cubic-bezier(.16,1,.3,1) both; transform-origin: center; }
         .akashic-reveal .akashic-trunk span { animation: akashic-grow 420ms cubic-bezier(.16,1,.3,1) both; transform-origin: top; }
         .akashic-branch { animation: akashic-leaf 460ms cubic-bezier(.16,1,.3,1) both; animation-delay: calc(120ms + var(--branch-index) * 55ms); }

@@ -26,7 +26,7 @@ function nodePosition(index: number, total: number): [number, number, number] {
 function TreeNode({ index, total, isMine }: { index: number; total: number; isMine: boolean }) {
   const mesh = useRef<THREE.Mesh>(null);
   const position = useMemo(() => nodePosition(index, total), [index, total]);
-  const color = isMine ? "#facc15" : "#4d7c0f";
+  const color = isMine ? "#facc15" : "#5243D2";
 
   useFrame(({ clock }) => {
     if (!mesh.current || !isMine) return;
@@ -80,7 +80,7 @@ function Scene({ total, myIndex, animate }: { total: number; myIndex: number; an
     <group ref={group}>
       <ambientLight intensity={0.55} />
       <lineLoop geometry={ring}>
-        <lineBasicMaterial color="#a3e635" transparent opacity={0.4} />
+        <lineBasicMaterial color="#9BA0FF" transparent opacity={0.4} />
       </lineLoop>
       {Array.from({ length: total }, (_, index) => (
         <TreeNode key={index} index={index} total={total} isMine={index === myIndex} />
@@ -120,7 +120,7 @@ export default function CelticWheelScene({ total, myIndex, animate: animateProp 
       frameloop={animate ? "always" : "demand"}
       style={{ touchAction: "none" }}
     >
-      <color attach="background" args={["#0f1a08"]} />
+      <color attach="background" args={["#1d1d1f"]} />
       <Scene total={total} myIndex={myIndex} animate={animate} />
     </Canvas>
   );

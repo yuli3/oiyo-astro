@@ -90,7 +90,7 @@ function drawProfileVisual(ctx: CanvasRenderingContext2D, visual: NonNullable<Sh
       const angle = (Math.PI * 2 * index) / 6 - Math.PI / 2;
       return [cx + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius] as const;
     };
-    ctx.strokeStyle = '#c7c9bd';
+    ctx.strokeStyle = '#D2D2D7';
     ctx.lineWidth = 3;
     for (const radius of [70, 130, 190]) {
       ctx.beginPath();
@@ -99,19 +99,19 @@ function drawProfileVisual(ctx: CanvasRenderingContext2D, visual: NonNullable<Sh
     }
     ctx.beginPath();
     types.forEach((type, index) => { const radius = 35 + Math.max(0, Math.min(100, visual.scores[type])) * 1.55; const [x, y] = point(index, radius); index ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.closePath(); ctx.fillStyle = 'rgba(67,93,49,0.22)'; ctx.fill(); ctx.strokeStyle = '#435d31'; ctx.lineWidth = 7; ctx.stroke();
-    ctx.fillStyle = '#35452b'; ctx.font = `800 30px ${FONT}`;
+    ctx.closePath(); ctx.fillStyle = 'rgba(82,67,210,0.18)'; ctx.fill(); ctx.strokeStyle = '#5243D2'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.fillStyle = '#4134B0'; ctx.font = `800 30px ${FONT}`;
     types.forEach((type, index) => { const [x, y] = point(index, 225); ctx.fillText(`${type} ${Math.round(visual.scores[type])}`, x, y + 10); });
     return;
   }
   const left = cx - 205; const top = centerY - 205; const size = 410;
-  ctx.fillStyle = '#f7f7f2'; ctx.fillRect(left, top, size, size);
-  ctx.strokeStyle = '#a8a29e'; ctx.lineWidth = 3; ctx.setLineDash([12, 12]);
+  ctx.fillStyle = '#F5F5F7'; ctx.fillRect(left, top, size, size);
+  ctx.strokeStyle = '#8E8E93'; ctx.lineWidth = 3; ctx.setLineDash([12, 12]);
   ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(cx, top + size); ctx.moveTo(left, centerY); ctx.lineTo(left + size, centerY); ctx.stroke(); ctx.setLineDash([]);
   const x = left + Math.max(0, Math.min(100, visual.avoidance)) * 4.1;
   const y = top + size - Math.max(0, Math.min(100, visual.anxiety)) * 4.1;
-  ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fillStyle = '#435d31'; ctx.fill();
-  ctx.fillStyle = '#35452b'; ctx.font = `700 26px ${FONT}`;
+  ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fillStyle = '#5243D2'; ctx.fill();
+  ctx.fillStyle = '#4134B0'; ctx.font = `700 26px ${FONT}`;
   ctx.fillText(`${visual.avoidanceLabel} ${Math.round(visual.avoidance)}%`, cx, top + size + 46);
   ctx.save(); ctx.translate(left - 46, centerY); ctx.rotate(-Math.PI / 2); ctx.fillText(`${visual.anxietyLabel} ${Math.round(visual.anxiety)}%`, 0, 0); ctx.restore();
 }
@@ -125,13 +125,13 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
 
   // ── Background: warm off-white with soft olive wash ──
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#fbfbf6');
-  bg.addColorStop(1, '#eef1e2');
+  bg.addColorStop(0, '#FFFFFF');
+  bg.addColorStop(1, '#F5F5F7');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   // Subtle decorative circles
-  ctx.fillStyle = 'rgba(101,163,13,0.07)';
+  ctx.fillStyle = 'rgba(82,67,210,0.07)';
   ctx.beginPath();
   ctx.arc(W * 0.9, H * 0.08, 220, 0, Math.PI * 2);
   ctx.fill();
@@ -141,22 +141,22 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
 
   // ── Card frame ──
   const pad = 72;
-  ctx.strokeStyle = 'rgba(77,124,15,0.35)';
+  ctx.strokeStyle = 'rgba(82,67,210,0.35)';
   ctx.lineWidth = 3;
   ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
 
   ctx.textAlign = 'center';
 
   // ── Brand ──
-  ctx.fillStyle = '#23241f';
+  ctx.fillStyle = '#1D1D1F';
   ctx.font = `900 54px ${FONT}`;
   ctx.fillText('OIYO', W / 2, 200);
-  ctx.fillStyle = '#4d7c0f';
+  ctx.fillStyle = '#5243D2';
   ctx.font = `700 26px ${FONT}`;
   ctx.fillText('· · ·', W / 2, 244);
 
   // ── Heading ──
-  ctx.fillStyle = '#4d7c0f';
+  ctx.fillStyle = '#5243D2';
   ctx.font = `800 36px ${FONT}`;
   ctx.fillText(payload.heading, W / 2, 330);
 
@@ -194,7 +194,7 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
   }
 
   // ── Result title (wrap if needed) ──
-  ctx.fillStyle = '#23241f';
+  ctx.fillStyle = '#1D1D1F';
   ctx.font = `900 72px ${FONT}`;
   const titleLines = wrapText(ctx, payload.resultTitle, W - pad * 2 - 60);
   for (const line of titleLines.slice(0, 3)) {
@@ -204,7 +204,7 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
 
   // ── Divider ──
   y += 10;
-  ctx.strokeStyle = 'rgba(77,124,15,0.5)';
+  ctx.strokeStyle = 'rgba(82,67,210,0.5)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(W / 2 - 60, y);
@@ -214,7 +214,7 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
 
   // ── Description ──
   if (payload.description) {
-    ctx.fillStyle = '#4a4c42';
+    ctx.fillStyle = '#66666B';
     ctx.font = `500 38px ${FONT}`;
     const descLines = wrapText(ctx, payload.description, W - pad * 2 - 100);
     for (const line of descLines.slice(0, 6)) {
@@ -224,7 +224,7 @@ export async function renderShareCard(payload: ShareCardPayload): Promise<Blob> 
   }
 
   // ── Footer URL ──
-  ctx.fillStyle = '#4d7c0f';
+  ctx.fillStyle = '#5243D2';
   ctx.font = `700 34px ${FONT}`;
   ctx.fillText(payload.url, W / 2, H - 130);
 

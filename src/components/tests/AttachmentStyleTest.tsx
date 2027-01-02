@@ -147,7 +147,7 @@ export default function AttachmentStyleTest({ locale: rawLocale = "ko" }: Props)
 
   if (!result) {
     return <div className="space-y-6">
-      {legacyType && <p className="rounded-xl border border-border bg-surface-subtle p-4 text-sm leading-6 text-green-900">{t.legacy}</p>}
+      {legacyType && <p className="rounded-xl border border-border bg-surface-subtle p-4 text-sm leading-6 text-foreground">{t.legacy}</p>}
       <p className="rounded-xl border bg-card p-4 text-sm leading-6 text-muted-foreground">{t.context}</p>
       <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t.safety}</p>
       <Questionnaire
@@ -185,7 +185,7 @@ export default function AttachmentStyleTest({ locale: rawLocale = "ko" }: Props)
         return <article key={id} className="rounded-2xl border bg-card p-5">
           <h2 className="font-bold">{label}</h2>
           <div className="mt-4 h-3 overflow-hidden rounded-full bg-surface-subtle"><div className="h-full rounded-full bg-primary" style={{ width: `${value}%` }} /></div>
-          <p className="mt-2 text-right text-sm font-bold text-green-800">{responseMean} / 5.0 · {t.level[level]}</p>
+          <p className="mt-2 text-right text-sm font-bold text-foreground">{responseMean} / 5.0 · {t.level[level]}</p>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{t.descriptions[id][level]}</p>
         </article>;
       })}

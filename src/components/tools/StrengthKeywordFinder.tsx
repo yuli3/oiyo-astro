@@ -158,8 +158,8 @@ export default function StrengthKeywordFinder({ locale }: Props) {
         aria-pressed={on}
         className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
           on
-            ? 'border-green-600 bg-primary text-primary-foreground'
-            : 'border-border bg-card text-green-800 hover:border-green-400'
+            ? 'border-primary bg-primary text-primary-foreground'
+            : 'border-border bg-card text-foreground hover:border-primary'
         }`}
       >
         {w}
@@ -171,15 +171,15 @@ export default function StrengthKeywordFinder({ locale }: Props) {
     <div className="rounded-2xl border border-border bg-card p-5">
       <h1 className="text-2xl font-bold text-foreground">{t.title}</h1>
       <p className="mt-2 leading-7 text-primary">{t.subtitle}</p>
-      <p className="mt-1 text-sm text-green-600/80">{t.pickHint}</p>
+      <p className="mt-1 text-sm text-muted-foreground/80">{t.pickHint}</p>
 
       <div className="mt-6">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-green-800">{t.verbsLabel}</h2>
+        <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">{t.verbsLabel}</h2>
         <div className="mt-2 flex flex-wrap gap-2">{visible.verbs.map(chip)}</div>
       </div>
 
       <div className="mt-6">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-green-800">{t.nounsLabel}</h2>
+        <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">{t.nounsLabel}</h2>
         <div className="mt-2 flex flex-wrap gap-2">{visible.nouns.map(chip)}</div>
       </div>
 
@@ -187,7 +187,7 @@ export default function StrengthKeywordFinder({ locale }: Props) {
         <button
           type="button"
           onClick={() => setSeed((s) => s + 1)}
-          className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-green-800 hover:border-green-400"
+          className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
         >
           {t.shuffle}
         </button>
@@ -205,7 +205,7 @@ export default function StrengthKeywordFinder({ locale }: Props) {
               setSelected(new Set());
               setRevealed(false);
             }}
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-primary hover:border-green-400"
+            className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-primary hover:border-primary"
           >
             {t.reset}
           </button>
@@ -215,7 +215,7 @@ export default function StrengthKeywordFinder({ locale }: Props) {
       {revealed && (
         <div className="mt-6 rounded-2xl border border-border bg-surface-subtle p-5">
           {chosen.length === 0 ? (
-            <p className="text-green-800">{t.empty}</p>
+            <p className="text-foreground">{t.empty}</p>
           ) : (
             <>
               <h3 className="text-lg font-bold text-foreground">{t.cardTitle}</h3>
@@ -230,14 +230,14 @@ export default function StrengthKeywordFinder({ locale }: Props) {
               <button
                 type="button"
                 onClick={copyText}
-                className="mt-4 rounded-full border border-green-300 bg-card px-4 py-1.5 text-sm font-semibold text-green-800 hover:border-green-500"
+                className="mt-4 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold text-foreground hover:border-primary"
               >
                 {copied ? t.copied : t.copy}
               </button>
 
               <div className="mt-5 border-t border-border pt-4">
-                <h4 className="text-sm font-bold text-green-900">{t.reflectTitle}</h4>
-                <ul className="mt-2 space-y-1.5 text-sm leading-6 text-green-800">
+                <h4 className="text-sm font-bold text-foreground">{t.reflectTitle}</h4>
+                <ul className="mt-2 space-y-1.5 text-sm leading-6 text-foreground">
                   {t.reflect.map((q) => (
                     <li key={q}>• {q}</li>
                   ))}

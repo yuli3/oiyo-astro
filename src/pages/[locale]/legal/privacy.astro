@@ -43,15 +43,15 @@ const LINKS: Record<number, { label: string; href: string }[]> = {
 ---
 
 <Layout title={doc.title || 'Privacy Policy'} description={doc.description} locale={locale}>
-  <section class="bg-gradient-to-b from-green-50/50 to-white pt-16 pb-8 px-4 text-center">
+  <section class="bg-gradient-to-b from-card/50 to-white pt-16 pb-8 px-4 text-center">
     <div class="max-w-2xl mx-auto animate-fadeInUp">
-      <h1 class="text-4xl font-serif font-black text-foreground mb-2">{doc.title}</h1>
-      <p class="text-xs text-green-700">{doc.lastUpdatedLabel}: {doc.lastUpdated}</p>
+      <h1 class="text-4xl font-black text-foreground mb-2">{doc.title}</h1>
+      <p class="text-xs text-muted-foreground">{doc.lastUpdatedLabel}: {doc.lastUpdated}</p>
     </div>
   </section>
 
   <section class="max-w-2xl mx-auto px-4 py-8">
-    <div class="bg-card rounded-2xl border border-green-50 p-8 space-y-6">
+    <div class="bg-card rounded-2xl border border-border p-8 space-y-6">
       {
         doc.sections.map((section, index) => (
           <div>
@@ -78,11 +78,11 @@ const LINKS: Record<number, { label: string; href: string }[]> = {
                 ))}
               </p>
             )}
-            <hr class="border-green-50 mt-6" />
+            <hr class="border-border mt-6" />
           </div>
         ))
       }
-      <p class="text-xs text-green-700">{doc.description}</p>
+      <p class="text-xs text-muted-foreground">{doc.description}</p>
     </div>
   </section>
 </Layout>

@@ -190,7 +190,7 @@ const LEVELS: Record<OptimismLevel, {
   },
   moderate_pessimism: {
     emoji: "🌧️",
-    color: "#435D31",
+    color: "#5243D2",
     scoreRange: "14–21",
     ko: {
       title: "온건한 비관주의자",

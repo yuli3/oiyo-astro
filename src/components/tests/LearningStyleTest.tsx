@@ -1269,7 +1269,7 @@ const QUESTIONS: Record<SupportedLang, Question[]> = {
 const STYLE_COLORS: Record<StyleType, string> = {
   visual: '#10b981',
   auditory: '#3b82f6',
-  reading: '#435D31',
+  reading: '#5243D2',
   kinesthetic: '#f59e0b',
 }
 
@@ -1379,11 +1379,11 @@ export default function LearningStyleTest({ locale: lp = 'ko' }: Props) {
       </div>
 
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-bold text-sm text-green-600">{lb.recommendation}</h3>
+        <h3 className="font-bold text-sm text-foreground">{lb.recommendation}</h3>
         <ul className="space-y-1">
           {STYLE_RESULTS[dominant][l].tips.map(tip => (
             <li key={tip} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700">→</span>{tip}
+              <span className="text-primary">→</span>{tip}
             </li>
           ))}
         </ul>

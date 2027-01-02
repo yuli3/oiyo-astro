@@ -489,7 +489,7 @@ const faqJsonLd = {
       <p class="mt-2 text-sm leading-6 text-primary">{periodDescription[locale] ?? periodDescription.en}</p>
       <div class="mt-4 flex flex-wrap gap-2">
         {PERIODS.map((p) => (
-          <a href={`/${locale}/saju/${p}/`} class="rounded-full border border-border px-4 py-2 text-sm font-bold text-green-900 transition-colors hover:border-green-300 hover:bg-surface-subtle">
+          <a href={`/${locale}/saju/${p}/`} class="rounded-full border border-border px-4 py-2 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-surface-subtle">
             {periodName(p, locale)}
           </a>
         ))}
@@ -498,7 +498,7 @@ const faqJsonLd = {
 
     <section class="mt-10 border-t border-border pt-8">
       <h2 class="text-2xl font-bold text-foreground">{c.introTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{c.intro}</p>
+      <p class="mt-4 leading-8 text-foreground">{c.intro}</p>
     </section>
 
     <section class="mt-10">
@@ -519,7 +519,7 @@ const faqJsonLd = {
         {c.useCases.map((item) => (
           <article class="rounded-xl bg-surface-subtle p-4">
             <h3 class="font-semibold text-foreground">{item.title}</h3>
-            <p class="mt-2 text-sm leading-6 text-green-800">{item.body}</p>
+            <p class="mt-2 text-sm leading-6 text-foreground">{item.body}</p>
           </article>
         ))}
       </div>
@@ -527,7 +527,7 @@ const faqJsonLd = {
 
     <section class="mt-10">
       <h2 class="text-xl font-bold text-foreground">{c.faqTitle}</h2>
-      <div class="mt-4 divide-y divide-green-100 rounded-xl border border-border bg-card">
+      <div class="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
         {c.faqs.map((faq) => (
           <details class="group p-4">
             <summary class="cursor-pointer list-none font-semibold text-foreground">
@@ -543,7 +543,7 @@ const faqJsonLd = {
       <h2 class="text-xl font-bold text-foreground">{c.readingTitle}</h2>
       <div class="mt-4 grid gap-3 md:grid-cols-2">
         {c.reading.map((item) => (
-          <a class="rounded-xl border border-border bg-card p-4 transition-colors hover:border-green-300 hover:bg-surface-subtle" href={item.href} rel="noopener noreferrer" target="_blank">
+          <a class="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-surface-subtle" href={item.href} rel="noopener noreferrer" target="_blank">
             <span class="font-semibold text-foreground">{item.label}</span>
             <span class="mt-2 block text-sm leading-6 text-primary">{item.desc}</span>
           </a>

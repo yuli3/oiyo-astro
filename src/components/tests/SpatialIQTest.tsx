@@ -108,7 +108,7 @@ export default function SpatialIQTest({ locale }: Props) {
         </div>
         <p className="font-semibold text-lg">{l.results(score)}</p>
         <div className="flex gap-1.5 justify-center flex-wrap">
-          {history.map((h, i) => <span key={i} className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${h ? 'bg-green-100 text-primary' : 'bg-red-100 text-red-700'}`}>{i + 1}</span>)}
+          {history.map((h, i) => <span key={i} className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${h ? 'bg-success-soft text-success' : 'bg-red-100 text-red-700'}`}>{i + 1}</span>)}
         </div>
         <button onClick={start} className="px-8 py-3 border rounded-full text-sm font-medium hover:bg-accent transition-colors">{l.restart}</button>
       </div>
@@ -141,7 +141,7 @@ export default function SpatialIQTest({ locale }: Props) {
         {p.options.map(opt => {
           let cls = 'border rounded-xl py-3 text-2xl text-center transition-all'
           if (selected === null) cls += ' hover:bg-accent hover:border-primary cursor-pointer'
-          else if (opt === p.grid[8]) cls += ' bg-surface-subtle border-green-400'
+          else if (opt === p.grid[8]) cls += ' bg-surface-subtle border-success-line'
           else if (opt === selected) cls += ' bg-red-50 border-red-400 opacity-70'
           else cls += ' opacity-50'
           return <button key={opt} onClick={() => pick(opt)} className={cls}>{opt}</button>

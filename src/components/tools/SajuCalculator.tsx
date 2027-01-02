@@ -104,7 +104,7 @@ const ELEMENT_BAR_COLORS: Record<string, string> = {
   Fire: 'bg-red-500',
   Earth: 'bg-yellow-500',
   Metal: 'bg-gray-500',
-  Water: 'bg-green-500',
+  Water: 'bg-primary',
 };
 const ELEMENT_EMOJIS: Record<string, string> = {
   Wood: '🌿', Fire: '🔥', Earth: '🌍', Metal: '⚙️', Water: '💧',
@@ -989,7 +989,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             </p>
             {jeolgiBadge && (
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs leading-5 text-gray-600 sm:text-xs">
-                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-900">
+                <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 font-semibold text-foreground">
                   {reading.jeolgiBadgeLabel}
                   {': '}
                   {jeolgiBadge.status === 'unavailable'
@@ -1070,7 +1070,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
             <div className="grid gap-3 sm:grid-cols-3">
               {reading.readSteps.map((step, index) => (
                 <div key={step} className="border-t border-border py-3">
-                  <p className="mb-1 text-xs font-bold text-green-600">0{index + 1}</p>
+                  <p className="mb-1 text-xs font-bold text-muted-foreground">0{index + 1}</p>
                   <p className="text-xs leading-relaxed text-gray-700">{step}</p>
                 </div>
               ))}
@@ -1177,7 +1177,7 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
                   <ul className="mt-2 space-y-1">
                     {reading.balanceQuestionItems.map((item) => (
                       <li key={item} className="flex gap-2 text-xs leading-relaxed text-gray-600">
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-green-400" />
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1249,8 +1249,8 @@ export default function SajuCalculator({ locale = 'ko' }: { locale?: Locale }) {
           })()}
 
           <div className="rounded-2xl border border-border bg-surface-subtle p-4">
-            <h2 className="text-sm font-semibold text-green-800">{reading.profileChanges}</h2>
-            <p className="mt-2 text-xs leading-relaxed text-green-900/75">{reading.profileChangesDesc}</p>
+            <h2 className="text-sm font-semibold text-foreground">{reading.profileChanges}</h2>
+            <p className="mt-2 text-xs leading-relaxed text-foreground/75">{reading.profileChangesDesc}</p>
           </div>
 
           {SIWC_ON && projection?.status === 'resolved' && (

@@ -46,7 +46,7 @@ const CAT_COLORS: Record<string, string> = {
   relation: "#e11d48",
   goal: "#8b5cf6",
 };
-const IDLE_LINE = "#cfd5c2";
+const IDLE_LINE = "#D2D2D7";
 
 // How a recommendation names its source in the one-line reason under an open branch.
 const VALUE_LABEL: Record<string, Record<Lang, string>> = {

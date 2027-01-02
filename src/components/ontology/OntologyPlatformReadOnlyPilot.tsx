@@ -49,7 +49,7 @@ export function OntologyPlatformReadOnlyPilot({ locale }: { locale: OntologyPlat
       <fieldset className="mt-5"><legend className="text-sm font-bold text-foreground">{text.choose}</legend><div className="mt-2 flex flex-wrap gap-2">
         {READ_ONLY_PILOT_SEEDS.map((id) => {
           const option = views[id];
-          return <button key={id} type="button" disabled={!option} onClick={() => setSeedId(id)} aria-pressed={id === seedId} className="min-h-11 rounded-xl border border-green-700 bg-card px-3 text-sm font-bold text-green-900 disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 aria-pressed:bg-primary aria-pressed:text-primary-foreground">{option?.seed.label ?? text.loading}</button>;
+          return <button key={id} type="button" disabled={!option} onClick={() => setSeedId(id)} aria-pressed={id === seedId} className="min-h-11 rounded-xl border border-primary bg-card px-3 text-sm font-bold text-foreground disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">{option?.seed.label ?? text.loading}</button>;
         })}
       </div></fieldset>
       {view ? <div className="mt-5 grid gap-4 sm:grid-cols-2">

@@ -25,7 +25,7 @@ export interface Particle {
 }
 
 const PALETTE: Record<RevealPreset, string[]> = {
-  bloom: ["#34d399", "#10b981", "#a7f3d0", "#c4b5fd", "#fde68a"],
+  bloom: ["#9BA0FF", "#5243D2", "#D9D6F7", "#c4b5fd", "#fde68a"],
   stardust: ["#fde68a", "#fef3c7", "#ffffff", "#c4b5fd", "#f9a8d4"],
 };
 
@@ -158,7 +158,7 @@ export function playReveal(preset: RevealPreset): void {
       // 첫 순간의 고리 — 결과가 "열린다"는 신호.
       const k = ringAge / 0.9;
       ctx.globalAlpha = (1 - k) * 0.5;
-      ctx.strokeStyle = "#34d399";
+      ctx.strokeStyle = "#5243D2";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(width / 2, height * 0.38, 20 + k * Math.min(width, height) * 0.35, 0, Math.PI * 2);
@@ -192,7 +192,7 @@ export interface AmbientOptions {
  * 돌려준 함수를 부르면 정리된다.
  */
 export function mountAmbient(host: HTMLElement, options: AmbientOptions = {}): () => void {
-  const colors = options.colors ?? ["#34d399", "#a7f3d0", "#c4b5fd", "#fde68a"];
+  const colors = options.colors ?? ["#9BA0FF", "#D9D6F7", "#c4b5fd", "#D2D2D7"];
   const density = options.density ?? 0.9;
   const links = options.links ?? true;
   const canvas = document.createElement("canvas");

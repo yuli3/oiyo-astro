@@ -561,8 +561,8 @@ export default function BreakupRecoveryTest({ locale }: Props) {
         result && (
           <div className="space-y-4">
             {/* Result header */}
-            <div className="rounded-2xl bg-gradient-to-br from-green-50 to-pink-50 border border-border p-6 text-center">
-              <p className="text-sm font-medium text-green-700 uppercase tracking-wider mb-2">
+            <div className="rounded-2xl bg-gradient-to-br from-card to-pink-50 border border-border p-6 text-center">
+              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">
                 {t.resultTitle}
               </p>
               <div className="text-5xl mb-3">{result.emoji}</div>
@@ -582,7 +582,7 @@ export default function BreakupRecoveryTest({ locale }: Props) {
               <ul className="space-y-2">
                 {(result.tips[locale] ?? result.tips.en).map((tip, i) => (
                   <li key={i} className="flex gap-2 text-sm text-gray-700">
-                    <span className="text-green-400 font-bold">✓</span>
+                    <span className="text-muted-foreground font-bold">✓</span>
                     {tip}
                   </li>
                 ))}
@@ -611,7 +611,7 @@ export default function BreakupRecoveryTest({ locale }: Props) {
 
             <button
               onClick={handleRestart}
-              className="w-full rounded-xl border border-green-300 py-3 text-sm font-semibold text-green-600 hover:bg-surface-subtle transition-colors"
+              className="w-full rounded-xl border border-border py-3 text-sm font-semibold text-primary hover:bg-surface-subtle transition-colors"
             >
               {t.restartBtn}
             </button>

@@ -572,7 +572,7 @@ export default function InnerChildTest({ locale: lp = 'ko' }: Props) {
     nurtured: '#10b981',
     aware: '#14b8a6',
     wounded: '#f59e0b',
-    frozen: '#435D31',
+    frozen: '#5243D2',
   }
   const color = levelColors[level]
 
@@ -642,11 +642,11 @@ export default function InnerChildTest({ locale: lp = 'ko' }: Props) {
       </div>
 
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-bold text-sm text-green-600">{lb.tipsLabel}</h3>
+        <h3 className="font-bold text-sm text-foreground">{lb.tipsLabel}</h3>
         <ul className="space-y-1">
           {ld.tips.map(tip => (
             <li key={tip} className="text-sm text-muted-foreground flex gap-2">
-              <span className="text-green-700">→</span>{tip}
+              <span className="text-primary">→</span>{tip}
             </li>
           ))}
         </ul>

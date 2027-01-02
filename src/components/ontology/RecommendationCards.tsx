@@ -159,8 +159,8 @@ export function RecommendationCards({ locale }: { locale: string }) {
   if (hydrated && cards.length === 0) {
     return (
       <div className="rounded-[28px] border border-border bg-card p-5 text-center shadow-sm">
-        <p className="text-sm font-black text-green-900">{texts["recommendations.cards.emptyTitle"] ?? EMPTY_COPY[lang].title}</p>
-        <p className="mt-1 text-xs text-green-600">{texts["recommendations.cards.emptyDescription"] ?? EMPTY_COPY[lang].description}</p>
+        <p className="text-sm font-black text-foreground">{texts["recommendations.cards.emptyTitle"] ?? EMPTY_COPY[lang].title}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{texts["recommendations.cards.emptyDescription"] ?? EMPTY_COPY[lang].description}</p>
       </div>
     );
   }
@@ -178,7 +178,7 @@ export function RecommendationCards({ locale }: { locale: string }) {
           <div key={rec.id} className="rounded-[28px] border border-border bg-card p-4 shadow-sm sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-black uppercase tracking-wider text-green-700">
+                <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                   {tt(`recommendations.cards.categories.${rec.category}`)}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-black text-foreground">{tt(rec.title)}</p>
@@ -189,7 +189,7 @@ export function RecommendationCards({ locale }: { locale: string }) {
             </div>
 
             <details className="mt-2" open={isOpen} onToggle={(e) => setOpenWhy((prev) => ({ ...prev, [rec.id]: e.currentTarget.open }))}>
-              <summary className="cursor-pointer text-xs font-bold text-green-600">{tt("recommendations.cards.why")}</summary>
+              <summary className="cursor-pointer text-xs font-bold text-primary">{tt("recommendations.cards.why")}</summary>
               <p className="mt-1 text-xs leading-5 text-primary">{reasonFor(entry)}</p>
             </details>
 
@@ -197,7 +197,7 @@ export function RecommendationCards({ locale }: { locale: string }) {
               <button
                 type="button"
                 onClick={() => explore(entry.exploreNodeId)}
-                className="mt-3 inline-flex items-center gap-1 text-xs font-black text-primary hover:text-green-900"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-black text-primary hover:text-primary-strong"
               >
                 {tt("recommendations.cards.explore")} →
               </button>

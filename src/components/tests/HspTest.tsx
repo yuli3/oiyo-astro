@@ -219,7 +219,7 @@ function calcLevel(total: number): 'high' | 'medium' | 'low' {
 
 const LEVEL_COLORS = {
   high: 'from-amber-500 to-orange-500',
-  medium: 'from-emerald-500 to-teal-500',
+  medium: 'from-primary to-teal-500',
   low: 'from-blue-500 to-cyan-500',
 };
 

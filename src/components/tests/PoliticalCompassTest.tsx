@@ -343,22 +343,22 @@ export default function PoliticalCompassTest({ locale }: Props) {
     return (
       <div className="space-y-6">
         <div className="rounded-2xl border border-border bg-surface-subtle p-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-green-600">{info.resultTitle}</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{info.resultTitle}</p>
           <p className="mt-1 text-sm text-primary">{info.resultSub}</p>
-          <div className="mt-4 inline-flex rounded-xl border-2 border-green-800 bg-card px-6 py-3">
-            <span className="font-mono text-3xl font-black tracking-[0.3em] text-green-900">{chars.slice(0,4).join('')}</span>
+          <div className="mt-4 inline-flex rounded-xl border-2 border-primary bg-card px-6 py-3">
+            <span className="font-mono text-3xl font-black tracking-[0.3em] text-foreground">{chars.slice(0,4).join('')}</span>
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           {axes.map((ax, i) => (
-            <div key={i} className={`rounded-xl border-2 p-4 ${ax.side === 'left' ? 'border-amber-300 bg-amber-50' : ax.side === 'right' ? 'border-green-300 bg-surface-subtle' : 'border-border bg-card'}`}>
+            <div key={i} className={`rounded-xl border-2 p-4 ${ax.side === 'left' ? 'border-amber-300 bg-amber-50' : ax.side === 'right' ? 'border-success-line bg-surface-subtle' : 'border-border bg-card'}`}>
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{ax.name}</p>
-              <p className={`mt-1 text-xl font-black ${ax.side === 'left' ? 'text-amber-800' : ax.side === 'right' ? 'text-green-800' : 'text-muted-foreground'}`}>{ax.label}</p>
+              <p className={`mt-1 text-xl font-black ${ax.side === 'left' ? 'text-amber-800' : ax.side === 'right' ? 'text-success' : 'text-muted-foreground'}`}>{ax.label}</p>
               <div className="mt-2 flex items-center gap-1">
                 <span className="text-xs text-slate-600">{ax.left}</span>
                 <div className="relative mx-1 h-2 flex-1 rounded-full bg-slate-200">
-                  <div className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-white shadow ${ax.side === 'left' ? 'left-[20%] bg-amber-500' : ax.side === 'right' ? 'left-[80%] bg-green-500' : 'left-[50%] bg-slate-400'}`} />
+                  <div className={`absolute top-0 h-2 w-2 -translate-x-1/2 rounded-full border-2 border-white shadow ${ax.side === 'left' ? 'left-[20%] bg-amber-500' : ax.side === 'right' ? 'left-[80%] bg-success' : 'left-[50%] bg-slate-400'}`} />
                 </div>
                 <span className="text-xs text-slate-600">{ax.right}</span>
               </div>
@@ -372,14 +372,14 @@ export default function PoliticalCompassTest({ locale }: Props) {
         </div>
 
         {/* 정치 용어 바로 알기 — 한국 담론 오염 교정 */}
-        <div className="rounded-xl border-2 border-border bg-green-50/60 p-5">
-          <p className="mb-3 flex items-center gap-2 text-sm font-black text-green-900">
+        <div className="rounded-xl border-2 border-border bg-card/60 p-5">
+          <p className="mb-3 flex items-center gap-2 text-sm font-black text-foreground">
             <span>📚</span>{clarify.title}
           </p>
           <ul className="space-y-2">
             {clarify.items.map((it, i) => (
               <li key={i} className="flex gap-2 text-xs leading-relaxed text-slate-700">
-                <span className="mt-0.5 font-black text-green-600">·</span>
+                <span className="mt-0.5 font-black text-primary">·</span>
                 <span>{it}</span>
               </li>
             ))}
@@ -405,7 +405,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
 
         <button
           onClick={handleRestart}
-          className="w-full rounded-xl border-2 border-green-700 bg-card py-3 font-bold text-primary transition hover:bg-primary hover:text-primary-foreground"
+          className="w-full rounded-xl border-2 border-primary bg-card py-3 font-bold text-primary transition hover:bg-primary hover:text-primary-foreground"
         >
           {ui.restart}
         </button>
@@ -426,13 +426,13 @@ export default function PoliticalCompassTest({ locale }: Props) {
       {/* 스텝 인디케이터 */}
       <div className="flex items-center gap-1">
         {POLITICAL_STEP_KEYS.map((_, i) => (
-          <div key={i} className={`h-2 flex-1 rounded-full transition-all ${i < step ? 'bg-green-500' : i === step ? 'bg-primary' : 'bg-slate-200'}`} />
+          <div key={i} className={`h-2 flex-1 rounded-full transition-all ${i < step ? 'bg-primary' : i === step ? 'bg-primary' : 'bg-slate-200'}`} />
         ))}
       </div>
       <p className="text-center text-sm font-semibold text-primary">
         {ui.stepOf(step + 1, 4)} — {stepLabels[step]}
       </p>
-      <p className="rounded-xl border border-border bg-surface-subtle p-3 text-xs leading-5 text-green-900">
+      <p className="rounded-xl border border-border bg-surface-subtle p-3 text-xs leading-5 text-foreground">
         {ui.privacy}
       </p>
 
@@ -452,7 +452,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
           return (
             <div key={key} className={`rounded-xl border-2 p-4 transition ${isUnanswered ? 'border-red-300 bg-red-50' : 'border-border bg-card'}`}>
               <p className="mb-3 font-medium leading-relaxed text-slate-800">
-                <span className="mr-2 font-black text-green-600">{qi + 1}.</span>{q}
+                <span className="mr-2 font-black text-primary">{qi + 1}.</span>{q}
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {(['1','2','3'] as const).map((val, vi) => {
@@ -465,7 +465,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
                       className={`rounded-lg border-2 py-2 text-sm font-semibold transition ${
                         isSelected
                           ? vi === 0 ? 'border-amber-500 bg-amber-500 text-white'
-                            : vi === 2 ? 'border-green-500 bg-green-500 text-white'
+                            : vi === 2 ? 'border-success-line bg-success text-white'
                             : 'border-slate-500 bg-slate-500 text-white'
                           : 'border-border bg-card text-slate-600 hover:border-slate-400'
                       }`}
@@ -492,7 +492,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
         {step < 3 ? (
           <button
             onClick={handleNext}
-            className="flex-1 rounded-xl border-2 border-green-700 bg-primary py-3 font-bold text-primary-foreground transition hover:bg-primary-strong"
+            className="flex-1 rounded-xl border-2 border-primary bg-primary py-3 font-bold text-primary-foreground transition hover:bg-primary-strong"
           >
             {ui.next}
           </button>
@@ -500,7 +500,7 @@ export default function PoliticalCompassTest({ locale }: Props) {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="flex-1 rounded-xl border-2 border-green-700 bg-primary py-3 font-bold text-primary-foreground transition hover:bg-primary-strong disabled:opacity-60"
+            className="flex-1 rounded-xl border-2 border-primary bg-primary py-3 font-bold text-primary-foreground transition hover:bg-primary-strong disabled:opacity-60"
           >
             {loading ? ui.loading : ui.submit}
           </button>

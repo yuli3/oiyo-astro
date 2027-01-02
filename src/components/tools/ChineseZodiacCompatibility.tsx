@@ -337,7 +337,7 @@ function getScoreColor(score: number): string {
 
 const RELATION_COLORS: Record<RelationType, string> = {
   triad: "bg-pink-100 text-pink-700",
-  sixharmony: "bg-green-100 text-primary",
+  sixharmony: "bg-green-100 text-green-800",
   neutral: "bg-surface-subtle text-gray-700",
   harm: "bg-yellow-100 text-yellow-700",
   conflict: "bg-orange-100 text-orange-700",
@@ -691,7 +691,7 @@ export default function ChineseZodiacCompatibility({ locale }: Props) {
               <select
                 value={year2}
                 onChange={(e) => setYear2(e.target.value === "" ? "" : Number(e.target.value))}
-                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-green-400"
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-primary"
               >
                 <option value="">{ui.yearPlaceholder}</option>
                 {YEARS.map((y) => (
@@ -703,7 +703,7 @@ export default function ChineseZodiacCompatibility({ locale }: Props) {
               {animal2 && (
                 <div className="mt-2 text-center">
                   <span className="text-3xl">{ANIMAL_EMOJI[animal2]}</span>
-                  <p className="text-sm font-semibold text-green-700 mt-1">{ui.animals[animal2]}</p>
+                  <p className="text-sm font-semibold text-foreground mt-1">{ui.animals[animal2]}</p>
                 </div>
               )}
             </div>
@@ -721,7 +721,7 @@ export default function ChineseZodiacCompatibility({ locale }: Props) {
           <button
             onClick={calculate}
             disabled={!animal1 || !animal2}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-red-500 to-green-500 text-white font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-red-500 to-primary text-white font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
           >
             {ui.calcBtn}
           </button>
@@ -741,7 +741,7 @@ export default function ChineseZodiacCompatibility({ locale }: Props) {
               <span className="text-2xl text-gray-300">✦</span>
               <div>
                 <span className="text-5xl">{ANIMAL_EMOJI[result.animal2]}</span>
-                <p className="text-sm font-bold text-green-700 mt-1">
+                <p className="text-sm font-bold text-foreground mt-1">
                   {ui.animals[result.animal2]}
                   <span className="text-gray-600 font-normal ml-1">({year2})</span>
                 </p>
@@ -777,7 +777,7 @@ export default function ChineseZodiacCompatibility({ locale }: Props) {
 
           {/* Relation description */}
           <div className="bg-surface-subtle border border-border rounded-2xl p-5">
-            <h3 className="font-bold text-green-800 text-sm mb-2">{ui.relationLabel}</h3>
+            <h3 className="font-bold text-foreground text-sm mb-2">{ui.relationLabel}</h3>
             <p className="text-sm text-primary">{ui.relationDesc[result.relation]}</p>
           </div>
 

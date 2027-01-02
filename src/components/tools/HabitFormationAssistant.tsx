@@ -169,7 +169,7 @@ export default function HabitFormationAssistant({ locale: rawLocale = 'ko' }: Pr
         <p className="text-sm text-muted-foreground">{labels.subtitle}</p>
       </div>
       <label className="block space-y-2">
-        <span className="text-sm font-bold text-green-900">{labels.habitLabel}</span>
+        <span className="text-sm font-bold text-foreground">{labels.habitLabel}</span>
         <input
           value={habit}
           onChange={(event) => setHabit(event.target.value)}
@@ -193,7 +193,7 @@ export default function HabitFormationAssistant({ locale: rawLocale = 'ko' }: Pr
       <div className="space-y-4">
         {weeks.map((weekDays, weekIndex) => (
           <section key={weekIndex} className="rounded-xl border bg-card p-4">
-            <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-green-600">{weekIndex + 1} {labels.week}</h2>
+            <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-foreground">{weekIndex + 1} {labels.week}</h2>
             <div className="grid gap-2">
               {weekDays.map((task, dayOffset) => {
                 const dayIndex = weekIndex * 6 + dayOffset
@@ -201,9 +201,9 @@ export default function HabitFormationAssistant({ locale: rawLocale = 'ko' }: Pr
                   <button
                     key={task}
                     onClick={() => toggle(dayIndex)}
-                    className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-colors ${checked[dayIndex] ? 'border-border bg-surface-subtle text-green-900' : 'bg-card hover:bg-accent'}`}
+                    className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-colors ${checked[dayIndex] ? 'border-border bg-surface-subtle text-foreground' : 'bg-card hover:bg-accent'}`}
                   >
-                    <span className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border text-xs font-bold ${checked[dayIndex] ? 'border-green-500 bg-green-500 text-white' : 'border-muted-foreground/30 text-muted-foreground'}`}>
+                    <span className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border text-xs font-bold ${checked[dayIndex] ? 'border-primary bg-primary text-white' : 'border-muted-foreground/30 text-muted-foreground'}`}>
                       {dayIndex + 1}
                     </span>
                     <span>{task}</span>
@@ -214,7 +214,7 @@ export default function HabitFormationAssistant({ locale: rawLocale = 'ko' }: Pr
           </section>
         ))}
       </div>
-      <p className="rounded-xl border border-border bg-surface-subtle p-4 text-xs leading-relaxed text-green-800">{labels.tip}</p>
+      <p className="rounded-xl border border-border bg-surface-subtle p-4 text-xs leading-relaxed text-foreground">{labels.tip}</p>
       <button onClick={reset} className="w-full rounded-xl border bg-card px-4 py-3 text-sm font-bold hover:bg-accent">{labels.reset}</button>
     </div>
   )

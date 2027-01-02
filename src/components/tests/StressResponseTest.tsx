@@ -137,7 +137,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
   freeze: {
     ko: {
       name: '경직 반응', keyword: '얼어붙음',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: '당신은 스트레스 상황에서 얼어붙거나 멈추는 반응을 보입니다. 압도적인 상황에서 몸과 마음이 일시 정지되며, 해리감, 무감각, 결정 마비가 나타날 수 있습니다.',
       bodySignals: ['몸이 굳어지거나 무거워짐', '멍하거나 해리감', '결정 불가능 상태', '시간이 느리게 흐르는 느낌'],
@@ -146,7 +146,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
     },
     en: {
       name: 'Freeze Response', keyword: 'Freeze',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: 'You tend to freeze or stop when stressed. In overwhelming situations, your body and mind temporarily pause, which can manifest as dissociation, numbness, or decision paralysis.',
       bodySignals: ['Body stiffening or feeling heavy', 'Dazed or dissociated', 'Unable to make decisions', 'Feeling time moves slowly'],
@@ -155,7 +155,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
     },
     ja: {
       name: '凍結反応', keyword: '固まり',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: 'あなたはストレス状況で固まったり止まったりする反応を示します。圧倒的な状況で体と心が一時停止し、解離感、無感覚、決断の麻痺として現れることがあります。',
       bodySignals: ['体が固まる・重くなる', '멍하거나멍해지る・解離感', '決断できない状態', '時間がゆっくり流れる感覚'],
@@ -164,7 +164,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
     },
     zh: {
       name: '僵住反应', keyword: '冻结',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: '在压力情境下，你会僵住或停下来。面对压倒性的状况，身心会暂时停摆，可能出现解离感、麻木或决策瘫痪。',
       bodySignals: ['身体僵硬或沉重', '发呆或有解离感', '无法做决定', '觉得时间流得很慢'],
@@ -173,7 +173,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
     },
     fr: {
       name: 'Réaction de figement', keyword: 'Se figer',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: 'Face au stress, vous vous figez ou vous arrêtez. Devant une situation écrasante, corps et esprit se mettent en pause ; dissociation, engourdissement ou paralysie décisionnelle peuvent apparaître.',
       bodySignals: ['Corps raide ou lourd', 'Esprit vide ou sensation de dissociation', 'Incapacité à décider', 'Impression que le temps ralentit'],
@@ -182,7 +182,7 @@ const TYPE_DATA: Record<ResponseType, Record<Locale, TypeData>> = {
     },
     es: {
       name: 'Respuesta de congelación', keyword: 'Paralizarse',
-      color: '#607329',
+      color: '#6A5DDC',
       emoji: '🧊',
       description: 'Ante el estrés, te quedas paralizado o te detienes. Ante una situación abrumadora, cuerpo y mente se ponen en pausa; pueden aparecer disociación, entumecimiento o parálisis para decidir.',
       bodySignals: ['Cuerpo rígido o pesado', 'Mente en blanco o sensación de disociación', 'Incapacidad para decidir', 'Sensación de que el tiempo va más lento'],
@@ -734,7 +734,7 @@ export default function StressResponseTest({ locale: lp = 'ko' }: Props) {
         </div>
 
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.tips}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.tips}</h3>
           <ul className="space-y-1">
             {t.tips.map(tip => (
               <li key={tip} className="text-sm text-muted-foreground flex gap-2">

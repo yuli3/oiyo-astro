@@ -203,16 +203,16 @@ export default function MindClearTest({ locale: localeProp }: Props) {
     const barPct = Math.round(pct * 100);
     return (
       <div className="not-prose my-10 p-8 bg-card border border-border rounded-3xl shadow-xl max-w-2xl mx-auto text-center space-y-6">
-        <p className="text-xs font-bold text-green-700 uppercase tracking-widest">{t.resultLabel}</p>
+        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{t.resultLabel}</p>
         <div className="text-6xl">{r.emoji}</div>
         <h3 className="text-3xl font-black text-foreground">{r.title}</h3>
         <div className="space-y-2">
           <div className="flex justify-between text-xs text-muted-foreground">
             <span>{ui.clarityIndex}</span>
-            <span className="font-bold text-green-600">{barPct}%</span>
+            <span className="font-bold text-primary">{barPct}%</span>
           </div>
           <div className="h-3 bg-surface-subtle rounded-full">
-            <div className="h-3 bg-green-500 rounded-full transition-all" style={{ width: `${barPct}%` }} />
+            <div className="h-3 bg-primary rounded-full transition-all" style={{ width: `${barPct}%` }} />
           </div>
         </div>
         <div className="p-6 bg-surface-subtle rounded-2xl border border-border">

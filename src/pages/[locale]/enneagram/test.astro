@@ -190,7 +190,7 @@ const quizJsonLd = buildQuizJsonLd({
 
     <section class="mt-10 border-t border-border pt-8">
       <h2 class="text-2xl font-bold text-foreground">{c.introTitle}</h2>
-      <p class="mt-4 leading-8 text-green-800">{c.intro}</p>
+      <p class="mt-4 leading-8 text-foreground">{c.intro}</p>
     </section>
 
     <section class="mt-10">
@@ -209,14 +209,14 @@ const quizJsonLd = buildQuizJsonLd({
       <section class="mt-10" aria-labelledby="enneagram-quick-types">
         <h2 id="enneagram-quick-types" class="text-xl font-bold text-foreground">9つの性格タイプをすばやく見る</h2>
         <ol class="mt-4 grid gap-2 sm:grid-cols-3">
-          {c.quickTypes.map((type) => <li class="rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-green-800">{type}</li>)}
+          {c.quickTypes.map((type) => <li class="rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground">{type}</li>)}
         </ol>
       </section>
     )}
 
     <section class="mt-10">
       <h2 class="text-xl font-bold text-foreground">{c.faqTitle}</h2>
-      <div class="mt-4 divide-y divide-green-100 rounded-xl border border-border bg-card">
+      <div class="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
         {c.faqs.map((faq) => (
           <details class="group p-4">
             <summary class="cursor-pointer list-none font-semibold text-foreground">{faq.question}</summary>

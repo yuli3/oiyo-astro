@@ -330,7 +330,7 @@ const results: Record<
   },
   empathic: {
     emoji: "💚",
-    color: "#435D31",
+    color: "#5243D2",
     ko: {
       title: "공감 경계형",
       description: "당신은 타인의 감정에 깊이 공감하며 그들의 상태를 기준으로 경계를 설정합니다. 상대가 힘들면 내 경계도 낮아지고, 상대가 괜찮으면 자기를 챙깁니다. 높은 공감력이 강점이지만, 공감에 의해 경계가 결정되면 자기 필요가 일관되게 충족되지 않을 수 있습니다.",
@@ -547,7 +547,7 @@ export default function BoundaryStyleTest({ locale: localeProp }: Props) {
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-green-50 to-green-50 p-6 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-card to-card p-6 text-center">
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
           <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
@@ -565,7 +565,7 @@ export default function BoundaryStyleTest({ locale: localeProp }: Props) {
           </div>
           <div className="rounded-lg bg-surface-subtle p-4">
             <h3 className="font-semibold text-primary">💡 {tx.tip}</h3>
-            <p className="mt-1 text-sm text-green-800">{rd.tip}</p>
+            <p className="mt-1 text-sm text-foreground">{rd.tip}</p>
           </div>
         </div>
 

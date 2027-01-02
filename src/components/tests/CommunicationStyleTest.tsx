@@ -253,7 +253,7 @@ const results: Record<
   },
   passive: {
     emoji: "🌸",
-    color: "#435D31",
+    color: "#5243D2",
     ko: {
       title: "수동형 (Passive)",
       description: "당신은 갈등을 피하고 관계의 조화를 중시합니다. 상대방의 필요를 자신보다 앞세우는 경향이 있으며, 속마음을 잘 드러내지 않습니다. 좋은 사람으로 여겨지지만 내면에 불만이 쌓일 수 있습니다.",
@@ -574,7 +574,7 @@ export default function CommunicationStyleTest({ locale: localeProp }: Props) {
 
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-gradient-to-br from-green-50 to-green-50 p-6 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-card to-card p-6 text-center">
           <p className="mb-1 text-sm font-medium text-muted-foreground">{tx.resultTitle}</p>
           <div className="mb-2 text-5xl">{r.emoji}</div>
           <h2 className="text-2xl font-bold text-foreground"><ScrambleText text={rd.title} /></h2>
@@ -592,7 +592,7 @@ export default function CommunicationStyleTest({ locale: localeProp }: Props) {
           </div>
           <div className="rounded-lg bg-surface-subtle p-4">
             <h3 className="font-semibold text-primary">💡 {tx.tip}</h3>
-            <p className="mt-1 text-sm text-green-800">{rd.tip}</p>
+            <p className="mt-1 text-sm text-foreground">{rd.tip}</p>
           </div>
         </div>
 

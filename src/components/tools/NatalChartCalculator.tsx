@@ -476,7 +476,7 @@ export default function NatalChartCalculator({ locale }: Props) {
     return (
       <section className="mx-auto w-full max-w-xl">
         <header className="mb-5 text-center">
-          <h2 className="text-2xl font-extrabold text-green-900">{t.resultHeading}</h2>
+          <h2 className="text-2xl font-extrabold text-foreground">{t.resultHeading}</h2>
         </header>
         {showSky && (
           <div className="mb-5">
@@ -556,7 +556,7 @@ export default function NatalChartCalculator({ locale }: Props) {
         <p className="mt-1.5 text-center text-xs text-amber-700">{PRIVACY_NOTE[loc]}</p>
 
         <div className="mt-5 text-center text-sm">
-          <a href={`/${loc}/zodiac/personality/`} className="font-semibold text-green-600 hover:underline">{t.zodiacLink}</a>
+          <a href={`/${loc}/zodiac/personality/`} className="font-semibold text-primary hover:underline">{t.zodiacLink}</a>
         </div>
 
         <p className="mt-5 rounded-xl bg-card p-3 text-center text-xs text-muted-foreground">{t.method}</p>
@@ -584,7 +584,7 @@ export default function NatalChartCalculator({ locale }: Props) {
         </div>
       )}
       <header className="mb-6 text-center">
-        <h2 className="text-2xl font-extrabold text-green-900">{t.title}</h2>
+        <h2 className="text-2xl font-extrabold text-foreground">{t.title}</h2>
         <p className="mt-2 text-sm text-slate-600">{t.subtitle}</p>
       </header>
 

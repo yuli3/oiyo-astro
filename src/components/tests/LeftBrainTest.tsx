@@ -574,8 +574,8 @@ const LeftBrainTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
       title: t.rightTitle,
       desc: t.rightDesc,
       traits: t.rightTraits,
-      barColor: 'bg-green-500',
-      badgeBg: 'bg-green-100 text-green-800',
+      barColor: 'bg-primary',
+      badgeBg: 'bg-muted text-foreground',
       cardBg: 'bg-surface-subtle border-border',
     },
     balanced: {
@@ -584,9 +584,9 @@ const LeftBrainTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
       title: t.balancedTitle,
       desc: t.balancedDesc,
       traits: t.balancedTraits,
-      barColor: 'bg-emerald-500',
-      badgeBg: 'bg-emerald-100 text-emerald-800',
-      cardBg: 'bg-emerald-50 border-emerald-200',
+      barColor: 'bg-primary',
+      badgeBg: 'bg-muted text-foreground',
+      cardBg: 'bg-card border-border',
     },
   }[resultType];
 
@@ -603,11 +603,11 @@ const LeftBrainTest: React.FC<{ locale?: Locale }> = ({ locale = 'en' }) => {
         <div className="mb-8">
           <div className="flex justify-between text-xs font-black mb-2">
             <span className="text-blue-600">🧠 {(({ ko: '좌뇌', en: 'Left', ja: '左脳', zh: '左脑', fr: 'Gauche', es: 'Izquierdo' } as Record<string, string>)[locale] ?? 'Left')} {leftPct}%</span>
-            <span className="text-green-600">{rightPct}% {(({ ko: '우뇌', en: 'Right', ja: '右脳', zh: '右脑', fr: 'Droit', es: 'Derecho' } as Record<string, string>)[locale] ?? 'Right')} 🎨</span>
+            <span className="text-primary">{rightPct}% {(({ ko: '우뇌', en: 'Right', ja: '右脳', zh: '右脑', fr: 'Droit', es: 'Derecho' } as Record<string, string>)[locale] ?? 'Right')} 🎨</span>
           </div>
           <div className="w-full h-4 rounded-full bg-muted overflow-hidden flex">
             <div className="h-full bg-blue-500 transition-all duration-700" style={{ width: `${leftPct}%` }} />
-            <div className="h-full bg-green-500 transition-all duration-700" style={{ width: `${rightPct}%` }} />
+            <div className="h-full bg-primary transition-all duration-700" style={{ width: `${rightPct}%` }} />
           </div>
         </div>
 

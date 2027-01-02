@@ -18,7 +18,7 @@ export default function RiasecHexagonChart({ labels, scores, title }: Props) {
     <svg viewBox="0 0 300 300" role="img" aria-label={`${title}: ${TYPES.map((type, i) => `${labels[type]} ${Math.round(values[i])}%`).join(', ')}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 320 }}>
       {[46, 74, 110].map((radius) => <polygon key={radius} points={TYPES.map((_, i) => point(i, radius).join(',')).join(' ')} fill="none" stroke="#d6d3d1" />)}
       {TYPES.map((type, index) => { const [x2, y2] = point(index, 110); return <line key={type} x1="150" y1="150" x2={x2} y2={y2} stroke="#e7e5e4" /> })}
-      <polygon points={polygon} fill="#657a4b" fillOpacity="0.22" stroke="#435d31" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points={polygon} fill="#5243D2" fillOpacity="0.22" stroke="#5243D2" strokeWidth="3" strokeLinejoin="round" />
       {values.map((value, index) => { const [cx, cy] = point(index, 18 + value * 0.92); return <circle key={TYPES[index]} cx={cx} cy={cy} r="4" fill={COLORS[TYPES[index]]} /> })}
       {TYPES.map((type, index) => { const [x, y] = point(index, 130); return <text key={type} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fill={COLORS[type]} fontSize="13" fontWeight="700">{type} · {Math.round(values[index])}</text> })}
     </svg>

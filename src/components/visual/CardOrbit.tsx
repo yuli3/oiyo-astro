@@ -64,7 +64,7 @@ export default function CardOrbit({ cards, legend, heightClassName = "h-[22rem] 
   if (cards.length === 0) return null;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-lime-200 bg-[#0b1220]">
+    <div className="overflow-hidden rounded-3xl border border-border bg-[#0b1220]">
       <div ref={containerRef} className={heightClassName}>
         {inView && (
           <Suspense fallback={null}>
@@ -75,7 +75,7 @@ export default function CardOrbit({ cards, legend, heightClassName = "h-[22rem] 
       {legend && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 px-4 pb-4 pt-3 sm:px-5">
           {cards.map((card) => (
-            <li key={card.id} className="flex items-center gap-1.5 text-xs font-black text-lime-100">
+            <li key={card.id} className="flex items-center gap-1.5 text-xs font-black text-primary-foreground">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: card.color, boxShadow: `0 0 6px ${card.color}` }} />
               {legend[card.id] ?? card.id}
             </li>

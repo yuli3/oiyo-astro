@@ -125,7 +125,7 @@ export default function GatheringScene({
   }, [key]);
 
   return (
-    <div className="relative mx-auto mt-6 h-56 w-full max-w-2xl overflow-hidden rounded-[2rem] bg-[#141c16] sm:h-64">
+    <div className="relative mx-auto mt-6 h-56 w-full max-w-2xl overflow-hidden rounded-[2rem] bg-[#1d1d1f] sm:h-64">
       <div ref={host} className="absolute inset-0" aria-hidden="true" />
       <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs font-bold text-white/80">{caption}</p>
     </div>

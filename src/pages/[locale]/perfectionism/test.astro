@@ -71,9 +71,9 @@ const faqJsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <meta http-equiv="refresh" content={`0; url=${target}`} />
   <link rel="canonical" href={`https://oiyo.net${target}`} />
     <style>
-      body { margin: 0; font-family: system-ui, sans-serif; color: #052e16; background: #f7fee7; }
+      body { margin: 0; font-family: system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; }
       main { max-width: 42rem; margin: 0 auto; padding: 4rem 1rem; text-align: center; }
-      a { display: inline-flex; margin-top: 1.5rem; border-radius: .5rem; background: #15803d; color: white; padding: .75rem 1rem; font-weight: 700; text-decoration: none; }
+      a { display: inline-flex; margin-top: 1.5rem; border-radius: .5rem; background: #5243D2; color: white; padding: .75rem 1rem; font-weight: 700; text-decoration: none; }
     </style>
   </head>
   <body>
@@ -81,9 +81,9 @@ const faqJsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <h1>{m.title}</h1>
       <p>{m.description}</p>
       <a href={target}>{m.label}</a>
-      <section class="mt-10 border-t border-border pt-8"><h2 class="text-2xl font-bold text-foreground">{c.introTitle}</h2><p class="mt-4 leading-8 text-green-800">{c.intro}</p></section>
+      <section class="mt-10 border-t border-border pt-8"><h2 class="text-2xl font-bold text-foreground">{c.introTitle}</h2><p class="mt-4 leading-8 text-foreground">{c.intro}</p></section>
       <section class="mt-10"><h2 class="text-xl font-bold text-foreground">{c.conceptTitle}</h2><div class="mt-4 grid gap-4 md:grid-cols-3">{c.concepts.map((item) => (<article class="rounded-xl border border-border bg-card p-4"><h3 class="font-semibold text-foreground">{item.title}</h3><p class="mt-2 text-sm leading-6 text-primary">{item.body}</p></article>))}</div></section>
-      <section class="mt-10"><h2 class="text-xl font-bold text-foreground">{c.faqTitle}</h2><div class="mt-4 divide-y divide-green-100 rounded-xl border border-border bg-card">{c.faqs.map((faq) => (<details class="group p-4"><summary class="cursor-pointer list-none font-semibold text-foreground">{faq.question}</summary><p class="mt-3 text-sm leading-6 text-primary">{faq.answer}</p></details>))}</div></section>
+      <section class="mt-10"><h2 class="text-xl font-bold text-foreground">{c.faqTitle}</h2><div class="mt-4 divide-y divide-border rounded-xl border border-border bg-card">{c.faqs.map((faq) => (<details class="group p-4"><summary class="cursor-pointer list-none font-semibold text-foreground">{faq.question}</summary><p class="mt-3 text-sm leading-6 text-primary">{faq.answer}</p></details>))}</div></section>
       <p class="mt-8 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">{c.disclaimer}</p>
     <RelatedTools locale={locale} tools={['lazyPerfectionist','selfEsteem','adhd','anxiety']} current="perfectionism" />
     </div>

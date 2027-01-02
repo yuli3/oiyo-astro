@@ -306,29 +306,29 @@ export default function PranayamaGuide({ locale }: Props) {
   const size = 120 + scale * 100;
   const transition = phase === 'inhale' ? technique.inhale : phase === 'exhale' ? technique.exhale : 0.3;
   const phaseColor: Record<Phase, string> = {
-    inhale: 'from-green-400 to-green-500',
-    'hold-in': 'from-green-500 to-green-600',
-    exhale: 'from-green-400 to-green-500',
-    'hold-out': 'from-green-300 to-green-400',
-    idle: 'from-green-300 to-green-400',
+    inhale: 'from-primary to-primary',
+    'hold-in': 'from-primary to-primary',
+    exhale: 'from-primary to-primary',
+    'hold-out': 'from-primary/40 to-primary',
+    idle: 'from-primary/40 to-primary',
   };
   const cue = phase === 'inhale' ? tt(technique.inhaleCue, locale)
     : phase === 'exhale' ? tt(technique.exhaleCue, locale) : undefined;
 
   return (
-    <div className="rounded-2xl border border-border bg-gradient-to-br from-green-50 to-green-50 p-5">
+    <div className="rounded-2xl border border-border bg-gradient-to-br from-card to-card p-5">
       <h1 className="text-2xl font-bold text-foreground">{u('title')}</h1>
 
       {/* Technique selector */}
-      <p className="mt-4 text-sm font-semibold text-green-800">{u('technique')}</p>
+      <p className="mt-4 text-sm font-semibold text-foreground">{u('technique')}</p>
       <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {TECHNIQUES.map((tch, i) => (
           <button key={tch.id} type="button" onClick={() => pick(i)}
             className={`rounded-xl px-4 py-2.5 text-left text-sm transition-all ${
-              selected === i ? 'bg-primary text-primary-foreground shadow-sm' : 'bg-card text-green-800 hover:bg-green-100'
+              selected === i ? 'bg-primary text-primary-foreground shadow-sm' : 'bg-card text-foreground hover:bg-muted'
             }`}>
             <span className="font-semibold">{tt(tch.name, locale)}</span>
-            <span className={`ml-1 block text-xs ${selected === i ? 'text-green-100' : 'text-green-700'}`}>
+            <span className={`ml-1 block text-xs ${selected === i ? 'text-primary-foreground' : 'text-primary'}`}>
               {tch.sanskrit} · {tt(tch.level, locale)}
             </span>
           </button>
@@ -351,10 +351,10 @@ export default function PranayamaGuide({ locale }: Props) {
       </div>
 
       {/* Rounds + controls */}
-      <div className="mb-4 text-center text-sm text-green-600">
+      <div className="mb-4 text-center text-sm text-primary">
         {u('rounds')}: <span className="text-lg font-bold text-primary">{rounds}</span>
       </div>
-      <p className="mb-4 text-center text-xs leading-5 text-green-800">
+      <p className="mb-4 text-center text-xs leading-5 text-foreground">
         {didToday ? u('todayDone') : u('todayHint')}
         {streak >= 2 ? ` · ${streak} ${u('streak')}` : ''}
       </p>
@@ -364,7 +364,7 @@ export default function PranayamaGuide({ locale }: Props) {
           {isRunning ? u('pause') : u('start')}
         </button>
         <button type="button" onClick={reset}
-          className="rounded-xl bg-green-100 px-6 py-3 font-semibold text-primary transition-all hover:bg-green-200">
+          className="rounded-xl bg-muted px-6 py-3 font-semibold text-primary transition-all hover:bg-muted">
           {u('reset')}
         </button>
       </div>
@@ -373,7 +373,7 @@ export default function PranayamaGuide({ locale }: Props) {
       <div className="mt-5 flex justify-center gap-5 rounded-2xl bg-white/70 p-3 text-sm text-primary">
         {sequence.map(({ phase: p, duration }, i) => (
           <div key={`${p}-${i}`} className="flex flex-col items-center gap-1">
-            <span className="text-lg font-bold text-green-600">{duration}s</span>
+            <span className="text-lg font-bold text-primary">{duration}s</span>
             <span>{tt(PHASE_LABELS[p], locale)}</span>
           </div>
         ))}
@@ -383,11 +383,11 @@ export default function PranayamaGuide({ locale }: Props) {
       <div className="mt-5 space-y-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-primary">{u('benefit')}</p>
-          <p className="mt-1 text-sm leading-6 text-green-900">{tt(technique.benefit, locale)}</p>
+          <p className="mt-1 text-sm leading-6 text-foreground">{tt(technique.benefit, locale)}</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-primary">{u('steps')}</p>
-          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm leading-6 text-green-900">
+          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm leading-6 text-foreground">
             {(tt(technique.steps, locale) ?? []).map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         </div>

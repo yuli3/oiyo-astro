@@ -1257,8 +1257,8 @@ const TYPE_COLORS: Record<FearType, string> = {
   rejection: '#f43f5e',
   failure: '#f59e0b',
   loss: '#06b6d4',
-  unknown: '#5B915F',
-  judgment: '#607329',
+  unknown: '#8F84EA',
+  judgment: '#6A5DDC',
 }
 
 interface Props { locale?: string }
@@ -1381,7 +1381,7 @@ export default function FearTypeTest({ locale: lp = 'ko' }: Props) {
       </div>
 
       <div className="rounded-2xl border bg-card p-4 space-y-2">
-        <h3 className="font-bold text-sm text-green-600">{lb.growth}</h3>
+        <h3 className="font-bold text-sm text-foreground">{lb.growth}</h3>
         <p className="text-sm text-muted-foreground leading-relaxed">{r.growth}</p>
       </div>
 

@@ -23,9 +23,9 @@ const SUPPORT_EMAIL = brand.support_email;
   description={t('support.hero.subtitle')}
   locale={locale}
 >
-  <section class="relative bg-gradient-to-b from-green-50/50 to-white pt-16 pb-8 px-4 text-center">
+  <section class="relative bg-gradient-to-b from-card/50 to-white pt-16 pb-8 px-4 text-center">
     <div class="max-w-2xl mx-auto animate-fadeInUp">
-      <h1 class="text-4xl font-serif font-black text-foreground mb-3">
+      <h1 class="text-4xl font-black text-foreground mb-3">
         {t('support.hero.title')}
       </h1>
       <p class="text-primary">{t('support.hero.subtitle')}</p>
@@ -36,7 +36,7 @@ const SUPPORT_EMAIL = brand.support_email;
     <div class="grid gap-4 mb-8">
       <!-- Categories -->
       {(['technical', 'general', 'feature_request'] as const).map((cat) => (
-        <div class="bg-card rounded-2xl border border-green-50 p-5 flex items-start gap-4">
+        <div class="bg-card rounded-2xl border border-border p-5 flex items-start gap-4">
           <div class="w-10 h-10 rounded-xl bg-surface-subtle flex items-center justify-center text-lg shrink-0">
             {cat === 'technical' ? '⚙️' : cat === 'feature_request' ? '💡' : '💬'}
           </div>
@@ -49,16 +49,16 @@ const SUPPORT_EMAIL = brand.support_email;
       ))}
     </div>
 
-    <div class="bg-card rounded-2xl border border-green-50 p-8 text-center">
+    <div class="bg-card rounded-2xl border border-border p-8 text-center">
       <p class="font-semibold text-foreground mb-2">{t('support.email.notice')}</p>
-      <p class="text-sm text-green-600 mb-6">{t('support.email.body')}</p>
+      <p class="text-sm text-muted-foreground mb-6">{t('support.email.body')}</p>
       <a
         href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('support.email.subject'))}`}
         class="inline-block w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary-strong transition-colors"
       >
         {t('support.email.button')}
       </a>
-      <p class="mt-4 text-sm text-green-700">
+      <p class="mt-4 text-sm text-muted-foreground">
         <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-primary transition-colors">{SUPPORT_EMAIL}</a>
       </p>
     </div>
